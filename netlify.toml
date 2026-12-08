@@ -1,11 +1,18 @@
 # Netlify build for the Kumo website (apps/frontend, Nuxt 3 SSR)
 [build]
-  command = "pnpm i18n:coverage && pnpm --filter @modrinth/frontend build"
+  # Call nuxi directly: the package "build" script hardcodes
+  # NODE_OPTIONS=--max-old-space-size=8192, which would override the
+  # memory cap below and get the build OOM-killed.
+  command = "pnpm i18n:coverage && pnpm --filter @modrinth/frontend exec nuxi build"
   publish = "apps/frontend/dist"
 
 [build.environment]
   NODE_VERSION = "22"
   NITRO_PRESET = "netlify"
+  # Netlify Free/Starter builds get 8 GiB RAM total. The build peaks above
+  # 4 GiB (client phase ~3.6 GiB, Nitro server bundle ~4.1 GiB and climbing),
+  # so 3584/4096 crash with OOM; 6144 leaves ~2 GiB headroom for the container.
+  NODE_OPTIONS = "--max-old-space-size=6144"
 
 [functions]
   directory = "apps/frontend/.netlify/functions-internal"

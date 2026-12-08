@@ -309,7 +309,7 @@ export default defineNuxtConfig({
 	experimental: {
 		asyncContext: true,
 	},
-	sourcemap: { client: 'hidden' },
+	sourcemap: { client: false, server: false },
 })
 
 function getApiUrl() {
