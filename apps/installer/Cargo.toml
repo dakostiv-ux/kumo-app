@@ -1,0 +1,15 @@
+[package]
+name = "kumo-installer"
+version = "1.0.0"
+edition.workspace = true
+description = "Kumo app installer"
+repository = "https://github.com/modrinth/code/apps/installer/"
+license = "GPL-3.0-only"
+
+[build-dependencies]
+tauri-build = { workspace = true, features = ["codegen"] }
+
+[dependencies]
+serde = { workspace = true, features = ["derive"] }
+tauri = { workspace = true }
+tauri-plugin-dialog = { workspace = true }

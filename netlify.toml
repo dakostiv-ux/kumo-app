@@ -1,0 +1,11 @@
+# Netlify build for the Kumo website (apps/frontend, Nuxt 3 SSR)
+[build]
+  command = "pnpm i18n:coverage && pnpm --filter @modrinth/frontend build"
+  publish = "apps/frontend/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NITRO_PRESET = "netlify"
+
+[functions]
+  directory = "apps/frontend/.netlify/functions-internal"

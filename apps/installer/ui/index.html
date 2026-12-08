@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uk">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Kumo app — Встановлення</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<header class="titlebar" data-tauri-drag-region>
+			<div class="titlebar-brand" data-tauri-drag-region>
+				<img src="kumo-icon.png" alt="" draggable="false" />
+				<span>Kumo app — Встановлення</span>
+			</div>
+			<div class="titlebar-controls">
+				<button class="win-btn" id="win-minimize" title="Згорнути" aria-label="Згорнути">
+					<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1.2" /></svg>
+				</button>
+				<button class="win-btn" id="win-maximize" title="Розгорнути" aria-label="Розгорнути">
+					<svg width="10" height="10" viewBox="0 0 10 10"><rect x="2.5" y="2.5" width="5" height="5" rx="0.5" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+				</button>
+				<button class="win-btn win-btn-close" id="win-close" title="Закрити" aria-label="Закрити">
+					<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5" stroke="currentColor" stroke-width="1.2" /></svg>
+				</button>
+			</div>
+		</header>
+
+		<main class="content">
+			<section class="screen screen-install" id="screen-install">
+				<img class="app-icon" src="kumo-icon.png" alt="Kumo app" draggable="false" />
+				<h1>Kumo app</h1>
+				<p class="subtitle">Швидкий та сучасний лаунчер для Minecraft</p>
+
+				<div class="card">
+					<span class="field-label">Папка встановлення</span>
+					<div class="folder-row">
+						<span class="folder-path" id="install-path" title=""></span>
+						<button class="btn btn-secondary" id="pick-folder">Обрати...</button>
+					</div>
+				</div>
+
+				<label class="switch-row">
+					<span class="switch-text">Створити ярлик на Робочому столі</span>
+					<input type="checkbox" id="desktop-shortcut" checked />
+					<span class="switch" aria-hidden="true"></span>
+				</label>
+
+				<label class="switch-row">
+					<span class="switch-text">Запустити Kumo app після встановлення</span>
+					<input type="checkbox" id="launch-after" checked />
+					<span class="switch" aria-hidden="true"></span>
+				</label>
+
+				<button class="btn btn-primary btn-install" id="install-btn">Встановити зараз</button>
+				<p class="error-text" id="install-error" hidden></p>
+			</section>
+
+			<section class="screen screen-progress" id="screen-progress" hidden>
+				<img class="app-icon app-icon-small" src="kumo-icon.png" alt="" draggable="false" />
+				<h2>Встановлення Kumo app</h2>
+				<div class="progress-track">
+					<div class="progress-fill" id="progress-fill"></div>
+				</div>
+				<div class="progress-meta">
+					<span id="progress-stage">Підготовка...</span>
+					<span id="progress-percent">0%</span>
+				</div>
+			</section>
+
+			<section class="screen screen-done" id="screen-done" hidden>
+				<div class="done-icon">
+					<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5 10-11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+				</div>
+				<h2>Kumo app встановлено!</h2>
+				<p class="subtitle">Лаунчер готовий до використання.</p>
+				<p class="done-path" id="done-path"></p>
+				<button class="btn btn-primary btn-install" id="launch-btn">Запустити Kumo app</button>
+				<button class="btn btn-ghost" id="close-btn">Закрити</button>
+				<p class="error-text" id="launch-error" hidden></p>
+			</section>
+		</main>
+
+		<script src="app.js"></script>
+	</body>
+</html>
