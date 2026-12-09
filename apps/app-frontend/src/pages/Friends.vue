@@ -28,6 +28,7 @@ import FriendChatPanel from '@/components/ui/friends/FriendChatPanel.vue'
 import FriendHead from '@/components/ui/friends/FriendHead.vue'
 import { toError } from '@/helpers/errors'
 import {
+	type CloudEvent,
 	friends_join,
 	friends_notifications_set,
 	friends_radar_scan,
@@ -35,7 +36,6 @@ import {
 	local_friend_remove,
 	local_friend_update,
 	local_friends_list,
-	type CloudEvent,
 	type LocalFriendsFile,
 	type RadarFriend,
 	type RadarResult,
@@ -581,10 +581,19 @@ onUnmounted(() => {
 					/>
 
 					<div class="relative flex items-start gap-4">
-						<FriendHead :name="friend.name" />
+						<FriendHead
+							:name="friend.name"
+							class="cursor-pointer transition hover:brightness-110"
+							:title="formatMessage(messages.chat)"
+							@click="openChat(friend)"
+						/>
 						<div class="min-w-0 flex-1">
 							<div class="flex items-center gap-2">
-								<h3 class="m-0 truncate text-lg font-bold text-contrast">
+								<h3
+									class="m-0 cursor-pointer truncate text-lg font-bold text-contrast hover:underline"
+									:title="formatMessage(messages.chat)"
+									@click="openChat(friend)"
+								>
 									{{ friend.name }}
 								</h3>
 								<span v-if="friend.online" class="size-2 shrink-0 rounded-full bg-green" />

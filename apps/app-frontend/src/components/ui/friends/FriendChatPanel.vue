@@ -3,6 +3,7 @@ import {
 	CheckIcon,
 	DownloadIcon,
 	MessageIcon,
+	PlayIcon,
 	SendIcon,
 	ServerPlusIcon,
 	SpinnerIcon,
@@ -37,7 +38,7 @@ import {
 	type RadarFriend,
 	type ServerSyncEntry,
 } from '@/helpers/friends-local'
-import { list } from '@/helpers/instance'
+import { list, run } from '@/helpers/instance'
 
 defineOptions({ name: 'FriendChatPanel' })
 
@@ -112,6 +113,22 @@ const messages = defineMessages({
 		id: 'app.friends-page.chat.servers-added',
 		defaultMessage: 'Server list updated',
 	},
+	openWorld: {
+		id: 'app.friends-page.chat.open-world',
+		defaultMessage: 'Open my world',
+	},
+	lanHint: {
+		id: 'app.friends-page.chat.lan-hint',
+		defaultMessage: 'First press Esc → Open to LAN in the game',
+	},
+	worldLaunching: {
+		id: 'app.friends-page.chat.world-launching',
+		defaultMessage: 'Launching the game…',
+	},
+	noBuild: {
+		id: 'app.friends-page.chat.no-build',
+		defaultMessage: 'You do not have any builds yet',
+	},
 	actionFailed: {
 		id: 'app.friends-page.action-failed',
 		defaultMessage: 'Something went wrong',
@@ -132,12 +149,17 @@ const sending = ref(false)
 const busyAction = ref<'build' | 'servers' | null>(null)
 const instances = ref<{ id: string; name: string }[]>([])
 const instanceId = ref('')
+const latestInstanceId = ref('')
+const launching = ref(false)
 const cloudConnected = ref(true)
+const toast = ref<{ title: string; text?: string } | null>(null)
 
 const chatBox = useTemplateRef<HTMLDivElement>('chatBox')
+const composer = useTemplateRef<HTMLInputElement>('composer')
 const seen = new Set<string>()
 let nextId = 1
 let unlisten: UnlistenFn | undefined
+let toastTimer: number | undefined
 
 const username = computed(() => meName.value || 'Kumo app')
 const usernameLower = computed(() => username.value.trim().toLowerCase())
@@ -151,8 +173,12 @@ function notifyError(title: string, error: unknown) {
 	addNotification({ type: 'error', title, text: toError(error).message })
 }
 
-function notifyInfo(title: string, text?: string) {
-	addNotification({ type: 'info', title, text })
+function showBlueToast(title: string, text?: string) {
+	toast.value = { title, text }
+	window.clearTimeout(toastTimer)
+	toastTimer = window.setTimeout(() => {
+		toast.value = null
+	}, 3200)
 }
 
 function entryKey(entry: CloudEntry): string {
@@ -231,7 +257,7 @@ async function syncBuild() {
 		item.handled = true
 		chat.value.push(item)
 		void scrollChat()
-		notifyInfo(formatMessage(messages.buildSent, { name: manifest.name }))
+		showBlueToast(formatMessage(messages.buildSent, { name: manifest.name }))
 	} catch (error) {
 		notifyError(formatMessage(messages.actionFailed), error)
 	} finally {
@@ -244,7 +270,7 @@ async function syncServers() {
 	busyAction.value = 'servers'
 	try {
 		const count = await friends_cloud_sync_servers(props.friend.name)
-		notifyInfo(formatMessage(messages.serversSent, { count }))
+		showBlueToast(formatMessage(messages.serversSent, { count }))
 	} catch (error) {
 		notifyError(formatMessage(messages.actionFailed), error)
 	} finally {
@@ -258,7 +284,7 @@ async function acceptBuild(item: ChatItem) {
 	item.handled = true
 	try {
 		const message = await friends_apply_build(manifest)
-		notifyInfo(formatMessage(messages.buildAccepted), message)
+		showBlueToast(formatMessage(messages.buildAccepted), message)
 	} catch (error) {
 		notifyError(formatMessage(messages.actionFailed), error)
 	}
@@ -270,7 +296,7 @@ async function acceptServers(item: ChatItem) {
 	item.handled = true
 	try {
 		await friends_apply_servers(servers)
-		notifyInfo(formatMessage(messages.serversAdded))
+		showBlueToast(formatMessage(messages.serversAdded))
 		emit('changed')
 	} catch (error) {
 		notifyError(formatMessage(messages.actionFailed), error)
@@ -283,8 +309,29 @@ async function loadInstances() {
 		instances.value = all
 			.map((instance) => ({ id: instance.id, name: instance.name }))
 			.sort((a, b) => a.name.localeCompare(b.name))
+		latestInstanceId.value =
+			[...all].sort((a, b) => (b.last_played ?? '').localeCompare(a.last_played ?? ''))[0]?.id ?? ''
 	} catch {
 		instances.value = []
+		latestInstanceId.value = ''
+	}
+}
+
+async function openWorld() {
+	if (launching.value) return
+	const id = instanceId.value || latestInstanceId.value
+	if (!id) {
+		notifyError(formatMessage(messages.openWorld), new Error(formatMessage(messages.noBuild)))
+		return
+	}
+	launching.value = true
+	showBlueToast(formatMessage(messages.worldLaunching), formatMessage(messages.lanHint))
+	try {
+		await run(id)
+	} catch (error) {
+		notifyError(formatMessage(messages.actionFailed), error)
+	} finally {
+		launching.value = false
 	}
 }
 
@@ -308,10 +355,12 @@ onMounted(async () => {
 	}
 	void scrollChat()
 	void loadInstances()
+	void nextTick(() => composer.value?.focus())
 })
 
 onUnmounted(() => {
 	if (unlisten) unlisten()
+	window.clearTimeout(toastTimer)
 })
 </script>
 
@@ -473,60 +522,108 @@ onUnmounted(() => {
 				</div>
 
 				<footer class="shrink-0 border-t border-solid border-surface-4 bg-surface-2 px-4 pb-4 pt-3">
-					<div class="flex min-w-0 items-center gap-2">
-						<Combobox
-							v-model="instanceId"
-							class="min-w-0 flex-1"
-							:options="instanceOptions"
-							:show-icon-in-selected="false"
-							:placeholder="formatMessage(messages.buildLabel)"
-						/>
-						<Button
-							type="outlined"
-							color="brand"
-							size="sm"
-							class="shrink-0 whitespace-nowrap"
-							:disabled="busyAction !== null"
-							@click="syncBuild"
-						>
-							<SpinnerIcon v-if="busyAction === 'build'" class="size-4 animate-spin" />
-							<DownloadIcon v-else class="size-4" />
-							{{ formatMessage(messages.syncBuild) }}
-						</Button>
-					</div>
-					<Button
-						type="outlined"
-						color="brand"
-						size="sm"
-						class="mt-2 w-full"
-						:disabled="busyAction !== null"
-						@click="syncServers"
-					>
-						<SpinnerIcon v-if="busyAction === 'servers'" class="size-4 animate-spin" />
-						<ServerPlusIcon v-else class="size-4" />
-						{{ formatMessage(messages.syncServers) }}
-					</Button>
-					<div class="mt-2 flex min-w-0 items-center gap-2">
-						<input
-							v-model="draft"
-							type="text"
-							class="h-10 min-w-0 flex-1 rounded-xl border border-solid border-surface-4 bg-surface-1 px-3 text-sm text-contrast outline-none placeholder:text-secondary focus:border-brand/60"
-							:placeholder="formatMessage(messages.chatPlaceholder)"
-							@keyup.enter="sendMessage"
-						/>
-						<Button
-							type="colored"
-							color="brand"
-							class="shrink-0"
-							:disabled="!draft.trim() || sending"
-							@click="sendMessage"
-						>
-							<SpinnerIcon v-if="sending" class="size-4 animate-spin" />
-							<SendIcon v-else class="size-4" />
-						</Button>
+					<div class="flex flex-col gap-2">
+						<div class="flex min-w-0 items-center gap-2">
+							<Combobox
+								v-model="instanceId"
+								class="min-w-0 flex-1"
+								:options="instanceOptions"
+								:show-icon-in-selected="false"
+								:placeholder="formatMessage(messages.buildLabel)"
+							/>
+							<Button
+								type="outlined"
+								color="brand"
+								size="sm"
+								class="shrink-0 whitespace-nowrap"
+								:disabled="busyAction !== null"
+								@click="syncBuild"
+							>
+								<SpinnerIcon v-if="busyAction === 'build'" class="size-4 animate-spin" />
+								<DownloadIcon v-else class="size-4" />
+								{{ formatMessage(messages.syncBuild) }}
+							</Button>
+						</div>
+						<div class="grid grid-cols-2 gap-2">
+							<Button
+								type="outlined"
+								color="brand"
+								size="sm"
+								class="w-full whitespace-nowrap"
+								:disabled="busyAction !== null"
+								@click="syncServers"
+							>
+								<SpinnerIcon v-if="busyAction === 'servers'" class="size-4 animate-spin" />
+								<ServerPlusIcon v-else class="size-4" />
+								{{ formatMessage(messages.syncServers) }}
+							</Button>
+							<Button
+								type="outlined"
+								color="brand"
+								size="sm"
+								class="w-full whitespace-nowrap"
+								:disabled="busyAction !== null || launching"
+								@click="openWorld"
+							>
+								<SpinnerIcon v-if="launching" class="size-4 animate-spin" />
+								<PlayIcon v-else class="size-4" />
+								{{ formatMessage(messages.openWorld) }}
+							</Button>
+						</div>
+						<p class="m-0 text-[11px] leading-snug text-secondary">
+							{{ formatMessage(messages.lanHint) }}
+						</p>
+						<div class="flex min-w-0 items-center gap-2">
+							<input
+								ref="composer"
+								v-model="draft"
+								type="text"
+								class="h-10 min-w-0 flex-1 rounded-xl border border-solid border-surface-4 bg-surface-1 px-3 text-sm text-contrast outline-none placeholder:text-secondary focus:border-brand/60"
+								:placeholder="formatMessage(messages.chatPlaceholder)"
+								@keydown.enter.prevent="sendMessage"
+							/>
+							<Button
+								type="colored"
+								color="brand"
+								class="shrink-0"
+								:disabled="!draft.trim() || sending"
+								@click="sendMessage"
+							>
+								<SpinnerIcon v-if="sending" class="size-4 animate-spin" />
+								<SendIcon v-else class="size-4" />
+							</Button>
+						</div>
 					</div>
 				</footer>
 			</aside>
+
+			<Transition
+				enter-active-class="transition duration-200 ease-out"
+				enter-from-class="translate-y-2 opacity-0"
+				enter-to-class="translate-y-0 opacity-100"
+				leave-active-class="transition duration-150 ease-in"
+				leave-from-class="translate-y-0 opacity-100"
+				leave-to-class="translate-y-2 opacity-0"
+			>
+				<div
+					v-if="toast"
+					role="status"
+					aria-live="polite"
+					class="pointer-events-none fixed bottom-6 left-6 z-[60] flex max-w-sm items-start gap-3 rounded-xl bg-brand px-4 py-3 text-white shadow-xl"
+				>
+					<div
+						class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-white/15"
+					>
+						<CheckIcon class="size-4" />
+					</div>
+					<div class="min-w-0">
+						<p class="m-0 text-sm font-semibold">{{ toast.title }}</p>
+						<p v-if="toast.text" class="m-0 mt-0.5 text-xs text-white/80">
+							{{ toast.text }}
+						</p>
+					</div>
+				</div>
+			</Transition>
 		</div>
 	</Teleport>
 </template>
