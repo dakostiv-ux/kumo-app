@@ -575,6 +575,264 @@
   "app.error.title.state-init": {
     "message": "Error initializing Kumo app"
   },
+  "app.friends-page.action-failed": {
+    "message": "Something went wrong"
+  },
+  "app.friends-page.add-friend": {
+    "message": "Add friend"
+  },
+  "app.friends-page.bedrock-client": {
+    "message": "Bedrock client"
+  },
+  "app.friends-page.chat": {
+    "message": "Chat & co-op"
+  },
+  "app.friends-page.chat.accept": {
+    "message": "Accept"
+  },
+  "app.friends-page.chat.accept-servers": {
+    "message": "Add servers"
+  },
+  "app.friends-page.chat.build-accepted": {
+    "message": "Creating a copy of the build and downloading mods…"
+  },
+  "app.friends-page.chat.build-label": {
+    "message": "Build to share"
+  },
+  "app.friends-page.chat.build-ready": {
+    "message": "The build copy is ready to play"
+  },
+  "app.friends-page.chat.build-sent": {
+    "message": "Build “{name}” sent"
+  },
+  "app.friends-page.chat.close": {
+    "message": "Close"
+  },
+  "app.friends-page.chat.connecting": {
+    "message": "Connecting to Kumo cloud…"
+  },
+  "app.friends-page.chat.code-copied": {
+    "message": "Room code copied"
+  },
+  "app.friends-page.chat.copy-code": {
+    "message": "Copy code"
+  },
+  "app.friends-page.chat.create-room": {
+    "message": "Create a room"
+  },
+  "app.friends-page.chat.create-room-hint": {
+    "message": "Your friend joins with one code — no paid server needed."
+  },
+  "app.friends-page.chat.decline": {
+    "message": "Decline"
+  },
+  "app.friends-page.chat.empty-hint": {
+    "message": "Write the first message — it is delivered instantly."
+  },
+  "app.friends-page.chat.guest": {
+    "message": "Guest"
+  },
+  "app.friends-page.chat.host": {
+    "message": "Host"
+  },
+  "app.friends-page.chat.invite-badge": {
+    "message": "Your friend needs Kumo app"
+  },
+  "app.friends-page.chat.invite-copy": {
+    "message": "Copy invite link"
+  },
+  "app.friends-page.chat.join": {
+    "message": "Join"
+  },
+  "app.friends-page.chat.join-heading": {
+    "message": "Or join a room"
+  },
+  "app.friends-page.chat.join-placeholder": {
+    "message": "Code: IP:port#token"
+  },
+  "app.friends-page.chat.join-world": {
+    "message": "Join world"
+  },
+  "app.friends-page.chat.latest-build": {
+    "message": "Most recent build"
+  },
+  "app.friends-page.chat.leave": {
+    "message": "Leave room"
+  },
+  "app.friends-page.chat.link-copied": {
+    "message": "Invite link copied"
+  },
+  "app.friends-page.chat.needs-room": {
+    "message": "Create or join a room first"
+  },
+  "app.friends-page.chat.offer-build": {
+    "message": "{from} offers a build"
+  },
+  "app.friends-page.chat.offer-build-meta": {
+    "message": "{version} · {loader} · {count} mods"
+  },
+  "app.friends-page.chat.offer-servers": {
+    "message": "{from} offers servers"
+  },
+  "app.friends-page.chat.offer-servers-meta": {
+    "message": "{count} servers to add to your list"
+  },
+  "app.friends-page.chat.offline-hint": {
+    "message": "Your friend will see the message as soon as they open Kumo app."
+  },
+  "app.friends-page.chat.offer-world": {
+    "message": "{from} opened a world"
+  },
+  "app.friends-page.chat.open-world": {
+    "message": "Open my world"
+  },
+  "app.friends-page.chat.peers": {
+    "message": "In the room: {names}"
+  },
+  "app.friends-page.chat.placeholder": {
+    "message": "Message your friend…"
+  },
+  "app.friends-page.chat.room-external": {
+    "message": "Port mapped via UPnP — your friend can connect over the internet."
+  },
+  "app.friends-page.chat.room-local": {
+    "message": "UPnP is unavailable: your friend can join over the local network or after a manual port forward."
+  },
+  "app.friends-page.chat.send": {
+    "message": "Send"
+  },
+  "app.friends-page.chat.servers-added": {
+    "message": "Server list updated"
+  },
+  "app.friends-page.chat.servers-sent": {
+    "message": "Sent {count} servers"
+  },
+  "app.friends-page.chat.sync-build": {
+    "message": "Sync build"
+  },
+  "app.friends-page.chat.sync-servers": {
+    "message": "Sync servers"
+  },
+  "app.friends-page.chat.system-closed": {
+    "message": "The room was closed."
+  },
+  "app.friends-page.chat.system-created": {
+    "message": "Room created. Share the code with your friend."
+  },
+  "app.friends-page.chat.system-joined": {
+    "message": "You joined the room."
+  },
+  "app.friends-page.chat.system-peer-joined": {
+    "message": "{name} joined the room"
+  },
+  "app.friends-page.chat.system-peer-left": {
+    "message": "{name} left the room"
+  },
+  "app.friends-page.chat.title": {
+    "message": "Chat & co-op"
+  },
+  "app.friends-page.chat.world-join": {
+    "message": "Connecting to {address}…"
+  },
+  "app.friends-page.chat.world-opened": {
+    "message": "World opened at {address}"
+  },
+  "app.friends-page.empty-text": {
+    "message": "Add a nickname — the radar scans your builds and popular servers to find your friend instantly."
+  },
+  "app.friends-page.empty-title": {
+    "message": "Your friends will appear here"
+  },
+  "app.friends-page.friend-added": {
+    "message": "Friend added"
+  },
+  "app.friends-page.friend-removed": {
+    "message": "Friend removed"
+  },
+  "app.friends-page.heading": {
+    "message": "Friends"
+  },
+  "app.friends-page.java-client": {
+    "message": "Java client"
+  },
+  "app.friends-page.join": {
+    "message": "Join"
+  },
+  "app.friends-page.join-failed": {
+    "message": "Could not join the server"
+  },
+  "app.friends-page.joining": {
+    "message": "Joining…"
+  },
+  "app.friends-page.nickname-invalid": {
+    "message": "Enter a valid nickname of at least 3 characters"
+  },
+  "app.friends-page.nickname-placeholder": {
+    "message": "Enter a friend nickname…"
+  },
+  "app.friends-page.note-placeholder": {
+    "message": "Note, e.g. “Bedrock / friend”"
+  },
+  "app.friends-page.notification-decline": {
+    "message": "No"
+  },
+  "app.friends-page.notification-enable": {
+    "message": "Yes, enable"
+  },
+  "app.friends-page.notification-prompt": {
+    "message": "Get Windows notifications when a friend joins a game?"
+  },
+  "app.friends-page.notifications-label": {
+    "message": "Windows notifications"
+  },
+  "app.friends-page.notifications-off": {
+    "message": "Notifications disabled"
+  },
+  "app.friends-page.notifications-on": {
+    "message": "Notifications enabled"
+  },
+  "app.friends-page.offline": {
+    "message": "Offline"
+  },
+  "app.friends-page.online": {
+    "message": "Online"
+  },
+  "app.friends-page.pin": {
+    "message": "Pin to top"
+  },
+  "app.friends-page.playing-via-kumo": {
+    "message": "Playing via Kumo app"
+  },
+  "app.friends-page.radar-label": {
+    "message": "Auto radar: {count} servers"
+  },
+  "app.friends-page.radar-updated": {
+    "message": "updated {time}"
+  },
+  "app.friends-page.refresh": {
+    "message": "Refresh"
+  },
+  "app.friends-page.remove": {
+    "message": "Remove friend"
+  },
+  "app.friends-page.session-hours": {
+    "message": "{hours} h in game"
+  },
+  "app.friends-page.session-hours-minutes": {
+    "message": "{hours} h {minutes} min in game"
+  },
+  "app.friends-page.session-just-now": {
+    "message": "just started playing"
+  },
+  "app.friends-page.session-minutes": {
+    "message": "{count} min in game"
+  },
+  "app.friends-page.subtitle": {
+    "message": "Add a friend — the auto radar finds the server they are playing on."
+  },
+  "app.friends-page.unpin": {
+    "message": "Unpin"
+  },
   "app.url-confirm.header": {
     "message": "Install {name}"
   },
@@ -1729,6 +1987,9 @@
   },
   "app.nav.create-new-instance": {
     "message": "Create new instance"
+  },
+  "app.nav.friends": {
+    "message": "Friends"
   },
   "app.nav.home": {
     "message": "Home"

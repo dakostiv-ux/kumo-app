@@ -575,6 +575,264 @@
   "app.error.title.state-init": {
     "message": "Помилка ініціалізації Kumo app"
   },
+  "app.friends-page.action-failed": {
+    "message": "Щось пішло не так"
+  },
+  "app.friends-page.add-friend": {
+    "message": "Додати друга"
+  },
+  "app.friends-page.bedrock-client": {
+    "message": "Bedrock клієнт"
+  },
+  "app.friends-page.chat": {
+    "message": "Чат та спільна гра"
+  },
+  "app.friends-page.chat.accept": {
+    "message": "Прийняти"
+  },
+  "app.friends-page.chat.accept-servers": {
+    "message": "Додати сервери"
+  },
+  "app.friends-page.chat.build-accepted": {
+    "message": "Створюємо копію збірки та завантажуємо моди…"
+  },
+  "app.friends-page.chat.build-label": {
+    "message": "Збірка для передачі"
+  },
+  "app.friends-page.chat.build-ready": {
+    "message": "Копія збірки готова до гри"
+  },
+  "app.friends-page.chat.build-sent": {
+    "message": "Збірку «{name}» надіслано"
+  },
+  "app.friends-page.chat.close": {
+    "message": "Закрити"
+  },
+  "app.friends-page.chat.connecting": {
+    "message": "Підключення до хмари Kumo…"
+  },
+  "app.friends-page.chat.code-copied": {
+    "message": "Код кімнати скопійовано"
+  },
+  "app.friends-page.chat.copy-code": {
+    "message": "Копіювати код"
+  },
+  "app.friends-page.chat.create-room": {
+    "message": "Створити кімнату"
+  },
+  "app.friends-page.chat.create-room-hint": {
+    "message": "Друг приєднається за одним кодом — платний сервер не потрібен."
+  },
+  "app.friends-page.chat.decline": {
+    "message": "Відхилити"
+  },
+  "app.friends-page.chat.empty-hint": {
+    "message": "Напишіть перше повідомлення — воно дійде миттєво."
+  },
+  "app.friends-page.chat.guest": {
+    "message": "Гість"
+  },
+  "app.friends-page.chat.host": {
+    "message": "Господар"
+  },
+  "app.friends-page.chat.invite-badge": {
+    "message": "Потрібен Kumo app у друга"
+  },
+  "app.friends-page.chat.invite-copy": {
+    "message": "Скопіювати посилання"
+  },
+  "app.friends-page.chat.join": {
+    "message": "Приєднатися"
+  },
+  "app.friends-page.chat.join-heading": {
+    "message": "Або приєднайтесь до кімнати"
+  },
+  "app.friends-page.chat.join-placeholder": {
+    "message": "Код: IP:порт#токен"
+  },
+  "app.friends-page.chat.join-world": {
+    "message": "Приєднатися до світу"
+  },
+  "app.friends-page.chat.latest-build": {
+    "message": "Остання збірка"
+  },
+  "app.friends-page.chat.leave": {
+    "message": "Вийти з кімнати"
+  },
+  "app.friends-page.chat.link-copied": {
+    "message": "Посилання скопійовано"
+  },
+  "app.friends-page.chat.needs-room": {
+    "message": "Спершу створіть або приєднайтесь до кімнати"
+  },
+  "app.friends-page.chat.offer-build": {
+    "message": "{from} пропонує збірку"
+  },
+  "app.friends-page.chat.offer-build-meta": {
+    "message": "{version} · {loader} · модів: {count}"
+  },
+  "app.friends-page.chat.offer-servers": {
+    "message": "{from} пропонує сервери"
+  },
+  "app.friends-page.chat.offer-servers-meta": {
+    "message": "Серверів для додавання: {count}"
+  },
+  "app.friends-page.chat.offline-hint": {
+    "message": "Друг побачить повідомлення, щойно відкриє Kumo app."
+  },
+  "app.friends-page.chat.offer-world": {
+    "message": "{from} відкрив світ"
+  },
+  "app.friends-page.chat.open-world": {
+    "message": "Відкрити мій світ"
+  },
+  "app.friends-page.chat.peers": {
+    "message": "У кімнаті: {names}"
+  },
+  "app.friends-page.chat.placeholder": {
+    "message": "Написати другу..."
+  },
+  "app.friends-page.chat.room-external": {
+    "message": "Порт відкрито через UPnP — друг може підключитися через інтернет."
+  },
+  "app.friends-page.chat.room-local": {
+    "message": "UPnP недоступний: друг може підключитися в межах вашої мережі або після ручного пробросу порту."
+  },
+  "app.friends-page.chat.send": {
+    "message": "Надіслати"
+  },
+  "app.friends-page.chat.servers-added": {
+    "message": "Список серверів оновлено"
+  },
+  "app.friends-page.chat.servers-sent": {
+    "message": "Надіслано серверів: {count}"
+  },
+  "app.friends-page.chat.sync-build": {
+    "message": "Синхронізувати збірку"
+  },
+  "app.friends-page.chat.sync-servers": {
+    "message": "Синхронізувати сервери"
+  },
+  "app.friends-page.chat.system-closed": {
+    "message": "Кімнату закрито."
+  },
+  "app.friends-page.chat.system-created": {
+    "message": "Кімнату створено. Поділіться кодом з другом."
+  },
+  "app.friends-page.chat.system-joined": {
+    "message": "Ви приєдналися до кімнати."
+  },
+  "app.friends-page.chat.system-peer-joined": {
+    "message": "{name} приєднався до кімнати"
+  },
+  "app.friends-page.chat.system-peer-left": {
+    "message": "{name} вийшов з кімнати"
+  },
+  "app.friends-page.chat.title": {
+    "message": "Чат та спільна гра"
+  },
+  "app.friends-page.chat.world-join": {
+    "message": "Підключаємось до {address}…"
+  },
+  "app.friends-page.chat.world-opened": {
+    "message": "Світ відкрито: {address}"
+  },
+  "app.friends-page.empty-text": {
+    "message": "Додайте нікнейм — радар просканує ваші збірки та популярні сервери й одразу знайде друга."
+  },
+  "app.friends-page.empty-title": {
+    "message": "Тут з’являться ваші друзі"
+  },
+  "app.friends-page.friend-added": {
+    "message": "Друга додано"
+  },
+  "app.friends-page.friend-removed": {
+    "message": "Друга видалено"
+  },
+  "app.friends-page.heading": {
+    "message": "Друзі"
+  },
+  "app.friends-page.java-client": {
+    "message": "Java клієнт"
+  },
+  "app.friends-page.join": {
+    "message": "Приєднатися"
+  },
+  "app.friends-page.join-failed": {
+    "message": "Не вдалося приєднатися до сервера"
+  },
+  "app.friends-page.joining": {
+    "message": "Підключаємось…"
+  },
+  "app.friends-page.nickname-invalid": {
+    "message": "Введіть коректний нікнейм від 3 символів"
+  },
+  "app.friends-page.nickname-placeholder": {
+    "message": "Введіть нікнейм друга..."
+  },
+  "app.friends-page.note-placeholder": {
+    "message": "Нотатка, напр. «Бедрок / друг»"
+  },
+  "app.friends-page.notification-decline": {
+    "message": "Ні"
+  },
+  "app.friends-page.notification-enable": {
+    "message": "Так, увімкнути"
+  },
+  "app.friends-page.notification-prompt": {
+    "message": "Бажаєте отримувати сповіщення Windows, коли друг заходить у гру?"
+  },
+  "app.friends-page.notifications-label": {
+    "message": "Сповіщення Windows"
+  },
+  "app.friends-page.notifications-off": {
+    "message": "Сповіщення вимкнено"
+  },
+  "app.friends-page.notifications-on": {
+    "message": "Сповіщення увімкнено"
+  },
+  "app.friends-page.offline": {
+    "message": "Не в мережі"
+  },
+  "app.friends-page.online": {
+    "message": "В мережі"
+  },
+  "app.friends-page.pin": {
+    "message": "Закріпити вгорі"
+  },
+  "app.friends-page.playing-via-kumo": {
+    "message": "Грає через Kumo app"
+  },
+  "app.friends-page.radar-label": {
+    "message": "Авторадар: {count} серверів"
+  },
+  "app.friends-page.radar-updated": {
+    "message": "оновлено {time}"
+  },
+  "app.friends-page.refresh": {
+    "message": "Оновити"
+  },
+  "app.friends-page.remove": {
+    "message": "Видалити друга"
+  },
+  "app.friends-page.session-hours": {
+    "message": "{hours} год у грі"
+  },
+  "app.friends-page.session-hours-minutes": {
+    "message": "{hours} год {minutes} хв у грі"
+  },
+  "app.friends-page.session-just-now": {
+    "message": "щойно почав грати"
+  },
+  "app.friends-page.session-minutes": {
+    "message": "{count} хв у грі"
+  },
+  "app.friends-page.subtitle": {
+    "message": "Додайте друга — авторадар сам знайде сервер, на якому він грає."
+  },
+  "app.friends-page.unpin": {
+    "message": "Відкріпити"
+  },
   "app.url-confirm.header": {
     "message": "Встановити {name}"
   },
@@ -1714,6 +1972,9 @@
   },
   "app.nav.create-new-instance": {
     "message": "Створити новий примірник"
+  },
+  "app.nav.friends": {
+    "message": "Друзі"
   },
   "app.nav.home": {
     "message": "Головна"

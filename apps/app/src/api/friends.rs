@@ -1,14 +1,42 @@
 use tauri::plugin::TauriPlugin;
 use theseus::prelude::{UserFriend, UserStatus};
 
+use super::{friends_cloud, friends_local};
+
 pub fn init<R: tauri::Runtime>() -> TauriPlugin<R> {
     tauri::plugin::Builder::new("friends")
         .invoke_handler(tauri::generate_handler![
             friends,
             friend_statuses,
             add_friend,
-            remove_friend
+            remove_friend,
+            friends_local::local_friends_list,
+            friends_local::local_friend_add,
+            friends_local::local_friend_remove,
+            friends_local::local_friend_update,
+            friends_local::local_server_add,
+            friends_local::local_server_remove,
+            friends_local::friends_radar_scan,
+            friends_local::friends_join,
+            friends_local::friends_notifications_set,
+            friends_local::friends_skin,
+            friends_local::friends_build_manifest,
+            friends_local::friends_apply_build,
+            friends_local::friends_apply_servers,
+            friends_cloud::friends_cloud_status,
+            friends_cloud::friends_cloud_history,
+            friends_cloud::friends_cloud_send,
+            friends_cloud::friends_cloud_sync_build,
+            friends_cloud::friends_cloud_sync_servers
         ])
+        .setup(|app, _| {
+            let handle = app.clone();
+            tauri::async_runtime::spawn(async move {
+                friends_local::start_monitor_if_enabled(handle).await;
+            });
+            friends_cloud::start(app.clone());
+            Ok(())
+        })
         .build()
 }
 

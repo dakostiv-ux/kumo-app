@@ -5,22 +5,17 @@ import { computed, onMounted, onScopeDispose, ref } from 'vue'
 
 import { useTheme } from '@/composables/use-theme'
 import PrideFundraiserBanner from '@/features/campaigns/pride-fundraiser-banner.vue'
-import FriendsList from '@/features/friends/friends-list/index.vue'
 import AccountsCard from '@/features/minecraft-accounts/accounts-card.vue'
 import type { MinecraftAccountsActions } from '@/features/minecraft-accounts/context'
 import NewsSidebar from '@/features/news/news-sidebar.vue'
 import OnboardingChecklist from '@/features/onboarding/checklist.vue'
-import type { ModrinthCredentials } from '@/helpers/mr_auth'
-import { injectOnboardingChecklist } from '@/providers/onboarding-checklist'
 
 import Promotion from './promotion.vue'
 
 const props = defineProps<{
-	credentials: ModrinthCredentials | null | undefined
 	hasPlus: boolean
 	showAd: boolean
 	visible: boolean
-	requestSignIn: () => void
 }>()
 
 const emit = defineEmits<{
@@ -30,10 +25,7 @@ const emit = defineEmits<{
 
 const { formatMessage } = useVIntl()
 const appTheme = useTheme()
-const { hasLoggedIntoModrinth, showChecklist } = injectOnboardingChecklist()
-const showFriendsList = computed(() => !showChecklist.value || hasLoggedIntoModrinth.value)
 const accounts = ref<InstanceType<typeof AccountsCard> | null>(null)
-const friends = ref<InstanceType<typeof FriendsList> | null>(null)
 const scrollContainer = ref<HTMLElement | null>(null)
 const scrollViewport = ref<HTMLElement | null>(null)
 const upgradeHeight = ref(0)
@@ -66,11 +58,7 @@ const minecraftAccounts = computed<MinecraftAccountsActions | null>(() => {
 	}
 })
 
-function showAddFriendModal() {
-	friends.value?.showAddFriendModal()
-}
-
-defineExpose({ minecraftAccounts, showAddFriendModal })
+defineExpose({ minecraftAccounts })
 
 const scrollbarOptions = Object.freeze({
 	overflow: {
@@ -112,26 +100,12 @@ const messages = defineMessages({
 					:style="promotionPaddingStyle"
 				></div>
 				<div class="sidebar-default-content hidden" :class="{ 'sidebar-enabled': visible }">
-					<div
-						class="p-4 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid"
-					>
+					<div class="p-4 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid">
 						<h3 class="text-base text-primary font-medium m-0">
 							{{ formatMessage(messages.playingAs) }}
 						</h3>
 						<Suspense>
 							<AccountsCard ref="accounts" />
-						</Suspense>
-					</div>
-					<div
-						v-show="showFriendsList"
-						class="p-4 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid"
-					>
-						<Suspense>
-							<FriendsList
-								ref="friends"
-								:credentials="credentials ?? null"
-								:sign-in="requestSignIn"
-							/>
 						</Suspense>
 					</div>
 					<PrideFundraiserBanner

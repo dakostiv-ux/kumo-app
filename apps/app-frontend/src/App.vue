@@ -591,6 +591,10 @@ const messages = defineMessages({
 		id: 'app.nav.screenshots',
 		defaultMessage: 'Screenshots',
 	},
+	friendsNav: {
+		id: 'app.nav.friends',
+		defaultMessage: 'Friends',
+	},
 	createNewInstance: {
 		id: 'app.nav.create-new-instance',
 		defaultMessage: 'Create new instance',
@@ -1318,7 +1322,7 @@ const modrinthAccountMenuOptions = computed(() => [
 		id: 'add-friend',
 		label: formatMessage(messages.addFriend),
 		icon: UserPlusIcon,
-		action: () => sidebar.value?.showAddFriendModal(),
+		action: () => router.push('/friends'),
 	},
 	{
 		id: 'flags',
@@ -2061,6 +2065,13 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 				<ImageIcon />
 			</NavButton>
 			<NavButton
+				v-tooltip.right="formatMessage(messages.friendsNav)"
+				to="/friends"
+				:is-primary="(r) => r.path === '/friends'"
+			>
+				<UserPlusIcon />
+			</NavButton>
+			<NavButton
 				v-tooltip.right="formatMessage(messages.modrinthHosting)"
 				to="/hosting/manage"
 				:is-primary="(r) => r.path === '/hosting/manage' || r.path === '/hosting/manage/'"
@@ -2225,11 +2236,9 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 		</div>
 		<AppSidebar
 			ref="sidebar"
-			:credentials="credentials"
 			:has-plus="hasPlus"
 			:show-ad="showAd"
 			:visible="sidebarVisible"
-			:request-sign-in="() => requestSignIn()"
 			@create-instance="installationModal?.show()"
 			@login-modrinth="signIn"
 		/>

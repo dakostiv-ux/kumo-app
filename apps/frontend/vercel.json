@@ -1,0 +1,3 @@
+{
+	"buildCommand": "cd ../.. && pnpm i18n:coverage && NITRO_PRESET=vercel NODE_OPTIONS='--max-old-space-size=6144' pnpm --filter @modrinth/frontend exec nuxi build"
+}
