@@ -6415,5 +6415,22 @@
   },
   "version.unknown-embedded-content.title": {
     "message": "Приховано через невідомий укладений уміст"
-  }
+  },
+  "auth.kumo.title": "Вхід до Kumo app",
+  "auth.kumo.signup-title": "Створення Kumo ID",
+  "auth.kumo.subtitle": "Без паролів і зовнішніх сайтів — достатньо вашого нікнейму Minecraft.",
+  "auth.kumo.nickname-label": "Нікнейм Minecraft",
+  "auth.kumo.nickname-placeholder": "Наприклад, EveryMold267762",
+  "auth.kumo.sign-in-button": "Увійти",
+  "auth.kumo.sign-up-button": "Створити Kumo ID",
+  "auth.kumo.switch-sign-up": "Немає Kumo ID? Створити новий",
+  "auth.kumo.switch-sign-in": "Вже маєте Kumo ID? Увійти",
+  "auth.kumo.invalid": "Введіть коректний нікнейм: 3–16 символів, латиниця, цифри або _",
+  "auth.kumo.welcome-back": "З поверненням, {name}!",
+  "auth.kumo.created": "Kumo ID {name} створено",
+  "auth.kumo.privacy": "Профіль зберігається лише у вашому браузері.",
+  "layout.kumo.menu-label": "Меню профілю Kumo",
+  "layout.kumo.id-label": "Kumo ID",
+  "layout.kumo.rename": "Змінити нікнейм",
+  "layout.kumo.signed-out": "Ви вийшли з Kumo ID"
 }

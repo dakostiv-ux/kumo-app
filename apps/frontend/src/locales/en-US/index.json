@@ -6442,5 +6442,22 @@
   },
   "version.unknown-embedded-content.title": {
     "message": "Withheld due to unknown embedded content"
-  }
+  },
+  "auth.kumo.title": "Sign in to Kumo app",
+  "auth.kumo.signup-title": "Create your Kumo ID",
+  "auth.kumo.subtitle": "No passwords or external sites — just your Minecraft nickname.",
+  "auth.kumo.nickname-label": "Minecraft nickname",
+  "auth.kumo.nickname-placeholder": "For example, EveryMold267762",
+  "auth.kumo.sign-in-button": "Sign in",
+  "auth.kumo.sign-up-button": "Create Kumo ID",
+  "auth.kumo.switch-sign-up": "No Kumo ID yet? Create one",
+  "auth.kumo.switch-sign-in": "Already have a Kumo ID? Sign in",
+  "auth.kumo.invalid": "Enter a valid nickname: 3–16 characters, letters, digits or _",
+  "auth.kumo.welcome-back": "Welcome back, {name}!",
+  "auth.kumo.created": "Kumo ID {name} created",
+  "auth.kumo.privacy": "Your profile is stored only in your browser.",
+  "layout.kumo.menu-label": "Kumo profile menu",
+  "layout.kumo.id-label": "Kumo ID",
+  "layout.kumo.rename": "Change nickname",
+  "layout.kumo.signed-out": "You signed out of Kumo ID"
 }

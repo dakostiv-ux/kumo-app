@@ -347,6 +347,8 @@ function getDomain() {
 	if (process.env.NODE_ENV === 'production') {
 		if (process.env.HEROKU_APP_NAME) {
 			return `https://${process.env.HEROKU_APP_NAME}.herokuapp.com`
+		} else if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+			return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
 		} else if (process.env.VERCEL_URL) {
 			return `https://${process.env.VERCEL_URL}`
 		} else if (getApiUrl() === STAGING_API_URL) {

@@ -561,6 +561,22 @@
 						<UserRoleIcon :role="account.role" />
 					</template>
 				</TeleportOverflowMenu>
+				<TeleportOverflowMenu
+					v-else-if="kumoAccount"
+					type="quiet"
+					size="lg"
+					interaction="none"
+					:icon-only="false"
+					:label="formatMessage(messages.kumoMenuLabel)"
+					class="btn-dropdown-animation !gap-2 !rounded-xl !px-2 !pr-1"
+					:options="kumoMenuOptions"
+				>
+					<KumoHead :name="kumoAccount.name" size="1.75rem" :alt="kumoAccount.name" />
+					<span class="max-w-[10rem] truncate text-sm font-semibold text-contrast">
+						{{ kumoAccount.name }}
+					</span>
+					<DropdownIcon class="h-5 w-5 text-secondary" />
+				</TeleportOverflowMenu>
 				<template v-else>
 					<TeleportOverflowMenu
 						v-if="accountSwitcherAccounts.length > 0"
@@ -640,6 +656,18 @@
 							<div>{{ formatMessage(commonMessages.visitYourProfile) }}</div>
 						</div>
 					</ButtonLink>
+					<div v-else-if="kumoAccount" class="account-button !h-auto !whitespace-normal">
+						<KumoHead
+							:name="kumoAccount.name"
+							size="2.5rem"
+							class="user-icon"
+							:alt="kumoAccount.name"
+						/>
+						<div class="account-text">
+							<div>@{{ kumoAccount.name }}</div>
+							<div>{{ formatMessage(messages.kumoIdLabel) }}</div>
+						</div>
+					</div>
 					<Button
 						v-else
 						type="colored"
@@ -689,6 +717,21 @@
 							<ToggleRightIcon aria-hidden="true" />
 							{{ formatMessage(commonSettingsMessages.featureFlags) }}
 						</ButtonLink>
+					</template>
+					<template v-else-if="kumoAccount">
+						<Button class="!h-auto !whitespace-normal" @click="openSignIn">
+							<PencilIcon aria-hidden="true" />
+							{{ formatMessage(messages.renameKumoId) }}
+						</Button>
+						<Button
+							type="colored"
+							color="red"
+							class="!h-auto !whitespace-normal"
+							@click="signOutKumo"
+						>
+							<LogOutIcon aria-hidden="true" />
+							{{ formatMessage(commonMessages.signOutButton) }}
+						</Button>
 					</template>
 					<ButtonLink class="!h-auto !whitespace-normal" to="/settings">
 						<SettingsIcon aria-hidden="true" />
@@ -830,6 +873,7 @@ import {
 	OrganizationPlusIcon,
 	PackageOpenIcon,
 	PaintbrushIcon,
+	PencilIcon,
 	PlugIcon,
 	PlusIcon,
 	ReportIcon,
@@ -872,8 +916,8 @@ import { isAdmin, isStaff } from '@modrinth/utils'
 import { useQuery } from '@tanstack/vue-query'
 
 import { getTaxThreshold } from '@/providers/creator-withdraw.ts'
-import TextLogo from '~/components/brand/TextLogo.vue'
 import KumoIcon from '~/components/brand/KumoIcon.vue'
+import TextLogo from '~/components/brand/TextLogo.vue'
 import BatchCreditModal from '~/components/ui/admin/BatchCreditModal.vue'
 import PreviewBanner from '~/components/ui/banner/PreviewBanner.vue'
 import RussiaBanner from '~/components/ui/banner/RussiaBanner.vue'
@@ -886,6 +930,7 @@ import ViewOnModrinthBanner from '~/components/ui/banner/ViewOnModrinthBanner.vu
 import CollectionCreateModal from '~/components/ui/create/CollectionCreateModal.vue'
 import OrganizationCreateModal from '~/components/ui/create/OrganizationCreateModal.vue'
 import ProjectCreateModal from '~/components/ui/create/ProjectCreateModal.vue'
+import KumoHead from '~/components/ui/kumo/KumoHead.vue'
 import ModrinthFooter from '~/components/ui/ModrinthFooter.vue'
 import {
 	browseSignedOut,
@@ -896,6 +941,7 @@ import {
 } from '~/composables/accounts.ts'
 import { getSignInRouteObj } from '~/composables/auth.ts'
 import { promptAuth } from '~/composables/auth-modal.ts'
+import { useKumoAccount } from '~/composables/kumo-account.ts'
 import { logout } from '~/composables/user.js'
 import { prideProjectIds, taxComplianceThresholds } from '~/generated/state.json'
 import { provideCurrentProjectId } from '~/providers/current-project.ts'
@@ -922,6 +968,41 @@ const signInRouteObj = computed(() => getSignInRouteObj(route))
 function openSignIn() {
 	void promptAuth(signInRouteObj.value)
 }
+
+const kumo = useKumoAccount()
+const kumoAccount = computed(() => kumo.account.value)
+
+function signOutKumo() {
+	kumo.signOut()
+	addNotification({
+		type: 'info',
+		title: formatMessage(messages.signedOutKumo),
+	})
+}
+
+const kumoMenuOptions = computed(() => {
+	const account = kumoAccount.value
+	if (!account) {
+		return []
+	}
+	return [
+		{
+			id: 'rename',
+			label: formatMessage(messages.renameKumoId),
+			icon: PencilIcon,
+			type: 'action',
+			action: () => openSignIn(),
+		},
+		{ type: 'divider' },
+		{
+			id: 'signout',
+			label: formatMessage(commonMessages.signOutButton),
+			icon: LogOutIcon,
+			type: 'action',
+			action: () => signOutKumo(),
+		},
+	]
+})
 
 const storedAccounts = useStoredAccounts()
 const canonicalUrl = computed(() => config.public.siteUrl + route.path.replace(/\/+$/, ''))
@@ -1171,6 +1252,22 @@ const messages = defineMessages({
 	closeMenu: {
 		id: 'layout.mobile.close-menu',
 		defaultMessage: 'Close menu',
+	},
+	kumoMenuLabel: {
+		id: 'layout.kumo.menu-label',
+		defaultMessage: 'Меню профілю Kumo',
+	},
+	kumoIdLabel: {
+		id: 'layout.kumo.id-label',
+		defaultMessage: 'Kumo ID',
+	},
+	renameKumoId: {
+		id: 'layout.kumo.rename',
+		defaultMessage: 'Змінити нікнейм',
+	},
+	signedOutKumo: {
+		id: 'layout.kumo.signed-out',
+		defaultMessage: 'Ви вийшли з Kumo ID',
 	},
 })
 

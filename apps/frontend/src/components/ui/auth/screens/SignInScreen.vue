@@ -1,13 +1,15 @@
 <template>
-	<SignInView v-if="showSignIn" />
+	<LauncherSignInScreen v-if="launcherFlow" />
+	<KumoSignIn v-else mode="sign-in" />
 </template>
 
 <script setup lang="ts">
-import SignInView from '@/components/ui/auth/SignIn.vue'
-import { provideSignIn } from '@/composables/sign-in.ts'
+import { computed } from 'vue'
 
-const { showSignIn, loadAuth, redirectOAuthState, finishSessionCode } = provideSignIn()
-await loadAuth()
-await redirectOAuthState()
-await finishSessionCode()
+import KumoSignIn from '@/components/ui/auth/KumoSignIn.vue'
+import LauncherSignInScreen from '@/components/ui/auth/screens/LauncherSignInScreen.vue'
+import { useAuthRoute } from '@/composables/auth-modal.ts'
+
+const authRoute = useAuthRoute()
+const launcherFlow = computed(() => authRoute.query.launcher !== undefined)
 </script>
