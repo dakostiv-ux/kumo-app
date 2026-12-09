@@ -280,7 +280,7 @@ const messages = defineMessages({
 	privacy: {
 		id: 'auth.kumo.privacy',
 		defaultMessage:
-			'Пароль зберігається у захищеному вигляді в Supabase. Modrinth не отримує ваших даних.',
+			'Пароль зберігається у захищеному вигляді в Supabase. Ваші дані захищені та використовуються лише у Kumo app.',
 	},
 	welcomeBack: {
 		id: 'auth.kumo.welcome-back',

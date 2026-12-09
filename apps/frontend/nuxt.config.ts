@@ -207,8 +207,11 @@ export default defineNuxtConfig({
 			preview: process.env.PREVIEW === 'true',
 			featureFlagOverrides: getFeatureFlagOverrides(),
 
-			supabaseUrl: process.env.NUXT_PUBLIC_SUPABASE_URL ?? '',
-			supabaseAnonKey: process.env.NUXT_PUBLIC_SUPABASE_ANON_KEY ?? '',
+			supabaseUrl:
+				process.env.NUXT_PUBLIC_SUPABASE_URL || 'https://jyurfdadcuwbotpudsni.supabase.co',
+			supabaseAnonKey:
+				process.env.NUXT_PUBLIC_SUPABASE_ANON_KEY ||
+				'sb_publishable_Umry2FI3ZaB4ks6-tXRY9A_xeW4FoD8',
 
 			owner: process.env.VERCEL_GIT_REPO_OWNER || 'modrinth',
 			slug: process.env.VERCEL_GIT_REPO_SLUG || 'code',

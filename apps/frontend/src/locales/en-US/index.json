@@ -858,7 +858,7 @@
   "auth.kumo.password-label": "Password",
   "auth.kumo.password-mismatch": "Passwords do not match",
   "auth.kumo.password-placeholder": "At least 8 characters",
-  "auth.kumo.privacy": "Your password is stored securely in Supabase. Modrinth does not receive your data.",
+  "auth.kumo.privacy": "Your password is stored securely in Supabase. Your data is protected and used only in Kumo app.",
   "auth.kumo.short-password": "Password must be at least 8 characters",
   "auth.kumo.sign-in-button": "Sign in",
   "auth.kumo.sign-up-button": "Create Kumo ID",

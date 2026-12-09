@@ -855,7 +855,7 @@
   "auth.kumo.password-label": "Пароль",
   "auth.kumo.password-mismatch": "Паролі не збігаються",
   "auth.kumo.password-placeholder": "Щонайменше 8 символів",
-  "auth.kumo.privacy": "Пароль зберігається у захищеному вигляді в Supabase. Modrinth не отримує ваших даних.",
+  "auth.kumo.privacy": "Пароль зберігається у захищеному вигляді в Supabase. Ваші дані захищені та використовуються лише у Kumo app.",
   "auth.kumo.short-password": "Пароль має містити щонайменше 8 символів",
   "auth.kumo.sign-in-button": "Увійти",
   "auth.kumo.sign-up-button": "Створити Kumo ID",
