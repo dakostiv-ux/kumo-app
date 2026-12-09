@@ -764,6 +764,16 @@
   "auth.authorize.redirect-url": {
     "message": "You will be redirected to <redirect-url>{url}</redirect-url>"
   },
+  "auth.callback.back": "Back to sign in",
+  "auth.callback.done": "Signed in. Welcome!",
+  "auth.callback.failed": "Could not finish sign-in. Go back and try again.",
+  "auth.callback.password-saved": "Password updated",
+  "auth.callback.recovery-subtitle": "Choose a new password for your Kumo ID.",
+  "auth.callback.recovery-title": "New password",
+  "auth.callback.save-button": "Save password",
+  "auth.callback.subtitle": "Checking your Kumo ID account. This will only take a moment.",
+  "auth.callback.title": "Finishing sign-in",
+  "auth.callback.wait": "One moment…",
   "auth.continue-with-provider": {
     "message": "Continue with {provider}"
   },
@@ -821,6 +831,43 @@
   "auth.create-account.username.placeholder": {
     "message": "Enter username"
   },
+  "auth.kumo.confirm-email": "We sent a confirmation link to {email}. Confirm it to sign in.",
+  "auth.kumo.confirm-label": "Confirm password",
+  "auth.kumo.confirm-placeholder": "Repeat the password",
+  "auth.kumo.created": "Kumo ID {name} created",
+  "auth.kumo.email-label": "Email",
+  "auth.kumo.email-placeholder": "you@example.com",
+  "auth.kumo.error-generic": "Something went wrong. Please try again.",
+  "auth.kumo.error-invalid": "Wrong email/nickname or password",
+  "auth.kumo.error-nickname-login": "Nickname sign-in is unavailable. Sign in with email.",
+  "auth.kumo.error-not-confirmed": "Confirm your email first — the message is already in your inbox.",
+  "auth.kumo.error-provider": "This sign-in method is not configured yet",
+  "auth.kumo.error-rate": "Too many attempts. Try again later",
+  "auth.kumo.error-taken": "This nickname is already taken",
+  "auth.kumo.error-user-exists": "An account with this email already exists",
+  "auth.kumo.identifier-label": "Email or nickname",
+  "auth.kumo.identifier-placeholder": "you@example.com or EveryMold267762",
+  "auth.kumo.invalid-email": "Enter a valid email",
+  "auth.kumo.invalid-nickname": "Nickname: 3–16 characters, letters, digits and _ only",
+  "auth.kumo.nickname-label": "Minecraft nickname",
+  "auth.kumo.nickname-placeholder": "For example, EveryMold267762",
+  "auth.kumo.not-configured": "Kumo accounts are not connected yet. Add NUXT_PUBLIC_SUPABASE_URL and NUXT_PUBLIC_SUPABASE_ANON_KEY in Vercel.",
+  "auth.kumo.oauth-github": "Continue with GitHub",
+  "auth.kumo.oauth-google": "Continue with Google",
+  "auth.kumo.or": "or",
+  "auth.kumo.password-label": "Password",
+  "auth.kumo.password-mismatch": "Passwords do not match",
+  "auth.kumo.password-placeholder": "At least 8 characters",
+  "auth.kumo.privacy": "Your password is stored securely in Supabase. Modrinth does not receive your data.",
+  "auth.kumo.short-password": "Password must be at least 8 characters",
+  "auth.kumo.sign-in-button": "Sign in",
+  "auth.kumo.sign-up-button": "Create Kumo ID",
+  "auth.kumo.signup-title": "Create a Kumo ID",
+  "auth.kumo.subtitle": "Secure sign-in on Kumo — email, password and no external sites.",
+  "auth.kumo.switch-sign-in": "Already have a Kumo ID? Sign in",
+  "auth.kumo.switch-sign-up": "Don't have a Kumo ID? Create one",
+  "auth.kumo.title": "Sign in to Kumo app",
+  "auth.kumo.welcome-back": "Welcome back, {name}!",
   "auth.oauth.opening.description": {
     "message": "Complete your sign in on {provider}"
   },
@@ -2588,6 +2635,24 @@
   "hosting.plan.select-plan": {
     "message": "Select plan"
   },
+  "kumo.profile.created-label": "Account created",
+  "kumo.profile.id-label": "Kumo ID",
+  "kumo.profile.loading": "Loading your profile…",
+  "kumo.profile.settings-button": "Account settings",
+  "kumo.profile.sign-out": "Sign out",
+  "kumo.settings.loading": "Loading settings…",
+  "kumo.settings.nickname-hint": "The nickname is used for the skin head and nickname sign-in.",
+  "kumo.settings.nickname-saved": "Nickname updated",
+  "kumo.settings.profile-button": "My Kumo profile",
+  "kumo.settings.reset-button": "Change password",
+  "kumo.settings.reset-failed": "Could not send the email. Try again later.",
+  "kumo.settings.reset-sent": "Password reset email sent to {email}",
+  "kumo.settings.save-button": "Save nickname",
+  "kumo.settings.security-hint": "We will email you a link to set a new password. The link only points to the Kumo site.",
+  "kumo.settings.security-title": "Email and password",
+  "kumo.settings.sign-out": "Sign out",
+  "kumo.settings.subtitle": "Manage the nickname, email and password of your Kumo ID.",
+  "kumo.settings.title": "Account settings",
   "landing.button.discover-mods": {
     "message": "Discover mods"
   },
@@ -2939,6 +3004,11 @@
   "layout.footer.unknown-commit": {
     "message": "unknown"
   },
+  "layout.kumo.id-label": "Kumo ID",
+  "layout.kumo.menu-label": "Kumo profile menu",
+  "layout.kumo.profile": "My Kumo profile",
+  "layout.kumo.settings": "Account settings",
+  "layout.kumo.signed-out": "You signed out of Kumo ID",
   "layout.menu-toggle.action": {
     "message": "Toggle menu"
   },
@@ -6442,22 +6512,5 @@
   },
   "version.unknown-embedded-content.title": {
     "message": "Withheld due to unknown embedded content"
-  },
-  "auth.kumo.title": "Sign in to Kumo app",
-  "auth.kumo.signup-title": "Create your Kumo ID",
-  "auth.kumo.subtitle": "No passwords or external sites — just your Minecraft nickname.",
-  "auth.kumo.nickname-label": "Minecraft nickname",
-  "auth.kumo.nickname-placeholder": "For example, EveryMold267762",
-  "auth.kumo.sign-in-button": "Sign in",
-  "auth.kumo.sign-up-button": "Create Kumo ID",
-  "auth.kumo.switch-sign-up": "No Kumo ID yet? Create one",
-  "auth.kumo.switch-sign-in": "Already have a Kumo ID? Sign in",
-  "auth.kumo.invalid": "Enter a valid nickname: 3–16 characters, letters, digits or _",
-  "auth.kumo.welcome-back": "Welcome back, {name}!",
-  "auth.kumo.created": "Kumo ID {name} created",
-  "auth.kumo.privacy": "Your profile is stored only in your browser.",
-  "layout.kumo.menu-label": "Kumo profile menu",
-  "layout.kumo.id-label": "Kumo ID",
-  "layout.kumo.rename": "Change nickname",
-  "layout.kumo.signed-out": "You signed out of Kumo ID"
+  }
 }

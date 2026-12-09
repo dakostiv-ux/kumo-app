@@ -51,6 +51,7 @@
 		"@modrinth/moderation": "workspace:*",
 		"@modrinth/ui": "workspace:*",
 		"@modrinth/utils": "workspace:*",
+		"@supabase/supabase-js": "^2.120.0",
 		"@tanstack/vue-query": "5.101.4",
 		"@types/three": "^0.172.0",
 		"@vitejs/plugin-vue": "^6.0.3",

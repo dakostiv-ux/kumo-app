@@ -719,10 +719,14 @@
 						</ButtonLink>
 					</template>
 					<template v-else-if="kumoAccount">
-						<Button class="!h-auto !whitespace-normal" @click="openSignIn">
-							<PencilIcon aria-hidden="true" />
-							{{ formatMessage(messages.renameKumoId) }}
-						</Button>
+						<ButtonLink class="!h-auto !whitespace-normal" to="/kumo/profile">
+							<UserIcon aria-hidden="true" />
+							{{ formatMessage(messages.kumoProfile) }}
+						</ButtonLink>
+						<ButtonLink class="!h-auto !whitespace-normal" to="/kumo/settings">
+							<SettingsIcon aria-hidden="true" />
+							{{ formatMessage(messages.kumoSettings) }}
+						</ButtonLink>
 						<Button
 							type="colored"
 							color="red"
@@ -873,7 +877,6 @@ import {
 	OrganizationPlusIcon,
 	PackageOpenIcon,
 	PaintbrushIcon,
-	PencilIcon,
 	PlugIcon,
 	PlusIcon,
 	ReportIcon,
@@ -941,7 +944,7 @@ import {
 } from '~/composables/accounts.ts'
 import { getSignInRouteObj } from '~/composables/auth.ts'
 import { promptAuth } from '~/composables/auth-modal.ts'
-import { useKumoAccount } from '~/composables/kumo-account.ts'
+import { useKumoSession } from '~/composables/kumo-auth.ts'
 import { logout } from '~/composables/user.js'
 import { prideProjectIds, taxComplianceThresholds } from '~/generated/state.json'
 import { provideCurrentProjectId } from '~/providers/current-project.ts'
@@ -969,11 +972,11 @@ function openSignIn() {
 	void promptAuth(signInRouteObj.value)
 }
 
-const kumo = useKumoAccount()
-const kumoAccount = computed(() => kumo.account.value)
+const kumo = useKumoSession()
+const kumoAccount = computed(() => kumo.profile.value)
 
-function signOutKumo() {
-	kumo.signOut()
+async function signOutKumo() {
+	await kumo.supabase?.auth.signOut()
 	addNotification({
 		type: 'info',
 		title: formatMessage(messages.signedOutKumo),
@@ -987,11 +990,18 @@ const kumoMenuOptions = computed(() => {
 	}
 	return [
 		{
-			id: 'rename',
-			label: formatMessage(messages.renameKumoId),
-			icon: PencilIcon,
+			id: 'profile',
+			label: formatMessage(messages.kumoProfile),
+			icon: UserIcon,
 			type: 'action',
-			action: () => openSignIn(),
+			action: () => void navigateTo('/kumo/profile'),
+		},
+		{
+			id: 'settings',
+			label: formatMessage(messages.kumoSettings),
+			icon: SettingsIcon,
+			type: 'action',
+			action: () => void navigateTo('/kumo/settings'),
 		},
 		{ type: 'divider' },
 		{
@@ -1261,9 +1271,13 @@ const messages = defineMessages({
 		id: 'layout.kumo.id-label',
 		defaultMessage: 'Kumo ID',
 	},
-	renameKumoId: {
-		id: 'layout.kumo.rename',
-		defaultMessage: 'Змінити нікнейм',
+	kumoProfile: {
+		id: 'layout.kumo.profile',
+		defaultMessage: 'Мій профіль Kumo',
+	},
+	kumoSettings: {
+		id: 'layout.kumo.settings',
+		defaultMessage: 'Налаштування акаунта',
 	},
 	signedOutKumo: {
 		id: 'layout.kumo.signed-out',
