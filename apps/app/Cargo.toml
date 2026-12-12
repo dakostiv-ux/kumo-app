@@ -14,6 +14,7 @@ async-tungstenite = { workspace = true, features = ["tokio-runtime", "tokio-rust
 base64 = { workspace = true }
 chrono = { workspace = true }
 dashmap = { workspace = true }
+dirs = { workspace = true }
 either = { workspace = true }
 enumset = { workspace = true, features = ["serde"] }
 futures-util = { workspace = true }

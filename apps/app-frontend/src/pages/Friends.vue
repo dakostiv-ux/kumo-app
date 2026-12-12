@@ -28,7 +28,9 @@ import FriendChatPanel from '@/components/ui/friends/FriendChatPanel.vue'
 import FriendHead from '@/components/ui/friends/FriendHead.vue'
 import { toError } from '@/helpers/errors'
 import {
+	type CloudConversation,
 	type CloudEvent,
+	friends_cloud_conversations,
 	friends_join,
 	friends_notifications_set,
 	friends_radar_scan,
@@ -111,16 +113,17 @@ const messages = defineMessages({
 		defaultMessage: 'Playing via Kumo app',
 	},
 	javaClient: { id: 'app.friends-page.java-client', defaultMessage: 'Java client' },
-	bedrockClient: { id: 'app.friends-page.bedrock-client', defaultMessage: 'Bedrock client' },
+
 	join: { id: 'app.friends-page.join', defaultMessage: 'Join' },
 	joining: { id: 'app.friends-page.joining', defaultMessage: 'Joining…' },
 	chat: { id: 'app.friends-page.chat', defaultMessage: 'Chat & co-op' },
+	streak: { id: 'app.friends-page.streak', defaultMessage: '{days} days in a row' },
 	pin: { id: 'app.friends-page.pin', defaultMessage: 'Pin to top' },
 	unpin: { id: 'app.friends-page.unpin', defaultMessage: 'Unpin' },
 	remove: { id: 'app.friends-page.remove', defaultMessage: 'Remove friend' },
 	notePlaceholder: {
 		id: 'app.friends-page.note-placeholder',
-		defaultMessage: 'Note, e.g. “Bedrock / friend”',
+		defaultMessage: 'Note, e.g. “Java / friend”',
 	},
 	friendAdded: { id: 'app.friends-page.friend-added', defaultMessage: 'Friend added' },
 	friendRemoved: { id: 'app.friends-page.friend-removed', defaultMessage: 'Friend removed' },
@@ -148,6 +151,33 @@ const messages = defineMessages({
 		id: 'app.friends-page.session-hours-minutes',
 		defaultMessage: '{hours} h {minutes} min in game',
 	},
+	tabFriends: { id: 'app.friends-page.tab-friends', defaultMessage: 'Friends' },
+	tabMessages: { id: 'app.friends-page.tab-messages', defaultMessage: 'Messages' },
+	messagesEmptyTitle: {
+		id: 'app.friends-page.messages-empty-title',
+		defaultMessage: 'No conversations yet',
+	},
+	messagesEmptyText: {
+		id: 'app.friends-page.messages-empty-text',
+		defaultMessage: 'Open a friend and write the first message — it is stored on this PC.',
+	},
+	messagesSearch: {
+		id: 'app.friends-page.messages-search',
+		defaultMessage: 'Search chats…',
+	},
+	previewBuild: {
+		id: 'app.friends-page.preview-build',
+		defaultMessage: 'Build offer',
+	},
+	previewServers: {
+		id: 'app.friends-page.preview-servers',
+		defaultMessage: 'Server list offer',
+	},
+	groupPinned: { id: 'app.friends-page.group-pinned', defaultMessage: 'Pinned' },
+	groupPlaying: { id: 'app.friends-page.group-playing', defaultMessage: 'Playing now' },
+	groupOnline: { id: 'app.friends-page.group-online', defaultMessage: 'Online' },
+	groupOffline: { id: 'app.friends-page.group-offline', defaultMessage: 'Offline' },
+	yesterday: { id: 'app.friends-page.yesterday', defaultMessage: 'yesterday' },
 })
 
 const breadcrumb = useRootBreadcrumb({
@@ -176,6 +206,9 @@ const notifBusy = ref(false)
 const now = ref(Date.now())
 const sessions = ref<Record<string, { seconds: number; at: number }>>({})
 const toast = ref<{ title: string; text: string } | null>(null)
+const activeTab = ref<'friends' | 'messages'>('friends')
+const conversations = ref<CloudConversation[]>([])
+const chatFilter = ref('')
 
 let toastTimer: number | undefined
 let scanInterval: number | undefined
@@ -208,6 +241,102 @@ const friends = computed<RadarFriend[]>(() => {
 			return a.name.localeCompare(b.name)
 		})
 })
+
+const conversationByKey = computed(() => {
+	const map = new Map<string, CloudConversation>()
+	for (const conversation of conversations.value) map.set(conversation.key, conversation)
+	return map
+})
+const unreadTotal = computed(() =>
+	conversations.value.reduce((total, conversation) => total + conversation.unread, 0),
+)
+const unreadFor = (friend: RadarFriend) =>
+	conversationByKey.value.get(friend.name.trim().toLowerCase())?.unread ?? 0
+const streakFor = (friend: RadarFriend) =>
+	conversationByKey.value.get(friend.name.trim().toLowerCase())?.streak ?? 0
+const conversationOf = (friend: RadarFriend) =>
+	conversationByKey.value.get(friend.name.trim().toLowerCase())
+const snippetFor = (friend: RadarFriend): string => {
+	const conversation = conversationOf(friend)
+	return conversation ? conversationPreview(conversation) : ''
+}
+const lastAtFor = (friend: RadarFriend): string => {
+	const conversation = conversationOf(friend)
+	return conversation ? chatWhen(conversation.lastAt) : ''
+}
+const friendsByKey = computed(() => {
+	const map = new Map<string, RadarFriend>()
+	for (const friend of friends.value) map.set(friend.name.trim().toLowerCase(), friend)
+	return map
+})
+const filteredConversations = computed(() => {
+	const needle = chatFilter.value.trim().toLowerCase()
+	if (!needle) return conversations.value
+	return conversations.value.filter(
+		(conversation) =>
+			conversation.friend.toLowerCase().includes(needle) ||
+			conversation.lastText.toLowerCase().includes(needle),
+	)
+})
+const friendGroups = computed(() => {
+	const shown = friends.value
+	const pinned = shown.filter((friend) => friend.pinned)
+	const rest = shown.filter((friend) => !friend.pinned)
+	const playing = rest.filter((friend) => isPlaying(friend))
+	const online = rest.filter((friend) => friend.online && !isPlaying(friend))
+	const offline = rest.filter((friend) => !friend.online)
+	return [
+		{ id: 'pinned', label: messages.groupPinned, items: pinned },
+		{ id: 'playing', label: messages.groupPlaying, items: playing },
+		{ id: 'online', label: messages.groupOnline, items: online },
+		{ id: 'offline', label: messages.groupOffline, items: offline },
+	].filter((group) => group.items.length > 0)
+})
+
+function isPlaying(friend: RadarFriend): boolean {
+	return friend.online && friend.servers.length > 0
+}
+
+function conversationPreview(conversation: CloudConversation): string {
+	if (conversation.lastKind === 'build-offer') return formatMessage(messages.previewBuild)
+	if (conversation.lastKind === 'servers-offer') return formatMessage(messages.previewServers)
+	return conversation.lastText
+}
+
+function chatWhen(ts: number): string {
+	if (!ts) return ''
+	const date = new Date(ts)
+	const now = new Date()
+	const yesterday = new Date(now.getTime() - 86_400_000)
+	if (date.toDateString() === now.toDateString()) {
+		return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
+	}
+	if (date.toDateString() === yesterday.toDateString()) return formatMessage(messages.yesterday)
+	return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
+}
+
+async function loadConversations() {
+	try {
+		conversations.value = await friends_cloud_conversations()
+	} catch {
+		// chats folder may not exist yet
+	}
+}
+
+function openConversation(conversation: CloudConversation) {
+	const friend = friendsByKey.value.get(conversation.key)
+	chatFriend.value = friend ?? {
+		id: `cloud-${conversation.key}`,
+		name: conversation.friend,
+		note: '',
+		pinned: false,
+		online: false,
+		client: 'unknown',
+		kumoInstance: null,
+		sessionSeconds: null,
+		servers: [],
+	}
+}
 const nicknameInvalid = computed(
 	() =>
 		nicknameError.value ||
@@ -261,7 +390,7 @@ function clientLabel(friend: RadarFriend): string | null {
 			: formatMessage(messages.playingViaKumo)
 	}
 	if (friend.client === 'java') return formatMessage(messages.javaClient)
-	if (friend.client === 'bedrock') return formatMessage(messages.bedrockClient)
+
 	return null
 }
 
@@ -393,6 +522,12 @@ async function join(friend: RadarFriend) {
 
 function openChat(friend: RadarFriend) {
 	chatFriend.value = friend
+	void loadConversations()
+}
+
+function closeChat() {
+	chatFriend.value = null
+	void loadConversations()
 }
 
 function handleCloudEvent(event: { payload: CloudEvent }) {
@@ -401,7 +536,13 @@ function handleCloudEvent(event: { payload: CloudEvent }) {
 		void scan()
 		return
 	}
-	if (payload.kind !== 'dm' || payload.message.type !== 'chat') return
+	if (payload.kind === 'chat-list' || payload.kind === 'read') {
+		void loadConversations()
+		return
+	}
+	if (payload.kind !== 'dm') return
+	void loadConversations()
+	if (payload.message.type !== 'chat') return
 	const friend = friends.value.find((item) => item.name.trim().toLowerCase() === payload.friend)
 	if (!friend) return
 	if (chatFriend.value?.name.trim().toLowerCase() === payload.friend) return
@@ -412,6 +553,7 @@ onMounted(async () => {
 	breadcrumb.reset()
 	cloudUnlisten = await listen<CloudEvent>('friends://cloud-event', handleCloudEvent)
 	void load()
+	void loadConversations()
 	void scan()
 	scanInterval = window.setInterval(() => void scan(), 30_000)
 	tickInterval = window.setInterval(() => {
@@ -467,230 +609,396 @@ onUnmounted(() => {
 			</header>
 
 			<div
-				v-if="showPrompt"
-				class="flex flex-wrap items-center gap-4 rounded-2xl border border-solid border-brand/30 bg-brand-highlight px-4 py-3"
+				class="flex w-fit items-center gap-1 rounded-xl border border-solid border-surface-4 bg-surface-2 p-1"
 			>
-				<div
-					class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand text-white"
+				<button
+					type="button"
+					class="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition"
+					:class="
+						activeTab === 'friends'
+							? 'bg-brand text-white shadow'
+							: 'bg-transparent text-secondary hover:text-contrast'
+					"
+					@click="activeTab = 'friends'"
 				>
-					<WindowsIcon class="size-5" />
-				</div>
-				<p class="m-0 min-w-[220px] flex-1 text-sm font-medium text-contrast">
-					{{ formatMessage(messages.notificationPrompt) }}
-				</p>
-				<div class="flex items-center gap-2">
-					<Button
-						type="colored"
-						color="brand"
-						:disabled="notifBusy"
-						@click="setNotifications(true)"
-					>
-						<SpinnerIcon v-if="notifBusy" class="size-4 animate-spin" />
-						{{ formatMessage(messages.notificationEnable) }}
-					</Button>
-					<Button type="quiet" :disabled="notifBusy" @click="setNotifications(false)">
-						{{ formatMessage(messages.notificationDecline) }}
-					</Button>
-				</div>
-			</div>
-
-			<div
-				class="flex items-center gap-3 rounded-2xl border border-solid border-surface-4 bg-surface-2 p-2 pl-4 transition focus-within:border-brand/60"
-			>
-				<UserPlusIcon class="size-5 shrink-0 text-brand" />
-				<input
-					v-model="friendName"
-					type="text"
-					:placeholder="formatMessage(messages.nicknamePlaceholder)"
-					class="h-11 min-w-0 flex-1 border-0 bg-transparent text-base text-contrast outline-none placeholder:text-secondary"
-					@input="nicknameError = false"
-					@keyup.enter="addFriend"
-				/>
-				<Button
-					type="colored"
-					color="brand"
-					size="lg"
-					:disabled="!friendName.trim() || addingFriend"
-					@click="addFriend"
+					<UsersIcon class="size-4" />
+					{{ formatMessage(messages.tabFriends) }}
+				</button>
+				<button
+					type="button"
+					class="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition"
+					:class="
+						activeTab === 'messages'
+							? 'bg-brand text-white shadow'
+							: 'bg-transparent text-secondary hover:text-contrast'
+					"
+					@click="activeTab = 'messages'"
 				>
-					<SpinnerIcon v-if="addingFriend" class="size-4 animate-spin" />
-					<PlusIcon v-else class="size-5" />
-					{{ formatMessage(messages.addFriend) }}
-				</Button>
-			</div>
-			<p v-if="nicknameInvalid" class="m-0 -mt-3 pl-4 text-xs font-medium text-red">
-				{{ formatMessage(messages.nicknameInvalid) }}
-			</p>
-
-			<div class="flex flex-wrap items-center gap-2 text-xs text-secondary">
-				<span class="relative flex size-2">
+					<MessageIcon class="size-4" />
+					{{ formatMessage(messages.tabMessages) }}
 					<span
-						class="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60"
-					/>
-					<span class="relative inline-flex size-2 rounded-full bg-brand" />
-				</span>
-				<span v-if="radar">
-					{{ formatMessage(messages.radarLabel, { count: radar.serverCount }) }}
-					<span v-if="scannedLabel"> · {{ scannedLabel }}</span>
-				</span>
-				<SpinnerIcon v-if="scanning" class="size-3.5 animate-spin" />
-				<IconButton
-					type="quiet"
-					size="sm"
-					:label="formatMessage(messages.refresh)"
-					:disabled="scanning"
-					@click="scan"
-				>
-					<RefreshCwIcon class="size-4" :class="{ 'animate-spin': scanning }" />
-				</IconButton>
+						v-if="unreadTotal"
+						class="flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold"
+						:class="activeTab === 'messages' ? 'bg-white/20 text-white' : 'bg-brand text-white'"
+					>
+						{{ unreadTotal > 9 ? '9+' : unreadTotal }}
+					</span>
+				</button>
 			</div>
 
-			<div v-if="loading" class="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+			<template v-if="activeTab === 'friends'">
 				<div
-					v-for="index in 3"
-					:key="index"
-					class="h-[196px] animate-pulse rounded-2xl border border-solid border-surface-4 bg-surface-2"
-				/>
-			</div>
-
-			<div
-				v-else-if="friends.length === 0"
-				class="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-surface-4 bg-surface-2/60 px-6 py-16 text-center"
-			>
-				<div
-					class="flex size-16 items-center justify-center rounded-2xl bg-brand-highlight text-brand"
-				>
-					<UsersIcon class="size-8" />
-				</div>
-				<h2 class="m-0 text-lg font-bold text-contrast">
-					{{ formatMessage(messages.emptyTitle) }}
-				</h2>
-				<p class="m-0 max-w-md text-sm text-secondary">
-					{{ formatMessage(messages.emptyText) }}
-				</p>
-			</div>
-
-			<div v-else class="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
-				<article
-					v-for="friend in friends"
-					:key="friend.id"
-					class="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-solid border-surface-4 bg-surface-2 p-4 transition hover:border-brand/50"
+					v-if="showPrompt"
+					class="flex flex-wrap items-center gap-4 rounded-2xl border border-solid border-brand/30 bg-brand-highlight px-4 py-3"
 				>
 					<div
-						class="pointer-events-none absolute -right-16 -top-16 size-40 rounded-full bg-brand/10 blur-2xl transition group-hover:bg-brand/20"
-					/>
-
-					<div class="relative flex items-start gap-4">
-						<FriendHead
-							:name="friend.name"
-							class="cursor-pointer transition hover:brightness-110"
-							:title="formatMessage(messages.chat)"
-							@click="openChat(friend)"
-						/>
-						<div class="min-w-0 flex-1">
-							<div class="flex items-center gap-2">
-								<h3
-									class="m-0 cursor-pointer truncate text-lg font-bold text-contrast hover:underline"
-									:title="formatMessage(messages.chat)"
-									@click="openChat(friend)"
-								>
-									{{ friend.name }}
-								</h3>
-								<span v-if="friend.online" class="size-2 shrink-0 rounded-full bg-green" />
-							</div>
-							<input
-								:value="friend.note"
-								type="text"
-								:placeholder="formatMessage(messages.notePlaceholder)"
-								class="mt-1 w-full rounded-md border-0 bg-transparent px-0 py-0.5 text-xs text-secondary outline-none transition placeholder:text-secondary/70 focus:bg-surface-3 focus:px-1.5"
-								@change="saveNote(friend, $event)"
-							/>
-							<div class="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
-								<span
-									class="inline-flex items-center gap-1 font-medium"
-									:class="friend.online ? 'text-green' : 'text-secondary'"
-								>
-									<span
-										class="size-1.5 rounded-full"
-										:class="friend.online ? 'bg-green' : 'bg-surface-5'"
-									/>
-									{{
-										friend.online ? formatMessage(messages.online) : formatMessage(messages.offline)
-									}}
-								</span>
-								<span v-if="sessionLabel(friend)" class="text-secondary">
-									· {{ sessionLabel(friend) }}
-								</span>
-							</div>
-						</div>
-						<div class="flex shrink-0 items-center">
-							<IconButton
-								type="quiet"
-								size="sm"
-								:label="friend.pinned ? formatMessage(messages.unpin) : formatMessage(messages.pin)"
-								@click="togglePin(friend)"
-							>
-								<StarIcon
-									class="size-4"
-									:class="friend.pinned ? 'fill-current text-brand' : 'text-secondary'"
-								/>
-							</IconButton>
-							<IconButton
-								type="quiet"
-								size="sm"
-								:label="formatMessage(messages.remove)"
-								@click="removeFriend(friend)"
-							>
-								<TrashIcon class="size-4" />
-							</IconButton>
-						</div>
+						class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand text-white"
+					>
+						<WindowsIcon class="size-5" />
 					</div>
-
-					<div class="relative flex flex-wrap items-center gap-2">
-						<span
-							v-if="friend.client === 'kumo'"
-							class="inline-flex max-w-full items-center gap-1.5 truncate rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-white"
-						>
-							<span class="size-1.5 shrink-0 rounded-full bg-white/80" />
-							{{ clientLabel(friend) }}
-						</span>
-						<span
-							v-else-if="clientLabel(friend)"
-							class="inline-flex items-center gap-1.5 rounded-full bg-surface-4 px-2.5 py-1 text-xs font-medium text-secondary"
-						>
-							{{ clientLabel(friend) }}
-						</span>
-						<span
-							v-if="playingLabel(friend)"
-							class="inline-flex max-w-full items-center gap-1.5 truncate rounded-full bg-surface-4 px-2.5 py-1 text-xs font-medium text-secondary"
-						>
-							{{ playingLabel(friend) }}
-						</span>
-					</div>
-
-					<div class="relative mt-auto flex items-center gap-2">
+					<p class="m-0 min-w-[220px] flex-1 text-sm font-medium text-contrast">
+						{{ formatMessage(messages.notificationPrompt) }}
+					</p>
+					<div class="flex items-center gap-2">
 						<Button
 							type="colored"
 							color="brand"
-							class="flex-1"
-							:disabled="!friend.servers.length || joiningId !== null"
-							@click="join(friend)"
+							:disabled="notifBusy"
+							@click="setNotifications(true)"
 						>
-							<SpinnerIcon v-if="joiningId === friend.id" class="size-4 animate-spin" />
-							<PlayIcon v-else class="size-4" />
-							{{
-								joiningId === friend.id
-									? formatMessage(messages.joining)
-									: formatMessage(messages.join)
-							}}
+							<SpinnerIcon v-if="notifBusy" class="size-4 animate-spin" />
+							{{ formatMessage(messages.notificationEnable) }}
 						</Button>
-						<Button type="outlined" color="brand" class="flex-1" @click="openChat(friend)">
-							<MessageIcon class="size-4" />
-							{{ formatMessage(messages.chat) }}
+						<Button type="quiet" :disabled="notifBusy" @click="setNotifications(false)">
+							{{ formatMessage(messages.notificationDecline) }}
 						</Button>
 					</div>
-				</article>
-			</div>
+				</div>
+
+				<div
+					class="flex items-center gap-3 rounded-2xl border border-solid border-surface-4 bg-surface-2 p-2 pl-4 transition focus-within:border-brand/60"
+				>
+					<UserPlusIcon class="size-5 shrink-0 text-brand" />
+					<input
+						v-model="friendName"
+						type="text"
+						:placeholder="formatMessage(messages.nicknamePlaceholder)"
+						class="h-11 min-w-0 flex-1 border-0 bg-transparent text-base text-contrast outline-none placeholder:text-secondary"
+						@input="nicknameError = false"
+						@keyup.enter="addFriend"
+					/>
+					<Button
+						type="colored"
+						color="brand"
+						size="lg"
+						:disabled="!friendName.trim() || addingFriend"
+						@click="addFriend"
+					>
+						<SpinnerIcon v-if="addingFriend" class="size-4 animate-spin" />
+						<PlusIcon v-else class="size-5" />
+						{{ formatMessage(messages.addFriend) }}
+					</Button>
+				</div>
+				<p v-if="nicknameInvalid" class="m-0 -mt-3 pl-4 text-xs font-medium text-red">
+					{{ formatMessage(messages.nicknameInvalid) }}
+				</p>
+
+				<div class="flex flex-wrap items-center gap-2 text-xs text-secondary">
+					<span class="relative flex size-2">
+						<span
+							class="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60"
+						/>
+						<span class="relative inline-flex size-2 rounded-full bg-brand" />
+					</span>
+					<span v-if="radar">
+						{{ formatMessage(messages.radarLabel, { count: radar.serverCount }) }}
+						<span v-if="scannedLabel"> · {{ scannedLabel }}</span>
+					</span>
+					<SpinnerIcon v-if="scanning" class="size-3.5 animate-spin" />
+					<IconButton
+						type="quiet"
+						size="sm"
+						:label="formatMessage(messages.refresh)"
+						:disabled="scanning"
+						@click="scan"
+					>
+						<RefreshCwIcon class="size-4" :class="{ 'animate-spin': scanning }" />
+					</IconButton>
+				</div>
+
+				<div v-if="loading" class="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+					<div
+						v-for="index in 3"
+						:key="index"
+						class="h-[196px] animate-pulse rounded-2xl border border-solid border-surface-4 bg-surface-2"
+					/>
+				</div>
+
+				<div
+					v-else-if="friends.length === 0"
+					class="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-surface-4 bg-surface-2/60 px-6 py-16 text-center"
+				>
+					<div
+						class="flex size-16 items-center justify-center rounded-2xl bg-brand-highlight text-brand"
+					>
+						<UsersIcon class="size-8" />
+					</div>
+					<h2 class="m-0 text-lg font-bold text-contrast">
+						{{ formatMessage(messages.emptyTitle) }}
+					</h2>
+					<p class="m-0 max-w-md text-sm text-secondary">
+						{{ formatMessage(messages.emptyText) }}
+					</p>
+				</div>
+
+				<div v-else class="flex flex-col gap-5">
+					<section v-for="group in friendGroups" :key="group.id" class="flex flex-col gap-3">
+						<div class="flex items-center gap-2">
+							<h2 class="m-0 text-xs font-bold uppercase tracking-wide text-secondary">
+								{{ formatMessage(group.label) }}
+							</h2>
+							<span
+								class="rounded-full bg-surface-4 px-2 py-0.5 text-[11px] font-semibold text-secondary"
+							>
+								{{ group.items.length }}
+							</span>
+						</div>
+						<div class="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+							<article
+								v-for="friend in group.items"
+								:key="friend.id"
+								class="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-solid border-surface-4 bg-surface-2 p-4 transition hover:border-brand/50"
+							>
+								<div
+									class="pointer-events-none absolute -right-16 -top-16 size-40 rounded-full bg-brand/10 blur-2xl transition group-hover:bg-brand/20"
+								/>
+
+								<div class="relative flex items-start gap-4">
+									<FriendHead
+										:name="friend.name"
+										class="cursor-pointer transition hover:brightness-110"
+										:title="formatMessage(messages.chat)"
+										@click="openChat(friend)"
+									/>
+									<div class="min-w-0 flex-1">
+										<div class="flex items-center gap-2">
+											<h3
+												class="m-0 cursor-pointer truncate text-lg font-bold text-contrast hover:underline"
+												:title="formatMessage(messages.chat)"
+												@click="openChat(friend)"
+											>
+												{{ friend.name }}
+											</h3>
+											<span v-if="friend.online" class="size-2 shrink-0 rounded-full bg-green" />
+											<span
+												v-if="unreadFor(friend)"
+												class="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-white"
+											>
+												{{ unreadFor(friend) > 9 ? '9+' : unreadFor(friend) }}
+											</span>
+											<span
+												v-if="streakFor(friend) >= 2"
+												class="flex h-5 shrink-0 items-center gap-0.5 rounded-full bg-orange/15 px-1.5 text-[11px] font-bold text-orange"
+												:title="formatMessage(messages.streak, { days: streakFor(friend) })"
+											>
+												🔥 {{ streakFor(friend) }}
+											</span>
+										</div>
+										<input
+											:value="friend.note"
+											type="text"
+											:placeholder="formatMessage(messages.notePlaceholder)"
+											class="mt-1 w-full rounded-md border-0 bg-transparent px-0 py-0.5 text-xs text-secondary outline-none transition placeholder:text-secondary/70 focus:bg-surface-3 focus:px-1.5"
+											@change="saveNote(friend, $event)"
+										/>
+										<div class="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
+											<span
+												class="inline-flex items-center gap-1 font-medium"
+												:class="friend.online ? 'text-green' : 'text-secondary'"
+											>
+												<span
+													class="size-1.5 rounded-full"
+													:class="friend.online ? 'bg-green' : 'bg-surface-5'"
+												/>
+												{{
+													friend.online
+														? formatMessage(messages.online)
+														: formatMessage(messages.offline)
+												}}
+											</span>
+											<span v-if="sessionLabel(friend)" class="text-secondary">
+												· {{ sessionLabel(friend) }}
+											</span>
+										</div>
+										<p
+											v-if="snippetFor(friend)"
+											class="m-0 mt-1.5 flex min-w-0 items-center gap-2 truncate text-xs"
+											:class="unreadFor(friend) ? 'font-medium text-contrast' : 'text-secondary'"
+										>
+											<span class="min-w-0 flex-1 truncate">{{ snippetFor(friend) }}</span>
+											<span class="shrink-0 text-[10px] text-secondary">
+												{{ lastAtFor(friend) }}
+											</span>
+										</p>
+									</div>
+									<div class="flex shrink-0 items-center">
+										<IconButton
+											type="quiet"
+											size="sm"
+											:label="
+												friend.pinned ? formatMessage(messages.unpin) : formatMessage(messages.pin)
+											"
+											@click="togglePin(friend)"
+										>
+											<StarIcon
+												class="size-4"
+												:class="friend.pinned ? 'fill-current text-brand' : 'text-secondary'"
+											/>
+										</IconButton>
+										<IconButton
+											type="quiet"
+											size="sm"
+											:label="formatMessage(messages.remove)"
+											@click="removeFriend(friend)"
+										>
+											<TrashIcon class="size-4" />
+										</IconButton>
+									</div>
+								</div>
+
+								<div class="relative flex flex-wrap items-center gap-2">
+									<span
+										v-if="friend.client === 'kumo'"
+										class="inline-flex max-w-full items-center gap-1.5 truncate rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-white"
+									>
+										<span class="size-1.5 shrink-0 rounded-full bg-white/80" />
+										{{ clientLabel(friend) }}
+									</span>
+									<span
+										v-else-if="clientLabel(friend)"
+										class="inline-flex items-center gap-1.5 rounded-full bg-surface-4 px-2.5 py-1 text-xs font-medium text-secondary"
+									>
+										{{ clientLabel(friend) }}
+									</span>
+									<span
+										v-if="playingLabel(friend)"
+										class="inline-flex max-w-full items-center gap-1.5 truncate rounded-full bg-surface-4 px-2.5 py-1 text-xs font-medium text-secondary"
+									>
+										{{ playingLabel(friend) }}
+									</span>
+								</div>
+
+								<div class="relative mt-auto flex min-w-0 items-center gap-2">
+									<Button
+										type="colored"
+										color="brand"
+										class="min-w-0 flex-1 !shrink !px-2"
+										:disabled="!friend.servers.length || joiningId !== null"
+										@click="join(friend)"
+									>
+										<SpinnerIcon v-if="joiningId === friend.id" class="size-4 animate-spin" />
+										<PlayIcon v-else class="size-4" />
+										<span class="min-w-0 truncate">
+											{{
+												joiningId === friend.id
+													? formatMessage(messages.joining)
+													: formatMessage(messages.join)
+											}}
+										</span>
+									</Button>
+									<Button
+										type="outlined"
+										color="brand"
+										class="min-w-0 flex-1 !shrink !px-2"
+										@click="openChat(friend)"
+									>
+										<MessageIcon class="size-4" />
+										<span class="min-w-0 truncate">{{ formatMessage(messages.chat) }}</span>
+									</Button>
+								</div>
+							</article>
+						</div>
+					</section>
+				</div>
+			</template>
+
+			<template v-else>
+				<div class="flex flex-col gap-4">
+					<div
+						class="flex items-center gap-3 rounded-2xl border border-solid border-surface-4 bg-surface-2 p-2 pl-4 transition focus-within:border-brand/60"
+					>
+						<MessageIcon class="size-5 shrink-0 text-brand" />
+						<input
+							v-model="chatFilter"
+							type="text"
+							:placeholder="formatMessage(messages.messagesSearch)"
+							class="h-11 min-w-0 flex-1 border-0 bg-transparent text-base text-contrast outline-none placeholder:text-secondary"
+						/>
+					</div>
+
+					<div
+						v-if="filteredConversations.length === 0"
+						class="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-surface-4 bg-surface-2/60 px-6 py-16 text-center"
+					>
+						<div
+							class="flex size-16 items-center justify-center rounded-2xl bg-brand-highlight text-brand"
+						>
+							<MessageIcon class="size-8" />
+						</div>
+						<h2 class="m-0 text-lg font-bold text-contrast">
+							{{ formatMessage(messages.messagesEmptyTitle) }}
+						</h2>
+						<p class="m-0 max-w-md text-sm text-secondary">
+							{{ formatMessage(messages.messagesEmptyText) }}
+						</p>
+					</div>
+
+					<div
+						v-else
+						class="overflow-hidden rounded-2xl border border-solid border-surface-4 bg-surface-2"
+					>
+						<button
+							v-for="conversation in filteredConversations"
+							:key="conversation.key"
+							type="button"
+							class="flex w-full items-center gap-3 border-0 border-b border-solid border-surface-4/70 bg-transparent px-4 py-3 text-left transition last:border-b-0 hover:bg-surface-3"
+							@click="openConversation(conversation)"
+						>
+							<div class="relative shrink-0">
+								<FriendHead :name="conversation.friend" size="sm" />
+								<span
+									v-if="friendsByKey.get(conversation.key)?.online"
+									class="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-solid border-surface-2 bg-green"
+								/>
+							</div>
+							<div class="min-w-0 flex-1">
+								<div class="flex items-center justify-between gap-2">
+									<span class="truncate text-sm font-semibold text-contrast">
+										{{ conversation.friend }}
+									</span>
+									<span class="shrink-0 text-[11px] text-secondary">
+										{{ chatWhen(conversation.lastAt) }}
+									</span>
+								</div>
+								<div class="mt-0.5 flex items-center justify-between gap-2">
+									<span
+										class="truncate text-xs"
+										:class="conversation.unread ? 'font-medium text-contrast' : 'text-secondary'"
+									>
+										{{ conversationPreview(conversation) }}
+									</span>
+									<span
+										v-if="conversation.unread"
+										class="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-white"
+									>
+										{{ conversation.unread > 9 ? '9+' : conversation.unread }}
+									</span>
+								</div>
+							</div>
+						</button>
+					</div>
+				</div>
+			</template>
 		</div>
 
 		<Transition
@@ -721,9 +1029,12 @@ onUnmounted(() => {
 
 		<FriendChatPanel
 			v-if="chatFriend"
+			:key="chatFriend.id"
 			:friend="chatFriend"
-			@close="chatFriend = null"
+			@close="closeChat"
 			@changed="scan"
+			@read="loadConversations"
+			@sent="loadConversations"
 		/>
 	</div>
 </template>

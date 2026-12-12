@@ -14749,6 +14749,7 @@ dependencies = [
  "core-foundation 0.10.1",
  "core-graphics",
  "dashmap",
+ "dirs 7.0.0",
  "either",
  "enumset",
  "futures-util",

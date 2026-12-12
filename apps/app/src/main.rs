@@ -132,6 +132,25 @@ fn main() {
         }
     }
 
+    // Lets a second window run next to the main instance (chat testing).
+    // It needs its own settings/DB and WebView2 profile, otherwise both
+    // processes would share one account and one browser profile.
+    let multi_instance = env::args().any(|arg| arg == "--multi-instance");
+    if multi_instance {
+        let profile_dir = dirs::data_dir()
+            .unwrap_or_else(env::temp_dir)
+            .join("KumoApp-multi");
+        // SAFETY: no threads have been started yet, so mutating the
+        // process environment here cannot race with other reads.
+        unsafe {
+            env::set_var("THESEUS_CONFIG_DIR", &profile_dir);
+            env::set_var(
+                "WEBVIEW2_USER_DATA_FOLDER",
+                profile_dir.join("webview"),
+            );
+        }
+    }
+
     theseus::install_crypto_provider();
 
     let runtime = tokio::runtime::Builder::new_multi_thread()
@@ -166,6 +185,12 @@ fn main() {
 
     let _log_guard = theseus::start_logger(APP_DATA_DIR_NAME);
 
+    if multi_instance {
+        tracing::info!(
+            "Multi-instance mode: single-instance plugin disabled and profile isolated"
+        );
+    }
+
     tracing::info!("Initialized tracing subscriber. Loading Modrinth App!");
 
     let mut builder = tauri::Builder::default();
@@ -192,20 +217,25 @@ fn main() {
         );
     }
 
-    builder = builder
-        .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
-            if let Some(payload) = args.get(1) {
-                tracing::info!("Handling command-line deep link");
-                let payload = payload.clone();
-                tauri::async_runtime::spawn(api::utils::handle_command(
-                    payload,
-                ));
-            }
+    if !multi_instance {
+        builder = builder.plugin(tauri_plugin_single_instance::init(
+            |app, args, _cwd| {
+                if let Some(payload) = args.get(1) {
+                    tracing::info!("Handling command-line deep link");
+                    let payload = payload.clone();
+                    tauri::async_runtime::spawn(api::utils::handle_command(
+                        payload,
+                    ));
+                }
 
-            if let Some(win) = app.get_window("main") {
-                let _ = win.set_focus();
-            }
-        }))
+                if let Some(win) = app.get_window("main") {
+                    let _ = win.set_focus();
+                }
+            },
+        ));
+    }
+
+    builder = builder
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_dialog::init())
@@ -265,10 +295,18 @@ fn main() {
         | tauri_plugin_window_state::StateFlags::SIZE
         | tauri_plugin_window_state::StateFlags::MAXIMIZED;
 
+    // Separate window-state file so the second window does not restore
+    // (and then overwrite) the main window's geometry.
+    let window_state_file = if multi_instance {
+        "app-window-state-multi.json"
+    } else {
+        "app-window-state.json"
+    };
+
     builder = builder
         .plugin(
             tauri_plugin_window_state::Builder::default()
-                .with_filename("app-window-state.json")
+                .with_filename(window_state_file)
                 .with_denylist(&["signin"])
                 // Restoring VISIBLE would override the hidden startup window.
                 .with_state_flags(window_state_flags)

@@ -36,11 +36,6 @@ const POPULAR_SERVERS: &[(&str, &str, &str)] = &[
     ("Purple Prison", "play.purpleprison.net", "java"),
     ("2b2t", "2b2t.org", "java"),
     ("Minehut", "minehut.com", "java"),
-    ("The Hive (Bedrock)", "geo.hivebedrock.network:19132", "bedrock"),
-    ("CubeCraft (Bedrock)", "play.cubecraft.net:19132", "bedrock"),
-    ("Galaxite (Bedrock)", "play.galaxite.net:19132", "bedrock"),
-    ("Hyperlands (Bedrock)", "play.hyperlandsmc.net:19132", "bedrock"),
-    ("Zeqa (Bedrock)", "play.zeqa.net:19132", "bedrock"),
 ];
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

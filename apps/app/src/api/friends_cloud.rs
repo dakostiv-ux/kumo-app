@@ -4,6 +4,7 @@
 //! nickname and exchanges DMs through the same broker.
 
 use std::collections::{HashMap, VecDeque};
+use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -13,9 +14,10 @@ use async_tungstenite::tungstenite::http::header::SEC_WEBSOCKET_PROTOCOL;
 use async_tungstenite::tungstenite::http::HeaderValue;
 use async_tungstenite::tungstenite::Message;
 use futures_util::StreamExt;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use tauri::{AppHandle, Emitter};
+use theseus::prelude::State;
 use tokio::sync::mpsc;
 use uuid::Uuid;
 
@@ -29,13 +31,42 @@ const TOPIC_ROOT: &str = "kumoapp/v1";
 const PRESENCE_TTL: Duration = Duration::from_secs(50);
 const HEARTBEAT: Duration = Duration::from_secs(15);
 const PING_EVERY: Duration = Duration::from_secs(25);
-const HISTORY_LIMIT: usize = 150;
+const HISTORY_LIMIT: usize = 400;
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CloudStatus {
     pub nickname: Option<String>,
     pub connected: bool,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+struct ChatFile {
+    friend: String,
+    messages: Vec<Value>,
+    unread: u32,
+    peer_read_at: u64,
+}
+
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatSnapshot {
+    pub messages: Vec<Value>,
+    pub peer_read_at: u64,
+    pub unread: u32,
+}
+
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Conversation {
+    pub key: String,
+    pub friend: String,
+    pub last_text: String,
+    pub last_at: u64,
+    pub last_kind: String,
+    pub unread: u32,
+    pub streak: u32,
 }
 
 #[derive(Clone, Debug)]
@@ -52,9 +83,16 @@ struct CloudState {
     outbound: Option<mpsc::UnboundedSender<Vec<u8>>>,
     presence: HashMap<String, CloudPresence>,
     history: HashMap<String, VecDeque<Value>>,
+    peer_read: HashMap<String, u64>,
+    /// Friend whose chat panel is open right now: their incoming messages
+    /// must not raise the unread badge.
+    active: Option<String>,
 }
 
 static CLOUD: OnceLock<Mutex<CloudState>> = OnceLock::new();
+/// Serialises read-modify-write cycles on `chats/*.json` so an incoming
+/// message and a mark-read cannot overwrite each other.
+static CHAT_FS: Mutex<()> = Mutex::new(());
 
 fn cloud() -> &'static Mutex<CloudState> {
     CLOUD.get_or_init(|| {
@@ -64,6 +102,8 @@ fn cloud() -> &'static Mutex<CloudState> {
             outbound: None,
             presence: HashMap::new(),
             history: HashMap::new(),
+            peer_read: HashMap::new(),
+            active: None,
         })
     })
 }
@@ -85,6 +125,142 @@ fn dm_topic(nickname: &str) -> String {
 
 fn key_of(nickname: &str) -> String {
     nickname.trim().to_lowercase()
+}
+
+// --- Chat history on disk (`%AppData%\KumoApp\chats`) --------------------
+
+async fn chats_dir() -> Option<PathBuf> {
+    let state = State::get().await.ok()?;
+    let dir = state.directories.settings_dir.join("chats");
+    let _ = std::fs::create_dir_all(&dir);
+    Some(dir)
+}
+
+fn chat_file_name(key: &str) -> String {
+    let safe: String = key
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '-')
+        .collect();
+    format!("{safe}.json")
+}
+
+fn load_chat_at(dir: &Path, key: &str) -> ChatFile {
+    std::fs::read(dir.join(chat_file_name(key)))
+        .ok()
+        .and_then(|bytes| serde_json::from_slice::<ChatFile>(&bytes).ok())
+        .unwrap_or_default()
+}
+
+fn save_chat_at(dir: &Path, key: &str, file: &ChatFile) {
+    if let Ok(bytes) = serde_json::to_vec(file) {
+        let _ = std::fs::write(dir.join(chat_file_name(key)), bytes);
+    }
+}
+
+async fn load_chat(key: &str) -> ChatFile {
+    match chats_dir().await {
+        Some(dir) => {
+            let _guard = CHAT_FS.lock().unwrap();
+            load_chat_at(&dir, key)
+        }
+        None => ChatFile::default(),
+    }
+}
+
+fn message_key(entry: &Value) -> String {
+    if let Some(id) = entry.get("id").and_then(Value::as_str) {
+        if !id.is_empty() {
+            return format!("id:{id}");
+        }
+    }
+    format!(
+        "{:?}|{}|{}|{}",
+        entry.get("type"),
+        entry.get("from").and_then(Value::as_str).unwrap_or_default(),
+        entry.get("at").and_then(Value::as_u64).unwrap_or_default(),
+        entry.get("text").and_then(Value::as_str).unwrap_or_default()
+    )
+}
+
+fn merge_messages(mut stored: Vec<Value>, live: &VecDeque<Value>) -> Vec<Value> {
+    stored.extend(live.iter().cloned());
+    let mut seen = std::collections::HashSet::new();
+    stored.retain(|entry| seen.insert(message_key(entry)));
+    stored.sort_by_key(|entry| entry.get("at").and_then(Value::as_u64).unwrap_or(0));
+    if stored.len() > HISTORY_LIMIT {
+        stored.drain(..stored.len() - HISTORY_LIMIT);
+    }
+    stored
+}
+
+/// Consecutive days (ending today or yesterday) with at least one message.
+/// Returns 0 if the last message is older than yesterday.
+fn compute_streak(messages: &[Value]) -> u32 {
+    if messages.is_empty() {
+        return 0;
+    }
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs();
+    let day_secs: u64 = 86_400;
+    let today = now / day_secs;
+    let last_at = messages
+        .last()
+        .and_then(|m| m.get("at").and_then(Value::as_u64))
+        .unwrap_or(0);
+    let last_day = last_at / day_secs;
+    if last_day < today - 1 {
+        return 0;
+    }
+    let mut streak: u32 = 0;
+    let mut day = last_day;
+    loop {
+        let day_start = day * day_secs;
+        let day_end = day_start + day_secs;
+        let has_message = messages.iter().any(|m| {
+            let t = m.get("at").and_then(Value::as_u64).unwrap_or(0);
+            t >= day_start && t < day_end
+        });
+        if !has_message {
+            break;
+        }
+        streak += 1;
+        if day == 0 {
+            break;
+        }
+        day -= 1;
+    }
+    streak
+}
+
+async fn persist_message(key: &str, display_name: &str, entry: Value, bump_unread: bool) {
+    let Some(dir) = chats_dir().await else {
+        return;
+    };
+    let _guard = CHAT_FS.lock().unwrap();
+    let mut file = load_chat_at(&dir, key);
+    if file.friend.is_empty() && !display_name.trim().is_empty() {
+        file.friend = display_name.trim().to_string();
+    }
+    if bump_unread {
+        file.unread = file.unread.saturating_add(1);
+    }
+    file.messages.push(entry);
+    if file.messages.len() > HISTORY_LIMIT {
+        file.messages.drain(..file.messages.len() - HISTORY_LIMIT);
+    }
+    save_chat_at(&dir, key, &file);
+}
+
+async fn update_chat(key: &str, update: impl FnOnce(&mut ChatFile)) {
+    let Some(dir) = chats_dir().await else {
+        return;
+    };
+    let _guard = CHAT_FS.lock().unwrap();
+    let mut file = load_chat_at(&dir, key);
+    update(&mut file);
+    save_chat_at(&dir, key, &file);
 }
 
 /// Live cloud presence of friends, dropping stale heartbeats.
@@ -343,6 +519,31 @@ fn handle_publish<R: tauri::Runtime>(app: &AppHandle<R>, self_lower: &str, data:
         return;
     }
     let key = key_of(&from);
+    match value.get("type").and_then(Value::as_str) {
+        Some("read") => {
+            let at = value.get("at").and_then(Value::as_u64).unwrap_or_else(now_secs);
+            cloud()
+                .lock()
+                .unwrap()
+                .peer_read
+                .insert(key.clone(), at);
+            persist_peer_read(key.clone(), at);
+            emit(app, json!({ "kind": "read", "friend": key, "at": at }));
+            return;
+        }
+        Some("typing") => {
+            emit(app, json!({ "kind": "typing", "friend": key }));
+            return;
+        }
+        _ => {}
+    }
+    let at = value.get("at").and_then(Value::as_u64).unwrap_or_else(now_secs);
+    let id = value.get("id").and_then(Value::as_str).unwrap_or_default().to_string();
+    let id = if id.is_empty() {
+        Uuid::new_v4().simple().to_string()
+    } else {
+        id
+    };
     let entry = match value.get("type").and_then(Value::as_str) {
         Some("chat") => {
             let text = value
@@ -352,31 +553,54 @@ fn handle_publish<R: tauri::Runtime>(app: &AppHandle<R>, self_lower: &str, data:
                 .to_string();
             json!({
                 "type": "chat",
+                "id": id,
                 "from": from,
                 "text": text,
-                "at": value.get("at").and_then(Value::as_u64).unwrap_or_else(now_secs),
+                "at": at,
             })
         }
         Some("sync-build") => json!({
             "type": "build-offer",
+            "id": id,
             "from": from,
+            "at": at,
             "manifest": value.get("manifest").cloned().unwrap_or(Value::Null),
         }),
         Some("sync-servers") => json!({
             "type": "servers-offer",
+            "id": id,
             "from": from,
+            "at": at,
             "servers": value.get("servers").cloned().unwrap_or(Value::Null),
         }),
         _ => return,
     };
-    {
+    let unread = {
         let mut state = cloud().lock().unwrap();
         push_history(&mut state, &key, entry.clone());
-    }
+        state.active.as_deref() != Some(key.as_str())
+    };
+    let display = entry
+        .get("from")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_string();
+    let persist_key = key.clone();
+    let stored = entry.clone();
+    tauri::async_runtime::spawn(async move {
+        persist_message(&persist_key, &display, stored, unread).await;
+    });
     emit(
         app,
         json!({ "kind": "dm", "friend": key, "message": entry }),
     );
+    emit(app, json!({ "kind": "chat-list" }));
+}
+
+fn persist_peer_read(key: String, at: u64) {
+    tauri::async_runtime::spawn(async move {
+        update_chat(&key, |file| file.peer_read_at = at).await;
+    });
 }
 
 async fn run_session<R: tauri::Runtime>(app: AppHandle<R>, nickname: String) -> anyhow::Result<()> {
@@ -548,38 +772,166 @@ pub async fn friends_cloud_status() -> Result<CloudStatus> {
 }
 
 #[tauri::command]
-pub async fn friends_cloud_history(friend: String) -> Result<Vec<Value>> {
+pub async fn friends_cloud_chat(friend: String) -> Result<ChatSnapshot> {
     let key = key_of(&friend);
-    let state = cloud().lock().unwrap();
-    Ok(state
-        .history
-        .get(&key)
-        .map(|queue| queue.iter().cloned().collect())
-        .unwrap_or_default())
+    let file = load_chat(&key).await;
+    let (live, peer_read_at) = {
+        let mut state = cloud().lock().unwrap();
+        if !state.peer_read.contains_key(&key) && file.peer_read_at > 0 {
+            state.peer_read.insert(key.clone(), file.peer_read_at);
+        }
+        (
+            state.history.get(&key).cloned().unwrap_or_default(),
+            state.peer_read.get(&key).copied().unwrap_or(file.peer_read_at),
+        )
+    };
+    Ok(ChatSnapshot {
+        messages: merge_messages(file.messages.clone(), &live),
+        peer_read_at,
+        unread: file.unread,
+    })
+}
+
+/// One row per saved conversation, newest first. Powers the Messages list
+/// with last-message preview and unread badges even after a relaunch.
+#[tauri::command]
+pub async fn friends_cloud_conversations() -> Result<Vec<Conversation>> {
+    let Some(dir) = chats_dir().await else {
+        return Ok(Vec::new());
+    };
+    let _guard = CHAT_FS.lock().unwrap();
+    let Ok(entries) = std::fs::read_dir(&dir) else {
+        return Ok(Vec::new());
+    };
+    let mut list: Vec<Conversation> = entries
+        .flatten()
+        .filter_map(|entry| {
+            let path = entry.path();
+            if path.extension().and_then(|ext| ext.to_str()) != Some("json") {
+                return None;
+            }
+            let key = path.file_stem()?.to_str()?.to_string();
+            let file = std::fs::read(&path)
+                .ok()
+                .and_then(|bytes| serde_json::from_slice::<ChatFile>(&bytes).ok())?;
+            let last = file.messages.last()?;
+            let kind = last
+                .get("type")
+                .and_then(Value::as_str)
+                .unwrap_or("chat")
+                .to_string();
+            let text = last
+                .get("text")
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .to_string();
+            let display = if file.friend.trim().is_empty() {
+                last.get("from")
+                    .and_then(Value::as_str)
+                    .unwrap_or(&key)
+                    .to_string()
+            } else {
+                file.friend
+            };
+            Some(Conversation {
+                key,
+                friend: display,
+                last_text: text,
+                last_at: last.get("at").and_then(Value::as_u64).unwrap_or(0),
+                last_kind: kind,
+                unread: file.unread,
+                streak: compute_streak(&file.messages),
+            })
+        })
+        .collect();
+    list.sort_by(|a, b| b.last_at.cmp(&a.last_at));
+    Ok(list)
 }
 
 #[tauri::command]
-pub async fn friends_cloud_send(friend: String, text: String) -> Result<()> {
+pub async fn friends_cloud_send(friend: String, text: String) -> Result<Value> {
     let friend = friend.trim().to_string();
     let text = text.trim().to_string();
     if friend.is_empty() || text.is_empty() {
+        return Err(anyhow!("Порожнє повідомлення").into());
+    }
+    let (entry, key) = {
+        let mut state = cloud().lock().unwrap();
+        let Some(nickname) = state.nickname.clone() else {
+            return Err(anyhow!("Увійдіть у Minecraft-акаунт, щоб писати друзям.").into());
+        };
+        let entry = json!({
+            "type": "chat",
+            "id": Uuid::new_v4().simple().to_string(),
+            "from": nickname,
+            "text": text,
+            "at": now_secs(),
+        });
+        let bytes = publish_value(&dm_topic(&friend), &entry, false);
+        queue_outbound(&mut state, bytes)?;
+        let key = key_of(&friend);
+        push_history(&mut state, &key, entry.clone());
+        (entry, key)
+    };
+    persist_message(&key, &friend, entry.clone(), false).await;
+    Ok(entry)
+}
+
+/// Clears the unread badge and tells the peer that their messages were read,
+/// so their bubbles get the second check mark.
+#[tauri::command]
+pub async fn friends_cloud_mark_read(friend: String) -> Result<()> {
+    let friend = friend.trim().to_string();
+    if friend.is_empty() {
+        return Ok(());
+    }
+    let key = key_of(&friend);
+    update_chat(&key, |file| file.unread = 0).await;
+    let mut state = cloud().lock().unwrap();
+    let Some(nickname) = state.nickname.clone() else {
+        return Ok(());
+    };
+    let entry = json!({
+        "type": "read",
+        "from": nickname,
+        "at": now_secs(),
+    });
+    if let Ok(bytes) = serde_json::to_vec(&entry) {
+        let _ = queue_outbound(&mut state, publish_bytes(&dm_topic(&friend), &bytes, false));
+    }
+    Ok(())
+}
+
+/// Marks which chat is on screen (`None` when the panel closes), so incoming
+/// messages to an open conversation do not raise the unread badge.
+#[tauri::command]
+pub async fn friends_cloud_set_active(friend: Option<String>) -> Result<()> {
+    let active = friend
+        .map(|name| key_of(&name))
+        .filter(|name| !name.is_empty());
+    cloud().lock().unwrap().active = active;
+    Ok(())
+}
+
+/// Best-effort "is typing" ping; never fails the composer when offline.
+#[tauri::command]
+pub async fn friends_cloud_typing(friend: String) -> Result<()> {
+    let friend = friend.trim().to_string();
+    if friend.is_empty() {
         return Ok(());
     }
     let mut state = cloud().lock().unwrap();
     let Some(nickname) = state.nickname.clone() else {
-        return Err(anyhow!("Увійдіть у Minecraft-акаунт, щоб писати друзям.").into());
+        return Ok(());
     };
-    let entry = json!({
-        "type": "chat",
-        "from": nickname,
-        "text": text,
-        "at": now_secs(),
-    });
-    let bytes = publish_value(&dm_topic(&friend), &entry, false);
-    queue_outbound(&mut state, bytes)?;
-    push_history(&mut state, &key_of(&friend), entry);
+    let entry = json!({ "type": "typing", "from": nickname });
+    if let Ok(bytes) = serde_json::to_vec(&entry) {
+        let _ = queue_outbound(&mut state, publish_bytes(&dm_topic(&friend), &bytes, false));
+    }
     Ok(())
 }
+
+
 
 #[tauri::command]
 pub async fn friends_cloud_sync_build(
@@ -610,18 +962,49 @@ pub async fn friends_cloud_sync_servers(friend: String) -> Result<usize> {
 }
 
 fn send_offer(friend: &str, kind: &str, extra: Value) -> Result<()> {
-    let mut state = cloud().lock().unwrap();
-    let Some(nickname) = state.nickname.clone() else {
-        return Err(anyhow!("Увійдіть у Minecraft-акаунт, щоб ділитися з друзями.").into());
-    };
+    let id = Uuid::new_v4().simple().to_string();
+    let at = now_secs();
     let mut payload = match extra {
         Value::Object(map) => map,
         _ => serde_json::Map::new(),
     };
+    let manifest = payload.get("manifest").cloned().unwrap_or(Value::Null);
+    let servers = payload.get("servers").cloned().unwrap_or(Value::Null);
     payload.insert("type".into(), Value::String(kind.to_string()));
-    payload.insert("from".into(), Value::String(nickname));
+    payload.insert("id".into(), Value::String(id.clone()));
+    payload.insert("at".into(), json!(at));
+    let mut state = cloud().lock().unwrap();
+    let Some(nickname) = state.nickname.clone() else {
+        return Err(anyhow!("Увійдіть у Minecraft-акаунт, щоб ділитися з друзями.").into());
+    };
+    payload.insert("from".into(), Value::String(nickname.clone()));
     let bytes = publish_value(&dm_topic(friend), &Value::Object(payload), false);
-    queue_outbound(&mut state, bytes)
+    queue_outbound(&mut state, bytes)?;
+    let stored = if kind == "sync-build" {
+        json!({
+            "type": "build-offer",
+            "id": id,
+            "from": nickname,
+            "at": at,
+            "manifest": manifest,
+        })
+    } else {
+        json!({
+            "type": "servers-offer",
+            "id": id,
+            "from": nickname,
+            "at": at,
+            "servers": servers,
+        })
+    };
+    let key = key_of(friend);
+    push_history(&mut state, &key, stored.clone());
+    drop(state);
+    let display = friend.to_string();
+    tauri::async_runtime::spawn(async move {
+        persist_message(&key, &display, stored, false).await;
+    });
+    Ok(())
 }
 
 async fn collect_servers() -> Vec<ServerSyncEntry> {

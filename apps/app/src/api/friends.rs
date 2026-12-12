@@ -24,8 +24,12 @@ pub fn init<R: tauri::Runtime>() -> TauriPlugin<R> {
             friends_local::friends_apply_build,
             friends_local::friends_apply_servers,
             friends_cloud::friends_cloud_status,
-            friends_cloud::friends_cloud_history,
+            friends_cloud::friends_cloud_chat,
+            friends_cloud::friends_cloud_conversations,
             friends_cloud::friends_cloud_send,
+            friends_cloud::friends_cloud_mark_read,
+            friends_cloud::friends_cloud_set_active,
+            friends_cloud::friends_cloud_typing,
             friends_cloud::friends_cloud_sync_build,
             friends_cloud::friends_cloud_sync_servers
         ])

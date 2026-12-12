@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+	CheckCheckIcon,
 	CheckIcon,
 	DownloadIcon,
 	MessageIcon,
@@ -26,15 +27,19 @@ import { currentAccountIdentity } from '@/helpers/account-profile'
 import { toError } from '@/helpers/errors'
 import {
 	type BuildManifest,
+	type CloudChatEntry,
 	type CloudEntry,
 	type CloudEvent,
 	friends_apply_build,
 	friends_apply_servers,
-	friends_cloud_history,
+	friends_cloud_chat,
+	friends_cloud_mark_read,
 	friends_cloud_send,
+	friends_cloud_set_active,
 	friends_cloud_status,
 	friends_cloud_sync_build,
 	friends_cloud_sync_servers,
+	friends_cloud_typing,
 	type RadarFriend,
 	type ServerSyncEntry,
 } from '@/helpers/friends-local'
@@ -43,7 +48,7 @@ import { list, run } from '@/helpers/instance'
 defineOptions({ name: 'FriendChatPanel' })
 
 const props = defineProps<{ friend: RadarFriend }>()
-const emit = defineEmits<{ close: []; changed: [] }>()
+const emit = defineEmits<{ close: []; changed: []; read: []; sent: [] }>()
 
 const { formatMessage } = useVIntl()
 const { addNotification } = injectNotificationManager()
@@ -129,6 +134,9 @@ const messages = defineMessages({
 		id: 'app.friends-page.chat.no-build',
 		defaultMessage: 'You do not have any builds yet',
 	},
+	today: { id: 'app.friends-page.chat.today', defaultMessage: 'Today' },
+	yesterday: { id: 'app.friends-page.chat.yesterday', defaultMessage: 'Yesterday' },
+	typing: { id: 'app.friends-page.chat.typing', defaultMessage: '{name} is typing…' },
 	actionFailed: {
 		id: 'app.friends-page.action-failed',
 		defaultMessage: 'Something went wrong',
@@ -140,7 +148,12 @@ type ChatItem = {
 	entry: CloudEntry
 	own: boolean
 	handled: boolean
+	sending?: boolean
 }
+
+type RenderRow =
+	| { kind: 'day'; key: string; label: string }
+	| { kind: 'msg'; key: string; item: ChatItem; time: string; own: boolean; read: boolean }
 
 const meName = ref('')
 const chat = ref<ChatItem[]>([])
@@ -152,6 +165,9 @@ const instanceId = ref('')
 const latestInstanceId = ref('')
 const launching = ref(false)
 const cloudConnected = ref(true)
+const showProfile = ref(false)
+const peerReadAt = ref(0)
+const peerTyping = ref(false)
 const toast = ref<{ title: string; text?: string } | null>(null)
 
 const chatBox = useTemplateRef<HTMLDivElement>('chatBox')
@@ -160,6 +176,9 @@ const seen = new Set<string>()
 let nextId = 1
 let unlisten: UnlistenFn | undefined
 let toastTimer: number | undefined
+let typingTimer: number | undefined
+let typingSentAt = 0
+let readOnFocus: (() => void) | undefined
 
 const username = computed(() => meName.value || 'Kumo app')
 const usernameLower = computed(() => username.value.trim().toLowerCase())
@@ -168,6 +187,46 @@ const instanceOptions = computed<ComboboxOption<string>[]>(() => [
 	{ value: '', label: formatMessage(messages.latestBuild) },
 	...instances.value.map((instance) => ({ value: instance.id, label: instance.name })),
 ])
+
+const rows = computed<RenderRow[]>(() => {
+	const list: RenderRow[] = []
+	let lastDay = ''
+	for (const item of chat.value) {
+		const at = item.entry.at || 0
+		const day = dayKey(at)
+		if (day && day !== lastDay) {
+			lastDay = day
+			list.push({ kind: 'day', key: `day-${day}-${item.id}`, label: dayLabel(at) })
+		}
+		list.push({
+			kind: 'msg',
+			key: `msg-${item.id}`,
+			item,
+			time: formatTime(at),
+			own: item.own,
+			read: item.own && !item.sending && at > 0 && at <= peerReadAt.value,
+		})
+	}
+	return list
+})
+
+function dayKey(ts: number): string {
+	return ts ? new Date(ts).toDateString() : ''
+}
+
+function dayLabel(ts: number): string {
+	const date = new Date(ts)
+	const now = new Date()
+	const yesterday = new Date(now.getTime() - 86_400_000)
+	if (date.toDateString() === now.toDateString()) return formatMessage(messages.today)
+	if (date.toDateString() === yesterday.toDateString()) return formatMessage(messages.yesterday)
+	return date.toLocaleDateString(undefined, { day: 'numeric', month: 'long' })
+}
+
+function formatTime(ts: number): string {
+	if (!ts) return ''
+	return new Date(ts).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
+}
 
 function notifyError(title: string, error: unknown) {
 	addNotification({ type: 'error', title, text: toError(error).message })
@@ -182,11 +241,9 @@ function showBlueToast(title: string, text?: string) {
 }
 
 function entryKey(entry: CloudEntry): string {
+	if (entry.id) return `id:${entry.id}`
 	if (entry.type === 'chat') return `chat:${entry.from}:${entry.at}:${entry.text}`
-	if (entry.type === 'build-offer') {
-		return `build:${entry.from}:${entry.manifest.name}:${entry.manifest.mods.length}`
-	}
-	return `servers:${entry.from}:${entry.servers.length}`
+	return `${entry.type}:${entry.from}:${entry.at}`
 }
 
 function toItem(entry: CloudEntry): ChatItem {
@@ -210,14 +267,38 @@ function matchFriend(key: string) {
 	return key === props.friend.name.trim().toLowerCase()
 }
 
+async function markRead() {
+	try {
+		await friends_cloud_mark_read(props.friend.name)
+		emit('read')
+	} catch {
+		// unread stays until the next successful call
+	}
+}
+
 function handleEvent(event: { payload: CloudEvent }) {
 	const payload = event.payload
 	if (payload.kind === 'status') {
 		cloudConnected.value = payload.connected
 		return
 	}
+	if (payload.kind === 'read') {
+		if (matchFriend(payload.friend)) peerReadAt.value = Math.max(peerReadAt.value, payload.at)
+		return
+	}
+	if (payload.kind === 'typing') {
+		if (!matchFriend(payload.friend)) return
+		peerTyping.value = true
+		window.clearTimeout(typingTimer)
+		typingTimer = window.setTimeout(() => {
+			peerTyping.value = false
+		}, 4000)
+		return
+	}
 	if (payload.kind !== 'dm' || !matchFriend(payload.friend)) return
 	appendEntry(payload.message)
+	peerTyping.value = false
+	void markRead()
 }
 
 async function scrollChat() {
@@ -226,16 +307,38 @@ async function scrollChat() {
 	if (box) box.scrollTop = box.scrollHeight
 }
 
+function noteTyping() {
+	if (!draft.value.trim()) return
+	const now = Date.now()
+	if (now - typingSentAt < 2500) return
+	typingSentAt = now
+	void friends_cloud_typing(props.friend.name)
+}
+
 async function sendMessage() {
 	const text = draft.value.trim()
 	if (!text || sending.value) return
 	draft.value = ''
 	sending.value = true
-	const item = toItem({ type: 'chat', from: username.value, text, at: Date.now() })
+	const localId = `local-${Date.now()}-${nextId}`
+	const item = toItem({
+		type: 'chat',
+		id: localId,
+		from: username.value,
+		text,
+		at: Date.now(),
+	})
+	item.sending = true
+	seen.add(entryKey(item.entry))
 	chat.value.push(item)
 	void scrollChat()
 	try {
-		await friends_cloud_send(props.friend.name, text)
+		const saved: CloudChatEntry = await friends_cloud_send(props.friend.name, text)
+		item.entry = saved
+		item.sending = false
+		seen.add(entryKey(saved))
+		emit('sent')
+		void scrollChat()
 	} catch (error) {
 		chat.value = chat.value.filter((entry) => entry.id !== item.id)
 		draft.value = text
@@ -253,10 +356,17 @@ async function syncBuild() {
 			props.friend.name,
 			instanceId.value || undefined,
 		)
-		const item = toItem({ type: 'build-offer', from: username.value, manifest })
+		const item = toItem({
+			type: 'build-offer',
+			id: `local-offer-${Date.now()}`,
+			from: username.value,
+			at: Date.now(),
+			manifest,
+		})
 		item.handled = true
 		chat.value.push(item)
 		void scrollChat()
+		emit('sent')
 		showBlueToast(formatMessage(messages.buildSent, { name: manifest.name }))
 	} catch (error) {
 		notifyError(formatMessage(messages.actionFailed), error)
@@ -270,6 +380,7 @@ async function syncServers() {
 	busyAction.value = 'servers'
 	try {
 		const count = await friends_cloud_sync_servers(props.friend.name)
+		emit('sent')
 		showBlueToast(formatMessage(messages.serversSent, { count }))
 	} catch (error) {
 		notifyError(formatMessage(messages.actionFailed), error)
@@ -336,6 +447,7 @@ async function openWorld() {
 }
 
 onMounted(async () => {
+	void friends_cloud_set_active(props.friend.name)
 	unlisten = await listen<CloudEvent>('friends://cloud-event', handleEvent)
 	try {
 		meName.value = (await currentAccountIdentity()).name
@@ -348,19 +460,27 @@ onMounted(async () => {
 		cloudConnected.value = false
 	}
 	try {
-		const history = await friends_cloud_history(props.friend.name)
-		for (const entry of history) appendEntry(entry)
+		const snapshot = await friends_cloud_chat(props.friend.name)
+		peerReadAt.value = snapshot.peerReadAt
+		for (const entry of snapshot.messages) appendEntry(entry)
+		if (snapshot.unread > 0) void markRead()
 	} catch {
 		chat.value = []
 	}
+	void markRead()
+	readOnFocus = () => void markRead()
+	window.addEventListener('focus', readOnFocus)
 	void scrollChat()
 	void loadInstances()
 	void nextTick(() => composer.value?.focus())
 })
 
 onUnmounted(() => {
+	void friends_cloud_set_active(null)
 	if (unlisten) unlisten()
+	if (readOnFocus) window.removeEventListener('focus', readOnFocus)
 	window.clearTimeout(toastTimer)
+	window.clearTimeout(typingTimer)
 })
 </script>
 
@@ -374,7 +494,12 @@ onUnmounted(() => {
 				<header
 					class="flex shrink-0 items-center gap-3 border-b border-solid border-surface-4 px-4 py-3"
 				>
-					<FriendHead :name="friend.name" size="md" />
+					<FriendHead
+						:name="friend.name"
+						size="md"
+						class="cursor-pointer"
+						@click="showProfile = true"
+					/>
 					<div class="min-w-0 flex-1">
 						<h2 class="m-0 truncate text-base font-bold text-contrast">{{ friend.name }}</h2>
 						<p class="m-0 mt-0.5 flex items-center gap-2 text-xs text-secondary">
@@ -426,20 +551,40 @@ onUnmounted(() => {
 							</p>
 						</div>
 
-						<template v-for="item in chat" :key="item.id">
+						<template v-for="row in rows" :key="row.key">
 							<div
-								v-if="item.entry.type === 'chat'"
+								v-if="row.kind === 'day'"
+								class="my-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-secondary"
+							>
+								<span class="h-px flex-1 bg-surface-4" />
+								{{ row.label }}
+								<span class="h-px flex-1 bg-surface-4" />
+							</div>
+
+							<div
+								v-else-if="row.item.entry.type === 'chat'"
 								class="flex flex-col"
-								:class="item.own ? 'items-end' : 'items-start'"
+								:class="row.own ? 'items-end' : 'items-start'"
 							>
 								<span class="mb-0.5 text-[10px] font-semibold text-secondary">
-									{{ item.own ? username : item.entry.from }}
+									{{ row.own ? username : row.item.entry.from }}
 								</span>
 								<span
 									class="max-w-[85%] break-words rounded-xl px-3 py-1.5 text-sm"
-									:class="item.own ? 'bg-brand text-white' : 'bg-surface-3 text-contrast'"
+									:class="row.own ? 'bg-brand text-white' : 'bg-surface-3 text-contrast'"
 								>
-									{{ item.entry.text }}
+									{{ row.item.entry.text }}
+								</span>
+								<span
+									class="mt-0.5 flex items-center gap-1 text-[10px] text-secondary"
+									:class="row.own ? 'pr-0.5' : 'pl-0.5'"
+								>
+									{{ row.time }}
+									<template v-if="row.own">
+										<SpinnerIcon v-if="row.item.sending" class="size-3 animate-spin" />
+										<CheckCheckIcon v-else-if="row.read" class="size-3 text-brand" />
+										<CheckIcon v-else class="size-3" />
+									</template>
 								</span>
 							</div>
 
@@ -449,75 +594,92 @@ onUnmounted(() => {
 							>
 								<div class="flex items-start gap-2">
 									<DownloadIcon
-										v-if="item.entry.type === 'build-offer'"
+										v-if="row.item.entry.type === 'build-offer'"
 										class="mt-0.5 size-4 shrink-0 text-brand"
 									/>
 									<ServerPlusIcon v-else class="mt-0.5 size-4 shrink-0 text-brand" />
 									<div class="min-w-0 flex-1">
 										<p class="m-0 text-sm font-semibold text-contrast">
-											<template v-if="item.entry.type === 'build-offer'">
+											<template v-if="row.item.entry.type === 'build-offer'">
 												{{
 													formatMessage(messages.offerBuild, {
-														from: item.own ? username : item.entry.from,
+														from: row.own ? username : row.item.entry.from,
 													})
 												}}
 											</template>
 											<template v-else>
 												{{
 													formatMessage(messages.offerServers, {
-														from: item.own ? username : item.entry.from,
+														from: row.own ? username : row.item.entry.from,
 													})
 												}}
 											</template>
 										</p>
 										<p
-											v-if="item.entry.type === 'build-offer'"
+											v-if="row.item.entry.type === 'build-offer'"
 											class="m-0 mt-0.5 text-xs text-secondary"
 										>
-											{{ item.entry.manifest.name }} ·
+											{{ row.item.entry.manifest.name }} ·
 											{{
 												formatMessage(messages.offerBuildMeta, {
-													version: item.entry.manifest.gameVersion,
-													loader: item.entry.manifest.loader,
-													count: item.entry.manifest.mods.length,
+													version: row.item.entry.manifest.gameVersion,
+													loader: row.item.entry.manifest.loader,
+													count: row.item.entry.manifest.mods.length,
 												})
 											}}
 										</p>
 										<p v-else class="m-0 mt-0.5 text-xs text-secondary">
 											{{
 												formatMessage(messages.offerServersMeta, {
-													count: item.entry.servers.length,
+													count: row.item.entry.servers.length,
 												})
 											}}
 										</p>
+										<p class="m-0 mt-0.5 text-[10px] text-secondary">{{ row.time }}</p>
 									</div>
 								</div>
 								<div
-									v-if="item.entry.type === 'build-offer' && !item.own && !item.handled"
+									v-if="row.item.entry.type === 'build-offer' && !row.own && !row.item.handled"
 									class="mt-2 flex items-center gap-2"
 								>
-									<Button type="colored" color="brand" size="sm" @click="acceptBuild(item)">
+									<Button type="colored" color="brand" size="sm" @click="acceptBuild(row.item)">
 										<CheckIcon class="size-4" />
 										{{ formatMessage(messages.accept) }}
 									</Button>
-									<Button type="quiet" size="sm" @click="item.handled = true">
+									<Button type="quiet" size="sm" @click="row.item.handled = true">
 										{{ formatMessage(messages.decline) }}
 									</Button>
 								</div>
 								<div
-									v-else-if="item.entry.type === 'servers-offer' && !item.own && !item.handled"
+									v-else-if="
+										row.item.entry.type === 'servers-offer' && !row.own && !row.item.handled
+									"
 									class="mt-2 flex items-center gap-2"
 								>
-									<Button type="colored" color="brand" size="sm" @click="acceptServers(item)">
+									<Button type="colored" color="brand" size="sm" @click="acceptServers(row.item)">
 										<CheckIcon class="size-4" />
 										{{ formatMessage(messages.acceptServers) }}
 									</Button>
-									<Button type="quiet" size="sm" @click="item.handled = true">
+									<Button type="quiet" size="sm" @click="row.item.handled = true">
 										{{ formatMessage(messages.decline) }}
 									</Button>
 								</div>
 							</div>
 						</template>
+
+						<div
+							v-if="peerTyping"
+							class="flex items-center gap-1.5 pl-0.5 text-[11px] text-secondary"
+						>
+							<span class="flex items-end gap-0.5">
+								<span class="size-1 animate-bounce rounded-full bg-brand [animation-delay:-0.2s]" />
+								<span
+									class="size-1 animate-bounce rounded-full bg-brand/70 [animation-delay:-0.1s]"
+								/>
+								<span class="size-1 animate-bounce rounded-full bg-brand/50" />
+							</span>
+							{{ formatMessage(messages.typing, { name: friend.name }) }}
+						</div>
 					</div>
 				</div>
 
@@ -535,39 +697,39 @@ onUnmounted(() => {
 								type="outlined"
 								color="brand"
 								size="sm"
-								class="shrink-0 whitespace-nowrap"
+								class="min-w-0 !shrink !px-2"
 								:disabled="busyAction !== null"
 								@click="syncBuild"
 							>
 								<SpinnerIcon v-if="busyAction === 'build'" class="size-4 animate-spin" />
 								<DownloadIcon v-else class="size-4" />
-								{{ formatMessage(messages.syncBuild) }}
+								<span class="min-w-0 truncate">{{ formatMessage(messages.syncBuild) }}</span>
 							</Button>
 						</div>
-						<div class="grid grid-cols-2 gap-2">
+						<div class="grid min-w-0 grid-cols-2 gap-2">
 							<Button
 								type="outlined"
 								color="brand"
 								size="sm"
-								class="w-full whitespace-nowrap"
+								class="min-w-0 !shrink !px-2"
 								:disabled="busyAction !== null"
 								@click="syncServers"
 							>
 								<SpinnerIcon v-if="busyAction === 'servers'" class="size-4 animate-spin" />
 								<ServerPlusIcon v-else class="size-4" />
-								{{ formatMessage(messages.syncServers) }}
+								<span class="min-w-0 truncate">{{ formatMessage(messages.syncServers) }}</span>
 							</Button>
 							<Button
 								type="outlined"
 								color="brand"
 								size="sm"
-								class="w-full whitespace-nowrap"
+								class="min-w-0 !shrink !px-2"
 								:disabled="busyAction !== null || launching"
 								@click="openWorld"
 							>
 								<SpinnerIcon v-if="launching" class="size-4 animate-spin" />
 								<PlayIcon v-else class="size-4" />
-								{{ formatMessage(messages.openWorld) }}
+								<span class="min-w-0 truncate">{{ formatMessage(messages.openWorld) }}</span>
 							</Button>
 						</div>
 						<p class="m-0 text-[11px] leading-snug text-secondary">
@@ -580,6 +742,7 @@ onUnmounted(() => {
 								type="text"
 								class="h-10 min-w-0 flex-1 rounded-xl border border-solid border-surface-4 bg-surface-1 px-3 text-sm text-contrast outline-none placeholder:text-secondary focus:border-brand/60"
 								:placeholder="formatMessage(messages.chatPlaceholder)"
+								@input="noteTyping"
 								@keydown.enter.prevent="sendMessage"
 							/>
 							<Button
@@ -595,6 +758,35 @@ onUnmounted(() => {
 						</div>
 					</div>
 				</footer>
+
+				<div
+					v-if="showProfile"
+					class="absolute inset-0 z-50 flex items-center justify-center bg-black/60 p-6"
+					@click="showProfile = false"
+				>
+					<div
+						class="flex w-full max-w-xs flex-col items-center gap-3 rounded-2xl border border-solid border-surface-4 bg-surface-2 p-6 shadow-2xl"
+						@click.stop
+					>
+						<img
+							:src="`https://mc-heads.net/body/${encodeURIComponent(friend.name)}`"
+							:alt="friend.name"
+							class="h-48 w-auto object-contain"
+							draggable="false"
+						/>
+						<h3 class="m-0 text-lg font-bold text-contrast">{{ friend.name }}</h3>
+						<p class="m-0 text-xs text-secondary">
+							{{ friend.online ? 'В мережі' : 'Не в мережі' }}
+						</p>
+						<button
+							type="button"
+							class="mt-2 rounded-lg bg-brand px-4 py-1.5 text-sm font-semibold text-white"
+							@click="showProfile = false"
+						>
+							Закрити
+						</button>
+					</div>
+				</div>
 			</aside>
 
 			<Transition

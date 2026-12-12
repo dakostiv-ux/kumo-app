@@ -581,8 +581,8 @@
   "app.friends-page.add-friend": {
     "message": "Додати друга"
   },
-  "app.friends-page.bedrock-client": {
-    "message": "Bedrock клієнт"
+  "app.friends-page.streak": {
+    "message": "{days} дн. поспіль"
   },
   "app.friends-page.chat": {
     "message": "Чат та спільна гра"

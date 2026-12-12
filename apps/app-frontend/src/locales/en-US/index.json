@@ -581,8 +581,8 @@
   "app.friends-page.add-friend": {
     "message": "Add friend"
   },
-  "app.friends-page.bedrock-client": {
-    "message": "Bedrock client"
+  "app.friends-page.streak": {
+    "message": "{days} days in a row"
   },
   "app.friends-page.chat": {
     "message": "Chat & co-op"
