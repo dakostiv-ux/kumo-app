@@ -32,6 +32,7 @@ pub mod files;
 pub mod friends;
 mod friends_cloud;
 mod friends_local;
+pub mod cross_launcher;
 pub mod worlds;
 
 mod oauth_utils;

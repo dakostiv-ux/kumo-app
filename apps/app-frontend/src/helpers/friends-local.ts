@@ -244,6 +244,30 @@ export async function friends_cloud_sync_servers(friend: string): Promise<number
 	return await invoke('plugin:friends|friends_cloud_sync_servers', { friend })
 }
 
+export type DetectedLauncher = {
+	name: string
+	folder: string
+	kind: string
+}
+
+export async function cross_launcher_detect(): Promise<DetectedLauncher[]> {
+	return await invoke('plugin:cross-launcher|cross_launcher_detect')
+}
+
+export async function cross_launcher_add_server(
+	launcherKind: string,
+	launcherFolder: string,
+	serverName: string,
+	serverAddress: string,
+): Promise<void> {
+	return await invoke('plugin:cross-launcher|cross_launcher_add_server', {
+		launcherKind,
+		launcherFolder,
+		serverName,
+		serverAddress,
+	})
+}
+
 const headCache = new Map<string, Promise<string | null>>()
 
 let steveHeadPromise: Promise<string | null> | null = null

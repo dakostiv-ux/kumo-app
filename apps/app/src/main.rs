@@ -242,7 +242,8 @@ fn main() {
         .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_notification::init())
-        .plugin(tauri_plugin_opener::init());
+        .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_global_shortcut::Builder::new().build());
 
     #[cfg(target_os = "windows")]
     {
@@ -358,6 +359,40 @@ fn main() {
                 tracing::warn!("Failed to set window shadow: {e}");
             }
 
+            // Global shortcut: Alt+K toggles main window visibility
+            use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut};
+            if let Ok(shortcut) = "alt+k".parse::<Shortcut>() {
+                if let Err(e) = app.global_shortcut().on_shortcut(shortcut, move |app, _shortcut, _event| {
+                    if let Some(window) = app.get_window("main") {
+                        let visible = window.is_visible().unwrap_or(false);
+                        let _ = if visible { window.hide() } else { window.show() };
+                    }
+                }) {
+                    tracing::warn!("Failed to register Alt+K shortcut: {e}");
+                }
+            }
+
+            // System tray icon
+            use tauri::tray::{TrayIconBuilder, MouseButton, MouseButtonState};
+            if let Err(e) = TrayIconBuilder::new()
+                .icon(app.default_window_icon().unwrap().clone())
+                .tooltip("Kumo app")
+                .on_tray_icon_event(|tray, event| {
+                    if let tauri::tray::TrayIconEvent::Click {
+                        button: MouseButton::Left,
+                        button_state: MouseButtonState::Up,
+                        ..
+                    } = event {
+                        if let Some(app) = tray.app_handle().get_window("main") {
+                            let visible = app.is_visible().unwrap_or(false);
+                            let _ = if visible { app.hide() } else { app.show() };
+                        }
+                    }
+                })
+                .build(app) {
+                    tracing::warn!("Failed to create tray icon: {e}");
+                }
+
             Ok(())
         });
 
@@ -384,6 +419,7 @@ fn main() {
         .plugin(api::files::init())
         .plugin(api::ads::init())
         .plugin(api::friends::init())
+        .plugin(api::cross_launcher::init())
         .plugin(api::worlds::init())
         .manage(PendingUpdateData::default())
         .manage(RestartAfterPendingUpdate::default())

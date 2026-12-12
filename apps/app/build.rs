@@ -511,6 +511,17 @@ fn main() {
                     ),
             )
             .plugin(
+                "cross-launcher",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "cross_launcher_detect",
+                        "cross_launcher_add_server",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "worlds",
                 InlinedPlugin::new()
                     .commands(&[
