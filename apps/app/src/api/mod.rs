@@ -18,6 +18,7 @@ pub mod reports;
 pub mod settings;
 pub mod shortcuts;
 pub mod tags;
+pub mod update;
 mod thumbnails;
 pub mod users;
 pub mod utils;

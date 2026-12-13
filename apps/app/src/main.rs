@@ -434,6 +434,9 @@ fn main() {
             set_restart_after_pending_update,
             show_window,
             restart_app,
+            api::update::update_check_for_updates,
+            api::update::update_set_channel,
+            api::update::update_set_auto_download,
         ]);
 
     tracing::info!("Initializing app...");

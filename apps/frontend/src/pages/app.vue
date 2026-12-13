@@ -459,6 +459,10 @@ const messages = defineMessages({
 		id: 'app-marketing.download.download-beta',
 		defaultMessage: 'Download the beta',
 	},
+	betaWarning: {
+		id: 'app-marketing.download.beta-warning',
+		defaultMessage: 'Experimental build with new features — stable operation is not guaranteed.',
+	},
 	getItOnFlathub: {
 		id: 'app-marketing.download.flathub',
 		defaultMessage: 'Get it on Flathub',
@@ -564,10 +568,25 @@ useSeoMeta({
 					<AppleIcon v-else-if="os === 'Mac'" />
 					{{ formatMessage(messages.downloadModrinthAppButton) }}
 				</Button>
+				<Button
+					type="outlined"
+					color="brand"
+					size="xl"
+					href="/KumoApp-Beta-Setup.exe"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<DownloadIcon class="mr-2" />
+					{{ formatMessage(messages.downloadTheBeta) }}
+				</Button>
 				<Button type="outlined" size="xl" @click="scrollToSection">
 					<ArrowDownIcon />
 					{{ formatMessage(messages.moreDownloadOptions) }}
 				</Button>
+			</div>
+			<div class="mx-auto mt-3 flex items-center gap-2 rounded-lg border border-brand/20 bg-brand/5 px-4 py-2 text-xs text-brand">
+				<DownloadIcon class="size-4" aria-hidden="true" />
+				<span>{{ formatMessage(messages.betaWarning) }}</span>
 			</div>
 			<div class="mac-window">
 				<div class="mac-window__titlebar">

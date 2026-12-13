@@ -235,6 +235,7 @@ serde_bytes = "0.11.19"
 serde_cbor = "0.11.2"
 serde_ini = "0.2.0"
 serde_json = "1.0.154"
+semver = "1.0.28"
 serde_path_to_error = { version = "0.1.20" }
 serde_with = "3.24.0"
 sha1 = "0.11.0"

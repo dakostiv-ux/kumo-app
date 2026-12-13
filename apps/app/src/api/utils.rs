@@ -41,6 +41,7 @@ pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
         })
         .invoke_handler(tauri::generate_handler![
             get_os,
+            get_app_version,
             is_network_metered,
             should_disable_mouseover,
             highlight_in_folder,
@@ -81,6 +82,12 @@ pub fn get_os() -> OS {
     #[cfg(target_os = "macos")]
     let os = OS::MacOS;
     os
+}
+
+/// Gets the current app version from package metadata
+#[tauri::command]
+pub fn get_app_version() -> Result<String> {
+    Ok(std::env::var("CARGO_PKG_VERSION").unwrap_or_else(|_| "1.0.0".to_string()))
 }
 
 #[tauri::command]
