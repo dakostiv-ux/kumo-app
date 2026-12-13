@@ -12,6 +12,7 @@ aes-gcm = { workspace = true }
 anyhow = { workspace = true }
 async-tungstenite = { workspace = true, features = ["tokio-runtime", "tokio-rustls-webpki-roots"] }
 base64 = { workspace = true }
+bore-cli = { workspace = true, optional = true }
 chrono = { workspace = true }
 dashmap = { workspace = true }
 dirs = { workspace = true }
@@ -98,6 +99,7 @@ default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]
 export-app-events = ["theseus/export-ts"]
 updater = []
+bore = ["dep:bore-cli"]
 
 [lints]
 workspace = true

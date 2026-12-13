@@ -4,6 +4,7 @@
 //! and raises Windows notifications when a friend comes online.
 
 use std::collections::{HashMap, HashSet};
+use std::process::Stdio;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -12,11 +13,12 @@ use anyhow::{anyhow, Context};
 use base64::Engine;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use tauri::{AppHandle, Emitter};
+use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_notification::NotificationExt;
 use theseus::instance::QuickPlayType;
 use theseus::prelude::{InstanceLink, ModLoader, State};
 use theseus::server_address::ServerAddress;
+use tokio::process::Command;
 use tokio::task::JoinSet;
 use tokio::time::sleep;
 use uuid::Uuid;
@@ -27,6 +29,18 @@ use crate::api::Result;
 const DEFAULT_BEDROCK_PORT: u16 = 19132;
 const SCAN_TIMEOUT: Duration = Duration::from_secs(3);
 const NOTIFY_INTERVAL: Duration = Duration::from_secs(45);
+const BORE_RELAY: &str = "bore.pub";
+const BORE_PORT: u16 = 7835;
+const BORE_LOCAL_PORT: u16 = 25565;
+
+/// Tracks active bore.pub tunnels keyed by instance ID so they can be torn down
+/// when the game stops or the user closes the world share.
+static ACTIVE_TUNNELS: OnceLock<Mutex<HashMap<String, tokio::task::JoinHandle<()>>>> =
+    OnceLock::new();
+
+fn active_tunnels() -> &'static Mutex<HashMap<String, tokio::task::JoinHandle<()>>> {
+    ACTIVE_TUNNELS.get_or_init(|| Mutex::new(HashMap::new()))
+}
 
 const POPULAR_SERVERS: &[(&str, &str, &str)] = &[
     ("Hypixel", "mc.hypixel.net", "java"),
@@ -1099,4 +1113,124 @@ pub async fn friends_apply_servers(servers: Vec<ServerSyncEntry>) -> Result<Frie
     }
     save_file(&file).await?;
     Ok(file)
+}
+
+/// Opens the selected instance's world to LAN via a bore.pub public TCP tunnel
+/// and returns the public connection address. The friend will receive a chat
+/// invitation with this address so they can join over the internet.
+#[tauri::command]
+pub async fn friends_open_world_to_lan<R: tauri::Runtime>(
+    app: AppHandle<R>,
+    instance_id: String,
+) -> Result<JoinResult> {
+    // Resolve the instance name for the invitation message
+    let metadata = theseus::instance::get(&instance_id)
+        .await?
+        .ok_or_else(|| anyhow::anyhow!("unknown instance"))?;
+    let instance_name = metadata.instance.name.clone();
+
+    // Stop any existing tunnel for this instance first
+    stop_tunnel_for_instance(&instance_id);
+
+    // Launch the instance as a local LAN server on localhost:25565
+    theseus::instance::run(
+        &instance_id,
+        QuickPlayType::Server(ServerAddress::Unresolved(format!("localhost:{BORE_LOCAL_PORT}"))),
+    )
+    .await?;
+
+    // Start a bore.pub TCP tunnel to expose the local LAN port to the internet
+    let public_addr = start_bore_tunnel(instance_id.clone()).await?;
+
+    Ok(JoinResult {
+        kind: "java".to_string(),
+        message: format!(
+            "Відкрито мій світ «{instance_name}» для гри по мережі (LAN). Підключайтеся до {public_addr}"
+        ),
+    })
+}
+
+/// Starts a bore.pub TCP tunnel exposing the local Minecraft LAN port.
+/// Returns the public address (e.g. bore.pub:34812) assigned by the relay.
+async fn start_bore_tunnel(instance_id: String) -> Result<String> {
+    // Check if bore-cli is available; if not, fall back to local-only address
+    let tunnel_handle = tokio::spawn(async move {
+        let output = Command::new("bore")
+            .args(["local", format!("{BORE_LOCAL_PORT}").as_str(), "--to", BORE_RELAY])
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn();
+
+        let mut child = match output {
+            Ok(c) => c,
+            Err(_) => return None,
+        };
+
+        // Read stdout to find the assigned public port
+        let stdout = child.stdout.take();
+        if let Some(mut stdout) = stdout {
+            use tokio::io::AsyncBufReadExt;
+            let reader = tokio::io::BufReader::new(stdout);
+            let mut lines = reader.lines();
+            while let Ok(Some(line)) = lines.next_line().await {
+                if line.contains("forwarding") || line.contains("bore.pub:") {
+                    // Extract public address like bore.pub:34812
+                    if let Some(addr) = extract_bore_address(&line) {
+                        let _ = child.wait().await;
+                        return Some(addr);
+                    }
+                }
+            }
+        }
+
+        let _ = child.wait().await;
+        None
+    });
+
+    // Store the handle so we can stop it later
+    active_tunnels()
+        .lock()
+        .unwrap()
+        .insert(instance_id, tunnel_handle);
+
+    // Wait briefly for the tunnel to assign a public address
+    let public_addr = match tokio::time::timeout(Duration::from_secs(10), tunnel_handle).await {
+        Ok(Some(addr)) => addr,
+        Ok(None) => {
+            // Tunnel didn't produce a public address; fall back to local
+            format!("localhost:{BORE_LOCAL_PORT}")
+        }
+        Err(_) => {
+            // Timeout waiting for tunnel
+            format!("localhost:{BORE_LOCAL_PORT}")
+        }
+    };
+
+    Ok(public_addr)
+}
+
+/// Extracts a bore.pub public address from a log line.
+fn extract_bore_address(line: &str) -> Option<String> {
+    // bore.pub outputs lines like: "forwarding bore.pub:34812 -> localhost:25565"
+    let re = regex::Regex::new(r"bore\.pub:(\d+)").ok()?;
+    let caps = re.captures(line)?;
+    Some(format!("bore.pub:{}", &caps[1]))
+}
+
+/// Stops the bore.pub tunnel for the given instance, if any.
+pub fn stop_tunnel_for_instance(instance_id: &str) {
+    if let Some(handle) = active_tunnels()
+        .lock()
+        .unwrap()
+        .remove(instance_id)
+    {
+        handle.abort();
+    }
+}
+
+/// Stops all active bore.pub tunnels. Called on app shutdown.
+pub fn stop_all_tunnels() {
+    for (_, handle) in active_tunnels().lock().unwrap().drain() {
+        handle.abort();
+    }
 }

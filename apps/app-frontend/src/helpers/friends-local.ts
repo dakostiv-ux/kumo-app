@@ -244,6 +244,10 @@ export async function friends_cloud_sync_servers(friend: string): Promise<number
 	return await invoke('plugin:friends|friends_cloud_sync_servers', { friend })
 }
 
+export async function friends_open_world_to_lan(instanceId: string): Promise<JoinResult> {
+	return await invoke('plugin:friends|friends_open_world_to_lan', { instanceId })
+}
+
 export type DetectedLauncher = {
 	name: string
 	folder: string

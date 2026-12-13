@@ -47,11 +47,12 @@ import {
 	friends_cloud_status,
 	friends_cloud_sync_build,
 	friends_cloud_sync_servers,
+	friends_open_world_to_lan,
 	friends_cloud_typing,
 	type RadarFriend,
 	type ServerSyncEntry,
 } from '@/helpers/friends-local'
-import { list, run } from '@/helpers/instance'
+import { list } from '@/helpers/instance'
 
 defineOptions({ name: 'FriendChatPanel' })
 
@@ -137,6 +138,14 @@ const messages = defineMessages({
 	worldLaunching: {
 		id: 'app.friends-page.chat.world-launching',
 		defaultMessage: 'Launching the game…',
+	},
+	worldLaunched: {
+		id: 'app.friends-page.chat.world-launched',
+		defaultMessage: 'World opened to LAN',
+	},
+	openWorldMeta: {
+		id: 'app.friends-page.chat.open-world-meta',
+		defaultMessage: 'Join at {address}',
 	},
 	noBuild: {
 		id: 'app.friends-page.chat.no-build',
@@ -452,7 +461,12 @@ async function openWorld() {
 	launching.value = true
 	showBlueToast(formatMessage(messages.worldLaunching), formatMessage(messages.lanHint))
 	try {
-		await run(id)
+		// Open the world to LAN so the friend can join
+		const result = await friends_open_world_to_lan(id)
+		// Send an invitation card to the friend's chat
+		await friends_cloud_send(props.friend.name, `🎮 ${formatMessage(messages.openWorld)} — ${result.message} (${formatMessage(messages.openWorldMeta, { address: 'localhost:25565' })})`)
+		emit('sent')
+		showBlueToast(formatMessage(messages.worldLaunched), result.message)
 	} catch (error) {
 		notifyError(formatMessage(messages.actionFailed), error)
 	} finally {

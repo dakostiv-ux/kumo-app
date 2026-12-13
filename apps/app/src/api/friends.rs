@@ -23,6 +23,7 @@ pub fn init<R: tauri::Runtime>() -> TauriPlugin<R> {
             friends_local::friends_build_manifest,
             friends_local::friends_apply_build,
             friends_local::friends_apply_servers,
+            friends_local::friends_open_world_to_lan,
             friends_cloud::friends_cloud_status,
             friends_cloud::friends_cloud_chat,
             friends_cloud::friends_cloud_conversations,
