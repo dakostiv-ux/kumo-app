@@ -92,7 +92,7 @@ struct CloudState {
 static CLOUD: OnceLock<Mutex<CloudState>> = OnceLock::new();
 /// Serialises read-modify-write cycles on `chats/*.json` so an incoming
 /// message and a mark-read cannot overwrite each other.
-static CHAT_FS: Mutex<()> = Mutex::new(());
+static CHAT_FS: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 fn cloud() -> &'static Mutex<CloudState> {
     CLOUD.get_or_init(|| {
@@ -100,9 +100,9 @@ fn cloud() -> &'static Mutex<CloudState> {
             connected: false,
             nickname: None,
             outbound: None,
-            presence: HashMap::new(),
-            history: HashMap::new(),
-            peer_read: HashMap::new(),
+            presence: HashMap::with_capacity(16),
+            history: HashMap::with_capacity(16),
+            peer_read: HashMap::with_capacity(16),
             active: None,
         })
     })
@@ -132,7 +132,7 @@ fn key_of(nickname: &str) -> String {
 async fn chats_dir() -> Option<PathBuf> {
     let state = State::get().await.ok()?;
     let dir = state.directories.settings_dir.join("chats");
-    let _ = std::fs::create_dir_all(&dir);
+    let _ = tokio::fs::create_dir_all(&dir).await;
     Some(dir)
 }
 
@@ -144,24 +144,24 @@ fn chat_file_name(key: &str) -> String {
     format!("{safe}.json")
 }
 
-fn load_chat_at(dir: &Path, key: &str) -> ChatFile {
-    std::fs::read(dir.join(chat_file_name(key)))
-        .ok()
-        .and_then(|bytes| serde_json::from_slice::<ChatFile>(&bytes).ok())
-        .unwrap_or_default()
+async fn load_chat_at(dir: &Path, key: &str) -> ChatFile {
+    match tokio::fs::read(dir.join(chat_file_name(key))).await {
+        Ok(bytes) => serde_json::from_slice::<ChatFile>(&bytes).unwrap_or_default(),
+        Err(_) => ChatFile::default(),
+    }
 }
 
-fn save_chat_at(dir: &Path, key: &str, file: &ChatFile) {
+async fn save_chat_at(dir: &Path, key: &str, file: &ChatFile) {
     if let Ok(bytes) = serde_json::to_vec(file) {
-        let _ = std::fs::write(dir.join(chat_file_name(key)), bytes);
+        let _ = tokio::fs::write(dir.join(chat_file_name(key)), bytes).await;
     }
 }
 
 async fn load_chat(key: &str) -> ChatFile {
     match chats_dir().await {
         Some(dir) => {
-            let _guard = CHAT_FS.lock().unwrap();
-            load_chat_at(&dir, key)
+            let _guard = CHAT_FS.lock().await;
+            load_chat_at(&dir, key).await
         }
         None => ChatFile::default(),
     }
@@ -183,8 +183,9 @@ fn message_key(entry: &Value) -> String {
 }
 
 fn merge_messages(mut stored: Vec<Value>, live: &VecDeque<Value>) -> Vec<Value> {
+    stored.reserve(live.len());
     stored.extend(live.iter().cloned());
-    let mut seen = std::collections::HashSet::new();
+    let mut seen = std::collections::HashSet::with_capacity(stored.len());
     stored.retain(|entry| seen.insert(message_key(entry)));
     stored.sort_by_key(|entry| entry.get("at").and_then(Value::as_u64).unwrap_or(0));
     if stored.len() > HISTORY_LIMIT {
@@ -238,8 +239,8 @@ async fn persist_message(key: &str, display_name: &str, entry: Value, bump_unrea
     let Some(dir) = chats_dir().await else {
         return;
     };
-    let _guard = CHAT_FS.lock().unwrap();
-    let mut file = load_chat_at(&dir, key);
+    let _guard = CHAT_FS.lock().await;
+    let mut file = load_chat_at(&dir, key).await;
     if file.friend.is_empty() && !display_name.trim().is_empty() {
         file.friend = display_name.trim().to_string();
     }
@@ -250,17 +251,17 @@ async fn persist_message(key: &str, display_name: &str, entry: Value, bump_unrea
     if file.messages.len() > HISTORY_LIMIT {
         file.messages.drain(..file.messages.len() - HISTORY_LIMIT);
     }
-    save_chat_at(&dir, key, &file);
+    save_chat_at(&dir, key, &file).await;
 }
 
 async fn update_chat(key: &str, update: impl FnOnce(&mut ChatFile)) {
     let Some(dir) = chats_dir().await else {
         return;
     };
-    let _guard = CHAT_FS.lock().unwrap();
-    let mut file = load_chat_at(&dir, key);
+    let _guard = CHAT_FS.lock().await;
+    let mut file = load_chat_at(&dir, key).await;
     update(&mut file);
-    save_chat_at(&dir, key, &file);
+    save_chat_at(&dir, key, &file).await;
 }
 
 /// Live cloud presence of friends, dropping stale heartbeats.
@@ -289,7 +290,7 @@ async fn latest_instance() -> Option<(String, String)> {
         .ok()?
         .into_iter()
         .max_by_key(|meta| meta.instance.last_played)
-        .map(|meta| (meta.instance.id.clone(), meta.instance.name.clone()))
+        .map(|meta| (meta.instance.id, meta.instance.name))
 }
 
 fn publish_bytes(topic: &str, payload: &[u8], retain: bool) -> Vec<u8> {
@@ -383,7 +384,7 @@ fn subscribe_packet(packet_id: u16, topics: &[String]) -> Vec<u8> {
 
 /// Extracts complete MQTT packets from the accumulated WebSocket buffer.
 fn drain_packets(buffer: &mut Vec<u8>) -> Vec<Vec<u8>> {
-    let mut packets = Vec::new();
+    let mut packets = Vec::with_capacity(4);
     loop {
         if buffer.len() < 2 {
             break;
@@ -775,20 +776,25 @@ pub async fn friends_cloud_status() -> Result<CloudStatus> {
 pub async fn friends_cloud_chat(friend: String) -> Result<ChatSnapshot> {
     let key = key_of(&friend);
     let file = load_chat(&key).await;
-    let (live, peer_read_at) = {
-        let mut state = cloud().lock().unwrap();
-        if !state.peer_read.contains_key(&key) && file.peer_read_at > 0 {
-            state.peer_read.insert(key.clone(), file.peer_read_at);
-        }
-        (
-            state.history.get(&key).cloned().unwrap_or_default(),
-            state.peer_read.get(&key).copied().unwrap_or(file.peer_read_at),
-        )
+    let stored_peer_read_at = file.peer_read_at;
+    let unread = file.unread;
+    let mut state = cloud().lock().unwrap();
+    if !state.peer_read.contains_key(&key) && stored_peer_read_at > 0 {
+        state.peer_read.insert(key.clone(), stored_peer_read_at);
+    }
+    let peer_read_at = state
+        .peer_read
+        .get(&key)
+        .copied()
+        .unwrap_or(stored_peer_read_at);
+    let messages = match state.history.get(&key) {
+        Some(live) => merge_messages(file.messages, live),
+        None => merge_messages(file.messages, &VecDeque::new()),
     };
     Ok(ChatSnapshot {
-        messages: merge_messages(file.messages.clone(), &live),
+        messages,
         peer_read_at,
-        unread: file.unread,
+        unread,
     })
 }
 
@@ -799,51 +805,56 @@ pub async fn friends_cloud_conversations() -> Result<Vec<Conversation>> {
     let Some(dir) = chats_dir().await else {
         return Ok(Vec::new());
     };
-    let _guard = CHAT_FS.lock().unwrap();
-    let Ok(entries) = std::fs::read_dir(&dir) else {
+    let _guard = CHAT_FS.lock().await;
+    let Ok(mut entries) = tokio::fs::read_dir(&dir).await else {
         return Ok(Vec::new());
     };
-    let mut list: Vec<Conversation> = entries
-        .flatten()
-        .filter_map(|entry| {
-            let path = entry.path();
-            if path.extension().and_then(|ext| ext.to_str()) != Some("json") {
-                return None;
-            }
-            let key = path.file_stem()?.to_str()?.to_string();
-            let file = std::fs::read(&path)
-                .ok()
-                .and_then(|bytes| serde_json::from_slice::<ChatFile>(&bytes).ok())?;
-            let last = file.messages.last()?;
-            let kind = last
-                .get("type")
+    let mut list: Vec<Conversation> = Vec::with_capacity(16);
+    while let Some(entry) = entries.next_entry().await.ok().flatten() {
+        let path = entry.path();
+        if path.extension().and_then(|ext| ext.to_str()) != Some("json") {
+            continue;
+        }
+        let Some(key) = path.file_stem().and_then(|stem| stem.to_str()) else {
+            continue;
+        };
+        let Ok(bytes) = tokio::fs::read(&path).await else {
+            continue;
+        };
+        let Ok(file) = serde_json::from_slice::<ChatFile>(&bytes) else {
+            continue;
+        };
+        let Some(last) = file.messages.last() else {
+            continue;
+        };
+        let kind = last
+            .get("type")
+            .and_then(Value::as_str)
+            .unwrap_or("chat")
+            .to_string();
+        let text = last
+            .get("text")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string();
+        let display = if file.friend.trim().is_empty() {
+            last.get("from")
                 .and_then(Value::as_str)
-                .unwrap_or("chat")
-                .to_string();
-            let text = last
-                .get("text")
-                .and_then(Value::as_str)
-                .unwrap_or_default()
-                .to_string();
-            let display = if file.friend.trim().is_empty() {
-                last.get("from")
-                    .and_then(Value::as_str)
-                    .unwrap_or(&key)
-                    .to_string()
-            } else {
-                file.friend
-            };
-            Some(Conversation {
-                key,
-                friend: display,
-                last_text: text,
-                last_at: last.get("at").and_then(Value::as_u64).unwrap_or(0),
-                last_kind: kind,
-                unread: file.unread,
-                streak: compute_streak(&file.messages),
-            })
-        })
-        .collect();
+                .unwrap_or(key)
+                .to_string()
+        } else {
+            file.friend
+        };
+        list.push(Conversation {
+            key: key.to_string(),
+            friend: display,
+            last_text: text,
+            last_at: last.get("at").and_then(Value::as_u64).unwrap_or(0),
+            last_kind: kind,
+            unread: file.unread,
+            streak: compute_streak(&file.messages),
+        });
+    }
     list.sort_by(|a, b| b.last_at.cmp(&a.last_at));
     Ok(list)
 }
@@ -1008,7 +1019,7 @@ fn send_offer(friend: &str, kind: &str, extra: Value) -> Result<()> {
 }
 
 async fn collect_servers() -> Vec<ServerSyncEntry> {
-    let mut entries: Vec<ServerSyncEntry> = Vec::new();
+    let mut entries: Vec<ServerSyncEntry> = Vec::with_capacity(16);
     if let Ok(servers) = theseus::instance::list_synced_servers().await {
         for server in servers {
             entries.push(ServerSyncEntry {

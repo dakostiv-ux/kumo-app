@@ -3,7 +3,7 @@
 //! popular Java/Bedrock servers in parallel, resolves skins, joins servers
 //! and raises Windows notifications when a friend comes online.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -211,7 +211,7 @@ async fn settings_dir() -> Result<std::path::PathBuf> {
 
 pub(crate) async fn load_file() -> Result<FriendsFile> {
     let path = friends_file_path(settings_dir().await?);
-    let bytes = match std::fs::read(&path) {
+    let bytes = match tokio::fs::read(&path).await {
         Ok(bytes) => bytes,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
             return Ok(FriendsFile::default());
@@ -224,9 +224,9 @@ pub(crate) async fn load_file() -> Result<FriendsFile> {
 
 async fn save_file(file: &FriendsFile) -> Result<()> {
     let dir = settings_dir().await?;
-    std::fs::create_dir_all(&dir)?;
+    tokio::fs::create_dir_all(&dir).await?;
     let bytes = serde_json::to_vec_pretty(file)?;
-    std::fs::write(friends_file_path(dir), bytes)?;
+    tokio::fs::write(friends_file_path(dir), bytes).await?;
     Ok(())
 }
 
@@ -363,15 +363,14 @@ async fn scan_target(target: Target) -> Option<ScanHit> {
 }
 
 async fn collect_targets(file: &FriendsFile) -> Vec<Target> {
-    let mut targets: Vec<Target> = Vec::new();
-    let mut seen: Vec<String> = Vec::new();
+    let mut targets: Vec<Target> = Vec::with_capacity(POPULAR_SERVERS.len() + file.servers.len());
+    let mut seen: HashSet<String> = HashSet::with_capacity(targets.capacity());
 
     let mut push = |name: String, address: String, platform: String| {
         let key = format!("{}|{}", address.to_lowercase(), platform);
-        if seen.iter().any(|existing| existing == &key) {
+        if !seen.insert(key) {
             return;
         }
-        seen.push(key);
         targets.push(Target {
             name,
             address,
@@ -408,14 +407,14 @@ async fn radar_scan() -> RadarResult {
     let file = load_file().await.unwrap_or_default();
     let targets = collect_targets(&file).await;
     let target_count = targets.len();
-    let friend_snapshot = file.friends.clone();
+    let friend_snapshot = file.friends;
 
     let mut set: JoinSet<Option<ScanHit>> = JoinSet::new();
     for target in targets {
         set.spawn(async move { scan_target(target).await });
     }
 
-    let mut hits: Vec<ScanHit> = Vec::new();
+    let mut hits: Vec<ScanHit> = Vec::with_capacity(target_count);
     while let Some(result) = set.join_next().await {
         if let Ok(Some(hit)) = result {
             hits.push(hit);
@@ -998,10 +997,10 @@ pub async fn friends_build_manifest(instance_id: String) -> Result<BuildManifest
     let metadata = theseus::instance::get(&instance_id)
         .await?
         .context("unknown instance")?;
-    let content = metadata.applied_content_set.clone();
+    let content = metadata.applied_content_set;
 
     let projects = theseus::instance::get_projects(&instance_id, None).await?;
-    let mut mods: Vec<BuildMod> = Vec::new();
+    let mut mods: Vec<BuildMod> = Vec::with_capacity(projects.len());
     for entry in projects.iter() {
         let (project_path, file) = entry.pair();
         if let Some(metadata) = &file.metadata {
@@ -1013,11 +1012,12 @@ pub async fn friends_build_manifest(instance_id: String) -> Result<BuildManifest
         }
     }
 
+    let loader = content.loader.as_str().to_string();
     Ok(BuildManifest {
-        name: metadata.instance.name.clone(),
-        game_version: content.game_version.clone(),
-        loader: content.loader.as_str().to_string(),
-        loader_version: content.loader_version.clone(),
+        name: metadata.instance.name,
+        game_version: content.game_version,
+        loader,
+        loader_version: content.loader_version,
         mods,
     })
 }

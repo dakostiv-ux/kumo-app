@@ -167,7 +167,6 @@ watch(
 		if (removing.value) return
 		await edit(instance.value.id, editInstanceObject.value).catch(handleError)
 	},
-	{ deep: true },
 )
 
 const removing = ref(false)

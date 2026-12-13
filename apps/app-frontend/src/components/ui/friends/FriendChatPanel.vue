@@ -20,7 +20,15 @@ import {
 	useVIntl,
 } from '@modrinth/ui'
 import { listen, type UnlistenFn } from '@tauri-apps/api/event'
-import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
+import {
+	computed,
+	nextTick,
+	onMounted,
+	onUnmounted,
+	ref,
+	shallowRef,
+	useTemplateRef,
+} from 'vue'
 
 import FriendHead from '@/components/ui/friends/FriendHead.vue'
 import { currentAccountIdentity } from '@/helpers/account-profile'
@@ -160,7 +168,7 @@ const chat = ref<ChatItem[]>([])
 const draft = ref('')
 const sending = ref(false)
 const busyAction = ref<'build' | 'servers' | null>(null)
-const instances = ref<{ id: string; name: string }[]>([])
+const instanceOptions = shallowRef<ComboboxOption<string>[]>([])
 const instanceId = ref('')
 const latestInstanceId = ref('')
 const launching = ref(false)
@@ -182,11 +190,6 @@ let readOnFocus: (() => void) | undefined
 
 const username = computed(() => meName.value || 'Kumo app')
 const usernameLower = computed(() => username.value.trim().toLowerCase())
-
-const instanceOptions = computed<ComboboxOption<string>[]>(() => [
-	{ value: '', label: formatMessage(messages.latestBuild) },
-	...instances.value.map((instance) => ({ value: instance.id, label: instance.name })),
-])
 
 const rows = computed<RenderRow[]>(() => {
 	const list: RenderRow[] = []
@@ -417,13 +420,24 @@ async function acceptServers(item: ChatItem) {
 async function loadInstances() {
 	try {
 		const all = await list()
-		instances.value = all
-			.map((instance) => ({ id: instance.id, name: instance.name }))
-			.sort((a, b) => a.name.localeCompare(b.name))
-		latestInstanceId.value =
-			[...all].sort((a, b) => (b.last_played ?? '').localeCompare(a.last_played ?? ''))[0]?.id ?? ''
+		all.sort((a, b) => a.name.localeCompare(b.name))
+		const options: ComboboxOption<string>[] = [
+			{ value: '', label: formatMessage(messages.latestBuild) },
+		]
+		let latestId = ''
+		let latestPlayed = ''
+		for (const instance of all) {
+			options.push({ value: instance.id, label: instance.name })
+			const played = instance.last_played ?? ''
+			if (played > latestPlayed) {
+				latestPlayed = played
+				latestId = instance.id
+			}
+		}
+		instanceOptions.value = options
+		latestInstanceId.value = latestId
 	} catch {
-		instances.value = []
+		instanceOptions.value = []
 		latestInstanceId.value = ''
 	}
 }

@@ -1193,25 +1193,32 @@ async function fetchStoredModrinthAccounts() {
 	const users = ids.length ? ((await get_user_many(ids).catch(handleError)) ?? []) : []
 	const usersById = new Map(users.map((user) => [user.id, user]))
 
-	storedModrinthAccounts.value = all.map((account) => ({
-		...account,
-		user: usersById.get(account.user_id) ?? {
-			id: account.user_id,
-			username: account.user_id,
-			avatar_url: null,
-			role: 'developer',
-		},
-	}))
+	const accounts = []
+	for (const account of all) {
+		accounts.push({
+			...account,
+			user: usersById.get(account.user_id) ?? {
+				id: account.user_id,
+				username: account.user_id,
+				avatar_url: null,
+				role: 'developer',
+			},
+		})
+	}
+	storedModrinthAccounts.value = accounts
 }
 
 const accountSwitcherAccounts = computed(() => {
 	const currentId = credentials.value?.session ? credentials.value.user_id : null
-
-	return storedModrinthAccounts.value.map((account) => ({
-		...account,
-		optionId: `account-${account.user_id}`,
-		current: account.user_id === currentId,
-	}))
+	const accounts = []
+	for (const account of storedModrinthAccounts.value) {
+		accounts.push({
+			...account,
+			optionId: `account-${account.user_id}`,
+			current: account.user_id === currentId,
+		})
+	}
+	return accounts
 })
 
 const profileButtonTooltip = computed(() => {

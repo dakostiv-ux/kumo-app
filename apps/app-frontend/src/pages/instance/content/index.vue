@@ -123,7 +123,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { open } from '@tauri-apps/plugin-dialog'
 import { openUrl } from '@tauri-apps/plugin-opener'
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import ExportModal from '@/components/ui/ExportModal.vue'
@@ -251,7 +251,7 @@ const contentQuery = useQuery(
 	})),
 )
 const loading = ref(contentQuery.data.value === undefined)
-const projects = ref<ContentItem[]>([])
+const projects = shallowRef<ContentItem[]>([])
 
 const installingBuffer = ref<ContentItem[]>([])
 const handledInstallRevision = ref(0)
@@ -263,7 +263,7 @@ watch(
 			installingBuffer.value = [...items]
 		}
 	},
-	{ immediate: true, deep: true },
+	{ immediate: true },
 )
 
 watch(projects, (newProjects) => {

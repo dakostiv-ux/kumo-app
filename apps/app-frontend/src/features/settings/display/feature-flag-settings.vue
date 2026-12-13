@@ -57,7 +57,6 @@ watch(
 	async () => {
 		await setSettings(settings.value)
 	},
-	{ deep: true },
 )
 </script>
 <template>

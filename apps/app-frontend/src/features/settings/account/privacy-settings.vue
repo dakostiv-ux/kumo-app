@@ -104,7 +104,6 @@ watch(
 			handleError(error as Error)
 		}
 	},
-	{ deep: true },
 )
 </script>
 

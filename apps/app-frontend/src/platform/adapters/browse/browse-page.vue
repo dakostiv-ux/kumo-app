@@ -1309,7 +1309,6 @@ watch(
 			syncHiddenInstanceProjectIds()
 		}
 	},
-	{ deep: true },
 )
 
 watch(queuedServerInstallCount, (count) => {

@@ -207,7 +207,7 @@ const now = ref(Date.now())
 const sessions = ref<Record<string, { seconds: number; at: number }>>({})
 const toast = ref<{ title: string; text: string } | null>(null)
 const activeTab = ref<'friends' | 'messages'>('friends')
-const conversations = ref<CloudConversation[]>([])
+const conversations = shallowRef<CloudConversation[]>([])
 const chatFilter = ref('')
 
 let toastTimer: number | undefined
@@ -280,11 +280,24 @@ const filteredConversations = computed(() => {
 })
 const friendGroups = computed(() => {
 	const shown = friends.value
-	const pinned = shown.filter((friend) => friend.pinned)
-	const rest = shown.filter((friend) => !friend.pinned)
-	const playing = rest.filter((friend) => isPlaying(friend))
-	const online = rest.filter((friend) => friend.online && !isPlaying(friend))
-	const offline = rest.filter((friend) => !friend.online)
+	const pinned: RadarFriend[] = []
+	const playing: RadarFriend[] = []
+	const online: RadarFriend[] = []
+	const offline: RadarFriend[] = []
+	for (const friend of shown) {
+		if (friend.pinned) {
+			pinned.push(friend)
+		} else {
+			const playingNow = isPlaying(friend)
+			if (playingNow) {
+				playing.push(friend)
+			} else if (friend.online) {
+				online.push(friend)
+			} else {
+				offline.push(friend)
+			}
+		}
+	}
 	return [
 		{ id: 'pinned', label: messages.groupPinned, items: pinned },
 		{ id: 'playing', label: messages.groupPlaying, items: playing },

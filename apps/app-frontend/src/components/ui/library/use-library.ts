@@ -156,7 +156,6 @@ function createLibraryState(instances: Ref<GameInstance[]>) {
 				stack: new Error().stack,
 			})
 		},
-		{ deep: true },
 	)
 	watch(
 		() => route.query.filter,

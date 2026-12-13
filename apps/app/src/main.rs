@@ -55,6 +55,7 @@ async fn initialize_state(
         .allow_directory(state.directories.instances_dir(), true)?;
 
     tauri::async_runtime::spawn(async {
+        tokio::time::sleep(std::time::Duration::from_secs(5)).await;
         if let Err(error) =
             theseus::minecraft_skins::prewarm_skin_previews().await
         {

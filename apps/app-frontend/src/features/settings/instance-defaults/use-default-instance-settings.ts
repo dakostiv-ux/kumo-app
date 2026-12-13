@@ -57,7 +57,6 @@ export function useDefaultInstanceSettings<T extends object>(
 			const changes = serialize(value)
 			if (changes) mutation.mutate(changes)
 		},
-		{ deep: true },
 	)
 
 	return { settings, settingsQuery }
