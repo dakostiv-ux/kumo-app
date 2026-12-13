@@ -207,7 +207,7 @@ const now = ref(Date.now())
 const sessions = ref<Record<string, { seconds: number; at: number }>>({})
 const toast = ref<{ title: string; text: string } | null>(null)
 const activeTab = ref<'friends' | 'messages'>('friends')
-const conversations = shallowRef<CloudConversation[]>([])
+const conversations = ref<CloudConversation[]>([])
 const chatFilter = ref('')
 
 let toastTimer: number | undefined
