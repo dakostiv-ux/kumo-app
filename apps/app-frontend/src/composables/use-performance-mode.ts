@@ -1,4 +1,3 @@
-import { injectNotificationManager } from '@modrinth/ui'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
@@ -10,6 +9,7 @@ import {
 	performanceSettingsQueryOptions,
 	trimProcessMemory,
 } from '@/helpers/performance'
+import type { AppEvents } from '@/providers/app-events'
 
 const ecoModeActive = ref(false)
 
@@ -23,9 +23,11 @@ export function isEcoModeActive(): boolean {
  * and aggressive memory cleanup when a game starts. Window level behaviour
  * (tray background mode, closing after launch) is handled in Rust.
  */
-export function usePerformanceMode() {
+export function usePerformanceMode(
+	events: AppEvents,
+	handleError: (error: Error) => void = (error) => console.error(error),
+) {
 	const queryClient = useQueryClient()
-	const { handleError } = injectNotificationManager()
 	const settingsQuery = useQuery(performanceSettingsQueryOptions())
 	const settings = computed(() => settingsQuery.data.value ?? DEFAULT_PERFORMANCE_SETTINGS)
 
@@ -44,26 +46,30 @@ export function usePerformanceMode() {
 		await trimProcessMemory()
 	}
 
-	useAppEvent('process', async (event) => {
-		try {
-			if (event.event === 'launched') {
-				gameRunning.value = true
-				applyEcoMode()
+	useAppEvent(
+		'process',
+		async (event) => {
+			try {
+				if (event.event === 'launched') {
+					gameRunning.value = true
+					applyEcoMode()
 
-				if (settings.value.aggressive_ram_cleanup) {
-					await releaseBackgroundCaches()
+					if (settings.value.aggressive_ram_cleanup) {
+						await releaseBackgroundCaches()
+					}
+
+					await notifyGameLaunched()
+				} else if (event.event === 'finished') {
+					gameRunning.value = false
+					applyEcoMode()
+					await notifyGameFinished()
 				}
-
-				await notifyGameLaunched()
-			} else if (event.event === 'finished') {
-				gameRunning.value = false
-				applyEcoMode()
-				await notifyGameFinished()
+			} catch (error) {
+				handleError(error instanceof Error ? error : new Error(String(error)))
 			}
-		} catch (error) {
-			handleError(error)
-		}
-	})
+		},
+		events,
+	)
 
 	watch(settings, applyEcoMode)
 

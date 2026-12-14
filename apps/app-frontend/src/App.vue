@@ -289,7 +289,7 @@ const hostingIntercom = useHostingIntercom({
 const notificationManager = new AppNotificationManager()
 provideNotificationManager(notificationManager)
 const { handleError, addNotification } = notificationManager
-usePerformanceMode()
+usePerformanceMode(appEvents, handleError)
 
 useAppEvent(
 	'warning',
