@@ -3,7 +3,6 @@ use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use std::sync::atomic::AtomicBool;
 use std::time::Duration;
-use tauri::{AppHandle, Manager, State};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct UpdateManifest {

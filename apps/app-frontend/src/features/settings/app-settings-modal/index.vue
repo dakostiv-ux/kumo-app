@@ -12,6 +12,7 @@ import {
 	RefreshCwIcon,
 	Settings2Icon,
 	ShieldIcon,
+	TagCategoryZapIcon,
 	ToggleRightIcon,
 	UserIcon,
 	WindowIcon,
@@ -46,6 +47,7 @@ import LaunchHooksSettings from '@/features/settings/instance-defaults/launch-ho
 import SandboxSettings from '@/features/settings/instance-defaults/sandbox-settings.vue'
 import WindowSettings from '@/features/settings/instance-defaults/window-settings.vue'
 import type { InstanceDefaultsTab } from '@/features/settings/settings-actions'
+import PerformanceSettings from '@/features/settings/performance/performance-settings.vue'
 import SyncingSettings from '@/features/settings/syncing/syncing-settings.vue'
 import ResourceManagementSettings from '@/features/settings/system/resource-management-settings/index.vue'
 import TroubleshootingSettings from '@/features/settings/system/troubleshooting-settings.vue'
@@ -206,6 +208,15 @@ const tabs = [
 		category: tabCategories.system,
 		icon: GaugeIcon,
 		content: ResourceManagementSettings,
+	},
+	{
+		name: defineMessage({
+			id: 'app.settings.tabs.performance',
+			defaultMessage: 'Продуктивність',
+		}),
+		category: tabCategories.system,
+		icon: TagCategoryZapIcon,
+		content: PerformanceSettings,
 	},
 	{
 		name: defineMessage({

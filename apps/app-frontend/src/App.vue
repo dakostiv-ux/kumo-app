@@ -97,6 +97,7 @@ import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { useUpdateCheck } from '@/composables/use-update-check'
 import { useError } from '@/composables/use-error.js'
 import { useInstanceMetadataRefresh } from '@/composables/use-instance-metadata-refresh'
+import { usePerformanceMode } from '@/composables/use-performance-mode'
 import { useQuickInstanceLimit } from '@/composables/use-quick-instance-limit.ts'
 import { isDarkTheme, useTheme } from '@/composables/use-theme.ts'
 import { config } from '@/config'
@@ -288,6 +289,7 @@ const hostingIntercom = useHostingIntercom({
 const notificationManager = new AppNotificationManager()
 provideNotificationManager(notificationManager)
 const { handleError, addNotification } = notificationManager
+usePerformanceMode()
 
 useAppEvent(
 	'warning',

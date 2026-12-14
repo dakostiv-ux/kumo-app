@@ -60,6 +60,15 @@ html.christmas-mode {
 	color-scheme: light;
 }
 
+// Eco mode pauses decorative motion and background refreshes while the launcher
+// sits in the tray or a game is running, keeping CPU usage close to zero.
+html.eco-mode *,
+html.eco-mode *::before,
+html.eco-mode *::after {
+	animation-play-state: paused !important;
+	transition-duration: 0s !important;
+}
+
 body {
 	position: fixed;
 	width: 100%;

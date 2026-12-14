@@ -13,7 +13,7 @@ use anyhow::{anyhow, Context};
 use base64::Engine;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use tauri::{AppHandle, Emitter, Manager};
+use tauri::{AppHandle, Emitter};
 use tauri_plugin_notification::NotificationExt;
 use theseus::instance::QuickPlayType;
 use theseus::prelude::{InstanceLink, ModLoader, State};
@@ -30,7 +30,6 @@ const DEFAULT_BEDROCK_PORT: u16 = 19132;
 const SCAN_TIMEOUT: Duration = Duration::from_secs(3);
 const NOTIFY_INTERVAL: Duration = Duration::from_secs(45);
 const BORE_RELAY: &str = "bore.pub";
-const BORE_PORT: u16 = 7835;
 const BORE_LOCAL_PORT: u16 = 25565;
 
 /// Tracks active bore.pub tunnels keyed by instance ID so they can be torn down
@@ -1120,7 +1119,7 @@ pub async fn friends_apply_servers(servers: Vec<ServerSyncEntry>) -> Result<Frie
 /// invitation with this address so they can join over the internet.
 #[tauri::command]
 pub async fn friends_open_world_to_lan<R: tauri::Runtime>(
-    app: AppHandle<R>,
+    _app: AppHandle<R>,
     instance_id: String,
 ) -> Result<JoinResult> {
     // Resolve the instance name for the invitation message
@@ -1151,70 +1150,68 @@ pub async fn friends_open_world_to_lan<R: tauri::Runtime>(
 }
 
 /// Starts a bore.pub TCP tunnel exposing the local Minecraft LAN port.
-/// Returns the public address (e.g. bore.pub:34812) assigned by the relay.
+/// Returns the public address (e.g. bore.pub:34812) assigned by the relay,
+/// falling back to the local address when no tunnel can be established.
 async fn start_bore_tunnel(instance_id: String) -> Result<String> {
-    // Check if bore-cli is available; if not, fall back to local-only address
-    let tunnel_handle = tokio::spawn(async move {
-        let output = Command::new("bore")
-            .args(["local", format!("{BORE_LOCAL_PORT}").as_str(), "--to", BORE_RELAY])
+    let (tx, rx) = tokio::sync::oneshot::channel::<String>();
+    let local_port = BORE_LOCAL_PORT.to_string();
+
+    let handle = tokio::spawn(async move {
+        let spawned = Command::new("bore")
+            .args(["local", local_port.as_str(), "--to", BORE_RELAY])
             .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
+            .stderr(Stdio::null())
+            .kill_on_drop(true)
             .spawn();
 
-        let mut child = match output {
-            Ok(c) => c,
-            Err(_) => return None,
+        let mut child = match spawned {
+            Ok(child) => child,
+            Err(e) => {
+                tracing::warn!("Unable to start bore tunnel: {e}");
+                return;
+            }
         };
 
-        // Read stdout to find the assigned public port
-        let stdout = child.stdout.take();
-        if let Some(mut stdout) = stdout {
+        if let Some(stdout) = child.stdout.take() {
             use tokio::io::AsyncBufReadExt;
-            let reader = tokio::io::BufReader::new(stdout);
-            let mut lines = reader.lines();
+
+            let mut lines = tokio::io::BufReader::new(stdout).lines();
             while let Ok(Some(line)) = lines.next_line().await {
-                if line.contains("forwarding") || line.contains("bore.pub:") {
-                    // Extract public address like bore.pub:34812
-                    if let Some(addr) = extract_bore_address(&line) {
-                        let _ = child.wait().await;
-                        return Some(addr);
-                    }
+                if let Some(addr) = extract_bore_address(&line) {
+                    let _ = tx.send(addr);
+                    break;
                 }
             }
         }
 
         let _ = child.wait().await;
-        None
     });
 
-    // Store the handle so we can stop it later
     active_tunnels()
         .lock()
         .unwrap()
-        .insert(instance_id, tunnel_handle);
+        .insert(instance_id, handle);
 
-    // Wait briefly for the tunnel to assign a public address
-    let public_addr = match tokio::time::timeout(Duration::from_secs(10), tunnel_handle).await {
-        Ok(Some(addr)) => addr,
-        Ok(None) => {
-            // Tunnel didn't produce a public address; fall back to local
-            format!("localhost:{BORE_LOCAL_PORT}")
-        }
-        Err(_) => {
-            // Timeout waiting for tunnel
-            format!("localhost:{BORE_LOCAL_PORT}")
-        }
-    };
-
-    Ok(public_addr)
+    let fallback = format!("localhost:{BORE_LOCAL_PORT}");
+    Ok(match tokio::time::timeout(Duration::from_secs(10), rx).await {
+        Ok(Ok(addr)) => addr,
+        _ => fallback,
+    })
 }
 
 /// Extracts a bore.pub public address from a log line.
 fn extract_bore_address(line: &str) -> Option<String> {
-    // bore.pub outputs lines like: "forwarding bore.pub:34812 -> localhost:25565"
-    let re = regex::Regex::new(r"bore\.pub:(\d+)").ok()?;
-    let caps = re.captures(line)?;
-    Some(format!("bore.pub:{}", &caps[1]))
+    let marker = "bore.pub:";
+    let start = line.find(marker)? + marker.len();
+    let digits: String = line[start..]
+        .chars()
+        .take_while(|c| c.is_ascii_digit())
+        .collect();
+    if digits.is_empty() {
+        None
+    } else {
+        Some(format!("{marker}{digits}"))
+    }
 }
 
 /// Stops the bore.pub tunnel for the given instance, if any.

@@ -12,6 +12,7 @@ use tauri_plugin_fs::FsExt;
 use theseus::prelude::*;
 
 mod api;
+mod performance;
 
 /// Folder under the OS data directory (e.g. %APPDATA% on Windows).
 const APP_DATA_DIR_NAME: &str = "KumoApp";
@@ -121,6 +122,17 @@ async fn set_restart_after_pending_update(
     Ok(())
 }
 
+/// Restores the main window from the system tray and brings it to the front.
+fn show_main_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
+    let Some(window) = app.get_window("main") else {
+        return;
+    };
+
+    let _ = window.unminimize();
+    let _ = window.show();
+    let _ = window.set_focus();
+}
+
 // if Tauri app is called with arguments, then those arguments will be treated as commands
 // ie: deep links or filepaths for .mrpacks
 fn main() {
@@ -153,6 +165,8 @@ fn main() {
     }
 
     theseus::install_crypto_provider();
+
+    performance::init();
 
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
@@ -230,6 +244,8 @@ fn main() {
                 }
 
                 if let Some(win) = app.get_window("main") {
+                    let _ = win.unminimize();
+                    let _ = win.show();
                     let _ = win.set_focus();
                 }
             },
@@ -373,26 +389,82 @@ fn main() {
                 }
             }
 
-            // System tray icon
-            use tauri::tray::{TrayIconBuilder, MouseButton, MouseButtonState};
-            if let Err(e) = TrayIconBuilder::new()
+            // Keep the launcher in the system tray when the user closes the
+            // window, unless background mode is disabled in Settings.
+            if let Some(window) = app.get_window("main") {
+                let main_window = window.clone();
+                window.on_window_event(move |event| {
+                    if let tauri::WindowEvent::CloseRequested { api, .. } = event
+                        && performance::get().keep_in_background
+                    {
+                        api.prevent_close();
+                        let _ = main_window.hide();
+                        performance::trim_memory();
+                        tracing::info!(
+                            "Launcher hidden to the system tray (background mode)"
+                        );
+                    }
+                });
+            }
+
+            // System tray icon with quick actions
+            use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder};
+
+            let open_item = tauri::menu::MenuItem::with_id(
+                app,
+                "tray-open",
+                "Відкрити Kumo app",
+                true,
+                None::<&str>,
+            );
+            let quit_item = tauri::menu::MenuItem::with_id(
+                app,
+                "tray-quit",
+                "Вийти повністю",
+                true,
+                None::<&str>,
+            );
+
+            let tray_menu = match (open_item, quit_item) {
+                (Ok(open_item), Ok(quit_item)) => {
+                    tauri::menu::Menu::with_items(app, &[&open_item, &quit_item])
+                        .ok()
+                }
+                _ => {
+                    tracing::warn!("Failed to create system tray menu items");
+                    None
+                }
+            };
+
+            let mut tray = TrayIconBuilder::new()
                 .icon(app.default_window_icon().unwrap().clone())
                 .tooltip("Kumo app")
+                .show_menu_on_left_click(false)
+                .on_menu_event(|app, event| match event.id().as_ref() {
+                    "tray-open" => show_main_window(app),
+                    "tray-quit" => {
+                        tracing::info!("Quitting Kumo app from the system tray");
+                        app.exit(0);
+                    }
+                    _ => {}
+                })
                 .on_tray_icon_event(|tray, event| {
                     if let tauri::tray::TrayIconEvent::Click {
                         button: MouseButton::Left,
                         button_state: MouseButtonState::Up,
                         ..
                     } = event {
-                        if let Some(app) = tray.app_handle().get_window("main") {
-                            let visible = app.is_visible().unwrap_or(false);
-                            let _ = if visible { app.hide() } else { app.show() };
-                        }
+                        show_main_window(tray.app_handle());
                     }
-                })
-                .build(app) {
-                    tracing::warn!("Failed to create tray icon: {e}");
-                }
+                });
+
+            if let Some(menu) = &tray_menu {
+                tray = tray.menu(menu);
+            }
+
+            if let Err(e) = tray.build(app) {
+                tracing::warn!("Failed to create tray icon: {e}");
+            }
 
             Ok(())
         });
@@ -409,6 +481,7 @@ fn main() {
         .plugin(api::jre::init())
         .plugin(api::metadata::init())
         .plugin(api::minecraft_skins::init())
+        .plugin(api::performance::init())
         .plugin(api::process::init())
         .plugin(api::reports::init())
         .plugin(api::settings::init())

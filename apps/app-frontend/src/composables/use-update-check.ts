@@ -1,6 +1,8 @@
 import { ref, watch, onMounted, type Ref, computed } from 'vue'
 import { invoke } from '@tauri-apps/api/core'
 
+import { isEcoModeActive } from '@/composables/use-performance-mode'
+
 export type UpdateChannel = 'stable' | 'beta'
 
 export interface UpdateCheckResult {
@@ -52,6 +54,7 @@ export function useUpdateCheck() {
 
 	async function checkForUpdates(force = false): Promise<void> {
 		if (checking.value && !force) return
+		if (!force && isEcoModeActive()) return
 		checking.value = true
 		try {
 			const result: UpdateCheckResult = await invoke('plugin:update|update_check_for_updates', {
