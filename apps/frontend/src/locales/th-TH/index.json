@@ -9,7 +9,7 @@
     "message": "ยอมรับทั้งหมด"
   },
   "ads-consent.body": {
-    "message": "โฆษณาช่วยให้ Modrinth สามารถเปิดให้บริการต่อไปได้ และยังเป็นทุนสำหรับจ่ายเงินให้กับครีเอเตอร์ด้วย พาร์ทเนอร์หรือผู้ให้บริการของเราอาจมีการจัดเก็บหรือเข้าถึงคุกกี้บนเว็บไซต์ เพื่อใช้ปรับแต่งโฆษณาให้เข้ากับคุณและวัดผลประสิทธิภาพของโฆษณาเหล่านั้น"
+    "message": "โฆษณาช่วยให้ Kumo สามารถเปิดให้บริการต่อไปได้ และยังเป็นทุนสำหรับจ่ายเงินให้กับครีเอเตอร์ด้วย พาร์ทเนอร์หรือผู้ให้บริการของเราอาจมีการจัดเก็บหรือเข้าถึงคุกกี้บนเว็บไซต์ เพื่อใช้ปรับแต่งโฆษณาให้เข้ากับคุณและวัดผลประสิทธิภาพของโฆษณาเหล่านั้น"
   },
   "ads-consent.manage": {
     "message": "จัดการการตั้งค่า"
@@ -18,7 +18,7 @@
     "message": "ปฏิเสธทั้งหมด"
   },
   "ads-consent.title": {
-    "message": "ความเป็นส่วนตัวของคุณ และการที่โฆษณาช่วยสนับสนุน Modrinth ได้อย่างไร"
+    "message": "ความเป็นส่วนตัวของคุณ และการที่โฆษณาช่วยสนับสนุน Kumo ได้อย่างไร"
   },
   "analytics.action.add": {
     "message": "เพิ่ม"
@@ -111,10 +111,10 @@
     "message": "การแสดงผล"
   },
   "analytics.chart.controls.modrinth-events": {
-    "message": "เหตุการณ์จาก Modrinth"
+    "message": "เหตุการณ์จาก Kumo"
   },
   "analytics.chart.controls.no-modrinth-events": {
-    "message": "ไม่มีเหตุการณ์จาก Modrinth ในกราฟ"
+    "message": "ไม่มีเหตุการณ์จาก Kumo ในกราฟ"
   },
   "analytics.chart.controls.no-project-events": {
     "message": "ไม่มีเหตุการณ์ของโปรเจกต์ในกราฟ"
@@ -141,7 +141,7 @@
     "message": "ดูรายละเอียดการวิเคราะห์ที่สร้างรายได้"
   },
   "analytics.chart.legend.monetization-details.description": {
-    "message": "มีเพียงการดูและการดาวน์โหลดที่ทำผ่าน Modrinth เท่านั้นที่จะนับรวมเพื่อการสร้างรายได้ และการดาวน์โหลดต้องให้ผู้ใช้เข้าสู่ระบบก่อน"
+    "message": "มีเพียงการดูและการดาวน์โหลดที่ทำผ่าน Kumo เท่านั้นที่จะนับรวมเพื่อการสร้างรายได้ และการดาวน์โหลดต้องให้ผู้ใช้เข้าสู่ระบบก่อน"
   },
   "analytics.chart.legend.monetization-details.title": {
     "message": "ข้อมูลวิเคราะห์การสร้างรายได้"
@@ -225,10 +225,10 @@
     "message": "อัปเดต"
   },
   "analytics.download-source.app": {
-    "message": "แอป Modrinth"
+    "message": "แอป Kumo"
   },
   "analytics.download-source.website": {
-    "message": "เว็ปไซต์ Modrinth"
+    "message": "เว็ปไซต์ Kumo"
   },
   "analytics.downloads.suffix": {
     "message": "ดาวน์โหลด"
@@ -336,7 +336,7 @@
     "message": "ดาวน์โหลด"
   },
   "analytics.stat.monetization-banner.body": {
-    "message": "เฉพาะยอดเข้าชมและยอดดาวน์โหลดที่ทำผ่าน Modrinth เท่านั้นที่มีสิทธิ์นำไปคิดสร้างรายได้ และจะต้องผ่านระบบกรองป้องกันการทุจริตด้วย นอกจากนี้ การดาวน์โหลดผ่านแอป Modrinth ยังกำหนดให้ผู้ใช้งานต้องเข้าสู่ระบบไว้ด้วยเช่นกัน เนื่องจากทุกๆ โปรเจกต์ต่างก็มีสัดส่วนของยอดดาวน์โหลดที่สร้างรายได้ในระดับที่ใกล้เคียงกัน ดังนั้น รายได้ของคุณจะไม่เปลี่ยนแปลงไปจากเดิมอย่างมีนัยสำคัญ ถึงแม้จะนับยอดดาวน์โหลดทั้งหมดก็ตาม"
+    "message": "เฉพาะยอดเข้าชมและยอดดาวน์โหลดที่ทำผ่าน Kumo เท่านั้นที่มีสิทธิ์นำไปคิดสร้างรายได้ และจะต้องผ่านระบบกรองป้องกันการทุจริตด้วย นอกจากนี้ การดาวน์โหลดผ่านแอป Kumo ยังกำหนดให้ผู้ใช้งานต้องเข้าสู่ระบบไว้ด้วยเช่นกัน เนื่องจากทุกๆ โปรเจกต์ต่างก็มีสัดส่วนของยอดดาวน์โหลดที่สร้างรายได้ในระดับที่ใกล้เคียงกัน ดังนั้น รายได้ของคุณจะไม่เปลี่ยนแปลงไปจากเดิมอย่างมีนัยสำคัญ ถึงแม้จะนับยอดดาวน์โหลดทั้งหมดก็ตาม"
   },
   "analytics.stat.monetization-banner.learn-more": {
     "message": "เรียนรู้เพิ่มเติม"
@@ -384,7 +384,7 @@
     "message": "Linux"
   },
   "app-marketing.download.linux-disclaimer": {
-    "message": "เวอร์ชั่น Linux แอพ Modrinth <issues-link> อาจมีปัญหา</issues-link> ในบางเครื่องและการตั้งค่าบางอย่าง ถ้าแอพ Modrinth ไม่เสถียรในเครื่องของคุณ เราขอให้คุณลองใช้แอพอื่นๆเช่น <prism-link>Prism Launcher</prism-link> เพื่อติดตั้งเนื้อหาของ Modrinth"
+    "message": "เวอร์ชั่น Linux แอพ Kumo <issues-link> อาจมีปัญหา</issues-link> ในบางเครื่องและการตั้งค่าบางอย่าง ถ้าแอพ Kumo ไม่เสถียรในเครื่องของคุณ เราขอให้คุณลองใช้แอพอื่นๆเช่น <prism-link>Prism Launcher</prism-link> เพื่อติดตั้งเนื้อหาของ Kumo"
   },
   "app-marketing.download.mac": {
     "message": "Mac"
@@ -393,16 +393,16 @@
     "message": "ตัวเลือกการดาวน์โหลด"
   },
   "app-marketing.download.terms": {
-    "message": "การดาวน์โหลด Modrinth App ถือว่าคุณยอมรับ <terms-link>ข้อกำหนดการใช้งาน</terms-link> และ <privacy-link>นโยบายความเป็นส่วนตัว</privacy-link> ของเรา"
+    "message": "การดาวน์โหลด Kumo App ถือว่าคุณยอมรับ <terms-link>ข้อกำหนดการใช้งาน</terms-link> และ <privacy-link>นโยบายความเป็นส่วนตัว</privacy-link> ของเรา"
   },
   "app-marketing.download.title": {
-    "message": "ดาวน์โหลดแอปพลิเคชัน Modrinth (Beta)"
+    "message": "ดาวน์โหลดแอปพลิเคชัน Kumo (Beta)"
   },
   "app-marketing.download.windows": {
     "message": "Windows"
   },
   "app-marketing.features.importing.description": {
-    "message": "นำเข้าชุดเซิร์ฟเวอร์เกมทั้งหมดที่คุณมีจากตัวเปิดใช้งานเดิม แล้วเริ่มใช้ Modrinth App ได้ภายในไม่กี่วินาที!"
+    "message": "นำเข้าชุดเซิร์ฟเวอร์เกมทั้งหมดที่คุณมีจากตัวเปิดใช้งานเดิม แล้วเริ่มใช้ Kumo App ได้ภายในไม่กี่วินาที!"
   },
   "app-marketing.features.importing.gdlauncher-alt": {
     "message": "GDLauncher"
@@ -417,7 +417,7 @@
     "message": "โดย {author}"
   },
   "app-marketing.features.mod-management.description": {
-    "message": "Modrinth ช่วยให้การจัดการมอดทั้งหมดของคุณในที่เดียวเป็นเรื่องง่าย คุณสามารถติดตั้ง ถอนการติดตั้ง และอัปเดตมอดได้ด้วยการคลิกเพียงครั้งเดียว!"
+    "message": "Kumo ช่วยให้การจัดการมอดทั้งหมดของคุณในที่เดียวเป็นเรื่องง่าย คุณสามารถติดตั้ง ถอนการติดตั้ง และอัปเดตมอดได้ด้วยการคลิกเพียงครั้งเดียว!"
   },
   "app-marketing.features.mod-management.installed-mods": {
     "message": "ม็อดที่ติดตั้งแล้ว"
@@ -450,7 +450,7 @@
     "message": "Google Chrome"
   },
   "app-marketing.features.performance.modrinth-app": {
-    "message": "แอป Modrinth"
+    "message": "แอป Kumo"
   },
   "app-marketing.features.performance.one-billion-percent": {
     "message": "1 พันล้าน %"
@@ -465,7 +465,7 @@
     "message": "มีประสิทธิภาพ"
   },
   "app-marketing.features.play.description": {
-    "message": "ดาวน์โหลดและเล่นม็อดกับม็อดแพ็กที่คุณชื่นชอบได้ง่าย ๆ ผ่านแอป Modrinth"
+    "message": "ดาวน์โหลดและเล่นม็อดกับม็อดแพ็กที่คุณชื่นชอบได้ง่าย ๆ ผ่านแอป Kumo"
   },
   "app-marketing.features.play.title": {
     "message": "เล่นกับม็อดที่คุณชอบ"
@@ -489,13 +489,13 @@
     "message": "คุณใช้มันมาก่อน"
   },
   "app-marketing.hero.download-button": {
-    "message": "ดาวน์โหลดแอป Modrinth"
+    "message": "ดาวน์โหลดแอป Kumo"
   },
   "app-marketing.hero.download-modrinth-app": {
-    "message": "ดาวน์โหลดแอป Modrinth"
+    "message": "ดาวน์โหลดแอป Kumo"
   },
   "app-marketing.hero.download-modrinth-app-for-os": {
-    "message": "ดาวน์โหลดแอป Modrinth สำหรับ {os}"
+    "message": "ดาวน์โหลดแอป Kumo สำหรับ {os}"
   },
   "app-marketing.hero.more-download-options": {
     "message": "ตัวเลือกการดาวน์โหลดเพิ่มเติม"
@@ -558,7 +558,7 @@
     "message": "ลงชื่อเข้าใช้"
   },
   "auth.sign-up.legal-dislaimer": {
-    "message": "ในการสร้างบัญชี คุณยอมรับ <terms-link> ข้อกำหนด </terms-link> และ <privacy-policy-link> นโยบายความเป็นส่วนตัว </privacy-policy-link> ของ Modrinth"
+    "message": "ในการสร้างบัญชี คุณยอมรับ <terms-link> ข้อกำหนด </terms-link> และ <privacy-policy-link> นโยบายความเป็นส่วนตัว </privacy-policy-link> ของ Kumo"
   },
   "auth.sign-up.sign-in-option.title": {
     "message": "มีบัญชีอยู่แล้ว?"
@@ -609,7 +609,7 @@
     "message": "คุณแน่ใจหรือไม่ว่าต้องการที่จะลบคอลเล็กชันนี้"
   },
   "collection.description": {
-    "message": "{description} - ดูคอลเลกชัน {name} โดย {username} บน modrinth"
+    "message": "{description} - ดูคอลเลกชัน {name} โดย {username} บน Kumo"
   },
   "collection.description.following": {
     "message": "คอลเลกชันที่สร้างขึ้นโดยอัตโนมัติที่รวมโปรเจ็กต์ทั้งหมดที่คุณกำลังติดตาม"
@@ -774,7 +774,7 @@
     "message": "ไปที่แดชบอร์ด"
   },
   "landing.creator.feature.constantly-evolving.description": {
-    "message": "รับประสบการณ์การม็อดที่ดีที่สุด พร้อมการอัปเดตอย่างต่อเนื่องจากทีมงาน Modrinth"
+    "message": "รับประสบการณ์การม็อดที่ดีที่สุด พร้อมการอัปเดตอย่างต่อเนื่องจากทีมงาน Kumo"
   },
   "landing.creator.feature.constantly-evolving.title": {
     "message": "พัฒนาอย่างต่อเนื่อง"
@@ -816,13 +816,13 @@
     "message": "ติดตามโปรเจกต์ที่คุณชื่นชอบ"
   },
   "landing.feature.launcher.description": {
-    "message": "API แบบโอเพนซอร์สของ Modrinth ช่วยให้ Launcher ต่าง ๆ เชื่อมต่อกับ Modrinth ได้แบบเต็มระบบ ใช้งานได้ทั้งผ่าน <link>แอปของเรา</link> หรือ Launcher ยอดนิยมอย่าง ATLauncher, MultiMC และ Prism Launcher เลย"
+    "message": "API แบบโอเพนซอร์สของ Kumo ช่วยให้ Launcher ต่าง ๆ เชื่อมต่อกับ Kumo ได้แบบเต็มระบบ ใช้งานได้ทั้งผ่าน <link>แอปของเรา</link> หรือ Launcher ยอดนิยมอย่าง ATLauncher, MultiMC และ Prism Launcher เลย"
   },
   "landing.feature.launcher.heading": {
     "message": "เล่นกับ Launcher ที่คุณชอบได้เลย"
   },
   "landing.feature.search.description": {
-    "message": "ระบบค้นหาสุดรวดเร็วของ Modrinth พร้อมฟิลเตอร์ ช่วยให้คุณเจอสิ่งที่ต้องการได้ตั้งแต่ตอนพิมพ์เลย"
+    "message": "ระบบค้นหาสุดรวดเร็วของ Kumo พร้อมฟิลเตอร์ ช่วยให้คุณเจอสิ่งที่ต้องการได้ตั้งแต่ตอนพิมพ์เลย"
   },
   "landing.feature.search.heading": {
     "message": "ค้นหาสิ่งที่คุณต้องการได้อย่างรวดเร็วและง่ายดาย"
@@ -861,7 +861,7 @@
     "message": ""
   },
   "layout.meta.description": {
-    "message": "ดาวน์โหลด Minecraft mods, plugins, datapacks, shaders, resourcepacks, และ modpacks บน Modrinth ค้นพบและเผยแพร่โครงการบน Modrinth ด้วยส่วนต่อประสานและ API ที่ทันสมัย ใช้งานง่าย"
+    "message": "ดาวน์โหลด Minecraft mods, plugins, datapacks, shaders, resourcepacks, และ modpacks บน Kumo ค้นพบและเผยแพร่โครงการบน Kumo ด้วยส่วนต่อประสานและ API ที่ทันสมัย ใช้งานง่าย"
   },
   "project-type.shader.plural": {
     "message": "Shaders"

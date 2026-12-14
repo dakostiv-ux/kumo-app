@@ -9,7 +9,7 @@
     "message": "全部接受"
   },
   "ads-consent.body": {
-    "message": "广告使 Modrinth 得以运营，并为创作者报酬提供资金支持。我们的合作伙伴可能会在网站上存储或访问 Cookie，以便实现广告个性化和效果衡量。"
+    "message": "广告使 Kumo 得以运营，并为创作者报酬提供资金支持。我们的合作伙伴可能会在网站上存储或访问 Cookie，以便实现广告个性化和效果衡量。"
   },
   "ads-consent.manage": {
     "message": "管理偏好设置"
@@ -18,7 +18,7 @@
     "message": "全部拒绝"
   },
   "ads-consent.title": {
-    "message": "您的隐私，以及广告支持 Modrinth 的方式"
+    "message": "您的隐私，以及广告支持 Kumo 的方式"
   },
   "analytics.action.add": {
     "message": "添加"
@@ -111,10 +111,10 @@
     "message": "显示"
   },
   "analytics.chart.controls.modrinth-events": {
-    "message": "Modrinth事件"
+    "message": "Kumo事件"
   },
   "analytics.chart.controls.no-modrinth-events": {
-    "message": "图表中没有 Modrinth 事件。"
+    "message": "图表中没有 Kumo 事件。"
   },
   "analytics.chart.controls.no-project-events": {
     "message": "图表中没有项目事件。"
@@ -144,7 +144,7 @@
     "message": "查看有效收益分析详情"
   },
   "analytics.chart.legend.monetization-details.description": {
-    "message": "仅通过 Modrinth 产生的浏览量和下载量计入有效收益，且下载需要用户登录。"
+    "message": "仅通过 Kumo 产生的浏览量和下载量计入有效收益，且下载需要用户登录。"
   },
   "analytics.chart.legend.monetization-details.title": {
     "message": "有效收益分析详情"
@@ -228,10 +228,10 @@
     "message": "更新"
   },
   "analytics.download-source.app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "analytics.download-source.website": {
-    "message": "Modrinth 网页"
+    "message": "Kumo 网页"
   },
   "analytics.downloads.suffix": {
     "message": "下载"
@@ -417,7 +417,7 @@
     "message": "下载量"
   },
   "analytics.stat.monetization-banner.body": {
-    "message": "只有通过 Modrinth 产生的浏览与下载可计入收益，且必须通过防欺诈过滤。通过 Modrinth 应用产生的下载还要求用户处于登录状态。由于所有项目的可收益下载比例相近，即使统计全部下载次数，你的收入也不会发生实质变化。"
+    "message": "只有通过 Kumo 产生的浏览与下载可计入收益，且必须通过防欺诈过滤。通过 Kumo 应用产生的下载还要求用户处于登录状态。由于所有项目的可收益下载比例相近，即使统计全部下载次数，你的收入也不会发生实质变化。"
   },
   "analytics.stat.monetization-banner.learn-more": {
     "message": "了解更多"
@@ -456,7 +456,7 @@
     "message": "{start} 到 {end}"
   },
   "analytics.table.csv.filename": {
-    "message": "Modrinth数据分析 {breakdown}明细 - {dateRange}"
+    "message": "Kumo数据分析 {breakdown}明细 - {dateRange}"
   },
   "analytics.table.csv.header.playtime-seconds": {
     "message": "游玩时长（秒）"
@@ -573,7 +573,7 @@
     "message": "Linux"
   },
   "app-marketing.download.linux-disclaimer": {
-    "message": "Modrinth App 的 Linux 版本在部分发行版系统和配置中<issues-link>存在一些已知问题</issues-link>。若你当前的系统无法稳定运行 Modrinth App，建议尝试 <prism-link>Prism Launcher</prism-link> 等其他启动器，这些启动器亦可便捷安装 Modrinth 内容。"
+    "message": "Kumo App 的 Linux 版本在部分发行版系统和配置中<issues-link>存在一些已知问题</issues-link>。若你当前的系统无法稳定运行 Kumo App，建议尝试 <prism-link>Prism Launcher</prism-link> 等其他启动器，这些启动器亦可便捷安装 Kumo 内容。"
   },
   "app-marketing.download.mac": {
     "message": "Mac"
@@ -582,16 +582,16 @@
     "message": "下载选项"
   },
   "app-marketing.download.terms": {
-    "message": "下载 Modrinth App 即表示你同意我们的<terms-link>服务条款</terms-link>和<privacy-link>隐私政策</privacy-link>。"
+    "message": "下载 Kumo App 即表示你同意我们的<terms-link>服务条款</terms-link>和<privacy-link>隐私政策</privacy-link>。"
   },
   "app-marketing.download.title": {
-    "message": "下载 Modrinth App（Beta版）"
+    "message": "下载 Kumo App（Beta版）"
   },
   "app-marketing.download.windows": {
     "message": "Windows"
   },
   "app-marketing.features.importing.description": {
-    "message": "轻松导入你在其他启动器上的所有配置，仅需数秒，即可快速上手 Modrinth App！"
+    "message": "轻松导入你在其他启动器上的所有配置，仅需数秒，即可快速上手 Kumo App！"
   },
   "app-marketing.features.importing.gdlauncher-alt": {
     "message": "GDLauncher"
@@ -615,7 +615,7 @@
     "message": "作者：{author}"
   },
   "app-marketing.features.mod-management.description": {
-    "message": "Modrinth 助你轻松一站式管理所有模组。安装、卸载、更新，只需轻轻一点。"
+    "message": "Kumo 助你轻松一站式管理所有模组。安装、卸载、更新，只需轻轻一点。"
   },
   "app-marketing.features.mod-management.installed-mods": {
     "message": "已安装模组"
@@ -633,7 +633,7 @@
     "message": "版本"
   },
   "app-marketing.features.open-source.description": {
-    "message": "Modrinth App 完全开源。你可以在我们的 <github-link>GitHub</github-link> 上查看源代码！"
+    "message": "Kumo App 完全开源。你可以在我们的 <github-link>GitHub</github-link> 上查看源代码！"
   },
   "app-marketing.features.open-source.title": {
     "message": "开源"
@@ -645,7 +645,7 @@
     "message": "% CPU"
   },
   "app-marketing.features.performance.description": {
-    "message": "Modrinth App 的性能优于许多主流模组管理器！"
+    "message": "Kumo App 的性能优于许多主流模组管理器！"
   },
   "app-marketing.features.performance.discord": {
     "message": "Discord"
@@ -657,7 +657,7 @@
     "message": "Google Chrome"
   },
   "app-marketing.features.performance.modrinth-app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "app-marketing.features.performance.one-billion-percent": {
     "message": "10 亿 %"
@@ -675,7 +675,7 @@
     "message": "性能卓越"
   },
   "app-marketing.features.play.description": {
-    "message": "使用 Modrinth App，下载并畅玩你最爱的模组与整合包。"
+    "message": "使用 Kumo App，下载并畅玩你最爱的模组与整合包。"
   },
   "app-marketing.features.play.title": {
     "message": "畅玩心爱模组"
@@ -687,7 +687,7 @@
     "message": "同步你的设置"
   },
   "app-marketing.features.sharing.description": {
-    "message": "基于 Modrinth 上的海量资源，你可以轻松制作、分享并畅玩你的整合包。"
+    "message": "基于 Kumo 上的海量资源，你可以轻松制作、分享并畅玩你的整合包。"
   },
   "app-marketing.features.sharing.modpack": {
     "message": "整合包"
@@ -702,7 +702,7 @@
     "message": "前所未有的启动体验"
   },
   "app-marketing.features.website.description": {
-    "message": "Modrinth App 与网站深度集成，让你可以在应用内访问所有喜欢的项目！"
+    "message": "Kumo App 与网站深度集成，让你可以在应用内访问所有喜欢的项目！"
   },
   "app-marketing.features.website.title": {
     "message": "网站集成"
@@ -711,19 +711,19 @@
     "message": "就此开启"
   },
   "app-marketing.hero.app-screenshot-alt": {
-    "message": "Modrinth App 截图，显示已打开的 Cobblemon 整合包的“内容”页面。"
+    "message": "Kumo App 截图，显示已打开的 Cobblemon 整合包的“内容”页面。"
   },
   "app-marketing.hero.description": {
-    "message": "Modrinth App 是一款独特、开源的启动器。有了它，你便能畅玩喜爱的模组，并时刻保持最新版本。各种实用功能，尽在这一个简洁小巧的程序中。"
+    "message": "Kumo App 是一款独特、开源的启动器。有了它，你便能畅玩喜爱的模组，并时刻保持最新版本。各种实用功能，尽在这一个简洁小巧的程序中。"
   },
   "app-marketing.hero.download-button": {
-    "message": "下载 Modrinth App"
+    "message": "下载 Kumo App"
   },
   "app-marketing.hero.download-modrinth-app": {
-    "message": "下载 Modrinth App"
+    "message": "下载 Kumo App"
   },
   "app-marketing.hero.download-modrinth-app-for-os": {
-    "message": "下载适用于 {os} 的 Modrinth App"
+    "message": "下载适用于 {os} 的 Kumo App"
   },
   "app-marketing.hero.minecraft-screenshot-alt": {
     "message": "Cobblemon 整合包主菜单屏幕截图。"
@@ -783,7 +783,7 @@
     "message": "出生日期"
   },
   "auth.create-account.date-of-birth.not-meet-age-requirement": {
-    "message": "您的年龄不满足 Modrinth 账户要求。"
+    "message": "您的年龄不满足 Kumo 账户要求。"
   },
   "auth.create-account.date-of-birth.placeholder": {
     "message": "请选择你的出生日期"
@@ -795,7 +795,7 @@
     "message": "需提供出生日期"
   },
   "auth.create-account.date-of-birth.under13-helper": {
-    "message": "您必须已满 13 岁，才能在 Modrinth 创建账户。"
+    "message": "您必须已满 13 岁，才能在 Kumo 创建账户。"
   },
   "auth.create-account.info-panel.source-code-link": {
     "message": "相关源代码"
@@ -810,7 +810,7 @@
     "message": "安全验证"
   },
   "auth.create-account.subscribe.label": {
-    "message": "通过邮件订阅 Modrinth 的最新资讯"
+    "message": "通过邮件订阅 Kumo 的最新资讯"
   },
   "auth.create-account.title": {
     "message": "创建账户"
@@ -894,7 +894,7 @@
     "message": "添加账户"
   },
   "auth.sign-in.choose-account": {
-    "message": "选择要在 Modrinth App 中使用的账户"
+    "message": "选择要在 Kumo App 中使用的账户"
   },
   "auth.sign-in.choose-existing-account": {
     "message": "使用一个现有账户"
@@ -918,25 +918,25 @@
     "message": "最近使用"
   },
   "auth.sign-in.launcher.callback.title": {
-    "message": "Modrinth应用登录回调"
+    "message": "Kumo应用登录回调"
   },
   "auth.sign-in.launcher.complete.go-to-website": {
-    "message": "前往 Modrinth.com"
+    "message": "前往 Kumo.com"
   },
   "auth.sign-in.launcher.complete.return-button": {
-    "message": "打开 Modrinth App"
+    "message": "打开 Kumo App"
   },
   "auth.sign-in.launcher.handoff-failed": {
-    "message": "无法完成登录到 Modrinth 应用，请重试。"
+    "message": "无法完成登录到 Kumo 应用，请重试。"
   },
   "auth.sign-in.launcher.opening.description": {
     "message": "如果应用程序没有打开，请使用下面的按钮来完成登录。"
   },
   "auth.sign-in.launcher.opening.title": {
-    "message": "正在打开 Modrinth App……"
+    "message": "正在打开 Kumo App……"
   },
   "auth.sign-in.launcher.reauthenticate.title": {
-    "message": "登录到 Modrinth App"
+    "message": "登录到 Kumo App"
   },
   "auth.sign-in.no-account": {
     "message": "没有账户？"
@@ -945,7 +945,7 @@
     "message": "使用另一个账户"
   },
   "auth.sign-in.sign-in-with": {
-    "message": "登录到 Modrinth"
+    "message": "登录到 Kumo"
   },
   "auth.sign-in.title": {
     "message": "登录"
@@ -957,7 +957,7 @@
     "message": "使用邮箱继续"
   },
   "auth.sign-up.legal-dislaimer": {
-    "message": "创建账户即表示你同意 Modrinth 的<terms-link>使用条款</terms-link>和<privacy-policy-link>隐私政策</privacy-policy-link>。"
+    "message": "创建账户即表示你同意 Kumo 的<terms-link>使用条款</terms-link>和<privacy-policy-link>隐私政策</privacy-policy-link>。"
   },
   "auth.sign-up.show-fewer-options": {
     "message": "显示较少选项"
@@ -1041,7 +1041,7 @@
     "message": "你确定要删除该收藏夹吗？"
   },
   "collection.description": {
-    "message": "{description} - 前往 Modrinth 查看 {username} 的收藏夹 {name}"
+    "message": "{description} - 前往 Kumo 查看 {username} 的收藏夹 {name}"
   },
   "collection.description-placeholder": {
     "message": "这是一个集合……"
@@ -1170,7 +1170,7 @@
     "message": "回复对话消息"
   },
   "conversation-thread.reply-modal.help-center-note": {
-    "message": "如果你需要联系管理团队，请使用 <help-center-link>Modrinth Help Center</help-center-link>，然后点击右下角的蓝色气泡以联系支持。"
+    "message": "如果你需要联系管理团队，请使用 <help-center-link>Kumo Help Center</help-center-link>，然后点击右下角的蓝色气泡以联系支持。"
   },
   "conversation-thread.reply.addresses": {
     "message": "本答复针对以下要求作出解释："
@@ -1587,7 +1587,7 @@
     "message": "税务表单未填写完整"
   },
   "dashboard.creator-tax-form-modal.security.description": {
-    "message": "Modrinth 使用第三方提供商 Track1099 来安全地收集和存储你的税务表格。<security-link>在此了解更多。</security-link>"
+    "message": "Kumo 使用第三方提供商 Track1099 来安全地收集和存储你的税务表格。<security-link>在此了解更多。</security-link>"
   },
   "dashboard.creator-tax-form-modal.security.header": {
     "message": "安全措施"
@@ -1767,7 +1767,7 @@
     "message": "如需提取你全部的<b>{available}</b>可用余额，请填写下方表格。此操作仅需完成一次，系税务申报所需。"
   },
   "dashboard.creator-withdraw-modal.tax-form-required.body-with-limit": {
-    "message": "你必须填写 W-9 或 W-8 表格以供 Modrinth 存档，确保我们符合税务法规要求。"
+    "message": "你必须填写 W-9 或 W-8 表格以供 Kumo 存档，确保我们符合税务法规要求。"
   },
   "dashboard.creator-withdraw-modal.tax-form-required.header": {
     "message": "需要填写税务表格"
@@ -1830,7 +1830,7 @@
     "message": "未验证的电子邮件"
   },
   "dashboard.creator-withdraw-modal.tremendous-details.unverified-email-message": {
-    "message": "你输入的收件邮箱未与你的 Modrinth 账户关联。若奖励发送至错误邮箱地址，Modrinth 将无法进行追回。"
+    "message": "你输入的收件邮箱未与你的 Kumo 账户关联。若奖励发送至错误邮箱地址，Kumo 将无法进行追回。"
   },
   "dashboard.creator-withdraw-modal.tremendous-details.usd-paypal-warning-header": {
     "message": "有更低的服务费可用"
@@ -1854,7 +1854,7 @@
     "message": "你已用尽<b>{withdrawLimit}</b>的提现额度。若需继续提现，请先完成税务表格填写。"
   },
   "dashboard.discord-roles.banner.body": {
-    "message": "你符合获取 {roles} 的条件。通过 Modrinth 关联你的 Discord 账户，我们将自动同步相关身份组。"
+    "message": "你符合获取 {roles} 的条件。通过 Kumo 关联你的 Discord 账户，我们将自动同步相关身份组。"
   },
   "dashboard.discord-roles.banner.cta": {
     "message": "关联 Discord 账户"
@@ -2037,7 +2037,7 @@
     "message": "预计收入在公布前可能会有所调整。"
   },
   "dashboard.revenue.estimated-tooltip.msg2": {
-    "message": "点击了解 Modrinth 如何处理你的收入。"
+    "message": "点击了解 Kumo 如何处理你的收入。"
   },
   "dashboard.revenue.estimated-with-date": {
     "message": "预计日期：{date}"
@@ -2058,7 +2058,7 @@
     "message": "已提现"
   },
   "dashboard.revenue.tos": {
-    "message": "通过将项目上传至 Modrinth 并从账户中提取资金，即表示你同意我们的<terms-link>激励计划条款</terms-link>。了解更多关于<info-link>激励计划</info-link>的信息。"
+    "message": "通过将项目上传至 Kumo 并从账户中提取资金，即表示你同意我们的<terms-link>激励计划条款</terms-link>。了解更多关于<info-link>激励计划</info-link>的信息。"
   },
   "dashboard.revenue.transactions.btn.download-csv": {
     "message": "以 CSV 格式下载"
@@ -2247,7 +2247,7 @@
     "message": "重置后选择要安装的内容"
   },
   "discover.seo.description": {
-    "message": "使用Modrinth即时、准确搜索数千个Minecraft {projectType}，并通过我们的过滤器帮助您快速找到最好的Minecraft {projectType}。"
+    "message": "使用Kumo即时、准确搜索数千个Minecraft {projectType}，并通过我们的过滤器帮助您快速找到最好的Minecraft {projectType}。"
   },
   "discover.seo.title": {
     "message": "搜索{projectType}"
@@ -2262,7 +2262,7 @@
     "message": "该收藏夹可能是私有的。"
   },
   "error.collection.404.list_item.3": {
-    "message": "此收藏夹可能由于违反我们的<tou-link>使用条款</tou-link>，而被 Modrinth 管理团队移除。"
+    "message": "此收藏夹可能由于违反我们的<tou-link>使用条款</tou-link>，而被 Kumo 管理团队移除。"
   },
   "error.collection.404.list_title": {
     "message": "为什么？"
@@ -2295,10 +2295,10 @@
     "message": "因法律原因无法提供内容"
   },
   "error.generic.default.list_item.1": {
-    "message": "前往我们的<status-link>状态页面</status-link>，查看 Modrinth 服务是否中断。"
+    "message": "前往我们的<status-link>状态页面</status-link>，查看 Kumo 服务是否中断。"
   },
   "error.generic.default.list_item.support": {
-    "message": "如果这种情况持续发生，您可能想通过我们的<support-link>支持门户</support-link>告知 Modrinth 团队。"
+    "message": "如果这种情况持续发生，您可能想通过我们的<support-link>支持门户</support-link>告知 Kumo 团队。"
   },
   "error.generic.default.list_title": {
     "message": "请在几分钟后再试。"
@@ -2316,7 +2316,7 @@
     "message": "该组织的所有者可能更改了组织链接，或删除了该组织。"
   },
   "error.organization.404.list_item.3": {
-    "message": "此组织可能由于违反我们的<tou-link>使用条款</tou-link>，而被 Modrinth 管理团队移除。"
+    "message": "此组织可能由于违反我们的<tou-link>使用条款</tou-link>，而被 Kumo 管理团队移除。"
   },
   "error.organization.404.list_title": {
     "message": "为什么？"
@@ -2331,7 +2331,7 @@
     "message": "该项目的所有者可能更改了项目链接，或将项目设为了私有，或删除了该项目。"
   },
   "error.project.404.list_item.3": {
-    "message": "此项目可能由于违反我们的<tou-link>使用条款</tou-link>，而被 Modrinth 管理团队移除。"
+    "message": "此项目可能由于违反我们的<tou-link>使用条款</tou-link>，而被 Kumo 管理团队移除。"
   },
   "error.project.404.list_title": {
     "message": "为什么？"
@@ -2388,10 +2388,10 @@
     "message": "当你的服务器负载过高时，我们会暂时让它使用额外的 CPU 线程，帮你缓解延迟飙升与不稳定的问题。这有助于防止 TPS 掉到 20 以下，尽可能确保你获得最流畅的体验。由于只有在高负载期间，这些额外 CPU 线程才会短暂出现，所以 Spark 等性能分析工具可能不会显示出这些线程。"
   },
   "hosting-marketing.faq.cpu-kind": {
-    "message": "Modrinth Hosting 服务器是在哪种 CPU 上运行的？"
+    "message": "Kumo Hosting 服务器是在哪种 CPU 上运行的？"
   },
   "hosting-marketing.faq.cpu-kind.answer": {
-    "message": "Modrinth Hosting 服务器搭载 AMD Ryzen 7950X 或 9950X（或同级别）的 CPU，并配备 DDR5 内存。"
+    "message": "Kumo Hosting 服务器搭载 AMD Ryzen 7950X 或 9950X（或同级别）的 CPU，并配备 DDR5 内存。"
   },
   "hosting-marketing.faq.currency": {
     "message": "价格以哪一种货币计算？"
@@ -2400,19 +2400,19 @@
     "message": "所有价格均以美元（USD）标示。"
   },
   "hosting-marketing.faq.ddos-protection": {
-    "message": "Modrinth Hosting 服务器有 DDoS 防护吗？"
+    "message": "Kumo Hosting 服务器有 DDoS 防护吗？"
   },
   "hosting-marketing.faq.ddos-protection.answer": {
-    "message": "有的。所有 Modrinth Hosting 服务器均配备 DDoS 防护，部分区域防护容量高达 17 Tbps。"
+    "message": "有的。所有 Kumo Hosting 服务器均配备 DDoS 防护，部分区域防护容量高达 17 Tbps。"
   },
   "hosting-marketing.faq.heading": {
     "message": "常见问题"
   },
   "hosting-marketing.faq.how-fast": {
-    "message": "Modrinth Hosting 服务器有多快？"
+    "message": "Kumo Hosting 服务器有多快？"
   },
   "hosting-marketing.faq.how-fast.answer.one": {
-    "message": "Modrinth Hosting 服务器搭载了极为现代的高性能硬件，但要具体反映到你的服务器会有多快，还是很难预测的，因为实际性能受诸多因素影响，例如在你的服务器上运行的模组、数据包、插件，甚至用户行为模式都是影响的因素。"
+    "message": "Kumo Hosting 服务器搭载了极为现代的高性能硬件，但要具体反映到你的服务器会有多快，还是很难预测的，因为实际性能受诸多因素影响，例如在你的服务器上运行的模组、数据包、插件，甚至用户行为模式都是影响的因素。"
   },
   "hosting-marketing.faq.how-fast.answer.two": {
     "message": "大多数性能问题，往往是未优化的整合包、模组、数据包或插件导致服务器卡顿。由于我们的服务器配置非常高端，只要你针对服务器上运行的内容，选择合适的套餐方案，通常不会遇到太大问题。"
@@ -2421,10 +2421,10 @@
     "message": "我可以增加服务器的存储空间吗？"
   },
   "hosting-marketing.faq.increase-storage.answer": {
-    "message": "可以，你可以给你的服务器增加存储空间，而且无需额外费用。如果需要更多存储空间，请联系 Modrinth 支持团队。"
+    "message": "可以，你可以给你的服务器增加存储空间，而且无需额外费用。如果需要更多存储空间，请联系 Kumo 支持团队。"
   },
   "hosting-marketing.faq.location": {
-    "message": "Modrinth Hosting 的服务器位于哪里？我可以选择地区吗？"
+    "message": "Kumo Hosting 的服务器位于哪里？我可以选择地区吗？"
   },
   "hosting-marketing.faq.location.answer": {
     "message": "目前我们在北美、欧洲、东南亚及澳大利亚均设有服务器，供你在购买时选择。未来还会增加更多地区！如需更换服务器地区，请联系技术支持。"
@@ -2433,7 +2433,7 @@
     "message": "可以使用哪些版本的 Minecraft 和加载器？"
   },
   "hosting-marketing.faq.versions-loaders.answer.one": {
-    "message": "Modrinth Hosting 服务器可以运行自 1.2.5 以来的任何 Minecraft Java 版版本，包括快照版本。"
+    "message": "Kumo Hosting 服务器可以运行自 1.2.5 以来的任何 Minecraft Java 版版本，包括快照版本。"
   },
   "hosting-marketing.faq.versions-loaders.answer.two": {
     "message": "我们还支持多种模组与插件加载器，包括用于模组的 Fabric、Quilt、Forge 与 NeoForge，以及用于插件的 Paper 与 Purpur。具体可用性取决于模组或插件加载器是否支持所选的 Minecraft 版本。"
@@ -2451,10 +2451,10 @@
     "message": "开设你的服务器"
   },
   "hosting-marketing.hero.host-with-modrinth": {
-    "message": "要开新服务器，就交给 Modrinth Hosting"
+    "message": "要开新服务器，就交给 Kumo Hosting"
   },
   "hosting-marketing.hero.hosting-description": {
-    "message": "Modrinth Hosting 可让你以最便捷的方式，托管你专属的 Minecraft Java 版服务器。无缝安装并畅玩你心爱的模组和整合包，全在 Modrinth 平台搞定。"
+    "message": "Kumo Hosting 可让你以最便捷的方式，托管你专属的 Minecraft Java 版服务器。无缝安装并畅玩你心爱的模组和整合包，全在 Kumo 平台搞定。"
   },
   "hosting-marketing.included.advanced-networking": {
     "message": "高级网络管理"
@@ -2472,10 +2472,10 @@
     "message": "自定义 URL"
   },
   "hosting-marketing.included.custom-url.description": {
-    "message": "使用自定义 <contrast>modrinth.gg</contrast> URL 分享你的服务器。"
+    "message": "使用自定义 <contrast>kumo.gg</contrast> URL 分享你的服务器。"
   },
   "hosting-marketing.included.description": {
-    "message": "每台服务器均配备一系列专属功能，旨在提供唯有 Modrinth 能够呈现的托管体验。"
+    "message": "每台服务器均配备一系列专属功能，旨在提供唯有 Kumo 能够呈现的托管体验。"
   },
   "hosting-marketing.included.file-manager": {
     "message": "易用的文件管理器"
@@ -2490,19 +2490,19 @@
     "message": "随时提供帮助"
   },
   "hosting-marketing.included.help.description": {
-    "message": "随时联系 Modrinth 团队获取服务器相关帮助。"
+    "message": "随时联系 Kumo 团队获取服务器相关帮助。"
   },
   "hosting-marketing.included.powerful-console": {
     "message": "强大的控制台、服务器属性管理器及更多功能"
   },
   "hosting-marketing.included.powerful-console.description": {
-    "message": "Modrinth Hosting 为你提供强大的服务器管理工具。"
+    "message": "Kumo Hosting 为你提供强大的服务器管理工具。"
   },
   "hosting-marketing.included.sftp-access": {
     "message": "SFTP 访问"
   },
   "hosting-marketing.included.sftp-access.description": {
-    "message": "通过 Modrinth Hosting 内置的 SFTP 功能，直接访问你的服务器文件。"
+    "message": "通过 Kumo Hosting 内置的 SFTP 功能，直接访问你的服务器文件。"
   },
   "hosting-marketing.included.with-your-server": {
     "message": "随服务器一并提供"
@@ -2544,19 +2544,19 @@
     "message": "人人都能在这儿找到适合的服务器"
   },
   "hosting-marketing.why.all-on-modrinth": {
-    "message": "在 Modrinth 一站式管理"
+    "message": "在 Kumo 一站式管理"
   },
   "hosting-marketing.why.all-on-modrinth.description": {
-    "message": "你的服务器、模组、玩家等内容均托管于 Modrinth，无需反复切换平台。"
+    "message": "你的服务器、模组、玩家等内容均托管于 Kumo，无需反复切换平台。"
   },
   "hosting-marketing.why.consistently-fast": {
     "message": "快速始终如一"
   },
   "hosting-marketing.why.consistently-fast.description": {
-    "message": "我们的基础设施永不超载，这意味着通过 Modrinth 托管的每台服务器始终能以全性能运行。"
+    "message": "我们的基础设施永不超载，这意味着通过 Kumo 托管的每台服务器始终能以全性能运行。"
   },
   "hosting-marketing.why.description": {
-    "message": "从 Modrinth 平台上数千款整合包中挑选，或是自己整合模组。准备好了之后，随时可邀请好友一同畅玩。"
+    "message": "从 Kumo 平台上数千款整合包中挑选，或是自己整合模组。准备好了之后，随时可邀请好友一同畅玩。"
   },
   "hosting-marketing.why.heading": {
     "message": "找个整合包，立马就开服。"
@@ -2565,22 +2565,22 @@
     "message": "体验现代、可靠的托管服务"
   },
   "hosting-marketing.why.modern-reliable-hosting.description": {
-    "message": "Modrinth Hosting 服务器采用<contrast>高性能 AMD CPU 与 DDR5 内存</contrast>，且运行于定制软件上，确保你的服务器流畅运行。"
+    "message": "Kumo Hosting 服务器采用<contrast>高性能 AMD CPU 与 DDR5 内存</contrast>，且运行于定制软件上，确保你的服务器流畅运行。"
   },
   "hosting-marketing.why.where-mods-are": {
     "message": "模组在哪，就在哪玩"
   },
   "hosting-marketing.why.where-mods-are.description": {
-    "message": "Modrinth Hosting 将模组与整合包的安装流程无缝集成到你的服务器中。"
+    "message": "Kumo Hosting 将模组与整合包的安装流程无缝集成到你的服务器中。"
   },
   "hosting-marketing.why.why-modrinth-hosting": {
-    "message": "为什么选择 Modrinth Hosting？"
+    "message": "为什么选择 Kumo Hosting？"
   },
   "hosting-marketing.why.your-favorite-mods": {
     "message": "你最喜欢的模组都在这里"
   },
   "hosting-marketing.why.your-favorite-mods.description": {
-    "message": "随心选择原版、Fabric、Forge、Quilt 和 NeoForge。只要它在 Modrinth，你的服务器就能运行它。"
+    "message": "随心选择原版、Fabric、Forge、Quilt 和 NeoForge。只要它在 Kumo，你的服务器就能运行它。"
   },
   "hosting.plan.out-of-stock": {
     "message": "缺货"
@@ -2595,7 +2595,7 @@
     "message": "前往仪表板"
   },
   "landing.creator.feature.constantly-evolving.description": {
-    "message": "Modrinth 团队将持续更新，为你提供优质的模组创作体验"
+    "message": "Kumo 团队将持续更新，为你提供优质的模组创作体验"
   },
   "landing.creator.feature.constantly-evolving.title": {
     "message": "持续进化"
@@ -2640,13 +2640,13 @@
     "message": "关注你喜欢的项目"
   },
   "landing.feature.launcher.description": {
-    "message": "Modrinth 的开源 API 允许启动器深度集成于Modrinth 。通过<link>我们的应用程序</link>，以及 ATLauncher、MultiMC、Prism Launcher 等高人气启动器，均可直接访问 Modrinth。"
+    "message": "Kumo 的开源 API 允许启动器深度集成于Kumo 。通过<link>我们的应用程序</link>，以及 ATLauncher、MultiMC、Prism Launcher 等高人气启动器，均可直接访问 Kumo。"
   },
   "landing.feature.launcher.heading": {
     "message": "与你心仪的启动器协同并行"
   },
   "landing.feature.search.description": {
-    "message": "Modrinth 的搜索快如闪电，配合强大的筛选功能，心仪内容就在弹指一挥间。"
+    "message": "Kumo 的搜索快如闪电，配合强大的筛选功能，心仪内容就在弹指一挥间。"
   },
   "landing.feature.search.heading": {
     "message": "查找迅速，轻松锁定"
@@ -2679,10 +2679,10 @@
     "message": "ATLauncher"
   },
   "landing.launcher.graphic-alt": {
-    "message": "一个简化版的 Minecraft 窗口，其中包含以 Modrinth 绿色显示的 Mojang Studios 徽标。"
+    "message": "一个简化版的 Minecraft 窗口，其中包含以 Kumo 绿色显示的 Mojang Studios 徽标。"
   },
   "landing.launcher.modrinth-app-label": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "landing.launcher.prism-launcher-label": {
     "message": "Prism Launcher"
@@ -2772,13 +2772,13 @@
     "message": "访问账户设置"
   },
   "layout.banner.add-email.description": {
-    "message": "为确保账户安全，Modrinth 需要你为账户关联一个电子邮箱地址。"
+    "message": "为确保账户安全，Kumo 需要你为账户关联一个电子邮箱地址。"
   },
   "layout.banner.build-fail.always-ignore": {
     "message": "总是忽略"
   },
   "layout.banner.build-fail.description": {
-    "message": "当前 Modrinth 前端部署实例不能从 API 生成状态。这可能是由于 API 不可用或配置错误。请在 API 可用时重新构建。\n错误码：{errors}；当前 API URL 为 {url}"
+    "message": "当前 Kumo 前端部署实例不能从 API 生成状态。这可能是由于 API 不可用或配置错误。请在 API 可用时重新构建。\n错误码：{errors}；当前 API URL 为 {url}"
   },
   "layout.banner.build-fail.ignore": {
     "message": "忽略"
@@ -2787,16 +2787,16 @@
     "message": "构建期间从 API 生成状态时发生错误。"
   },
   "layout.banner.preview.description": {
-    "message": "如果你打算访问 Modrinth 官方网站，请访问 {url}。此预览部署仅用于 Modrinth 员工的测试目的，其构建基于 {ref}。"
+    "message": "如果你打算访问 Kumo 官方网站，请访问 {url}。此预览部署仅用于 Kumo 员工的测试目的，其构建基于 {ref}。"
   },
   "layout.banner.preview.title": {
-    "message": "这是 Modrinth 网站的预览部署版本。"
+    "message": "这是 Kumo 网站的预览部署版本。"
   },
   "layout.banner.staging.description": {
-    "message": "测试环境与 Modrinth 在生产环境所用数据库是完全分离的。本站用于测试和调试，且可能正运行着比生产环境更新的 Modrinth 前端或后端的开发版。"
+    "message": "测试环境与 Kumo 在生产环境所用数据库是完全分离的。本站用于测试和调试，且可能正运行着比生产环境更新的 Kumo 前端或后端的开发版。"
   },
   "layout.banner.staging.title": {
-    "message": "你正在查看的是 Modrinth 测试环境"
+    "message": "你正在查看的是 Kumo 测试环境"
   },
   "layout.banner.subscription-payment-failed.button": {
     "message": "更新财务信息"
@@ -2811,7 +2811,7 @@
     "message": "填写税务表格"
   },
   "layout.banner.tax.description": {
-    "message": "你今年在 Modrinth 的提现金额已超过 {threshold}。为遵守税务规定，你需要填写一份税务申报表。在提交该表格前，你的提现操作将暂时冻结。"
+    "message": "你今年在 Kumo 的提现金额已超过 {threshold}。为遵守税务规定，你需要填写一份税务申报表。在提交该表格前，你的提现操作将暂时冻结。"
   },
   "layout.banner.tax.title": {
     "message": "需要填写税务表格"
@@ -2829,7 +2829,7 @@
     "message": "重新发送验证邮件"
   },
   "layout.banner.verify-email.description": {
-    "message": "为确保账户安全，Modrinth 需要你验证与账户关联的电子邮箱地址。"
+    "message": "为确保账户安全，Kumo 需要你验证与账户关联的电子邮箱地址。"
   },
   "layout.footer.about": {
     "message": "关于"
@@ -2886,22 +2886,22 @@
     "message": "使用条款"
   },
   "layout.footer.modrinth-information": {
-    "message": "Modrinth 信息"
+    "message": "Kumo 信息"
   },
   "layout.footer.open-source": {
-    "message": "Modrinth 是一个<github-link>开源项目</github-link>。"
+    "message": "Kumo 是一个<github-link>开源项目</github-link>。"
   },
   "layout.footer.products": {
     "message": "产品"
   },
   "layout.footer.products.app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "layout.footer.products.plus": {
-    "message": "Modrinth+"
+    "message": "Kumo+"
   },
   "layout.footer.products.servers": {
-    "message": "Modrinth Hosting"
+    "message": "Kumo Hosting"
   },
   "layout.footer.resources": {
     "message": "资源"
@@ -2943,7 +2943,7 @@
     "message": "切换菜单"
   },
   "layout.meta.description": {
-    "message": "在 Modrinth 上下载 Minecraft 模组、插件、数据包、光影、资源包及整合包。通过我们现代化而易用的界面与 API，探索及发布项目。"
+    "message": "在 Kumo 上下载 Minecraft 模组、插件、数据包、光影、资源包及整合包。通过我们现代化而易用的界面与 API，探索及发布项目。"
   },
   "layout.meta.og-description": {
     "message": "浏览及发布 Minecraft 内容！"
@@ -2964,7 +2964,7 @@
     "message": "发现"
   },
   "layout.nav.get-modrinth-app": {
-    "message": "获取 Modrinth App"
+    "message": "获取 Kumo App"
   },
   "layout.nav.home": {
     "message": "首页"
@@ -2973,10 +2973,10 @@
     "message": "租赁服务器"
   },
   "layout.nav.modrinth-app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "layout.nav.modrinth-home-page": {
-    "message": "Modrinth 首页"
+    "message": "Kumo 首页"
   },
   "layout.nav.my-servers": {
     "message": "我的服务器"
@@ -3009,13 +3009,13 @@
     "message": "无法切换账户，请稍后重试。"
   },
   "layout.nav.upgrade-to-modrinth-plus": {
-    "message": "升级至 Modrinth+"
+    "message": "升级至 Kumo+"
   },
   "layout.nav.use-signed-out": {
     "message": "使用登出的"
   },
   "layout.publish.email-verification-required.description": {
-    "message": "您必须先验证您的电子邮箱才能在 Modrinth 上发布内容。"
+    "message": "您必须先验证您的电子邮箱才能在 Kumo 上发布内容。"
   },
   "layout.publish.email-verification-required.title": {
     "message": "需要验证电子邮件"
@@ -3033,19 +3033,19 @@
     "message": "共享内容实时同步更新"
   },
   "modal.shared-instance.open-in-app.get-app": {
-    "message": "获取 Modrinth App"
+    "message": "获取 Kumo App"
   },
   "modal.shared-instance.open-in-app.managed-by": {
     "message": "管理者"
   },
   "modal.shared-instance.open-in-app.opening-automatically": {
-    "message": "即将自动打开 Modrinth App……"
+    "message": "即将自动打开 Kumo App……"
   },
   "modal.shared-instance.open-in-app.title": {
-    "message": "正在打开 Modrinth App"
+    "message": "正在打开 Kumo App"
   },
   "modal.shared-instance.open-in-app.why-use": {
-    "message": "为什么选择 Modrinth APP"
+    "message": "为什么选择 Kumo APP"
   },
   "moderation.appearance.apply": {
     "message": "应用主题"
@@ -3723,7 +3723,7 @@
     "message": "重新提交审核"
   },
   "project-moderation-nags.resubmit-for-review-desc": {
-    "message": "你的项目已被 Modrinth 工作人员{status, select, rejected {退回} withheld {暂缓} other {{status}}} 。在多数情况下，你可在处理工作人员反馈后重新提交审核。"
+    "message": "你的项目已被 Kumo 工作人员{status, select, rejected {退回} withheld {暂缓} other {{status}}} 。在多数情况下，你可在处理工作人员反馈后重新提交审核。"
   },
   "project-moderation-nags.submit-checklist-tooltip": {
     "message": "你必须完成发布前检查单中必需的步骤！"
@@ -3837,7 +3837,7 @@
     "message": "重新扫描整合包"
   },
   "project.actions.servers-promo.description": {
-    "message": "Modrinth Hosting，让你轻松和朋友联机，毫无烦恼！"
+    "message": "Kumo Hosting，让你轻松和朋友联机，毫无烦恼！"
   },
   "project.actions.servers-promo.pricing": {
     "message": "起步价{price}<small> / 每月</small>"
@@ -3858,7 +3858,7 @@
     "message": "不允许使用AI生成的图片来表示您的项目，不接受检测工作可能导致您的 Modrints 帐户被封禁。"
   },
   "project.ai-image-warning-modal.body.2": {
-    "message": "有关我们生成式AI政策的更多信息，请参阅Modrinth《<rules>内容规范</rules>》的第6节。"
+    "message": "有关我们生成式AI政策的更多信息，请参阅Kumo《<rules>内容规范</rules>》的第6节。"
   },
   "project.ai-image-warning-modal.title": {
     "message": "不允许使用AI生成的图片"
@@ -3972,13 +3972,13 @@
     "message": "{title} 不支持 {platform} {gameVersion}"
   },
   "project.download.install-with-app": {
-    "message": "使用 Modrinth App 安装"
+    "message": "使用 Kumo App 安装"
   },
   "project.download.manually": {
     "message": "手动下载"
   },
   "project.download.no-app": {
-    "message": "还没有 Modrinth App 吗？"
+    "message": "还没有 Kumo App 吗？"
   },
   "project.download.no-game-versions-found": {
     "message": "未找到游戏版本"
@@ -4023,7 +4023,7 @@
     "message": "无法下载文件"
   },
   "project.environment.migration-no-permission.message": {
-    "message": "我们最近升级了 Modrinth 的运行环境系统，引入了一些新选项。你没有权限修改这些设置，请通知项目其他成员核实运行环境元数据。"
+    "message": "我们最近升级了 Kumo 的运行环境系统，引入了一些新选项。你没有权限修改这些设置，请通知项目其他成员核实运行环境元数据。"
   },
   "project.environment.migration-no-permission.title": {
     "message": "运行环境元数据需要复核"
@@ -4032,7 +4032,7 @@
     "message": "了解更多关于此更改的内容"
   },
   "project.environment.migration.message": {
-    "message": "我们最近升级了 Modrinth 的运行环境系统，引入了一些新选项。请验证元数据是否正确。"
+    "message": "我们最近升级了 Kumo 的运行环境系统，引入了一些新选项。请验证元数据是否正确。"
   },
   "project.environment.migration.review-button": {
     "message": "复核运行环境设置"
@@ -4059,10 +4059,10 @@
     "message": "你的项目是私人的，这意味着它只能由你本人或受你邀请的人访问。"
   },
   "project.moderation.admonition.approved.body.public": {
-    "message": "您的项目已发布，并且可以在 Modrinth 上被发现。"
+    "message": "您的项目已发布，并且可以在 Kumo 上被发现。"
   },
   "project.moderation.admonition.approved.body.unlisted": {
-    "message": "你的项目状态为“未列出”，即只能通过直链访问，无法在 Modrinth 被搜索到。"
+    "message": "你的项目状态为“未列出”，即只能通过直链访问，无法在 Kumo 被搜索到。"
   },
   "project.moderation.admonition.approved.body.visibility-message": {
     "message": "您可以在项目的<visibility-settings-link>可见性设置</visibility-settings-link>中更改项目的可见性。"
@@ -4071,13 +4071,13 @@
     "message": "项目已被批准"
   },
   "project.moderation.admonition.draft.body": {
-    "message": "这是一个草稿项目，在提交审核并获得 Modrinth 管理团队批准之前，其他人无法查看。"
+    "message": "这是一个草稿项目，在提交审核并获得 Kumo 管理团队批准之前，其他人无法查看。"
   },
   "project.moderation.admonition.draft.header": {
     "message": "草稿项目"
   },
   "project.moderation.admonition.draft.submit-for-review": {
-    "message": "一旦你完成了所有必需步骤，并确保你的项目符合 Modrinth 的<rules-link>内容规则</rules-link>，你就可以提交你的项目以供审核。"
+    "message": "一旦你完成了所有必需步骤，并确保你的项目符合 Kumo 的<rules-link>内容规则</rules-link>，你就可以提交你的项目以供审核。"
   },
   "project.moderation.admonition.rejected.address-all-concerns": {
     "message": "在重新提交项目前，请解决所有审核关切和下方列出的问题。"
@@ -4089,10 +4089,10 @@
     "message": "如果反复提交你的项目而不预先处理管理问题，可能会导致账户被暂停。"
   },
   "project.moderation.admonition.under-review.body.1": {
-    "message": "您的项目正在等待 Modrinth 审核团队审核。"
+    "message": "您的项目正在等待 Kumo 审核团队审核。"
   },
   "project.moderation.admonition.under-review.body.2": {
-    "message": "你的项目将先被扫描，然后由人工管理员来审核，以确保其符合 Modrinth 的<rules-link>内容规则</rules-link>和<terms-link>使用条款</terms-link>。"
+    "message": "你的项目将先被扫描，然后由人工管理员来审核，以确保其符合 Kumo 的<rules-link>内容规则</rules-link>和<terms-link>使用条款</terms-link>。"
   },
   "project.moderation.admonition.under-review.body.3": {
     "message": "你仍然可以修改项目，这不会影响你在队列中的位置。"
@@ -4104,7 +4104,7 @@
     "message": "我们计划在一周内审查提交内容，但某些项目可能会有延迟。这并不意味着你的提交有问题。"
   },
   "project.moderation.admonition.under-review.body.5": {
-    "message": "<emphasis>我们感谢您的耐心等待，同时我们的管理员正在努力保持 Modrinth 的安全，并期待帮助您分享内容！💚</emphasis>"
+    "message": "<emphasis>我们感谢您的耐心等待，同时我们的管理员正在努力保持 Kumo 的安全，并期待帮助您分享内容！💚</emphasis>"
   },
   "project.moderation.admonition.under-review.header": {
     "message": "在审项目"
@@ -4128,10 +4128,10 @@
     "message": "内容管理员无法为大多数问题提供支持，并且发送到此对话的消息不会通知工作人员。"
   },
   "project.moderation.thread.help-center-note.2": {
-    "message": "如果你需要帮助或有其他疑问，请访问 <help-center-link>Modrinth Help Center</help-center-link>，然后点击蓝色气泡以联系支持。"
+    "message": "如果你需要帮助或有其他疑问，请访问 <help-center-link>Kumo Help Center</help-center-link>，然后点击蓝色气泡以联系支持。"
   },
   "project.moderation.thread.private-description": {
-    "message": "这是与 Modrinth 管理员的私人对话消息。他们可能会就此项目的问题向你发送消息。"
+    "message": "这是与 Kumo 管理员的私人对话消息。他们可能会就此项目的问题向你发送消息。"
   },
   "project.moderation.thread.title": {
     "message": "审核信息"
@@ -4200,7 +4200,7 @@
     "message": "你真的确定要删除这个项目吗？"
   },
   "project.settings.delete-project.description.1": {
-    "message": "从Modrinth中永久删除此项目，已删除的项目 <emphasis>无法由 Modrinth 员工或支持恢复</emphasis>。"
+    "message": "从Kumo中永久删除此项目，已删除的项目 <emphasis>无法由 Kumo 员工或支持恢复</emphasis>。"
   },
   "project.settings.delete-project.description.2": {
     "message": "上传到这个项目并且在Modrints托管的整合包中积极使用的文件可能仍然存在。"
@@ -4224,10 +4224,10 @@
     "message": "如果你的项目包含其他作品的广告、赞助或宣传，您必须启用此选项。"
   },
   "project.settings.disclosures.advertising.description.2": {
-    "message": "这并不关系到无直接货币价值的相关内容的非侵扰性推广(例如您自己的配置菜单中与Modrinth配置文件的链接)， 并且不适用于项目页面中的广告，例如描述中的赞助广告。"
+    "message": "这并不关系到无直接货币价值的相关内容的非侵扰性推广(例如您自己的配置菜单中与Kumo配置文件的链接)， 并且不适用于项目页面中的广告，例如描述中的赞助广告。"
   },
   "project.settings.disclosures.advertising.note-placeholder": {
-    "message": "例如：将 Modrinth SMP 服务器自动添加到你的服务器列表。"
+    "message": "例如：将 Kumo SMP 服务器自动添加到你的服务器列表。"
   },
   "project.settings.disclosures.advertising.title": {
     "message": "包含广告推广内容"
@@ -4251,7 +4251,7 @@
     "message": "例如：中文和阿拉伯文的翻译是AI生成的。"
   },
   "project.settings.disclosures.ai.still-unsure": {
-    "message": "仍然不确定？ 欲了解更多信息，请参阅我们的 <faq-link>披露和使用</faq-link> 指南和 <rules>Modrinth的内容规则</rules> 第6条。"
+    "message": "仍然不确定？ 欲了解更多信息，请参阅我们的 <faq-link>披露和使用</faq-link> 指南和 <rules>Kumo的内容规则</rules> 第6条。"
   },
   "project.settings.disclosures.ai.title": {
     "message": "包含AI所生成的内容"
@@ -4305,7 +4305,7 @@
     "message": "包含衍生内容"
   },
   "project.settings.disclosures.description": {
-    "message": "你必须按照 <rules>Modrinth的内容规则</rules> 向您的项目添加任何适用的内容披露。"
+    "message": "你必须按照 <rules>Kumo的内容规则</rules> 向您的项目添加任何适用的内容披露。"
   },
   "project.settings.disclosures.description.2": {
     "message": "不确定如何将内容披露应用于您的项目？查看我们的<faq-link>内容披露常见问题解答</faq-link>。"
@@ -4614,7 +4614,7 @@
     "message": "一个包含项目信息、文档和帮助的页面。"
   },
   "project.settings.monetization.description": {
-    "message": "Modrinth上的项目会自动加入<rewards-program-link>激励计划</rewards-program-link>。如果你不想（或由于法律原因不能）从这个项目赚取收入，你可以在这里关闭它。"
+    "message": "Kumo上的项目会自动加入<rewards-program-link>激励计划</rewards-program-link>。如果你不想（或由于法律原因不能）从这个项目赚取收入，你可以在这里关闭它。"
   },
   "project.settings.monetization.disabled-description": {
     "message": "本项目不适用于变现。如果您认为此为错误，请<contact-support-link>联系支持团队</contact-support-link>。"
@@ -4635,7 +4635,7 @@
     "message": "{count, plural, =0 {无待审核项} other {# 项待审核}}"
   },
   "project.settings.permissions.bad-proof.description": {
-    "message": "Modrinth的管理团队已拒绝了你为外部内容提供的权限信息，请查看被拒绝的外部内容，并提供有效的证明或删除内容。"
+    "message": "Kumo的管理团队已拒绝了你为外部内容提供的权限信息，请查看被拒绝的外部内容，并提供有效的证明或删除内容。"
   },
   "project.settings.permissions.bad-proof.title": {
     "message": "有些证明被拒绝了"
@@ -4674,13 +4674,13 @@
     "message": "展开全部"
   },
   "project.settings.permissions.fail.description": {
-    "message": "您可能无权限在您的项目中分发外部内容，如果您要在 Modrinth 上发布，请移除这些内容或是证明您有权限分发这些内容。"
+    "message": "您可能无权限在您的项目中分发外部内容，如果您要在 Kumo 上发布，请移除这些内容或是证明您有权限分发这些内容。"
   },
   "project.settings.permissions.fail.title": {
     "message": "某些内容无法被包含"
   },
   "project.settings.permissions.info-banner.description": {
-    "message": "如果你使用了非 Modrinth 托管的内容，你需要告知我们这些内容的来源，并证明你有权分发这些文件。请查阅 <link>我们关于这一新系统的公告</link> 获取更多信息！"
+    "message": "如果你使用了非 Kumo 托管的内容，你需要告知我们这些内容的来源，并证明你有权分发这些文件。请查阅 <link>我们关于这一新系统的公告</link> 获取更多信息！"
   },
   "project.settings.permissions.info-banner.title": {
     "message": "了解有关分发权限的信息"
@@ -4695,7 +4695,7 @@
     "message": "没有与您的搜索结果相关的外部信息。"
   },
   "project.settings.permissions.not-allowed.description": {
-    "message": "由于这些外部内容违反了我们的内容规定，因此不能在 Modrinth 上发布，且必须被删除。"
+    "message": "由于这些外部内容违反了我们的内容规定，因此不能在 Kumo 上发布，且必须被删除。"
   },
   "project.settings.permissions.open-image-in-new-tab": {
     "message": "在新标签页中打开图像"
@@ -4905,7 +4905,7 @@
     "message": "无法找到 {item}"
   },
   "report.for.violation": {
-    "message": "违反 Modrinth <rules-link>规则</rules-link> 或 <terms-link>使用条款</terms-link>"
+    "message": "违反 Kumo <rules-link>规则</rules-link> 或 <terms-link>使用条款</terms-link>"
   },
   "report.for.violation.description": {
     "message": "例如：恶意软件、垃圾信息、冒犯、诈骗、误导、违法内容等。"
@@ -4932,7 +4932,7 @@
     "message": "由于我们正在优化审核工具以便更好地处理举报，因此目前暂不接受关于 AI生成图像 的举报。"
   },
   "report.note.check-back-later.b": {
-    "message": "我们希望在不久之后接受您的建议。感谢您的耐心以及为创造一个更安全、优质的Modrinth所提供的帮助。"
+    "message": "我们希望在不久之后接受您的建议。感谢您的耐心以及为创造一个更安全、优质的Kumo所提供的帮助。"
   },
   "report.note.copyright.1": {
     "message": "请注意，你提交的并非 DMCA 下架请求，而是对转载内容的举报。"
@@ -4962,7 +4962,7 @@
     "message": "你正在举报哪种类型的内容？"
   },
   "report.question.report-reason": {
-    "message": "该项目{item}违反了 Modrinth 的哪条规则？"
+    "message": "该项目{item}违反了 Kumo 的哪条规则？"
   },
   "report.report-content": {
     "message": "向管理员举报内容"
@@ -5169,7 +5169,7 @@
     "message": "写入举报"
   },
   "scopes.sessionAccess.description": {
-    "message": "访问由 Modrinth 发出的会话"
+    "message": "访问由 Kumo 发出的会话"
   },
   "scopes.sessionAccess.label": {
     "message": "访问会话"
@@ -5268,7 +5268,7 @@
     "message": "跟随服务器"
   },
   "servers.manage.content.title": {
-    "message": "内容 - {serverName} - Modrinth"
+    "message": "内容 - {serverName} - Kumo"
   },
   "servers.notice.actions": {
     "message": "操作"
@@ -5328,7 +5328,7 @@
     "message": "查看更新"
   },
   "servers.sharing-update.web-description": {
-    "message": "您现在可以直接与朋友共享您的服务器。当他们在 Modrinth 应用程序中接受时，我们将为他们创建一个由您的服务器管理的实例。"
+    "message": "您现在可以直接与朋友共享您的服务器。当他们在 Kumo 应用程序中接受时，我们将为他们创建一个由您的服务器管理的实例。"
   },
   "settings.account.button.complete-setup": {
     "message": "完成设置"
@@ -5343,13 +5343,13 @@
     "message": "正在导出……"
   },
   "settings.account.data-export.description": {
-    "message": "申请获取你在 Modrinth 上传的所有个人数据副本。此操作可能需要几分钟才能完成。"
+    "message": "申请获取你在 Kumo 上传的所有个人数据副本。此操作可能需要几分钟才能完成。"
   },
   "settings.account.data-export.title": {
     "message": "数据导出"
   },
   "settings.account.delete.confirm.description": {
-    "message": "这将**立即删除你的所有用户数据和关注**。此操作不会删除你的项目。删除账户操作不可撤销。<br><br>若你的账户需要帮助，请在 [Modrinth Discord](https://discord.modrinth.com) 获取支持。"
+    "message": "这将**立即删除你的所有用户数据和关注**。此操作不会删除你的项目。删除账户操作不可撤销。<br><br>若你的账户需要帮助，请在 [Kumo Discord](https://discord.modrinth.com) 获取支持。"
   },
   "settings.account.delete.confirm.proceed": {
     "message": "删除该账户"
@@ -5637,7 +5637,7 @@
     "message": "你确定要删除该应用程序吗？"
   },
   "settings.applications.description.intro": {
-    "message": "应用程序可用于通过你的产品验证 Modrinth 用户身份。更多信息请参阅<docs-link> Modrinth 的 API 文档</docs-link>。"
+    "message": "应用程序可用于通过你的产品验证 Kumo 用户身份。更多信息请参阅<docs-link> Kumo 的 API 文档</docs-link>。"
   },
   "settings.applications.empty-state.description": {
     "message": "你创建的应用将显示在这里。"
@@ -5700,7 +5700,7 @@
     "message": "由 {user}创建"
   },
   "settings.authorizations.description": {
-    "message": "当您使用 Modrinth 账户授权某个应用程序时，即表示您授予其访问您账户的权限。您可以随时在此处管理和审查对您账户的访问权限。"
+    "message": "当您使用 Kumo 账户授权某个应用程序时，即表示您授予其访问您账户的权限。您可以随时在此处管理和审查对您账户的访问权限。"
   },
   "settings.authorizations.empty-state.description": {
     "message": "您授权的应用将显示在此。"
@@ -5712,7 +5712,7 @@
     "message": "授权"
   },
   "settings.authorizations.official-tooltip": {
-    "message": "此应用由 Modrinth 官方账号创建。"
+    "message": "此应用由 Kumo 官方账号创建。"
   },
   "settings.authorizations.revoke.action": {
     "message": "撤销"
@@ -5724,19 +5724,19 @@
     "message": "您确定要撤销此申请吗？"
   },
   "settings.authorizations.unofficial-disclosure": {
-    "message": "尽管名字如此，这个应用与Modrinth没有任何关联。"
+    "message": "尽管名字如此，这个应用与Kumo没有任何关联。"
   },
   "settings.billing.charges.description": {
-    "message": "您过去所有支付给Modrinth账户的款项都将列在这里："
+    "message": "您过去所有支付给Kumo账户的款项都将列在这里："
   },
   "settings.billing.charges.product.medal-trial": {
     "message": "Medal 服务器试用"
   },
   "settings.billing.charges.product.midas": {
-    "message": "Modrinth Plus"
+    "message": "Kumo Plus"
   },
   "settings.billing.charges.product.pyro": {
-    "message": "Modrinth Hostings"
+    "message": "Kumo Hostings"
   },
   "settings.billing.charges.title": {
     "message": "过去费用"
@@ -5754,13 +5754,13 @@
     "message": "年"
   },
   "settings.billing.midas.benefits.ad-free": {
-    "message": "在 modrinth.com 和 Modrinth 应用上无广告浏览"
+    "message": "在 Kumo 和 Kumo 应用上无广告浏览"
   },
   "settings.billing.midas.benefits.badge": {
-    "message": "个人资料上显示 Modrinth+ 徽章"
+    "message": "个人资料上显示 Kumo+ 徽章"
   },
   "settings.billing.midas.benefits.support": {
-    "message": "直接支持 Modrinth 及其创作者"
+    "message": "直接支持 Kumo 及其创作者"
   },
   "settings.billing.midas.benefits.title": {
     "message": "福利"
@@ -5784,7 +5784,7 @@
     "message": "你的付款正在处理中。付款完成后福利将立即生效。"
   },
   "settings.billing.midas.upsell": {
-    "message": "成为 Modrinth Plus 的订阅者吧！"
+    "message": "成为 Kumo Plus 的订阅者吧！"
   },
   "settings.billing.modal.cancel.action": {
     "message": "取消订阅"
@@ -5844,7 +5844,7 @@
     "message": "{shared} 个共享 CPU（爆发时最多 {bursts} CPU）"
   },
   "settings.billing.pyro.linked-server.not-found": {
-    "message": "我们未能找到与此订阅关联的服务器。可能存在以下几种情况：若你刚刚购买服务器，此为正常现象，服务器配置可能需要一小时左右；若你已购买一段时间，服务器可能已被停用。如有不符预期的情况，请提供以下信息联系 Modrinth 支持团队："
+    "message": "我们未能找到与此订阅关联的服务器。可能存在以下几种情况：若你刚刚购买服务器，此为正常现象，服务器配置可能需要一小时左右；若你已购买一段时间，服务器可能已被停用。如有不符预期的情况，请提供以下信息联系 Kumo 支持团队："
   },
   "settings.billing.pyro.linked-server.server-id": {
     "message": "服务器ID：{id}"
@@ -5856,7 +5856,7 @@
     "message": "{gb} GB 内存"
   },
   "settings.billing.pyro.resubscribe.error.text": {
-    "message": "在重新订阅你的 Modrinth 服务器时发生了错误。"
+    "message": "在重新订阅你的 Kumo 服务器时发生了错误。"
   },
   "settings.billing.pyro.resubscribe.error.title": {
     "message": "重新订阅时出错"
@@ -5883,10 +5883,10 @@
     "message": "{gb} GB 虚拟内存"
   },
   "settings.billing.pyro_subscription.description": {
-    "message": "管理你的 Modrinth Servers 订阅。"
+    "message": "管理你的 Kumo Servers 订阅。"
   },
   "settings.billing.pyro_subscription.title": {
-    "message": "Modrinth Servers 订阅"
+    "message": "Kumo Servers 订阅"
   },
   "settings.billing.renews": {
     "message": "下次续订 {date}"
@@ -5901,7 +5901,7 @@
     "message": "订阅"
   },
   "settings.billing.subscription.description": {
-    "message": "管理你的 Modrinth 订阅。"
+    "message": "管理你的 Kumo 订阅。"
   },
   "settings.billing.subscription.title": {
     "message": "订阅"
@@ -5928,7 +5928,7 @@
     "message": "停用开发者模式"
   },
   "settings.display.banner.developer-mode.description": {
-    "message": "<strong>开发者模式</strong>已激活。该模式可让你查看 Modrinth 各种对象的内部 ID，对于使用 Modrinth API 的开发者会有所帮助。点击页面底部的 Modrinth 徽标 5 次可开关开发者模式。"
+    "message": "<strong>开发者模式</strong>已激活。该模式可让你查看 Kumo 各种对象的内部 ID，对于使用 Kumo API 的开发者会有所帮助。点击页面底部的 Kumo 徽标 5 次可开关开发者模式。"
   },
   "settings.display.notification.developer-mode-deactivated.text": {
     "message": "开发者模式已被禁用"
@@ -5943,7 +5943,7 @@
     "message": "创建个人访问令牌"
   },
   "settings.pats.description": {
-    "message": "个人访问令牌PAT可用于访问 Modrinth 的 API。这些令牌可随时创建和撤销。更多信息，请参阅 <doc-link>Modrinth API 文档</doc-link>。"
+    "message": "个人访问令牌PAT可用于访问 Kumo 的 API。这些令牌可随时创建和撤销。更多信息，请参阅 <doc-link>Kumo API 文档</doc-link>。"
   },
   "settings.pats.empty-state.description": {
     "message": "您创建的令牌将显示在这里。"
@@ -6015,7 +6015,7 @@
     "message": "当前会话"
   },
   "settings.sessions.description.1": {
-    "message": "这些是当前使用你的 Modrinth 账号登录的所有设备。你可以通过撤销会话来逐一登出每个设备。如果你不认识某台设备，请登出该设备并立即更改你的 Modrinth 账号密码。"
+    "message": "这些是当前使用你的 Kumo 账号登录的所有设备。你可以通过撤销会话来逐一登出每个设备。如果你不认识某台设备，请登出该设备并立即更改你的 Kumo 账号密码。"
   },
   "settings.sessions.description.2": {
     "message": "列出的位置可能是近似位置，因为它们是基于 IP 地址判定的。VPN 和部分互联网服务提供商可能会掩盖实际位置。"
@@ -6033,7 +6033,7 @@
     "message": "上次访问于{ago}"
   },
   "settings.sessions.modrinth-app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "settings.sessions.unknown-os": {
     "message": "未知操作系统"
@@ -6054,7 +6054,7 @@
     "message": "接受邀请"
   },
   "shared-instance.invite.inviter.unknown": {
-    "message": "一位 Modrinth 用户"
+    "message": "一位 Kumo 用户"
   },
   "shared-instance.invite.joined-count": {
     "message": "{count, plural, other {已有 # 人加入}}"
@@ -6066,7 +6066,7 @@
     "message": "{name} 邀请你一起游玩"
   },
   "shared-instance.invite.trust.description": {
-    "message": "此邀请由 Modrinth 用户创建，并非来自 Modrinth 官方。请仅接受来自信任好友的邀请。"
+    "message": "此邀请由 Kumo 用户创建，并非来自 Kumo 官方。请仅接受来自信任好友的邀请。"
   },
   "shared-instance.invite.trust.heading": {
     "message": "你认识这位用户吗？"
@@ -6198,7 +6198,7 @@
     "message": "发布了一条已被删除的消息。"
   },
   "thread.message.legacy-project-message": {
-    "message": "该项目在审核讨论帖机制出现之前就已发布在 Modrinth 上，因此可能缺失审核记录。"
+    "message": "该项目在审核讨论帖机制出现之前就已发布在 Kumo 上，因此可能缺失审核记录。"
   },
   "thread.message.moderator": {
     "message": "管理员"
@@ -6246,7 +6246,7 @@
     "message": "已提交项目审查。"
   },
   "thread.message.system": {
-    "message": "Modrinth"
+    "message": "Kumo"
   },
   "thread.message.tech-review-completed": {
     "message": "完成了技术审核并标记项目为<status>。</status>"
@@ -6273,7 +6273,7 @@
     "message": "重新打开了对话消息。"
   },
   "ui.latest-news-row.latest-news": {
-    "message": "Modrinth 的最新消息"
+    "message": "Kumo 的最新消息"
   },
   "ui.latest-news-row.view-all": {
     "message": "查看所有新闻"
@@ -6285,7 +6285,7 @@
     "message": "已订阅！"
   },
   "ui.newsletter-button.tooltip": {
-    "message": "订阅 Modrinth 新闻"
+    "message": "订阅 Kumo 新闻"
   },
   "ui.two-factor-code.authentication-code": {
     "message": "六位身份验证码"
@@ -6405,10 +6405,10 @@
     "message": "Maven 坐标："
   },
   "version.section.content.dev-info.maven-description": {
-    "message": "Modrinth 上的项目会自动通过 Maven 仓库提供，以便与 <gradle-link>Gradle</gradle-link> 等 JVM 构建工具配合使用。要详细了解 Modrinth Maven API，<article-link>请点击此处</article-link>。"
+    "message": "Kumo 上的项目会自动通过 Maven 仓库提供，以便与 <gradle-link>Gradle</gradle-link> 等 JVM 构建工具配合使用。要详细了解 Kumo Maven API，<article-link>请点击此处</article-link>。"
   },
   "version.section.content.dev-info.maven-note": {
-    "message": "注意：如果可用，你应当使用创作者的 Maven 仓库，因为它会包含 Modrinth Maven API 所不具备的传递依赖信息。如果混用 Modrinth 与非 Modrinth 的 Maven 仓库来获取依赖项，你还可能遇到依赖项重复的问题，因为通过 Modrinth Maven API 提供依赖时，组标识符会有所不同。"
+    "message": "注意：如果可用，你应当使用创作者的 Maven 仓库，因为它会包含 Kumo Maven API 所不具备的传递依赖信息。如果混用 Kumo 与非 Kumo 的 Maven 仓库来获取依赖项，你还可能遇到依赖项重复的问题，因为通过 Kumo Maven API 提供依赖时，组标识符会有所不同。"
   },
   "version.section.content.dev-info.version-id": {
     "message": "版本 ID："

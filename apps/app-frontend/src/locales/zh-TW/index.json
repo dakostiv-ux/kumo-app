@@ -3756,7 +3756,7 @@
     "message": "歡迎使用 Kumo"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "example.kumo.gg"
   },
   "app.world.server-modal.select-an-option": {
     "message": "選擇選項"
@@ -3921,7 +3921,7 @@
     "message": "邀請連結或共用實例 ID"
   },
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/..."
+    "message": "https://kumo.app/share/..."
   },
   "installation-settings.relink-shared-instance.modal.mismatch-body": {
     "message": "這個實例使用 {localLoader} {localGameVersion}，但共用實例使用 {loader} {gameVersion}。你下次發布時，共用實例將變更為與這個實例一致。"

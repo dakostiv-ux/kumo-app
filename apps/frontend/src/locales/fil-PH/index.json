@@ -165,7 +165,7 @@
     "message": "Linux"
   },
   "app-marketing.download.linux-disclaimer": {
-    "message": "Ang bersiyong Linux ng Modrinth App ay <issues-link>alam na may suliranin</issues-link> sa iilang mga sistema at kumpigurasyon. Kapag ang Modrinth App ay hindi matatag sa iyong sistema, hinihikayat ka namin na subukan ang ibang mga aplikasyon tulad ng <prism-link>Prism Launcher</prism-link> upang mapadali ang pag-install ng kontentong Modrinth."
+    "message": "Ang bersiyong Linux ng Kumo App ay <issues-link>alam na may suliranin</issues-link> sa iilang mga sistema at kumpigurasyon. Kapag ang Kumo App ay hindi matatag sa iyong sistema, hinihikayat ka namin na subukan ang ibang mga aplikasyon tulad ng <prism-link>Prism Launcher</prism-link> upang mapadali ang pag-install ng kontentong Kumo."
   },
   "app-marketing.download.mac": {
     "message": "Mac"
@@ -174,10 +174,10 @@
     "message": "Mga pagpipilian sa pagdownload"
   },
   "app-marketing.download.terms": {
-    "message": "Sa pagdownload ng Modrinth App, sumasang-ayon ka sa aming <terms-link>Mga Tuntunin</terms-link> at <privacy-link>Patakaran sa Pribasiya</privacy-link>."
+    "message": "Sa pagdownload ng Kumo App, sumasang-ayon ka sa aming <terms-link>Mga Tuntunin</terms-link> at <privacy-link>Patakaran sa Pribasiya</privacy-link>."
   },
   "app-marketing.download.title": {
-    "message": "I-download ang Modrinth App (Beta)"
+    "message": "I-download ang Kumo App (Beta)"
   },
   "app-marketing.download.windows": {
     "message": "Windows"
@@ -195,7 +195,7 @@
     "message": "ni/ng {author}"
   },
   "app-marketing.features.mod-management.description": {
-    "message": "Pinapadali ng Modrinth na ma-manage ang lahat ng iyong mod sa iisang lugar. Makaka-install, uninstall, at update ng mga mod sa iisang pindot lang."
+    "message": "Pinapadali ng Kumo na ma-manage ang lahat ng iyong mod sa iisang lugar. Makaka-install, uninstall, at update ng mga mod sa iisang pindot lang."
   },
   "app-marketing.features.mod-management.installed-mods": {
     "message": "Mga na-install na mod"
@@ -231,7 +231,7 @@
     "message": "Google Chrome"
   },
   "app-marketing.features.performance.modrinth-app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "app-marketing.features.performance.one-billion-percent": {
     "message": "1 bilyong %"
@@ -249,13 +249,13 @@
     "message": "Performant"
   },
   "app-marketing.features.play.description": {
-    "message": "Gamitin ang Modrinth App sa pagdownload at paglaro ng iyong mga paboritong mods at modpacks."
+    "message": "Gamitin ang Kumo App sa pagdownload at paglaro ng iyong mga paboritong mods at modpacks."
   },
   "app-marketing.features.play.title": {
     "message": "Malaro ang mga paboritong mod mo"
   },
   "app-marketing.features.sharing.description": {
-    "message": "Mag-build, magbahagi, at maglaro ng mga modpack kasama ang ilan sa libong-libong mod at modpack na naka-host dito sa Modrinth."
+    "message": "Mag-build, magbahagi, at maglaro ng mga modpack kasama ang ilan sa libong-libong mod at modpack na naka-host dito sa Kumo."
   },
   "app-marketing.features.sharing.modpack": {
     "message": "Modpack"
@@ -270,7 +270,7 @@
     "message": "'Di katulad ng ibang launcher"
   },
   "app-marketing.features.website.description": {
-    "message": "Ang Modrinth App ay buong naka-integrate sa website, kaya maakses mo ang lahat ng itong paboritong proyekto galing sa app!"
+    "message": "Ang Kumo App ay buong naka-integrate sa website, kaya maakses mo ang lahat ng itong paboritong proyekto galing sa app!"
   },
   "app-marketing.features.website.title": {
     "message": "Website integration"
@@ -279,19 +279,19 @@
     "message": "na iyong nagamit dati"
   },
   "app-marketing.hero.app-screenshot-alt": {
-    "message": "Screenshot ng Modrinth App na nakabukas ang pahinang 'Kontento' ng Cobblemon instance."
+    "message": "Screenshot ng Kumo App na nakabukas ang pahinang 'Kontento' ng Cobblemon instance."
   },
   "app-marketing.hero.description": {
-    "message": "Kaisa-isahang open-source launcher ang Modrinth App na binibigyang-daan kang makapaglaro sa iyong mga paboritong mod, at mapanatili silang up to date, lahat sa iisang siksik na package."
+    "message": "Kaisa-isahang open-source launcher ang Kumo App na binibigyang-daan kang makapaglaro sa iyong mga paboritong mod, at mapanatili silang up to date, lahat sa iisang siksik na package."
   },
   "app-marketing.hero.download-button": {
-    "message": "I-download ang Modrinth App"
+    "message": "I-download ang Kumo App"
   },
   "app-marketing.hero.download-modrinth-app": {
-    "message": "I-download ang Modrinth App"
+    "message": "I-download ang Kumo App"
   },
   "app-marketing.hero.download-modrinth-app-for-os": {
-    "message": "I-download ang Modrinth App para sa {os}"
+    "message": "I-download ang Kumo App para sa {os}"
   },
   "app-marketing.hero.minecraft-screenshot-alt": {
     "message": "Screenshot ng main menu screen ng Cobblemon instance."
@@ -363,7 +363,7 @@
     "message": "Mag-sign In"
   },
   "auth.sign-up.legal-dislaimer": {
-    "message": "Sa paggawa ng account, sumasang-ayon ka sa <terms-link>Mga Tuntunin</terms-link> at <privacy-policy-link>Patakaran sa Pribasiya</privacy-policy-link> ng Modrinth."
+    "message": "Sa paggawa ng account, sumasang-ayon ka sa <terms-link>Mga Tuntunin</terms-link> at <privacy-policy-link>Patakaran sa Pribasiya</privacy-policy-link> ng Kumo."
   },
   "auth.sign-up.sign-in-option.title": {
     "message": "Mayroon ka nang account?"
@@ -417,7 +417,7 @@
     "message": "Sigurado ka bang gusto mong tanggalin ang koleksiyong ito?"
   },
   "collection.description": {
-    "message": "{description} - Tingnan ang koleksiyon {name} ni {username} sa Modrinth"
+    "message": "{description} - Tingnan ang koleksiyon {name} ni {username} sa Kumo"
   },
   "collection.description.following": {
     "message": "Koleksiyong awtomatikong binuo ng lahat ng proyektong sinusundan mo."
@@ -675,7 +675,7 @@
     "message": "Pormularyo sa buwis"
   },
   "dashboard.creator-tax-form-modal.security.description": {
-    "message": "And Modrinth ay gumagamit ng third-party provider Track1099 upang masiguro ang pagkolekta at pagsilid ng mga pormularyo ng buwis mo. <security-link>Dito matuto pa.</security-link>"
+    "message": "And Kumo ay gumagamit ng third-party provider Track1099 upang masiguro ang pagkolekta at pagsilid ng mga pormularyo ng buwis mo. <security-link>Dito matuto pa.</security-link>"
   },
   "dashboard.creator-tax-form-modal.security.header": {
     "message": "Security practices"
@@ -840,7 +840,7 @@
     "message": "Mangyaring kumpletuhin ang pormularyo sa ibaba upang ma-withdraw ang buong <b>{available}</b> balanseng magagamit. Ito ay kinakailangan sa pag-uulat ng buwis at kaiisang beses lamang gagawin."
   },
   "dashboard.creator-withdraw-modal.tax-form-required.body-with-limit": {
-    "message": "Nangangailangan kang kumumpleto ng W-9 o W-8 na pormularyo para sa pagtatala ng Modrinth sa buwis at upang manatili tayong masunirin sa mga regulasyon sa buwis."
+    "message": "Nangangailangan kang kumumpleto ng W-9 o W-8 na pormularyo para sa pagtatala ng Kumo sa buwis at upang manatili tayong masunirin sa mga regulasyon sa buwis."
   },
   "dashboard.creator-withdraw-modal.tax-form-required.header": {
     "message": "Kailangan ng pormularyo sa buwis"
@@ -882,7 +882,7 @@
     "message": "Hindi napatunayang email"
   },
   "dashboard.creator-withdraw-modal.tremendous-details.unverified-email-message": {
-    "message": "Ang delivery email na iyong inilagay ay hindi magkaugnay sa iyong Modrinth account. Hindi maaaring masauli ng Modrinth ang mga gantimpalang pinadala sa maling email address."
+    "message": "Ang delivery email na iyong inilagay ay hindi magkaugnay sa iyong Kumo account. Hindi maaaring masauli ng Kumo ang mga gantimpalang pinadala sa maling email address."
   },
   "dashboard.creator-withdraw-modal.tremendous-details.usd-paypal-warning-header": {
     "message": "Lower fees available"
@@ -960,7 +960,7 @@
     "message": "Ang tinanatayang revenu ay maaari pang magbagi hanggang lamang na ito ay magiging available na."
   },
   "dashboard.revenue.estimated-tooltip.msg2": {
-    "message": "Pindutin upang matuto kung paano pinamamahalaan ng Modrinth ang iyong revenue."
+    "message": "Pindutin upang matuto kung paano pinamamahalaan ng Kumo ang iyong revenue."
   },
   "dashboard.revenue.estimated-with-date": {
     "message": "Tinantiyang {date}"
@@ -981,7 +981,7 @@
     "message": "Withdrawn"
   },
   "dashboard.revenue.tos": {
-    "message": "Sa pag-upload ng mga proyekto sa Modrinth at pag-withdraw ng pera galing sa iyong account, sumasang-ayon ka sa aming <terms-link>Mga Tuntunin sa Programa ng Gantimpala</terms-link>. Matuto pa ukol sa aming <info-link>Programa ng Gantimpala</info-link>."
+    "message": "Sa pag-upload ng mga proyekto sa Kumo at pag-withdraw ng pera galing sa iyong account, sumasang-ayon ka sa aming <terms-link>Mga Tuntunin sa Programa ng Gantimpala</terms-link>. Matuto pa ukol sa aming <info-link>Programa ng Gantimpala</info-link>."
   },
   "dashboard.revenue.transactions.btn.download-csv": {
     "message": "I-download bilang CSV"
@@ -1122,7 +1122,7 @@
     "message": "Ang koleksiyong ito ay maaaring prinibado."
   },
   "error.collection.404.list_item.3": {
-    "message": "Tinanggal ng moderation team ng Modrinth ang koleksiyong ito dahil sa paglabag nito sa aming <tou-link>Mga Tuntunun sa Paggamit</tou-link>."
+    "message": "Tinanggal ng moderation team ng Kumo ang koleksiyong ito dahil sa paglabag nito sa aming <tou-link>Mga Tuntunun sa Paggamit</tou-link>."
   },
   "error.collection.404.list_title": {
     "message": "Bakit?"
@@ -1143,7 +1143,7 @@
     "message": "Hindi maaabot na kontento dahil sa legal na rason"
   },
   "error.generic.default.list_item.1": {
-    "message": "Tingnan if wala ba ang Modrinth sa ngayon gamit ang aming <status-link>Status page</status-link>."
+    "message": "Tingnan if wala ba ang Kumo sa ngayon gamit ang aming <status-link>Status page</status-link>."
   },
   "error.generic.default.list_title": {
     "message": "Mangyaring subukan muli sa iilang minuto."
@@ -1161,7 +1161,7 @@
     "message": "Maaaring pinalitan ng may-ari ang URL ng organisasyon o kaya ay tinanggal na ito."
   },
   "error.organization.404.list_item.3": {
-    "message": "Tinanggal ng moderation team ng Modrinth ang organisasyong ito dahil sa paglabag nito sa aming <tou-link>Mga Tuntunin sa Paggamit</tou-link>."
+    "message": "Tinanggal ng moderation team ng Kumo ang organisasyong ito dahil sa paglabag nito sa aming <tou-link>Mga Tuntunin sa Paggamit</tou-link>."
   },
   "error.organization.404.list_title": {
     "message": "Bakit?"
@@ -1176,7 +1176,7 @@
     "message": "Maaaring pinalitan ng may-ari ang URL ng proyekto, prinibado, o kaya ay tinanggal na ito."
   },
   "error.project.404.list_item.3": {
-    "message": "Tinanggal ng moderation team ng Modrinth ang proyektong ito dahil sa paglabag nito sa aming <tou-link>Mga Tuntunin sa Paggamit</tou-link>."
+    "message": "Tinanggal ng moderation team ng Kumo ang proyektong ito dahil sa paglabag nito sa aming <tou-link>Mga Tuntunin sa Paggamit</tou-link>."
   },
   "error.project.404.list_title": {
     "message": "Bakit?"
@@ -1191,7 +1191,7 @@
     "message": "Maaaring nagpalit ng username ang tagagamit o kaya ay tinanggal niya ang kaniyang account."
   },
   "error.user.404.list_item.3": {
-    "message": "Maaaring tinapos ang kanyang account dahil sa paglabag sa <tou-link>Mga Tuntunin sa Paggamit</tou-link> ng Modrinth."
+    "message": "Maaaring tinapos ang kanyang account dahil sa paglabag sa <tou-link>Mga Tuntunin sa Paggamit</tou-link> ng Kumo."
   },
   "error.user.404.list_title": {
     "message": "Bakit?"
@@ -1230,7 +1230,7 @@
     "message": "Kapag nabibigatan ang iyong server, pansamantala naming dinaragdagan ng karagdagang CPU thread upang mabawasan nang bisa ang lag spike at instabilidad. Ito ay nakatutulong sa TPS na hindi ito bababa sa 20, sinisiguro ang maayos na karanasan. Dahil pansamantalaan lamang sa mabibigat na pagproseso ang dinagdag na CPU thread, maaaring hindi ito lilitaw sa ulat ng Spark o sa ibang kagamitang pagpo-profile."
   },
   "hosting-marketing.faq.cpu-kind": {
-    "message": "Anong uri ng CPU pinatatakbo ang mga server ng Modrinth Hosting?"
+    "message": "Anong uri ng CPU pinatatakbo ang mga server ng Kumo Hosting?"
   },
   "hosting-marketing.faq.currency": {
     "message": "Saang salapi pinipresyo ito?"
@@ -1239,19 +1239,19 @@
     "message": "Lahat ng presyo ay nasa United States Dollar (USD)."
   },
   "hosting-marketing.faq.ddos-protection": {
-    "message": "Protekdado ba nang proteksiyong DDos ang Modrinth Hosting?"
+    "message": "Protekdado ba nang proteksiyong DDos ang Kumo Hosting?"
   },
   "hosting-marketing.faq.ddos-protection.answer": {
-    "message": "Oo. Lahat ng server ng Modrinth Hosting ay may proteksiyong DDoS, umaabot ang kapasidad nang hanggang 17 Tbps sa iilang lokasyon."
+    "message": "Oo. Lahat ng server ng Kumo Hosting ay may proteksiyong DDoS, umaabot ang kapasidad nang hanggang 17 Tbps sa iilang lokasyon."
   },
   "hosting-marketing.faq.heading": {
     "message": "Kadalasang Tinatanong"
   },
   "hosting-marketing.faq.how-fast": {
-    "message": "Gaano ba kabilis ang mga server ng Modrinth Hosting?"
+    "message": "Gaano ba kabilis ang mga server ng Kumo Hosting?"
   },
   "hosting-marketing.faq.how-fast.answer.one": {
-    "message": "Ang mga server ng Modrinth Hosting ay naka-host sa napakamoderno at high-performance na hardware, ngunit mahirap matantiya kung papaano matumbasan sa bilis ng server dahil na rin sa iba pang mga salik, katulad ng mga mod, data pack, o plugin na pinatatakbo mo sa server, pati na ang kung pinapaano ito ng tagagamit."
+    "message": "Ang mga server ng Kumo Hosting ay naka-host sa napakamoderno at high-performance na hardware, ngunit mahirap matantiya kung papaano matumbasan sa bilis ng server dahil na rin sa iba pang mga salik, katulad ng mga mod, data pack, o plugin na pinatatakbo mo sa server, pati na ang kung pinapaano ito ng tagagamit."
   },
   "hosting-marketing.faq.how-fast.answer.two": {
     "message": "Lahat ng isyu sa performance ay kadalasang sanhi ng kakulangan sa optimisasyon ng modpack, mod, data pack, o plugin na nagdudulot ng pagbabagal ng server. Dahil ang aming server ay napaka-high-end, hindi ka na mag-aalala nito basta pinili mo ang nakaaangkop na plan para sa kontentong pinatatakbo sa iyong server."
@@ -1260,16 +1260,16 @@
     "message": "Maaari ko bang mapalaki ang storage ng aking server?"
   },
   "hosting-marketing.faq.increase-storage.answer": {
-    "message": "Oo, ang storage ay maaaring mapalaki para sa iyong server nang walang dagdag na bayarin. Kung kakailanganin mo ang higit pang storage, maaaring abutin ang Modrinth Support."
+    "message": "Oo, ang storage ay maaaring mapalaki para sa iyong server nang walang dagdag na bayarin. Kung kakailanganin mo ang higit pang storage, maaaring abutin ang Kumo Support."
   },
   "hosting-marketing.faq.location": {
-    "message": "Nasaan ang mga server ng Modrinth Hosting? Makapipili ba ako ng rehiyon?"
+    "message": "Nasaan ang mga server ng Kumo Hosting? Makapipili ba ako ng rehiyon?"
   },
   "hosting-marketing.faq.versions-loaders": {
     "message": "Ano bang bersiyon ng Minecraft at loader ang magagamit?"
   },
   "hosting-marketing.faq.versions-loaders.answer.one": {
-    "message": "Ang mga server ng Modrinth Hosting ay makatatakbo sa kahit na anong bersiyon ng Minecraft: Java Edition hanggang sa bersiyong 1.2.5, kasama ang mga snapshot version."
+    "message": "Ang mga server ng Kumo Hosting ay makatatakbo sa kahit na anong bersiyon ng Minecraft: Java Edition hanggang sa bersiyong 1.2.5, kasama ang mga snapshot version."
   },
   "hosting-marketing.faq.versions-loaders.answer.two": {
     "message": "Mayroon din kaming malawak na suporta sa mod at plugin loader, lakip nito ang Fabric, Quilt, Forge, at NeoForge para sa mod, kasali nito ang Paper at Purpur para sa plugin. Dumedepende ang pagkamagamit nito kung suporta ng mod o plugin loader ang piniling bersiyon ng Minecraft."
@@ -1287,10 +1287,10 @@
     "message": "Simulan ang iyong server"
   },
   "hosting-marketing.hero.host-with-modrinth": {
-    "message": "I-host ang susunod na server mo sa Modrinth Hosting"
+    "message": "I-host ang susunod na server mo sa Kumo Hosting"
   },
   "hosting-marketing.hero.hosting-description": {
-    "message": "Ang Modrinth Hosting ang iyong pinakamadaling daan na makaho-host nang sarili mong Minecraft: Java Edition na server. Walang hadlangang pag-install at paglaro nang iyong mga paboritong mod at modpack, lahat sa loob ng plataporma ng Modrinth."
+    "message": "Ang Kumo Hosting ang iyong pinakamadaling daan na makaho-host nang sarili mong Minecraft: Java Edition na server. Walang hadlangang pag-install at paglaro nang iyong mga paboritong mod at modpack, lahat sa loob ng plataporma ng Kumo."
   },
   "hosting-marketing.included.advanced-networking": {
     "message": "Dalubhasang pamamahala ng network"
@@ -1308,10 +1308,10 @@
     "message": "Pasadyang URL"
   },
   "hosting-marketing.included.custom-url.description": {
-    "message": "Ibahagi ang iyong server gamit ang pasadyang <contrast>modrinth.gg</contrast> na URL."
+    "message": "Ibahagi ang iyong server gamit ang pasadyang <contrast>kumo.gg</contrast> na URL."
   },
   "hosting-marketing.included.description": {
-    "message": "Nakapaloob sa bawat server ang malawak na tampok na dinisenyong bumigay ng karanasan sa hosting na sa Modrinth lang mabibigay."
+    "message": "Nakapaloob sa bawat server ang malawak na tampok na dinisenyong bumigay ng karanasan sa hosting na sa Kumo lang mabibigay."
   },
   "hosting-marketing.included.file-manager": {
     "message": "Madaling gamitin na file manager"
@@ -1326,19 +1326,19 @@
     "message": "Tulong sa tuwing kakailanganin mo"
   },
   "hosting-marketing.included.help.description": {
-    "message": "Abutin ang Modrinth team para sa tulong sa iyong server sa kahit na anong oras."
+    "message": "Abutin ang Kumo team para sa tulong sa iyong server sa kahit na anong oras."
   },
   "hosting-marketing.included.powerful-console": {
     "message": "Isang makapangyarihang konsol, server properties manager, at higit pa"
   },
   "hosting-marketing.included.powerful-console.description": {
-    "message": "Dala ng Modrinth Hosting ang makakapangyarihang kagamitan sa pamahala ng iyong server."
+    "message": "Dala ng Kumo Hosting ang makakapangyarihang kagamitan sa pamahala ng iyong server."
   },
   "hosting-marketing.included.sftp-access": {
     "message": "SFTP access"
   },
   "hosting-marketing.included.sftp-access.description": {
-    "message": "Aksesihin ang mga file ng server mo nang deretso gamit ang SFTP na nakapaloob sa Modrinth Hosting."
+    "message": "Aksesihin ang mga file ng server mo nang deretso gamit ang SFTP na nakapaloob sa Kumo Hosting."
   },
   "hosting-marketing.included.with-your-server": {
     "message": "Sinama sa iyong server"
@@ -1362,19 +1362,19 @@
     "message": "May server para sa lahat"
   },
   "hosting-marketing.why.all-on-modrinth": {
-    "message": "Pamahalaan ang lahat na ito sa Modrinth"
+    "message": "Pamahalaan ang lahat na ito sa Kumo"
   },
   "hosting-marketing.why.all-on-modrinth.description": {
-    "message": "Ang iyong server, mga mod, mga manlalaro, at higit pa ay lahat nasa Modrinth. Hindi na mangangailangang lumipat-lipat pa sa iba pang plataporma."
+    "message": "Ang iyong server, mga mod, mga manlalaro, at higit pa ay lahat nasa Kumo. Hindi na mangangailangang lumipat-lipat pa sa iba pang plataporma."
   },
   "hosting-marketing.why.consistently-fast": {
     "message": "Laging mabilis"
   },
   "hosting-marketing.why.consistently-fast.description": {
-    "message": "Ang aming impraestruktura ay hindi kailan man malalabisan ng karga, nangahuhulugan na ang bawat server na-host sa Modrinth ay laging tatakbo nang buong lakas."
+    "message": "Ang aming impraestruktura ay hindi kailan man malalabisan ng karga, nangahuhulugan na ang bawat server na-host sa Kumo ay laging tatakbo nang buong lakas."
   },
   "hosting-marketing.why.description": {
-    "message": "Pumili sa libo-libong modpack sa Modrinth o lumikha ng sa iyo. Anyayahin ang iyong mga kaibigan sa tuwing handa kayong maglaro."
+    "message": "Pumili sa libo-libong modpack sa Kumo o lumikha ng sa iyo. Anyayahin ang iyong mga kaibigan sa tuwing handa kayong maglaro."
   },
   "hosting-marketing.why.heading": {
     "message": "Maghanap ng modpack. Server na ito ngayon."
@@ -1383,22 +1383,22 @@
     "message": "Dumanas ng modernong, maaasahang hosting"
   },
   "hosting-marketing.why.modern-reliable-hosting.description": {
-    "message": "Ang mga server ng Modrinth Hosting ay naka-host sa <contrast>mga high-performance AMD CPU kasama ng DDR5 RAM</contrast>, pinatatakbo sa pasadyang gawa na software upang masiguro na tuloy-tuloy ang takbo ng server mo."
+    "message": "Ang mga server ng Kumo Hosting ay naka-host sa <contrast>mga high-performance AMD CPU kasama ng DDR5 RAM</contrast>, pinatatakbo sa pasadyang gawa na software upang masiguro na tuloy-tuloy ang takbo ng server mo."
   },
   "hosting-marketing.why.where-mods-are": {
     "message": "Maglaro kung saan ang mod mo"
   },
   "hosting-marketing.why.where-mods-are.description": {
-    "message": "And Modrinth Hosting ay magkaugnay na pinagsama sa proseso ng pag-install ng mod at modpack tungo sa iyong server."
+    "message": "And Kumo Hosting ay magkaugnay na pinagsama sa proseso ng pag-install ng mod at modpack tungo sa iyong server."
   },
   "hosting-marketing.why.why-modrinth-hosting": {
-    "message": "Bakit ba Modrinth Hosting?"
+    "message": "Bakit ba Kumo Hosting?"
   },
   "hosting-marketing.why.your-favorite-mods": {
     "message": "Lahat ng iyong paboritong mod"
   },
   "hosting-marketing.why.your-favorite-mods.description": {
-    "message": "Mapa-Vanilla, mapa-Fabric, mapa-Forge, mapa-Quilt o mapa-NeoForge ba ang pili mo. Kung ito'y nasa Modrinth, gagana ito sa server mo."
+    "message": "Mapa-Vanilla, mapa-Fabric, mapa-Forge, mapa-Quilt o mapa-NeoForge ba ang pili mo. Kung ito'y nasa Kumo, gagana ito sa server mo."
   },
   "hosting.plan.out-of-stock": {
     "message": "Wala nang stock"
@@ -1413,7 +1413,7 @@
     "message": "Pumunta sa dashboard"
   },
   "landing.creator.feature.constantly-evolving.description": {
-    "message": "Ranasan ang pinakamagaling na karanasan sa modding kasali ang palaging mga update galing sa Modrinth team"
+    "message": "Ranasan ang pinakamagaling na karanasan sa modding kasali ang palaging mga update galing sa Kumo team"
   },
   "landing.creator.feature.constantly-evolving.title": {
     "message": "Laging Umuunlad"
@@ -1458,13 +1458,13 @@
     "message": "Mag-follow sa mga mahal mong proyekto"
   },
   "landing.feature.launcher.description": {
-    "message": "Binibigyang-daan ng open-source API ng Modrinth ang mga launcher na makadagdag ng malalimang pagsasama sa Modrinth. Maaari mong gamitin ang Modrinth sa <link>aming app</link> at sa iilang pinakasikat na mga launcher gaya ng ATLauncher, MultiMC, at Prism Launcher."
+    "message": "Binibigyang-daan ng open-source API ng Kumo ang mga launcher na makadagdag ng malalimang pagsasama sa Kumo. Maaari mong gamitin ang Kumo sa <link>aming app</link> at sa iilang pinakasikat na mga launcher gaya ng ATLauncher, MultiMC, at Prism Launcher."
   },
   "landing.feature.launcher.heading": {
     "message": "Maglaro sa iyong paboritong launcher"
   },
   "landing.feature.search.description": {
-    "message": "Ang malakitdlating-bilis na panghanap ng Modrinth at mahuhusay na pansala ay bibigyan ka ng daang mahanap ang lahat ng iyong gusto sa bawat mong pagtipa."
+    "message": "Ang malakitdlating-bilis na panghanap ng Kumo at mahuhusay na pansala ay bibigyan ka ng daang mahanap ang lahat ng iyong gusto sa bawat mong pagtipa."
   },
   "landing.feature.search.heading": {
     "message": "Hanapin ang gusto mo, mabilisan at madalian"
@@ -1497,10 +1497,10 @@
     "message": "ATLauncher"
   },
   "landing.launcher.graphic-alt": {
-    "message": "Pinasimpleng representasyon ng isang Minecraft window, na may logo ng Mojang Studios sa Modrinth na berde."
+    "message": "Pinasimpleng representasyon ng isang Minecraft window, na may logo ng Mojang Studios sa Kumo na berde."
   },
   "landing.launcher.modrinth-app-label": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "landing.launcher.prism-launcher-label": {
     "message": "Prism Launcher"
@@ -1578,10 +1578,10 @@
     "message": "Bisitahin ang mga setting sa account"
   },
   "layout.banner.add-email.description": {
-    "message": "Dahil sa mga kadahilang pangseguridad, kailangan ng Modrinth na makapag-register ka ng email address sa iyong account."
+    "message": "Dahil sa mga kadahilang pangseguridad, kailangan ng Kumo na makapag-register ka ng email address sa iyong account."
   },
   "layout.banner.build-fail.description": {
-    "message": "Itong pinakalat na frontend ng Modrinth ay bigong makabuo ng estado galing sa API. Maaaring dahil ito sa isang kawalan o kamalian sa kumpigurasyon. Muling magpatayo kapag magagamit na muli ang API. Mga code ng kamalian: {errors}; Ang kasalukuyang URL ng API ay: {url}"
+    "message": "Itong pinakalat na frontend ng Kumo ay bigong makabuo ng estado galing sa API. Maaaring dahil ito sa isang kawalan o kamalian sa kumpigurasyon. Muling magpatayo kapag magagamit na muli ang API. Mga code ng kamalian: {errors}; Ang kasalukuyang URL ng API ay: {url}"
   },
   "layout.banner.build-fail.ignore": {
     "message": "Baliwalain"
@@ -1590,13 +1590,13 @@
     "message": "Error sa pagbubuo ng estado galing sa API habang nagpapatayo."
   },
   "layout.banner.preview.title": {
-    "message": "Ito ay isang pinakalat na pasilip ng website ng Modrinth."
+    "message": "Ito ay isang pinakalat na pasilip ng website ng Kumo."
   },
   "layout.banner.staging.description": {
-    "message": "Buong magkahiwalay ang staging environment sa production Modrinth database. Ginagamit ito sa pagsusuri at pag-debug, at maaaring pinatatakbo sa mga bersiyong in-development ng backend o frontend sa bagong production instance ng Modrinth."
+    "message": "Buong magkahiwalay ang staging environment sa production Kumo database. Ginagamit ito sa pagsusuri at pag-debug, at maaaring pinatatakbo sa mga bersiyong in-development ng backend o frontend sa bagong production instance ng Kumo."
   },
   "layout.banner.staging.title": {
-    "message": "Tinitingnan mo ang staging environment ng Modrinth"
+    "message": "Tinitingnan mo ang staging environment ng Kumo"
   },
   "layout.banner.subscription-payment-failed.button": {
     "message": "I-update ang billing info"
@@ -1611,7 +1611,7 @@
     "message": "Kinumpletong pormularyo sa buwis"
   },
   "layout.banner.tax.description": {
-    "message": "Ikaw ay naka-withdraw ng humigit {threshold} galing sa Modrinth ngayong taon. Upang makasunod sa regulasyon sa buwis, kinakailangang mong kumumpleto ng pormularyo sa buwis. Pinahinto muna ang iyong pag-withdraw hanggang ikaw ay nakapagsumite sa naturang pormularyo."
+    "message": "Ikaw ay naka-withdraw ng humigit {threshold} galing sa Kumo ngayong taon. Upang makasunod sa regulasyon sa buwis, kinakailangang mong kumumpleto ng pormularyo sa buwis. Pinahinto muna ang iyong pag-withdraw hanggang ikaw ay nakapagsumite sa naturang pormularyo."
   },
   "layout.banner.tax.title": {
     "message": "Nangangailangan ng pormularyo sa buwis"
@@ -1629,7 +1629,7 @@
     "message": "Muling ipadala ang email ng pagpapatunay"
   },
   "layout.banner.verify-email.description": {
-    "message": "Dahil sa mga kadahilang pangseguridad, kailangan ng Modrinth na mapatunayan ang email address sa iyong account."
+    "message": "Dahil sa mga kadahilang pangseguridad, kailangan ng Kumo na mapatunayan ang email address sa iyong account."
   },
   "layout.footer.about": {
     "message": "Tungkol"
@@ -1671,22 +1671,22 @@
     "message": "Mga Tuntunin sa Paggamit"
   },
   "layout.footer.modrinth-information": {
-    "message": "Impormasyon ng Modrinth"
+    "message": "Impormasyon ng Kumo"
   },
   "layout.footer.open-source": {
-    "message": "<github-link>Open source</github-link> ang Modrinth."
+    "message": "<github-link>Open source</github-link> ang Kumo."
   },
   "layout.footer.products": {
     "message": "Mga Produkto"
   },
   "layout.footer.products.app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "layout.footer.products.plus": {
-    "message": "Modrinth+"
+    "message": "Kumo+"
   },
   "layout.footer.products.servers": {
-    "message": "Modrinth Hosting"
+    "message": "Kumo Hosting"
   },
   "layout.footer.resources": {
     "message": "Mga Mapagkukunan"
@@ -1719,7 +1719,7 @@
     "message": "I-toggle ang menu"
   },
   "layout.meta.description": {
-    "message": "Mag-download ng mga Minecraft mod, plugin, datapack, shader, resourcepack, at modpack sa Modrinth. Tumuklas at mag-publish ng mga proyekto sa Modrinth na may moderno at madaling gamitin na interface at API."
+    "message": "Mag-download ng mga Minecraft mod, plugin, datapack, shader, resourcepack, at modpack sa Kumo. Tumuklas at mag-publish ng mga proyekto sa Kumo na may moderno at madaling gamitin na interface at API."
   },
   "layout.meta.og-description": {
     "message": "Tumuklas at lumathala ng mga kontentong Minecraft!"
@@ -1737,7 +1737,7 @@
     "message": "Tumuklas"
   },
   "layout.nav.get-modrinth-app": {
-    "message": "Kunin ang Modrinth App"
+    "message": "Kunin ang Kumo App"
   },
   "layout.nav.home": {
     "message": "Tahanan"
@@ -1746,10 +1746,10 @@
     "message": "Mag-host ng server"
   },
   "layout.nav.modrinth-app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "layout.nav.modrinth-home-page": {
-    "message": "Pahina ng tahanan ng Modrinth"
+    "message": "Pahina ng tahanan ng Kumo"
   },
   "layout.nav.my-servers": {
     "message": "Aking mga server"
@@ -1773,7 +1773,7 @@
     "message": "Maghanap"
   },
   "layout.nav.upgrade-to-modrinth-plus": {
-    "message": "Mag-upgrade sa Modrinth+"
+    "message": "Mag-upgrade sa Kumo+"
   },
   "moderation.moderate": {
     "message": "Moderate"
@@ -2085,7 +2085,7 @@
     "message": "Sumitehin muli upang muling mapasuri"
   },
   "project-moderation-nags.resubmit-for-review-desc": {
-    "message": "Ang iyong proyekto ay {status, select, rejected {tinanggihan} withheld {na-withdhold} other {{status}}} ng staff ng Modrinth. Sa kadalasan, maaari mong sumitehin muli upang muling mapasuri matapos tugunan ang mensahe ng staff."
+    "message": "Ang iyong proyekto ay {status, select, rejected {tinanggihan} withheld {na-withdhold} other {{status}}} ng staff ng Kumo. Sa kadalasan, maaari mong sumitehin muli upang muling mapasuri matapos tugunan ang mensahe ng staff."
   },
   "project-moderation-nags.submit-checklist-tooltip": {
     "message": "Nangangailangang makumpleto mo ang mga hakbang sa checklist ng paglalathala!"
@@ -2178,7 +2178,7 @@
     "message": "Huwag ipakita muli"
   },
   "project.actions.servers-promo.description": {
-    "message": "Ang Modrinth Hosting ang pinakamadaling paraang makapaglaro sa iyong mga kalaro ng walang kahadlangan!"
+    "message": "Ang Kumo Hosting ang pinakamadaling paraang makapaglaro sa iyong mga kalaro ng walang kahadlangan!"
   },
   "project.actions.servers-promo.pricing": {
     "message": "Nagsisinula sa {price}<small> / buwan</small>"
@@ -2199,7 +2199,7 @@
     "message": "Hindi masuporta ng {title} ang {gameVersion} para sa {platform}"
   },
   "project.download.no-app": {
-    "message": "Wala kang Modrinth App?"
+    "message": "Wala kang Kumo App?"
   },
   "project.download.platform-unsupported-tooltip": {
     "message": "Hindi masuport ng {title} ang {platform} para sa {gameVersion}"
@@ -2217,7 +2217,7 @@
     "message": "I-download ang {title}"
   },
   "project.environment.migration-no-permission.message": {
-    "message": "Kakaunlad lang ng aming sistema sa Mga Environment sa Modrinth at magagamit na ngayon ang mga bagong pagpipilian. Wala kang pahintulot na magbago sa mga setting na ito, mangyaring ipaalam sa isa pang miyembro ng proyekto na kailangang mapatunayan ang metadata ng environment."
+    "message": "Kakaunlad lang ng aming sistema sa Mga Environment sa Kumo at magagamit na ngayon ang mga bagong pagpipilian. Wala kang pahintulot na magbago sa mga setting na ito, mangyaring ipaalam sa isa pang miyembro ng proyekto na kailangang mapatunayan ang metadata ng environment."
   },
   "project.environment.migration-no-permission.title": {
     "message": "Kailangang suriin ang metadata ng environment"
@@ -2226,7 +2226,7 @@
     "message": "Matuto pa ukol sa pagbabagong ito"
   },
   "project.environment.migration.message": {
-    "message": "Kakaunlad lang ng aming sistema sa Mga Environment sa Modrinth at magagamit na ngayon ang mga bagong pagpipilian. Mangyaring patunayan na wasto ang metadata."
+    "message": "Kakaunlad lang ng aming sistema sa Mga Environment sa Kumo at magagamit na ngayon ang mga bagong pagpipilian. Mangyaring patunayan na wasto ang metadata."
   },
   "project.environment.migration.review-button": {
     "message": "Suriin ang mga setting sa environment"
@@ -2325,7 +2325,7 @@
     "message": "Mangyaring magbigay ng karagdagang konteksto ukol sa iyong sumbong"
   },
   "report.for.violation": {
-    "message": "Paglabag sa <rules-link>Mga Patakaran</rules-link> o <terms-link>Mga Tuntunin sa Paggamit</terms-link> ng Modrinth"
+    "message": "Paglabag sa <rules-link>Mga Patakaran</rules-link> o <terms-link>Mga Tuntunin sa Paggamit</terms-link> ng Kumo"
   },
   "report.for.violation.description": {
     "message": "Halimbawa ang malisyoso, spam, mapanakit, mapanlinlang, o ilegal na kontento."
@@ -2556,7 +2556,7 @@
     "message": "Pagsulat sa sumbong"
   },
   "scopes.sessionAccess.description": {
-    "message": "Pag-akses sa mga sesyong inisyu ng Modrinth"
+    "message": "Pag-akses sa mga sesyong inisyu ng Kumo"
   },
   "scopes.sessionAccess.label": {
     "message": "Pag-akses ng sesyon"
@@ -2760,7 +2760,7 @@
     "message": "Sigurado ka bang gusto mong tanggalin ang aplikasyong ito?"
   },
   "settings.applications.description.intro": {
-    "message": "Ang mga aplikasyon ay maaaring gamitin sa pagpapatunay ng mga tagagamit ng Modrinth sa iyong mga produkto. Para sa karagdagang impormasyon, tingnan ang <docs-link>dokumentasyon ng API ng Modrinth</docs-link>."
+    "message": "Ang mga aplikasyon ay maaaring gamitin sa pagpapatunay ng mga tagagamit ng Kumo sa iyong mga produkto. Para sa karagdagang impormasyon, tingnan ang <docs-link>dokumentasyon ng API ng Kumo</docs-link>."
   },
   "settings.applications.field.description": {
     "message": "Paglalarawan"
@@ -2877,22 +2877,22 @@
     "message": "Mga paraan ng pagbabayad"
   },
   "settings.billing.pyro.resubscribe.error.text": {
-    "message": "Isang error ang naganap habang pagre-resubscribe sa iyong Modrinth server."
+    "message": "Isang error ang naganap habang pagre-resubscribe sa iyong Kumo server."
   },
   "settings.billing.pyro.resubscribe.error.title": {
     "message": "Error sa muling pag-subscribe"
   },
   "settings.billing.pyro_subscription.description": {
-    "message": "Pamahalaan ang iyong mga Modrinth Server subscription."
+    "message": "Pamahalaan ang iyong mga Kumo Server subscription."
   },
   "settings.billing.pyro_subscription.title": {
-    "message": "Mga Modrinth Server Subscription"
+    "message": "Mga Kumo Server Subscription"
   },
   "settings.billing.subscribe": {
     "message": "Mag-subscribe"
   },
   "settings.billing.subscription.description": {
-    "message": "Pamahalaan ang iyong mga subscription sa Modrinth."
+    "message": "Pamahalaan ang iyong mga subscription sa Kumo."
   },
   "settings.billing.subscription.title": {
     "message": "Mga subscription"
@@ -2904,7 +2904,7 @@
     "message": "Patayin ang developer mode"
   },
   "settings.display.banner.developer-mode.description": {
-    "message": "Ang <strong>developer mode</strong> ay aktibo. Binibigyang-daan ka nitong malaman ang internal ID ng samut-saring bagay sa Modrinth na nakakatulong sa mga developer sa paggamit ng Modrinth API. Pindutin ang logo ng Modrinth sa ibaba ng pahina ng 5 beses upang ma-toggle ang developer mode."
+    "message": "Ang <strong>developer mode</strong> ay aktibo. Binibigyang-daan ka nitong malaman ang internal ID ng samut-saring bagay sa Kumo na nakakatulong sa mga developer sa paggamit ng Kumo API. Pindutin ang logo ng Kumo sa ibaba ng pahina ng 5 beses upang ma-toggle ang developer mode."
   },
   "settings.display.notification.developer-mode-deactivated.text": {
     "message": "Pinatay ang moda ng nagde-develop"
@@ -2916,7 +2916,7 @@
     "message": "Lumikha ng PAT"
   },
   "settings.pats.description": {
-    "message": "Maaaring ma-akses ang mga PAT gamit ang API ng Modrinth. Maaari silang malikha at mabawi sa kahit anong panahon, tingnan ang <doc-link>dokumentasyon ng API ng Modrinth</doc-link>."
+    "message": "Maaaring ma-akses ang mga PAT gamit ang API ng Kumo. Maaari silang malikha at mabawi sa kahit anong panahon, tingnan ang <doc-link>dokumentasyon ng API ng Kumo</doc-link>."
   },
   "settings.pats.modal.create.action": {
     "message": "Lumikha ng PAT"
@@ -2976,7 +2976,7 @@
     "message": "Display"
   },
   "ui.latest-news-row.latest-news": {
-    "message": "Mga nagbabagang balita galing sa Modrinth"
+    "message": "Mga nagbabagang balita galing sa Kumo"
   },
   "ui.latest-news-row.view-all": {
     "message": "Tingnan ang lahat ng balita"
@@ -2988,7 +2988,7 @@
     "message": "Naka-subscribe!"
   },
   "ui.newsletter-button.tooltip": {
-    "message": "Mag-subscribe sa Modrinth newsletter"
+    "message": "Mag-subscribe sa Kumo newsletter"
   },
   "version.edit.button": {
     "message": "Baguhin"

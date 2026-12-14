@@ -206,7 +206,7 @@ fn main() {
         );
     }
 
-    tracing::info!("Initialized tracing subscriber. Loading Modrinth App!");
+    tracing::info!("Initialized tracing subscriber. Loading Kumo app!");
 
     let mut builder = tauri::Builder::default();
 

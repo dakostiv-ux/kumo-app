@@ -65,7 +65,7 @@ const diffs: ContentDiffItem[] = [
 ]
 
 const description =
-	'An update is required to play Epic Modrinth Pack. Please update to the latest version to launch the game.'
+	'An update is required to play Epic Kumo Pack. Please update to the latest version to launch the game.'
 
 const regularDiffs: ContentDiffItem[] = [
 	{

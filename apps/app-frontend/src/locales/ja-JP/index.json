@@ -3795,7 +3795,7 @@
     "message": "Kumoへようこそ"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "example.kumo.gg"
   },
   "app.world.server-modal.select-an-option": {
     "message": "オプションを選択"
@@ -3960,7 +3960,7 @@
     "message": "招待リンクまたは共有インスタンスID"
   },
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/…"
+    "message": "https://kumo.app/share/…"
   },
   "installation-settings.relink-shared-instance.modal.mismatch-body": {
     "message": "このインスタンスは {localLoader} {localGameVersion}を使用しますが、共有インスタンスは {loader} {gameVersion}を使用します。 次回の公開は、共有インスタンスをこのインスタンスに一致させるために変更します。"

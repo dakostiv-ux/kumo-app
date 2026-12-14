@@ -2519,7 +2519,7 @@
     "message": "Custom URL"
   },
   "hosting-marketing.included.custom-url.description": {
-    "message": "Share your server with a custom <contrast>modrinth.gg</contrast> URL."
+    "message": "Share your server with a custom <contrast>kumo.gg</contrast> URL."
   },
   "hosting-marketing.included.description": {
     "message": "Included with every server is a suite of features designed to provide a hosting experience that only Kumo app can offer."
@@ -5434,7 +5434,7 @@
     "message": "Data export"
   },
   "settings.account.delete.confirm.description": {
-    "message": "This will **immediately delete all of your user data and follows**. This will not delete your projects. Deleting your account cannot be reversed.<br><br>If you need help with your account, get support on the [Modrinth Discord](https://discord.modrinth.com)."
+    "message": "This will **immediately delete all of your user data and follows**. This will not delete your projects. Deleting your account cannot be reversed.<br><br>If you need help with your account, get support on the [Kumo Discord](https://discord.modrinth.com)."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Delete this account"
@@ -5839,7 +5839,7 @@
     "message": "year"
   },
   "settings.billing.midas.benefits.ad-free": {
-    "message": "Ad-free browsing on modrinth.com and Modrinth App"
+    "message": "Ad-free browsing on the Kumo app"
   },
   "settings.billing.midas.benefits.badge": {
     "message": "Kumo+ badge on your profile"

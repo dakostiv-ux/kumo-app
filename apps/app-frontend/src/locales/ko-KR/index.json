@@ -3753,7 +3753,7 @@
     "message": "Kumo에 오신 것을 환영합니다"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "example.kumo.gg"
   },
   "app.world.server-modal.select-an-option": {
     "message": "옵션 선택"
@@ -3918,7 +3918,7 @@
     "message": "초대 링크 또는 공유 인스턴스 ID"
   },
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/..."
+    "message": "https://kumo.app/share/..."
   },
   "installation-settings.relink-shared-instance.modal.mismatch-body": {
     "message": "이 인스턴스({localLoader} {localGameVersion})와 공유 인스턴스({loader} {gameVersion})의 환경이 다릅니다. 다음 게시 때 공유 인스턴스를 이 인스턴스와 맞춥니다."

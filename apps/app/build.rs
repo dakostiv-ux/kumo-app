@@ -216,6 +216,20 @@ fn main() {
                     ),
             )
             .plugin(
+                "performance",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "performance_settings_get",
+                        "performance_settings_set",
+                        "performance_trim_memory",
+                        "performance_game_launched",
+                        "performance_game_finished",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "reports",
                 InlinedPlugin::new()
                     .commands(&["reports_create"])

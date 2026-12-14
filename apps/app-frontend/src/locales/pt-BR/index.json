@@ -3795,7 +3795,7 @@
     "message": "Bem-vindo ao Kumo"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "exemplo.modrinth.gg"
+    "message": "exemplo.kumo.gg"
   },
   "app.world.server-modal.select-an-option": {
     "message": "Selecione uma opção"
@@ -3960,7 +3960,7 @@
     "message": "Link de convite ou ID da instância compartilhada"
   },
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/..."
+    "message": "https://kumo.app/share/..."
   },
   "installation-settings.relink-shared-instance.modal.mismatch-body": {
     "message": "Esta instância usa {localLoader} {localGameVersion}, mas a instância compartilhada usa {loader} {gameVersion}. Sua próxima publicação alterará a instância compartilhada para corresponder a esta instância."

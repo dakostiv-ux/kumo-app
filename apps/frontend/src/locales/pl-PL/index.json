@@ -9,7 +9,7 @@
     "message": "Zaakceptuj wszystko"
   },
   "ads-consent.body": {
-    "message": "Reklamy pozwalają na dalsze działanie Modrinth i finansują dochody dla twórców. Nasi partnerzy mogą gromadzić i uzyskiwać dostęp do plików cookies w celu personalizacji reklam i mierzenia skuteczności​."
+    "message": "Reklamy pozwalają na dalsze działanie Kumo i finansują dochody dla twórców. Nasi partnerzy mogą gromadzić i uzyskiwać dostęp do plików cookies w celu personalizacji reklam i mierzenia skuteczności​."
   },
   "ads-consent.manage": {
     "message": "Zarządzaj preferencjami"
@@ -18,7 +18,7 @@
     "message": "Odrzuć wszystko"
   },
   "ads-consent.title": {
-    "message": "Twoja prywatność i to, jak reklamy wspierają Modrinth"
+    "message": "Twoja prywatność i to, jak reklamy wspierają Kumo"
   },
   "analytics.action.add": {
     "message": "Dodaj"
@@ -111,10 +111,10 @@
     "message": "Wyświetlanie"
   },
   "analytics.chart.controls.modrinth-events": {
-    "message": "Wydarzenia Modrinth"
+    "message": "Wydarzenia Kumo"
   },
   "analytics.chart.controls.no-modrinth-events": {
-    "message": "Brak wydarzeń Modrinth na wykresie."
+    "message": "Brak wydarzeń Kumo na wykresie."
   },
   "analytics.chart.controls.no-project-events": {
     "message": "Brak wydarzeń projektów na wykresie."
@@ -144,7 +144,7 @@
     "message": "Pokaż szczegóły analityki monetyzacji"
   },
   "analytics.chart.legend.monetization-details.description": {
-    "message": "Tylko wyświetlenia i pobrania z Modrinth liczą się do monetyzacji, gdzie pobrania wymagają bycia zalogowanym."
+    "message": "Tylko wyświetlenia i pobrania z Kumo liczą się do monetyzacji, gdzie pobrania wymagają bycia zalogowanym."
   },
   "analytics.chart.legend.monetization-details.title": {
     "message": "Szczegóły analityki monetyzacji"
@@ -225,10 +225,10 @@
     "message": "Zaktualizuj"
   },
   "analytics.download-source.app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "analytics.download-source.website": {
-    "message": "Strona Modrinth"
+    "message": "Strona Kumo"
   },
   "analytics.downloads.suffix": {
     "message": "pobrań"
@@ -414,7 +414,7 @@
     "message": "Ilość pobrań"
   },
   "analytics.stat.monetization-banner.body": {
-    "message": "Tylko wyświetlenia i pobrania z Modrinth kwalifikują się do monetyzacji i muszą przejść filtrowanie, by uniknąć fałszowania. Pobrania z Modrinth App wymagają także, by użytkownik był zalogowany. Skoro wszystkie projekty mają mniej więcej takie same proporcje monetyzowanych pobrań, Twój przychód nie zmienił by się znacznie, gdyby liczone były wszystkie pobrania."
+    "message": "Tylko wyświetlenia i pobrania z Kumo kwalifikują się do monetyzacji i muszą przejść filtrowanie, by uniknąć fałszowania. Pobrania z Kumo App wymagają także, by użytkownik był zalogowany. Skoro wszystkie projekty mają mniej więcej takie same proporcje monetyzowanych pobrań, Twój przychód nie zmienił by się znacznie, gdyby liczone były wszystkie pobrania."
   },
   "analytics.stat.monetization-banner.learn-more": {
     "message": "Dowiedz się więcej"
@@ -453,7 +453,7 @@
     "message": "Od {start} do {end}"
   },
   "analytics.table.csv.filename": {
-    "message": "Analityka Modrinth - {breakdown} - {dateRange}"
+    "message": "Analityka Kumo - {breakdown} - {dateRange}"
   },
   "analytics.table.csv.header.playtime-seconds": {
     "message": "Czas gry (w sekundach)"
@@ -570,7 +570,7 @@
     "message": "Linux"
   },
   "app-marketing.download.linux-disclaimer": {
-    "message": "W wersjach Modrinth App dla systemu Linux <issues-link>mogą występywać problemy</issues-link> na niektórych systemach i konfiguracjach. Jeśli Modrinth App działa niestabilnie na Twoim komputerze, zachęcamy do wypróbowania innych aplikacji, takich jak <prism-link>Prism Launcher</prism-link>, które umożliwiają łatwą instalację treści z Modrinth."
+    "message": "W wersjach Kumo App dla systemu Linux <issues-link>mogą występywać problemy</issues-link> na niektórych systemach i konfiguracjach. Jeśli Kumo App działa niestabilnie na Twoim komputerze, zachęcamy do wypróbowania innych aplikacji, takich jak <prism-link>Prism Launcher</prism-link>, które umożliwiają łatwą instalację treści z Kumo."
   },
   "app-marketing.download.mac": {
     "message": "Mac"
@@ -579,16 +579,16 @@
     "message": "Opcje pobierania"
   },
   "app-marketing.download.terms": {
-    "message": "Pobierając Modrinth App, wyrażasz zgodę na nasze <terms-link>Warunki</terms-link> oraz <privacy-link>Politykę prywatności</privacy-link>."
+    "message": "Pobierając Kumo App, wyrażasz zgodę na nasze <terms-link>Warunki</terms-link> oraz <privacy-link>Politykę prywatności</privacy-link>."
   },
   "app-marketing.download.title": {
-    "message": "Pobierz Modrinth App (Beta)"
+    "message": "Pobierz Kumo App (Beta)"
   },
   "app-marketing.download.windows": {
     "message": "Windows"
   },
   "app-marketing.features.importing.description": {
-    "message": "Importuj wszystkie instancje ze starego launchera i zacznij używać Modrinth App w kilka sekund!"
+    "message": "Importuj wszystkie instancje ze starego launchera i zacznij używać Kumo App w kilka sekund!"
   },
   "app-marketing.features.importing.gdlauncher-alt": {
     "message": "GDLauncher"
@@ -612,7 +612,7 @@
     "message": "przez {author}"
   },
   "app-marketing.features.mod-management.description": {
-    "message": "Modrinth ułatwia zarządzanie wszystkimi modami w jednym miejscu. Możesz instalować, odinstalowywać i aktualizować mody jednym kliknięciem."
+    "message": "Kumo ułatwia zarządzanie wszystkimi modami w jednym miejscu. Możesz instalować, odinstalowywać i aktualizować mody jednym kliknięciem."
   },
   "app-marketing.features.mod-management.installed-mods": {
     "message": "Zainstalowane mody"
@@ -630,7 +630,7 @@
     "message": "Wersja"
   },
   "app-marketing.features.open-source.description": {
-    "message": "Modrinth App jest w pełni otwarto-źródłowy. Kod źródłowy możesz zobaczyć na naszym <github-link>GitHubie</github-link>!"
+    "message": "Kumo App jest w pełni otwarto-źródłowy. Kod źródłowy możesz zobaczyć na naszym <github-link>GitHubie</github-link>!"
   },
   "app-marketing.features.open-source.title": {
     "message": "Otwarte oprogramowanie"
@@ -642,7 +642,7 @@
     "message": "% CPU"
   },
   "app-marketing.features.performance.description": {
-    "message": "Modrinth App działa wydajniej niż wiele popularnych menedżerów modów!"
+    "message": "Kumo App działa wydajniej niż wiele popularnych menedżerów modów!"
   },
   "app-marketing.features.performance.discord": {
     "message": "Discord"
@@ -654,7 +654,7 @@
     "message": "Google Chrome"
   },
   "app-marketing.features.performance.modrinth-app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "app-marketing.features.performance.one-billion-percent": {
     "message": "1 miliard %"
@@ -672,7 +672,7 @@
     "message": "Wydajny"
   },
   "app-marketing.features.play.description": {
-    "message": "Użyj Modrinth App, aby pobierać i grać ze swoimi ulubionymi modami i paczkami modów."
+    "message": "Użyj Kumo App, aby pobierać i grać ze swoimi ulubionymi modami i paczkami modów."
   },
   "app-marketing.features.play.title": {
     "message": "Graj ze swoimi ulubionymi modami"
@@ -684,7 +684,7 @@
     "message": "Synchronizuj ustawienia"
   },
   "app-marketing.features.sharing.description": {
-    "message": "Twórz, udostępniaj i graj w paczki modów, korzystając z tysięcy modów i paczek dostępnych na Modrinth."
+    "message": "Twórz, udostępniaj i graj w paczki modów, korzystając z tysięcy modów i paczek dostępnych na Kumo."
   },
   "app-marketing.features.sharing.modpack": {
     "message": "Paczka modów"
@@ -699,7 +699,7 @@
     "message": "Jak żaden inny launcher"
   },
   "app-marketing.features.website.description": {
-    "message": "Modrinth App jest w pełni zintegrowany ze stroną, dzięki czemu możesz uzyskać dostęp do wszystkich swoich ulubionych projektów bezpośrednio z aplikacji!"
+    "message": "Kumo App jest w pełni zintegrowany ze stroną, dzięki czemu możesz uzyskać dostęp do wszystkich swoich ulubionych projektów bezpośrednio z aplikacji!"
   },
   "app-marketing.features.website.title": {
     "message": "Integracja ze stroną"
@@ -708,19 +708,19 @@
     "message": "które kiedykolwiek użyłeś(-aś)"
   },
   "app-marketing.hero.app-screenshot-alt": {
-    "message": "Zrzut ekranu z Modrinth App z otwartą instancją Cobblemon na stronie „Treść”."
+    "message": "Zrzut ekranu z Kumo App z otwartą instancją Cobblemon na stronie „Treść”."
   },
   "app-marketing.hero.description": {
-    "message": "Modrinth App to wyjątkowy, otwarto-źrodłowy launcher, który pozwala grać w Twoje ulubione mody i utrzymywać je na bieżąco, wszystko w jednym poręcznym pakiecie."
+    "message": "Kumo App to wyjątkowy, otwarto-źrodłowy launcher, który pozwala grać w Twoje ulubione mody i utrzymywać je na bieżąco, wszystko w jednym poręcznym pakiecie."
   },
   "app-marketing.hero.download-button": {
-    "message": "Pobierz Modrinth App"
+    "message": "Pobierz Kumo App"
   },
   "app-marketing.hero.download-modrinth-app": {
-    "message": "Pobierz Modrinth App"
+    "message": "Pobierz Kumo App"
   },
   "app-marketing.hero.download-modrinth-app-for-os": {
-    "message": "Pobierz Modrinth App dla {os}"
+    "message": "Pobierz Kumo App dla {os}"
   },
   "app-marketing.hero.minecraft-screenshot-alt": {
     "message": "Zrzut ekranu głównego menu instancji Cobblemon."
@@ -780,7 +780,7 @@
     "message": "Data urodzenia"
   },
   "auth.create-account.date-of-birth.not-meet-age-requirement": {
-    "message": "Nie spełniasz wymogu wiekowego, aby utworzyć konto w Modrinth."
+    "message": "Nie spełniasz wymogu wiekowego, aby utworzyć konto w Kumo."
   },
   "auth.create-account.date-of-birth.placeholder": {
     "message": "Wprowadź datę urodzenia"
@@ -792,7 +792,7 @@
     "message": "Wymagana data urodzenia"
   },
   "auth.create-account.date-of-birth.under13-helper": {
-    "message": "Nie możesz utworzyć konta w Modrinth, jeśli nie masz więcej niż 13 lat."
+    "message": "Nie możesz utworzyć konta w Kumo, jeśli nie masz więcej niż 13 lat."
   },
   "auth.create-account.info-panel.source-code-link": {
     "message": "Kod źródłowy funkcji"
@@ -807,7 +807,7 @@
     "message": "Test bezpieczeństwa"
   },
   "auth.create-account.subscribe.label": {
-    "message": "Wysyłaj mi nowinki o Modrinth przez e-mail"
+    "message": "Wysyłaj mi nowinki o Kumo przez e-mail"
   },
   "auth.create-account.title": {
     "message": "Utwórz konto"
@@ -891,7 +891,7 @@
     "message": "Dodaj konto"
   },
   "auth.sign-in.choose-account": {
-    "message": "Wybierz konto do użycia w aplikacji Modrinth"
+    "message": "Wybierz konto do użycia w aplikacji Kumo"
   },
   "auth.sign-in.choose-existing-account": {
     "message": "Użyj istniejącego konta"
@@ -915,25 +915,25 @@
     "message": "Ostatnio użyte"
   },
   "auth.sign-in.launcher.callback.title": {
-    "message": "Przekazanie wyniku logowania do aplikacji Modrinth"
+    "message": "Przekazanie wyniku logowania do aplikacji Kumo"
   },
   "auth.sign-in.launcher.complete.go-to-website": {
-    "message": "Przejdź do Modrinth.com"
+    "message": "Przejdź do Kumo.com"
   },
   "auth.sign-in.launcher.complete.return-button": {
-    "message": "Otwórz Modrinth App"
+    "message": "Otwórz Kumo App"
   },
   "auth.sign-in.launcher.handoff-failed": {
-    "message": "Logowanie do Modrinth App nie powiodło się. Spróbuj ponownie."
+    "message": "Logowanie do Kumo App nie powiodło się. Spróbuj ponownie."
   },
   "auth.sign-in.launcher.opening.description": {
     "message": "Jeśli aplikacja się nie otworzy, użyj poniższego przycisku, aby dokończyć logowanie."
   },
   "auth.sign-in.launcher.opening.title": {
-    "message": "Otwieranie aplikacji Modrinth..."
+    "message": "Otwieranie aplikacji Kumo..."
   },
   "auth.sign-in.launcher.reauthenticate.title": {
-    "message": "Zaloguj się do Modrinth App"
+    "message": "Zaloguj się do Kumo App"
   },
   "auth.sign-in.no-account": {
     "message": "Nie masz konta?"
@@ -942,7 +942,7 @@
     "message": "Użyj innego konta"
   },
   "auth.sign-in.sign-in-with": {
-    "message": "Zaloguj się na Modrinth"
+    "message": "Zaloguj się na Kumo"
   },
   "auth.sign-in.title": {
     "message": "Zaloguj się"
@@ -954,7 +954,7 @@
     "message": "Kontynuuj przez e-mail"
   },
   "auth.sign-up.legal-dislaimer": {
-    "message": "Tworząc konto, wyrażasz zgodę na <terms-link>Warunki</terms-link> i <privacy-policy-link>Politykę Prywatności</privacy-policy-link> Modrinth."
+    "message": "Tworząc konto, wyrażasz zgodę na <terms-link>Warunki</terms-link> i <privacy-policy-link>Politykę Prywatności</privacy-policy-link> Kumo."
   },
   "auth.sign-up.show-fewer-options": {
     "message": "Pokaż mniej opcji"
@@ -1038,7 +1038,7 @@
     "message": "Czy na pewno chcesz usunąć tę kolekcję?"
   },
   "collection.description": {
-    "message": "{description} - Zobacz kolekcję {name} od {username} na Modrinth"
+    "message": "{description} - Zobacz kolekcję {name} od {username} na Kumo"
   },
   "collection.description-placeholder": {
     "message": "Kolekcja zawiera..."
@@ -1167,7 +1167,7 @@
     "message": "Odpowiedz na wątek"
   },
   "conversation-thread.reply-modal.help-center-note": {
-    "message": "Jeżeli musisz skontaktować się z zespołem moderatorów, odwiedź <help-center-link>centrum pomocy Modrinth</help-center-link> i kliknij w niebieskie kółko, by skontaktować się z obsługą."
+    "message": "Jeżeli musisz skontaktować się z zespołem moderatorów, odwiedź <help-center-link>centrum pomocy Kumo</help-center-link> i kliknij w niebieskie kółko, by skontaktować się z obsługą."
   },
   "conversation-thread.reply.addresses": {
     "message": "Ta odpowiedź odnosi się do następujących wyjaśnień:"
@@ -1584,7 +1584,7 @@
     "message": "Formularz podatkowy nie jest kompletny"
   },
   "dashboard.creator-tax-form-modal.security.description": {
-    "message": "Modrinth używa dostawcy będącego stroną trzecią, Track1099, by bezpiecznie zbierać i przechowywać Twoje formularze podatkowe. <security-link>Dowiedz się więcej.</security-link>"
+    "message": "Kumo używa dostawcy będącego stroną trzecią, Track1099, by bezpiecznie zbierać i przechowywać Twoje formularze podatkowe. <security-link>Dowiedz się więcej.</security-link>"
   },
   "dashboard.creator-tax-form-modal.security.header": {
     "message": "Praktyki bezpieczeństwa"
@@ -1764,7 +1764,7 @@
     "message": "By wypłacić całe saldo konta (<b>{available}</b>) musisz wypełnić ten formularz. Jest on wymagany dla sprawozdawczości podatkowej i musi być wypełniony tylko raz."
   },
   "dashboard.creator-withdraw-modal.tax-form-required.body-with-limit": {
-    "message": "Musisz wypełnić formularz podatkowy W-9 lub W-8 dla zapisów podatkowych Modrinth, abyśmy mogli zachować zgodność z przepisami podatkowymi."
+    "message": "Musisz wypełnić formularz podatkowy W-9 lub W-8 dla zapisów podatkowych Kumo, abyśmy mogli zachować zgodność z przepisami podatkowymi."
   },
   "dashboard.creator-withdraw-modal.tax-form-required.header": {
     "message": "Wymagany jest formularz podatkowy"
@@ -1827,7 +1827,7 @@
     "message": "Adres e-mail nie jest zweryfikowany"
   },
   "dashboard.creator-withdraw-modal.tremendous-details.unverified-email-message": {
-    "message": "Podany adres e-mail nie jest powiązany z Twoim kontem Modrinth. Modrinth nie może odzyskać nagród wysłanych na niepoprawny adres e-mail."
+    "message": "Podany adres e-mail nie jest powiązany z Twoim kontem Kumo. Kumo nie może odzyskać nagród wysłanych na niepoprawny adres e-mail."
   },
   "dashboard.creator-withdraw-modal.tremendous-details.usd-paypal-warning-header": {
     "message": "Dostępne niższe opłaty"
@@ -1851,7 +1851,7 @@
     "message": "Przekroczono limit wypłat (<b>{withdrawLimit}</b>). Musisz wypełnić formularz podatkowy, by wypłacić więcej."
   },
   "dashboard.discord-roles.banner.body": {
-    "message": "Możesz otrzymać role: {roles}. Połącz swoje konto Discord poprzez Modrinth, a my automatycznie Ci je damy."
+    "message": "Możesz otrzymać role: {roles}. Połącz swoje konto Discord poprzez Kumo, a my automatycznie Ci je damy."
   },
   "dashboard.discord-roles.banner.cta": {
     "message": "Połącz z Discord"
@@ -2031,7 +2031,7 @@
     "message": "Szacunkowe przychody mogą ulec zmianie do momentu ich udostępnienia."
   },
   "dashboard.revenue.estimated-tooltip.msg2": {
-    "message": "Kliknij tutaj, by dowiedzieć się, jak Modrinth oblicza Twoje przychody."
+    "message": "Kliknij tutaj, by dowiedzieć się, jak Kumo oblicza Twoje przychody."
   },
   "dashboard.revenue.estimated-with-date": {
     "message": "Oszacowane na {date}"
@@ -2052,7 +2052,7 @@
     "message": "Wypłacone"
   },
   "dashboard.revenue.tos": {
-    "message": "Udostępniając projekty na Modrinth i wypłacając pieniądze z konta, wyrażasz zgodę na <terms-link>Warunki programu wynagrodzenia</terms-link>. Dowiedz się więcej o <info-link>programie wynagrodzenia</info-link>."
+    "message": "Udostępniając projekty na Kumo i wypłacając pieniądze z konta, wyrażasz zgodę na <terms-link>Warunki programu wynagrodzenia</terms-link>. Dowiedz się więcej o <info-link>programie wynagrodzenia</info-link>."
   },
   "dashboard.revenue.transactions.btn.download-csv": {
     "message": "Pobierz jako CSV"
@@ -2241,7 +2241,7 @@
     "message": "Wybieranie paczki modów do zainstalowania po zresetowaniu"
   },
   "discover.seo.description": {
-    "message": "Przeglądaj {projectType} Minecraft na Modrinth z natychmiastowymi, trafnymi wynikami wyszukiwania. Nasze filtry pomogą Ci znaleźć najlepsze {projectType} Minecraft."
+    "message": "Przeglądaj {projectType} Minecraft na Kumo z natychmiastowymi, trafnymi wynikami wyszukiwania. Nasze filtry pomogą Ci znaleźć najlepsze {projectType} Minecraft."
   },
   "discover.seo.title": {
     "message": "Szukaj {projectType}"
@@ -2256,7 +2256,7 @@
     "message": "Ta kolekcja może być prywatna."
   },
   "error.collection.404.list_item.3": {
-    "message": "Ta kolekcja została usunięta przez zespół moderacji Modrinth za naruszenie naszych <tou-link>Warunków użytkowania</tou-link>."
+    "message": "Ta kolekcja została usunięta przez zespół moderacji Kumo za naruszenie naszych <tou-link>Warunków użytkowania</tou-link>."
   },
   "error.collection.404.list_title": {
     "message": "Dlaczego?"
@@ -2289,10 +2289,10 @@
     "message": "Treści niedostępne z przyczyn prawnych"
   },
   "error.generic.default.list_item.1": {
-    "message": "Sprawdź na naszej <status-link>stronie statusu</status-link>, czy Modrinth jest niedostępny."
+    "message": "Sprawdź na naszej <status-link>stronie statusu</status-link>, czy Kumo jest niedostępny."
   },
   "error.generic.default.list_item.support": {
-    "message": "Jeśli problem będzie się powtarzał, możesz powiadomić o tym Zespół Modrinth korzystając z <support-link>portalu wsparcia</support-link>."
+    "message": "Jeśli problem będzie się powtarzał, możesz powiadomić o tym Zespół Kumo korzystając z <support-link>portalu wsparcia</support-link>."
   },
   "error.generic.default.list_title": {
     "message": "Spróbuj ponownie za kilka minut."
@@ -2310,7 +2310,7 @@
     "message": "Właściciel organizacji mógł zmienić adres URL lub go usunąć."
   },
   "error.organization.404.list_item.3": {
-    "message": "Organizacja mogła zostać usunięta przez zespół moderacyjny Modrinth za naruszenie naszych <tou-link>Warunków użytkowania</tou-link>."
+    "message": "Organizacja mogła zostać usunięta przez zespół moderacyjny Kumo za naruszenie naszych <tou-link>Warunków użytkowania</tou-link>."
   },
   "error.organization.404.list_title": {
     "message": "Dlaczego?"
@@ -2325,7 +2325,7 @@
     "message": "Właściciel projektu mógł zmienić adres URL, ustawić projekt jako prywatny lub go usunąć."
   },
   "error.project.404.list_item.3": {
-    "message": "Projekt mógł zostać usunięty przez zespół moderacyjny Modrinth za naruszenie naszych <tou-link>Warunków użytkowania</tou-link>."
+    "message": "Projekt mógł zostać usunięty przez zespół moderacyjny Kumo za naruszenie naszych <tou-link>Warunków użytkowania</tou-link>."
   },
   "error.project.404.list_title": {
     "message": "Dlaczego?"
@@ -2340,7 +2340,7 @@
     "message": "Użytkownik mógł zmienić nazwę użytkownika lub usunąć konto."
   },
   "error.user.404.list_item.3": {
-    "message": "Konto użytkownika mogło zostać zamknięte z powodu naruszenia <tou-link>Warunków używania</tou-link> serwisu Modrinth."
+    "message": "Konto użytkownika mogło zostać zamknięte z powodu naruszenia <tou-link>Warunków używania</tou-link> serwisu Kumo."
   },
   "error.user.404.list_title": {
     "message": "Dlaczego?"
@@ -2382,10 +2382,10 @@
     "message": "Gdy Twój serwer jest pod dużym obciążeniem, tymczasowo przyznajemy mu dostęp do dodatkowych wątków procesora, aby pomóc złagodzić skoki opóźnień i niestabilność. Pomaga to zapobiec spadkom TPS poniżej 20, zapewniając możliwie najpłynniejszą rozgrywkę. Ponieważ te dodatkowe wątki są dostępne tylko krótko podczas okresów wysokiego obciążenia, mogą nie pojawiać się w raportach Spark ani innych narzędziach do profilowania."
   },
   "hosting-marketing.faq.cpu-kind": {
-    "message": "Na jakich procesorach działają serwery Modrinth Hosting?"
+    "message": "Na jakich procesorach działają serwery Kumo Hosting?"
   },
   "hosting-marketing.faq.cpu-kind.answer": {
-    "message": "Serwery Modrinth Hosting korzystają z procesorów AMD Ryzen 7950X, 9950X lub równoważnych oraz pamięci DDR5."
+    "message": "Serwery Kumo Hosting korzystają z procesorów AMD Ryzen 7950X, 9950X lub równoważnych oraz pamięci DDR5."
   },
   "hosting-marketing.faq.currency": {
     "message": "W jakiej walucie są podane ceny?"
@@ -2394,19 +2394,19 @@
     "message": "Wszystkie ceny są podane w dolarach amerykańskich (USD)."
   },
   "hosting-marketing.faq.ddos-protection": {
-    "message": "Czy serwery Modrinth Hosting posiadają ochronę DDoS?"
+    "message": "Czy serwery Kumo Hosting posiadają ochronę DDoS?"
   },
   "hosting-marketing.faq.ddos-protection.answer": {
-    "message": "Tak. Wszystkie serwery Modrinth Hosting są wyposażone w ochronę DDoS o przepustowości do 17 Tbps w wybranych lokalizacjach."
+    "message": "Tak. Wszystkie serwery Kumo Hosting są wyposażone w ochronę DDoS o przepustowości do 17 Tbps w wybranych lokalizacjach."
   },
   "hosting-marketing.faq.heading": {
     "message": "Często zadawane pytania"
   },
   "hosting-marketing.faq.how-fast": {
-    "message": "Jak szybkie są serwery Modrinth Hosting?"
+    "message": "Jak szybkie są serwery Kumo Hosting?"
   },
   "hosting-marketing.faq.how-fast.answer.one": {
-    "message": "Serwery Modrinth Hosting są hostowane na bardzo nowoczesnym, wydajnym sprzęcie, ale trudno powiedzieć dokładnie, jak szybko będzie działał Twój serwer. Wpływa na to wiele czynników, takich jak używane mody, paczki danych (data packi) czy pluginy, a nawet zachowanie samych graczy."
+    "message": "Serwery Kumo Hosting są hostowane na bardzo nowoczesnym, wydajnym sprzęcie, ale trudno powiedzieć dokładnie, jak szybko będzie działał Twój serwer. Wpływa na to wiele czynników, takich jak używane mody, paczki danych (data packi) czy pluginy, a nawet zachowanie samych graczy."
   },
   "hosting-marketing.faq.how-fast.answer.two": {
     "message": "Większość problemów z wydajnością jest spowodowane przez mało zoptymalizowane paczki modów, mody, paczki danych lub pluginy, które powodują lag na serwerze. Nasze serwery są z najwyższej półki, więc powinny wystarczać, jeśli wybierzesz odpowiedni plan do tego, co instalujesz na serwerze."
@@ -2418,7 +2418,7 @@
     "message": "Tak, pojemność dysku na Twoim serwerze można zwiększyć bez dodatkowych kosztów. Jeżeli potrzebujesz więcej miejsca na dysku, skontaktuj się z obsługą."
   },
   "hosting-marketing.faq.location": {
-    "message": "Gdzie znajdują się serwery Modrinth Hosting? Czy mogę wybrać region?"
+    "message": "Gdzie znajdują się serwery Kumo Hosting? Czy mogę wybrać region?"
   },
   "hosting-marketing.faq.location.answer": {
     "message": "Aktualnie mamy dostępne serwery w Ameryce Północnej, Europie, Azji Południowo-Wschodniej i Australii, które możesz wybrać podczas zakupu. Więcej regionów będzie dostępne w przyszłości! Jeżeli chcesz zmienić region, skontaktuj się z obsługą."
@@ -2427,7 +2427,7 @@
     "message": "Które loadery i wersje Minecraft mogę użyć?"
   },
   "hosting-marketing.faq.versions-loaders.answer.one": {
-    "message": "Serwery Modrinth Hosting wspierają każdą wersję Minecraft: Java Edition wstecz do wersji 1.2.5, w tym wersje snapshotowe."
+    "message": "Serwery Kumo Hosting wspierają każdą wersję Minecraft: Java Edition wstecz do wersji 1.2.5, w tym wersje snapshotowe."
   },
   "hosting-marketing.faq.versions-loaders.answer.two": {
     "message": "Wspieramy także szeroki wybór loaderów modów i pluginów, w tym Fabric, Quilt, Forge i Neoforge dla modów; jak i Paper i Purpur dla pluginów. Dostępność zależy od tego, czy loader modów lub pluginów wspiera wybraną wersję Minecraft."
@@ -2445,10 +2445,10 @@
     "message": "Uruchom swój serwer"
   },
   "hosting-marketing.hero.host-with-modrinth": {
-    "message": "Hostuj swój następny serwer z Modrinth Hosting"
+    "message": "Hostuj swój następny serwer z Kumo Hosting"
   },
   "hosting-marketing.hero.hosting-description": {
-    "message": "Modrinth Hosting to najprostszy sposób na własny serwer Minecraft: Java Edition. Bezproblemowo instaluj i graj w swoje ulubione mody i paczki modów, a wszystko to w obrębie platformy Modrinth."
+    "message": "Kumo Hosting to najprostszy sposób na własny serwer Minecraft: Java Edition. Bezproblemowo instaluj i graj w swoje ulubione mody i paczki modów, a wszystko to w obrębie platformy Kumo."
   },
   "hosting-marketing.included.advanced-networking": {
     "message": "Zaawansowane zarządzanie siecią"
@@ -2466,10 +2466,10 @@
     "message": "Własny adres URL"
   },
   "hosting-marketing.included.custom-url.description": {
-    "message": "Udostępnij swój serwer za pomocą niestandardowego adresu URL <contrast>modrinth.gg</contrast>."
+    "message": "Udostępnij swój serwer za pomocą niestandardowego adresu URL <contrast>kumo.gg</contrast>."
   },
   "hosting-marketing.included.description": {
-    "message": "Do każdego serwera dołączony jest pakiet funkcji zaprojektowanych tak, aby zapewnić jakość hostingu, którą może zaoferować tylko Modrinth."
+    "message": "Do każdego serwera dołączony jest pakiet funkcji zaprojektowanych tak, aby zapewnić jakość hostingu, którą może zaoferować tylko Kumo."
   },
   "hosting-marketing.included.file-manager": {
     "message": "Łatwy w użyciu menedżer plików"
@@ -2484,19 +2484,19 @@
     "message": "Pomoc zawsze, gdy jej potrzebujesz"
   },
   "hosting-marketing.included.help.description": {
-    "message": "Skontaktuj się z zespołem Modrinth, aby uzyskać pomoc dotyczącą serwera w dowolnym momencie."
+    "message": "Skontaktuj się z zespołem Kumo, aby uzyskać pomoc dotyczącą serwera w dowolnym momencie."
   },
   "hosting-marketing.included.powerful-console": {
     "message": "Potężna konsola, menedżer właściwości serwera i nie tylko"
   },
   "hosting-marketing.included.powerful-console.description": {
-    "message": "Modrinth Hosting oferuje zaawansowane narzędzia do zarządzania Twoim serwerem."
+    "message": "Kumo Hosting oferuje zaawansowane narzędzia do zarządzania Twoim serwerem."
   },
   "hosting-marketing.included.sftp-access": {
     "message": "Dostęp przez SFTP"
   },
   "hosting-marketing.included.sftp-access.description": {
-    "message": "Uzyskaj bezpośredni dostęp do plików swojego serwera dzięki wbudowanemu SFTP w Modrinth Hosting."
+    "message": "Uzyskaj bezpośredni dostęp do plików swojego serwera dzięki wbudowanemu SFTP w Kumo Hosting."
   },
   "hosting-marketing.included.with-your-server": {
     "message": "W zestawie z Twoim serwerem"
@@ -2538,19 +2538,19 @@
     "message": "Dla każdego znajdzie się serwer "
   },
   "hosting-marketing.why.all-on-modrinth": {
-    "message": "Zarządzaj wszystkim na Modrinth"
+    "message": "Zarządzaj wszystkim na Kumo"
   },
   "hosting-marketing.why.all-on-modrinth.description": {
-    "message": "Twój serwer, mody, gracze i inne elementy są dostępne w jednym miejscu na Modrinth. Nie musisz przełączać się między platformami."
+    "message": "Twój serwer, mody, gracze i inne elementy są dostępne w jednym miejscu na Kumo. Nie musisz przełączać się między platformami."
   },
   "hosting-marketing.why.consistently-fast": {
     "message": "Stale wysoka wydajność"
   },
   "hosting-marketing.why.consistently-fast.description": {
-    "message": "Nasza infrastruktura nigdy nie jest przeciążona, co oznacza, że każdy serwer hostowany na Modrinth zawsze działa z pełną wydajnością."
+    "message": "Nasza infrastruktura nigdy nie jest przeciążona, co oznacza, że każdy serwer hostowany na Kumo zawsze działa z pełną wydajnością."
   },
   "hosting-marketing.why.description": {
-    "message": "Wybieraj spośród tysięcy paczek modów na Modrinth lub utwórz własną. Zaproś znajomych, gdy będziesz gotowy do gry."
+    "message": "Wybieraj spośród tysięcy paczek modów na Kumo lub utwórz własną. Zaproś znajomych, gdy będziesz gotowy do gry."
   },
   "hosting-marketing.why.heading": {
     "message": "Znajdź paczkę modów. Teraz to serwer."
@@ -2559,22 +2559,22 @@
     "message": "Doświadcz nowoczesnego, niezawodnego hostingu"
   },
   "hosting-marketing.why.modern-reliable-hosting.description": {
-    "message": "Serwery Modrinth Hosting opierają się na <contrast>wydajnych procesorach AMD i pamięci RAM DDR5</contrast>, działając na autorskim oprogramowaniu, aby zapewnić płynną rozgrywkę."
+    "message": "Serwery Kumo Hosting opierają się na <contrast>wydajnych procesorach AMD i pamięci RAM DDR5</contrast>, działając na autorskim oprogramowaniu, aby zapewnić płynną rozgrywkę."
   },
   "hosting-marketing.why.where-mods-are": {
     "message": "Graj tam, gdzie są Twoje mody"
   },
   "hosting-marketing.why.where-mods-are.description": {
-    "message": "Modrinth Hosting bezproblemowo integruje proces instalacji modów i paczek modów z Twoim serwerem."
+    "message": "Kumo Hosting bezproblemowo integruje proces instalacji modów i paczek modów z Twoim serwerem."
   },
   "hosting-marketing.why.why-modrinth-hosting": {
-    "message": "Dlaczego Modrinth Hosting?"
+    "message": "Dlaczego Kumo Hosting?"
   },
   "hosting-marketing.why.your-favorite-mods": {
     "message": "Wszystkie Twoje ulubione mody"
   },
   "hosting-marketing.why.your-favorite-mods.description": {
-    "message": "Wybieraj między Vanilla, Fabric, Forge, Quilt i NeoForge. Jeśli coś jest na Modrinth, może działać na Twoim serwerze."
+    "message": "Wybieraj między Vanilla, Fabric, Forge, Quilt i NeoForge. Jeśli coś jest na Kumo, może działać na Twoim serwerze."
   },
   "hosting.plan.out-of-stock": {
     "message": "Wyprzedane"
@@ -2589,7 +2589,7 @@
     "message": "Przejdź do kokpitu"
   },
   "landing.creator.feature.constantly-evolving.description": {
-    "message": "Uzyskaj najlepsze możliwe doświadczenie w modowaniu dzięki stałym aktualizacjom od zespołu Modrinth"
+    "message": "Uzyskaj najlepsze możliwe doświadczenie w modowaniu dzięki stałym aktualizacjom od zespołu Kumo"
   },
   "landing.creator.feature.constantly-evolving.title": {
     "message": "Nieustanny rozwój"
@@ -2634,7 +2634,7 @@
     "message": "Obserwuj projekty, które kochasz"
   },
   "landing.feature.launcher.description": {
-    "message": "Otwarto-źródłowe API Modrinth pozwala launcherom dodać głęboką integrację z Modrinth. Możesz używać Modrinth przez <link>naszą aplikację</link> i inne popularne launchery, takie jak ATLauncher, MultiMC i Prism Launcher."
+    "message": "Otwarto-źródłowe API Kumo pozwala launcherom dodać głęboką integrację z Kumo. Możesz używać Kumo przez <link>naszą aplikację</link> i inne popularne launchery, takie jak ATLauncher, MultiMC i Prism Launcher."
   },
   "landing.feature.launcher.heading": {
     "message": "Graj na swoim ulubionym launcherze"
@@ -2673,10 +2673,10 @@
     "message": "ATLauncher"
   },
   "landing.launcher.graphic-alt": {
-    "message": "Prostsza reprezentacja okna Minecraft, z logiem Mojang Studios w zielonym kolorze Modrinth."
+    "message": "Prostsza reprezentacja okna Minecraft, z logiem Mojang Studios w zielonym kolorze Kumo."
   },
   "landing.launcher.modrinth-app-label": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "landing.launcher.prism-launcher-label": {
     "message": "Prism Launcher"
@@ -2766,13 +2766,13 @@
     "message": "Odwiedź ustawienia konta"
   },
   "layout.banner.add-email.description": {
-    "message": "Dla bezpieczeństwa, Modrinth musi zweryfikować e-maila powiązanego z twoim kontem."
+    "message": "Dla bezpieczeństwa, Kumo musi zweryfikować e-maila powiązanego z twoim kontem."
   },
   "layout.banner.build-fail.always-ignore": {
     "message": "Zawsze ignoruj"
   },
   "layout.banner.build-fail.description": {
-    "message": "Wdrożenie interfejsu użytkownika Modrinth nie udało się wygenerować stanu z API. Może to wynikać z awarii lub błędu w konfiguracji. Odbuduj, gdy API będzie dostępne. Kody błędów: {errors}; Aktualny adres URL interfejsu API to: {url}"
+    "message": "Wdrożenie interfejsu użytkownika Kumo nie udało się wygenerować stanu z API. Może to wynikać z awarii lub błędu w konfiguracji. Odbuduj, gdy API będzie dostępne. Kody błędów: {errors}; Aktualny adres URL interfejsu API to: {url}"
   },
   "layout.banner.build-fail.ignore": {
     "message": "Ignoruj"
@@ -2781,16 +2781,16 @@
     "message": "Błąd podczas generowania stanu z API przy kompilacji."
   },
   "layout.banner.preview.description": {
-    "message": "Jeśli chciałeś/aś wejść na oficjalną stronę Modrinth, odwiedź {url}. To wydanie poglądowe jest używane przez administrację Modrinth do testów. Zostało utworzone z {ref}."
+    "message": "Jeśli chciałeś/aś wejść na oficjalną stronę Kumo, odwiedź {url}. To wydanie poglądowe jest używane przez administrację Kumo do testów. Zostało utworzone z {ref}."
   },
   "layout.banner.preview.title": {
-    "message": "To jest wydanie poglądowe strony Modrinth."
+    "message": "To jest wydanie poglądowe strony Kumo."
   },
   "layout.banner.staging.description": {
-    "message": "Środowisko testowe jest całkowicie oddzielone od produkcyjnej bazy danych Modrinth. Służy ono do testowania i debugowania i może działać w wersjach rozwojowych lub interfejsu użytkownika Modrinth, które są nowsze niż instancja produkcyjna."
+    "message": "Środowisko testowe jest całkowicie oddzielone od produkcyjnej bazy danych Kumo. Służy ono do testowania i debugowania i może działać w wersjach rozwojowych lub interfejsu użytkownika Kumo, które są nowsze niż instancja produkcyjna."
   },
   "layout.banner.staging.title": {
-    "message": "Przeglądasz środowisko testowe Modrinth"
+    "message": "Przeglądasz środowisko testowe Kumo"
   },
   "layout.banner.subscription-payment-failed.button": {
     "message": "Zaktualizuj informacje płatności"
@@ -2805,7 +2805,7 @@
     "message": "Wypełnij formularz podatkowy"
   },
   "layout.banner.tax.description": {
-    "message": "Wypłaciłeś/aś ponad {threshold} z Modrinth w tym roku. Aby spełnić wymogi podatkowe, musisz wypełnić formularz podatkowy. Twoje wypłaty są spauzowane, aż nie wypełnisz formularza podatkowego."
+    "message": "Wypłaciłeś/aś ponad {threshold} z Kumo w tym roku. Aby spełnić wymogi podatkowe, musisz wypełnić formularz podatkowy. Twoje wypłaty są spauzowane, aż nie wypełnisz formularza podatkowego."
   },
   "layout.banner.tax.title": {
     "message": "Wymagany jest formularz podatkowy"
@@ -2823,7 +2823,7 @@
     "message": "Wyślij ponownie e-mail weryfikacyjny"
   },
   "layout.banner.verify-email.description": {
-    "message": "Dla bezpieczeństwa, Modrinth musi zweryfikować e-maila powiązanego z twoim kontem."
+    "message": "Dla bezpieczeństwa, Kumo musi zweryfikować e-maila powiązanego z twoim kontem."
   },
   "layout.footer.about": {
     "message": "O nas"
@@ -2880,22 +2880,22 @@
     "message": "Warunki użytkowania"
   },
   "layout.footer.modrinth-information": {
-    "message": "Informacje o Modrinth"
+    "message": "Informacje o Kumo"
   },
   "layout.footer.open-source": {
-    "message": "Modrinth to <github-link>otwarte oprogramowanie</github-link>."
+    "message": "Kumo to <github-link>otwarte oprogramowanie</github-link>."
   },
   "layout.footer.products": {
     "message": "Produkty"
   },
   "layout.footer.products.app": {
-    "message": "Aplikacja Modrinth"
+    "message": "Aplikacja Kumo"
   },
   "layout.footer.products.plus": {
-    "message": "Modrinth+"
+    "message": "Kumo+"
   },
   "layout.footer.products.servers": {
-    "message": "Modrinth Hosting"
+    "message": "Kumo Hosting"
   },
   "layout.footer.resources": {
     "message": "Zasoby"
@@ -2937,7 +2937,7 @@
     "message": "Przełącz menu"
   },
   "layout.meta.description": {
-    "message": "Pobieraj mody, pluginy, paczki danych, shadery, paczki zasobów i paczki modów do Minecrafta na Modrinth. Odkrywaj i publikuj projekty na Modrinth dzięki nowoczesnemu, łatwemu w użyciu interfejsowi i API."
+    "message": "Pobieraj mody, pluginy, paczki danych, shadery, paczki zasobów i paczki modów do Minecrafta na Kumo. Odkrywaj i publikuj projekty na Kumo dzięki nowoczesnemu, łatwemu w użyciu interfejsowi i API."
   },
   "layout.meta.og-description": {
     "message": "Odkrywaj i publikuj zawartość Minecraft!"
@@ -2958,7 +2958,7 @@
     "message": "Odkrywaj"
   },
   "layout.nav.get-modrinth-app": {
-    "message": "Pobierz Modrinth App"
+    "message": "Pobierz Kumo App"
   },
   "layout.nav.home": {
     "message": "Strona główna"
@@ -2967,10 +2967,10 @@
     "message": "Hostuj serwer"
   },
   "layout.nav.modrinth-app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "layout.nav.modrinth-home-page": {
-    "message": "Strona główna Modrinth"
+    "message": "Strona główna Kumo"
   },
   "layout.nav.my-servers": {
     "message": "Moje serwery"
@@ -3003,13 +3003,13 @@
     "message": "Nie można zmienić konta. Spróbuj ponownie."
   },
   "layout.nav.upgrade-to-modrinth-plus": {
-    "message": "Ulepsz do Modrinth+"
+    "message": "Ulepsz do Kumo+"
   },
   "layout.nav.use-signed-out": {
     "message": "Korzystaj bez logowania"
   },
   "layout.publish.email-verification-required.description": {
-    "message": "Musisz zweryfikować adres e-mail, żeby móc publikować zawartość na Modrinth."
+    "message": "Musisz zweryfikować adres e-mail, żeby móc publikować zawartość na Kumo."
   },
   "layout.publish.email-verification-required.title": {
     "message": "Wymagana weryfikacja adresu e-mail"
@@ -3027,19 +3027,19 @@
     "message": "Otrzymuj aktualizacje do udostępnionej zawartości, gdy zostanie zmieniona"
   },
   "modal.shared-instance.open-in-app.get-app": {
-    "message": "Pobierz Modrinth App"
+    "message": "Pobierz Kumo App"
   },
   "modal.shared-instance.open-in-app.managed-by": {
     "message": "Zarządzane przez"
   },
   "modal.shared-instance.open-in-app.opening-automatically": {
-    "message": "Modrinth App zostanie otwarte automatycznie..."
+    "message": "Kumo App zostanie otwarte automatycznie..."
   },
   "modal.shared-instance.open-in-app.title": {
-    "message": "Otwieranie Modrinth App"
+    "message": "Otwieranie Kumo App"
   },
   "modal.shared-instance.open-in-app.why-use": {
-    "message": "Czemu warto używać Modrinth App"
+    "message": "Czemu warto używać Kumo App"
   },
   "moderation.appearance.apply": {
     "message": "Zastosuj motyw"
@@ -3828,7 +3828,7 @@
     "message": "Ponownie skanuj paczkę modów"
   },
   "project.actions.servers-promo.description": {
-    "message": "Modrinth Hosting to najprostszy sposób na zabawę z przyjaciółmi bez żadnych kłopotów!"
+    "message": "Kumo Hosting to najprostszy sposób na zabawę z przyjaciółmi bez żadnych kłopotów!"
   },
   "project.actions.servers-promo.pricing": {
     "message": "Od {price}<small> / miesięcznie</small>"
@@ -3846,7 +3846,7 @@
     "message": "Zobacz zależności {projectType}"
   },
   "project.ai-image-warning-modal.body.1": {
-    "message": "Używanie obrazów wygenerowanych przez AI do reprezentowania twojego projektu nie jest dozwolone. Próba ominięcia wykrycia może doprowadzić do zawieszenia twojego konta Modrinth."
+    "message": "Używanie obrazów wygenerowanych przez AI do reprezentowania twojego projektu nie jest dozwolone. Próba ominięcia wykrycia może doprowadzić do zawieszenia twojego konta Kumo."
   },
   "project.ai-image-warning-modal.body.2": {
     "message": "Aby uzyskać więcej informacji na temat naszej ogólnej polityki AI, zobacz sekcję 6 <rules>Zasady Treści</rules>."
@@ -3963,13 +3963,13 @@
     "message": "{title} nie obsługuje {gameVersion} dla {platform}"
   },
   "project.download.install-with-app": {
-    "message": "Zainstaluj przez Modrinth App"
+    "message": "Zainstaluj przez Kumo App"
   },
   "project.download.manually": {
     "message": "Pobierz ręcznie"
   },
   "project.download.no-app": {
-    "message": "Nie masz Modrinth App?"
+    "message": "Nie masz Kumo App?"
   },
   "project.download.no-game-versions-found": {
     "message": "Nie znaleziono żadnej wersji gry"
@@ -4014,7 +4014,7 @@
     "message": "Nie udało się pobrać plików"
   },
   "project.environment.migration-no-permission.message": {
-    "message": "Właśnie odnowiliśmy system środowisk na Modrinth i nowe opcje są teraz dostępne. Nie masz uprawnień, aby modyfikować te ustawienia, ale daj znać innemu członkowi projektu, że metadane środowisk muszą zostać zweryfikowane."
+    "message": "Właśnie odnowiliśmy system środowisk na Kumo i nowe opcje są teraz dostępne. Nie masz uprawnień, aby modyfikować te ustawienia, ale daj znać innemu członkowi projektu, że metadane środowisk muszą zostać zweryfikowane."
   },
   "project.environment.migration-no-permission.title": {
     "message": "Metadane środowiska muszą być sprawdzone"
@@ -4023,7 +4023,7 @@
     "message": "Dowiedz się więcej o tej zmianie"
   },
   "project.environment.migration.message": {
-    "message": "Właśnie zmodernizowaliśmy system środowisk w Modrinth i nowe opcje są teraz dostępne. Prosimy o przejście do ustawień projektu i sprawdzenie poprawności metadanych."
+    "message": "Właśnie zmodernizowaliśmy system środowisk w Kumo i nowe opcje są teraz dostępne. Prosimy o przejście do ustawień projektu i sprawdzenie poprawności metadanych."
   },
   "project.environment.migration.review-button": {
     "message": "Sprawdź ustawienia środowiska"
@@ -4050,10 +4050,10 @@
     "message": "Twój projekt jest prywatny, co oznacza, że jest widoczny tylko dla ciebie i tych, których zaprosisz."
   },
   "project.moderation.admonition.approved.body.public": {
-    "message": "Twój projekt jest opublikowany i widoczny na Modrinth."
+    "message": "Twój projekt jest opublikowany i widoczny na Kumo."
   },
   "project.moderation.admonition.approved.body.unlisted": {
-    "message": "Twój projekt jest niewymieniony, co oznacza, że nie jest odkrywalny na Modrinth i można go otworzyć tylko poprzez bezpośrednie łącze."
+    "message": "Twój projekt jest niewymieniony, co oznacza, że nie jest odkrywalny na Kumo i można go otworzyć tylko poprzez bezpośrednie łącze."
   },
   "project.moderation.admonition.approved.body.visibility-message": {
     "message": "Możesz zmienić widoczność projektu w jego <visibility-settings-link>ustawieniach widoczności</visibility-settings-link>."
@@ -4062,13 +4062,13 @@
     "message": "Projekt został zaakceptowany"
   },
   "project.moderation.admonition.draft.body": {
-    "message": "Ten projekt jest ustawiony jako wersja robocza, więc nie może być oglądany przez innych, dopóki nie zostanie wysłany do przeglądu i sprawdzony przez zespół moderacji Modrinth."
+    "message": "Ten projekt jest ustawiony jako wersja robocza, więc nie może być oglądany przez innych, dopóki nie zostanie wysłany do przeglądu i sprawdzony przez zespół moderacji Kumo."
   },
   "project.moderation.admonition.draft.header": {
     "message": "Projekt ustawiony jako wersja robocza"
   },
   "project.moderation.admonition.draft.submit-for-review": {
-    "message": "Po zakończeniu wszystkich wymaganych kroków i sprawdzeniu, czy Twój projekt jest zgodny z <rules-link>zasadami dotyczącymi treści</rules-link> na Modrinth, możesz wysłać swój projekt do przeglądu."
+    "message": "Po zakończeniu wszystkich wymaganych kroków i sprawdzeniu, czy Twój projekt jest zgodny z <rules-link>zasadami dotyczącymi treści</rules-link> na Kumo, możesz wysłać swój projekt do przeglądu."
   },
   "project.moderation.admonition.rejected.address-all-concerns": {
     "message": "Zaadresuj wszystkie uwagi moderatorów, w tym jakiekolwiek problemy wspomniane w poniższych wiadomościach, zanim ponownie wyślesz projekt do przeglądu."
@@ -4080,10 +4080,10 @@
     "message": "Powtórne wysyłanie Twojego projektu do sprawdzenia bez uprzedniego zaadresowania wszystkich komentarzy moderatorów może skutkować zawieszeniem konta."
   },
   "project.moderation.admonition.under-review.body.1": {
-    "message": "Twój projekt jest w kolejce do sprawdzenia przez zespół Modrinth."
+    "message": "Twój projekt jest w kolejce do sprawdzenia przez zespół Kumo."
   },
   "project.moderation.admonition.under-review.body.2": {
-    "message": "Twój projekt zostanie zeskanowany i sprawdzony przez ludzi by upewnić się, że jest zgodny z <rules-link>zasadami dotyczącymi treści</rules-link> i <terms-link>Warunkami użytkowania</terms-link> Modrinth."
+    "message": "Twój projekt zostanie zeskanowany i sprawdzony przez ludzi by upewnić się, że jest zgodny z <rules-link>zasadami dotyczącymi treści</rules-link> i <terms-link>Warunkami użytkowania</terms-link> Kumo."
   },
   "project.moderation.admonition.under-review.body.3": {
     "message": "Możesz dalej zmieniać swój projekt, nie wpłynie to na Twoją pozycję w kolejce."
@@ -4095,7 +4095,7 @@
     "message": "Staramy się zakończyć przegląd w tydzień, ale sprawdzanie niektórych projektów może zająć dłużej. Nie oznacza to, że coś jest nie tak z Twoim projektem."
   },
   "project.moderation.admonition.under-review.body.5": {
-    "message": "<emphasis>Dziękujemy za cierpliwość podczas gdy nasi moderatorzy pracują ciężko by zapewnić, że Modrinth jest bezpiecznym miejscem i żeby Twój projekt został opublikowany! 💚</emphasis>"
+    "message": "<emphasis>Dziękujemy za cierpliwość podczas gdy nasi moderatorzy pracują ciężko by zapewnić, że Kumo jest bezpiecznym miejscem i żeby Twój projekt został opublikowany! 💚</emphasis>"
   },
   "project.moderation.admonition.under-review.header": {
     "message": "Projekt w trakcie przeglądu"
@@ -4116,13 +4116,13 @@
     "message": "Ten wątek nie jest aktywnie monitorowany, ale może być sprawdzany w celu znalezienia informacji o Twoim projekcie."
   },
   "project.moderation.thread.help-center-note.1": {
-    "message": "Moderatorzy zawartości nie mogą udzielać wsparcia z większością problemów i wiadomości w tym wątku nie powiadamiają reszty zespołu Modrinth."
+    "message": "Moderatorzy zawartości nie mogą udzielać wsparcia z większością problemów i wiadomości w tym wątku nie powiadamiają reszty zespołu Kumo."
   },
   "project.moderation.thread.help-center-note.2": {
-    "message": "Jeżeli potrzebujesz pomocy lub masz więcej pytań, odwiedź <help-center-link>centrum pomocy Modrinth</help-center-link> i kliknij w niebieskie kółko, by skontaktować się z obsługą."
+    "message": "Jeżeli potrzebujesz pomocy lub masz więcej pytań, odwiedź <help-center-link>centrum pomocy Kumo</help-center-link> i kliknij w niebieskie kółko, by skontaktować się z obsługą."
   },
   "project.moderation.thread.private-description": {
-    "message": "Prywatny wątek konwersacji z moderatorami Modrinth. Mogą skontaktować się z Tobą w razie problemów z Twoim projektem."
+    "message": "Prywatny wątek konwersacji z moderatorami Kumo. Mogą skontaktować się z Tobą w razie problemów z Twoim projektem."
   },
   "project.moderation.thread.title": {
     "message": "Wiadomości od moderatorów"
@@ -4191,10 +4191,10 @@
     "message": "Czy na pewno chcesz usunąć ten projekt?"
   },
   "project.settings.delete-project.description.1": {
-    "message": "Trwale usuwa ten projekt z Modrinth. Usunięte projekty <emphasis>nie mogą być odzyskane</emphasis> przez personel Modrinth lub wsparcie."
+    "message": "Trwale usuwa ten projekt z Kumo. Usunięte projekty <emphasis>nie mogą być odzyskane</emphasis> przez personel Kumo lub wsparcie."
   },
   "project.settings.delete-project.description.2": {
-    "message": "Pliki przesłane do tego projektu, które są aktywnie używane w paczkach modów hostowanych w Modrinth mogą nadal istnieć."
+    "message": "Pliki przesłane do tego projektu, które są aktywnie używane w paczkach modów hostowanych w Kumo mogą nadal istnieć."
   },
   "project.settings.delete-project.title": {
     "message": "Usuń projekt"
@@ -4215,10 +4215,10 @@
     "message": "Musi być włączone, jeśli ten projekt zawiera reklamy, sponsorowanie lub promocje innych dzieł."
   },
   "project.settings.disclosures.advertising.description.2": {
-    "message": "Nie dotyczy to nieprzeszkadzającej promocji istotnych treści bez bezpośredniej wartości pieniężnej (takich jak link do profilu Modrinth w menu konfiguracyjnym), i nie odnosi się do reklam na stronie projektu, takich jak sponsorowane banery w opisie."
+    "message": "Nie dotyczy to nieprzeszkadzającej promocji istotnych treści bez bezpośredniej wartości pieniężnej (takich jak link do profilu Kumo w menu konfiguracyjnym), i nie odnosi się do reklam na stronie projektu, takich jak sponsorowane banery w opisie."
   },
   "project.settings.disclosures.advertising.note-placeholder": {
-    "message": "np. automatycznie dodaje serwer SMP Modrinth do listy serwerów."
+    "message": "np. automatycznie dodaje serwer SMP Kumo do listy serwerów."
   },
   "project.settings.disclosures.advertising.title": {
     "message": "Zawiera reklamy"
@@ -4242,7 +4242,7 @@
     "message": "np. chińskie i arabskie tłumaczenia zostały wygenerowane przez sztuczną inteligencję."
   },
   "project.settings.disclosures.ai.still-unsure": {
-    "message": "Czy nadal nie jesteś pewny? Aby uzyskać więcej informacji, zapoznaj się z naszym przewodnikiem <faq-link>Klauzula i użytek AI </faq-link> oraz sekcją 6 regulaminu platformy <rules>Modrinth</rules>."
+    "message": "Czy nadal nie jesteś pewny? Aby uzyskać więcej informacji, zapoznaj się z naszym przewodnikiem <faq-link>Klauzula i użytek AI </faq-link> oraz sekcją 6 regulaminu platformy <rules>Kumo</rules>."
   },
   "project.settings.disclosures.ai.title": {
     "message": "Zawiera treści wygenerowane przez sztuczną inteligencję"
@@ -4296,7 +4296,7 @@
     "message": "Zawiera zawartość pochodną"
   },
   "project.settings.disclosures.description": {
-    "message": "Musisz dodać wszelkie stosowne informacje o treści do swojego projektu zgodnie z <rules>Regułami Treści Modrinth</rules>."
+    "message": "Musisz dodać wszelkie stosowne informacje o treści do swojego projektu zgodnie z <rules>Regułami Treści Kumo</rules>."
   },
   "project.settings.disclosures.description.2": {
     "message": "Nie jesteś pewien, jak zastosować ujawnienia w Twoim projekcie? Sprawdź nasze <faq-link>FAQ ujawnień</faq-link>."
@@ -4605,7 +4605,7 @@
     "message": "Strona zawierająca informacje, dokumentację i pomoc dotyczącą projektu."
   },
   "project.settings.monetization.description": {
-    "message": "Projekty na Modrinth są automatycznie przyjęte w <rewards-program-link>Programie Nagród</rewards-program-link>. Jeśli ty nie chcesz (lub nie możesz z powodów prawnych) zarabiać z tego projektu, możesz wyłączyć to tutaj."
+    "message": "Projekty na Kumo są automatycznie przyjęte w <rewards-program-link>Programie Nagród</rewards-program-link>. Jeśli ty nie chcesz (lub nie możesz z powodów prawnych) zarabiać z tego projektu, możesz wyłączyć to tutaj."
   },
   "project.settings.monetization.disabled-description": {
     "message": "Ten projekt nie kwalifikuje się do monetyzacji. Jeśli uważasz, że jest to błąd, proszę <contact-support-link>skontaktuj się z działem wsparcia</contact-support-link>."
@@ -4626,7 +4626,7 @@
     "message": "{count, plural, =0 {Brak oczekujących na recenzję} one {# oczekujące na recenzję} few {# oczekujące na recenzję} other {# oczekujących na recenzję}}"
   },
   "project.settings.permissions.bad-proof.description": {
-    "message": "Zespół moderatorów Modrinth odrzucił podane informacje o zezwoleniach dla niektórej zawartości. Podaj poprawne dowody lub usuń podaną niżej zawartość."
+    "message": "Zespół moderatorów Kumo odrzucił podane informacje o zezwoleniach dla niektórej zawartości. Podaj poprawne dowody lub usuń podaną niżej zawartość."
   },
   "project.settings.permissions.bad-proof.title": {
     "message": "Niektóre dowody zostały odrzucone"
@@ -4665,13 +4665,13 @@
     "message": "Rozwiń wszytkie"
   },
   "project.settings.permissions.fail.description": {
-    "message": "Możesz nie mieć uprawnień do redystrybucji kilku zewnętrznych treści w twoim projekcie. Żeby publikować na Modrinth, proszę usunąć tę treść albo \nwysłać dowód, który potwierdza, że masz permisje do użycia go."
+    "message": "Możesz nie mieć uprawnień do redystrybucji kilku zewnętrznych treści w twoim projekcie. Żeby publikować na Kumo, proszę usunąć tę treść albo \nwysłać dowód, który potwierdza, że masz permisje do użycia go."
   },
   "project.settings.permissions.fail.title": {
     "message": "Niektórych treści nie można uwzględnić"
   },
   "project.settings.permissions.info-banner.description": {
-    "message": "Jeśli zamieszczasz treści, które nie są hostowane na Modrinth, musisz poinformować nas, skąd pochodzą i potwierdzić, że masz pozwolenie na ich dystrybucję. Zobacz <link>nasze ogłoszenie o nowym systemie</link>, aby dowiedzieć się więcej!"
+    "message": "Jeśli zamieszczasz treści, które nie są hostowane na Kumo, musisz poinformować nas, skąd pochodzą i potwierdzić, że masz pozwolenie na ich dystrybucję. Zobacz <link>nasze ogłoszenie o nowym systemie</link>, aby dowiedzieć się więcej!"
   },
   "project.settings.permissions.info-banner.title": {
     "message": "Dowiedz się więcej o uprawnieniach dystrybucji"
@@ -4686,7 +4686,7 @@
     "message": "Nie znaleziono żadnego pliku zewnętrznego pasującego do Twojego wyszukiwania."
   },
   "project.settings.permissions.not-allowed.description": {
-    "message": "Niektóra zewnętrzna zawartość na może być dystrybuowana przez Modrinth i musi być usunięta, ponieważ jest niezgodna z naszymi Zasadami dotyczącymi treści."
+    "message": "Niektóra zewnętrzna zawartość na może być dystrybuowana przez Kumo i musi być usunięta, ponieważ jest niezgodna z naszymi Zasadami dotyczącymi treści."
   },
   "project.settings.permissions.open-image-in-new-tab": {
     "message": "Otwórz obraz w nowej karcie"
@@ -4896,7 +4896,7 @@
     "message": "Nie znaleziono {item}"
   },
   "report.for.violation": {
-    "message": "Naruszenie <rules-link>zasad Modrinth</rules-link> lub <terms-link>Warunków użytkowania</terms-link>"
+    "message": "Naruszenie <rules-link>zasad Kumo</rules-link> lub <terms-link>Warunków użytkowania</terms-link>"
   },
   "report.for.violation.description": {
     "message": "Przykłady obejmują treści złośliwe, spam, obraźliwe, wprowadzające w błąd, nieprawdziwe i niezgodne z prawem."
@@ -4923,7 +4923,7 @@
     "message": "Jeszcze nie akceptujemy zgłoszeń o użyciu obrazków wygenerowanych przez AI, ponieważ dalej aktualizujemy nasze narzędzia moderacji, by lepiej odpowiadać na zgłoszenia."
   },
   "report.note.check-back-later.b": {
-    "message": "Mamy nadzieję, że wkrótce będziemy mogli je przyjmować! Dziękujemy za cierpliwość i chęci pomagania Modrinth!"
+    "message": "Mamy nadzieję, że wkrótce będziemy mogli je przyjmować! Dziękujemy za cierpliwość i chęci pomagania Kumo!"
   },
   "report.note.copyright.1": {
     "message": "Należy pamiętać, że *nie* przesyłasz wniosku o usunięcie treści na podstawie ustawy DMCA, ale zgłoszenie dotyczące ponownie przesłanej treści."
@@ -4953,7 +4953,7 @@
     "message": "Jakiego rodzaju treści zgłaszasz?"
   },
   "report.question.report-reason": {
-    "message": "Które z zasad Modrinth narusza {item}?"
+    "message": "Które z zasad Kumo narusza {item}?"
   },
   "report.report-content": {
     "message": "Zgłoś treści do moderacji"
@@ -5160,7 +5160,7 @@
     "message": "Edytowanie zgłoszeń"
   },
   "scopes.sessionAccess.description": {
-    "message": "Dostęp do sesji wydanych przez Modrinth"
+    "message": "Dostęp do sesji wydanych przez Kumo"
   },
   "scopes.sessionAccess.label": {
     "message": "Dostęp do sesji"
@@ -5259,7 +5259,7 @@
     "message": "Synchronizuj z serwerem"
   },
   "servers.manage.content.title": {
-    "message": "Zawartość - {serverName} - Modrinth"
+    "message": "Zawartość - {serverName} - Kumo"
   },
   "servers.notice.actions": {
     "message": "Akcje"
@@ -5319,7 +5319,7 @@
     "message": "Pokaż aktualizację"
   },
   "servers.sharing-update.web-description": {
-    "message": "Możesz teraz bezpośrednio udostępnić swój serwer znajomym. Gdy zaakceptują zaproszenie w Modrinth App, automatycznie otrzymają instancję zarządzaną przez Twój serwer."
+    "message": "Możesz teraz bezpośrednio udostępnić swój serwer znajomym. Gdy zaakceptują zaproszenie w Kumo App, automatycznie otrzymają instancję zarządzaną przez Twój serwer."
   },
   "settings.account.button.complete-setup": {
     "message": "Zakończ ustawianie"
@@ -5334,13 +5334,13 @@
     "message": "Tworzenie eksportu..."
   },
   "settings.account.data-export.description": {
-    "message": "Otrzymaj kopię wszystkich danych personalnych, które przesłałeś/aś na Modrinth. Może to potrwać kilka minut."
+    "message": "Otrzymaj kopię wszystkich danych personalnych, które przesłałeś/aś na Kumo. Może to potrwać kilka minut."
   },
   "settings.account.data-export.title": {
     "message": "Eksport danych"
   },
   "settings.account.delete.confirm.description": {
-    "message": "Spowoduje to **natychmiastowe usunięcie wszystkich Twoich projektów i obserwujących**. Usunięcie konta nie może być cofnięte.<br><br>Jeśli potrzebujesz pomocy ze swoim kontem, uzyskaj wsparcie na [Modrinth Discord](https://discord.modrinth.com)."
+    "message": "Spowoduje to **natychmiastowe usunięcie wszystkich Twoich projektów i obserwujących**. Usunięcie konta nie może być cofnięte.<br><br>Jeśli potrzebujesz pomocy ze swoim kontem, uzyskaj wsparcie na [Kumo Discord](https://discord.modrinth.com)."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Usuń to konto"
@@ -5628,7 +5628,7 @@
     "message": "Czy na pewno chcesz usunąć tę aplikację?"
   },
   "settings.applications.description.intro": {
-    "message": "Aplikacje pozwalają uwierzytelniać użytkowników Modrinth w Twoich produktach. Więcej informacji można znaleźć w <docs-link>dokumentacji API Modrinth</docs-link>."
+    "message": "Aplikacje pozwalają uwierzytelniać użytkowników Kumo w Twoich produktach. Więcej informacji można znaleźć w <docs-link>dokumentacji API Kumo</docs-link>."
   },
   "settings.applications.empty-state.description": {
     "message": "Aplikacje, które utworzysz, pojawią się tutaj."
@@ -5691,7 +5691,7 @@
     "message": "Stworzone przez {user}"
   },
   "settings.authorizations.description": {
-    "message": "Kiedy autoryzujesz aplikacje ze swoim kontem Modrinth, dajesz jej dostęp do swojego konta. Możesz tutaj zawsze zarządzać oraz przeglądać stan aplikacji z dostępem do Twojego konta."
+    "message": "Kiedy autoryzujesz aplikacje ze swoim kontem Kumo, dajesz jej dostęp do swojego konta. Możesz tutaj zawsze zarządzać oraz przeglądać stan aplikacji z dostępem do Twojego konta."
   },
   "settings.authorizations.empty-state.description": {
     "message": "Aplikacje, które autoryzujesz, pojawią się tutaj."
@@ -5703,7 +5703,7 @@
     "message": "Autoryzacje"
   },
   "settings.authorizations.official-tooltip": {
-    "message": "Ta aplikacja jest utworzona przez oficjalne konto Modrinth."
+    "message": "Ta aplikacja jest utworzona przez oficjalne konto Kumo."
   },
   "settings.authorizations.revoke.action": {
     "message": "Unieważnij"
@@ -5715,19 +5715,19 @@
     "message": "Czy na pewno chcesz unieważnić dostęp tej aplikacji?"
   },
   "settings.authorizations.unofficial-disclosure": {
-    "message": "Ta aplikacja nie jest powiązana w żaden sposób z Modrinth, mimo jej nazwy."
+    "message": "Ta aplikacja nie jest powiązana w żaden sposób z Kumo, mimo jej nazwy."
   },
   "settings.billing.charges.description": {
-    "message": "Wszystkie pobrane opłaty z twojego konta Modrinth są wyświetlane poniżej:"
+    "message": "Wszystkie pobrane opłaty z twojego konta Kumo są wyświetlane poniżej:"
   },
   "settings.billing.charges.product.medal-trial": {
     "message": "Okres próbny Medal"
   },
   "settings.billing.charges.product.midas": {
-    "message": "Modrinth Plus"
+    "message": "Kumo Plus"
   },
   "settings.billing.charges.product.pyro": {
-    "message": "Modrinth Hosting"
+    "message": "Kumo Hosting"
   },
   "settings.billing.charges.title": {
     "message": "Pobrane opłaty"
@@ -5745,13 +5745,13 @@
     "message": "rok"
   },
   "settings.billing.midas.benefits.ad-free": {
-    "message": "Brak reklam na modrinth.com i w Modrinth App"
+    "message": "Brak reklam na Kumo i w Kumo App"
   },
   "settings.billing.midas.benefits.badge": {
-    "message": "Odznaka Modrinth+ na twoim profilu"
+    "message": "Odznaka Kumo+ na twoim profilu"
   },
   "settings.billing.midas.benefits.support": {
-    "message": "Wspieraj Modrinth oraz twórców bezpośrednio"
+    "message": "Wspieraj Kumo oraz twórców bezpośrednio"
   },
   "settings.billing.midas.benefits.title": {
     "message": "Korzyści"
@@ -5775,7 +5775,7 @@
     "message": "Trwa przetwarzanie Twojej płatności. Dodatkowe korzyści zostaną aktywowane, gdy transakcja zostanie zakończona."
   },
   "settings.billing.midas.upsell": {
-    "message": "Zasubskrybuj do Modrinth Plus!"
+    "message": "Zasubskrybuj do Kumo Plus!"
   },
   "settings.billing.modal.cancel.action": {
     "message": "Anuluj subskrypcję"
@@ -5835,7 +5835,7 @@
     "message": "{shared} współdzielonych CPU (może osiągać do {bursts} CPU)"
   },
   "settings.billing.pyro.linked-server.not-found": {
-    "message": "Nie znaleziono serwera powiązanego z tą subskrypcją. Mogło się to stać z kilku przyczyn. Jeżeli dopiero kupiłeś/aś serwer, jest to normalne. Przydzielenie serwera może trwać około godziny. Jeżeli kupiłeś/aś serwer chwilę temu, mógł on być zawieszony. Jeżeli nie spodziewałeś/aś się tego, skontaktuj się z obsługą Modrinth i podaj następujące informacje:"
+    "message": "Nie znaleziono serwera powiązanego z tą subskrypcją. Mogło się to stać z kilku przyczyn. Jeżeli dopiero kupiłeś/aś serwer, jest to normalne. Przydzielenie serwera może trwać około godziny. Jeżeli kupiłeś/aś serwer chwilę temu, mógł on być zawieszony. Jeżeli nie spodziewałeś/aś się tego, skontaktuj się z obsługą Kumo i podaj następujące informacje:"
   },
   "settings.billing.pyro.linked-server.server-id": {
     "message": "ID serwera: {id}"
@@ -5847,7 +5847,7 @@
     "message": "{gb} GB pamięci RAM"
   },
   "settings.billing.pyro.resubscribe.error.text": {
-    "message": "Wystąpił błąd podczas ponawiania subskrypcji do serwera Modrinth."
+    "message": "Wystąpił błąd podczas ponawiania subskrypcji do serwera Kumo."
   },
   "settings.billing.pyro.resubscribe.error.title": {
     "message": "Błąd ponawiania subskrypcji"
@@ -5874,10 +5874,10 @@
     "message": "{gb} GB pamięci swap"
   },
   "settings.billing.pyro_subscription.description": {
-    "message": "Zarządzaj subskrypcjami serwerów Modrinth."
+    "message": "Zarządzaj subskrypcjami serwerów Kumo."
   },
   "settings.billing.pyro_subscription.title": {
-    "message": "Subskrypcje serwerów Modrinth"
+    "message": "Subskrypcje serwerów Kumo"
   },
   "settings.billing.renews": {
     "message": "Odnawia się {date}"
@@ -5892,7 +5892,7 @@
     "message": "Subskrybuj"
   },
   "settings.billing.subscription.description": {
-    "message": "Zarządzaj swoimi subskrypcjami Modrinth."
+    "message": "Zarządzaj swoimi subskrypcjami Kumo."
   },
   "settings.billing.subscription.title": {
     "message": "Subskrypcje"
@@ -5919,7 +5919,7 @@
     "message": "Wyłącz tryb dewelopera"
   },
   "settings.display.banner.developer-mode.description": {
-    "message": "<strong>Tryb dewelopera</strong> jest aktywny. To umożliwia wyświetlać wewnętrzne identyfikatory różnych rzeczy w Modrinth, które mogą być pomocne, jeśli jesteś deweloperem korzystającym z API Modrinth'a. Kliknij logo Modrinth na dole strony 5 razy, aby przełączać tryb dewelopera."
+    "message": "<strong>Tryb dewelopera</strong> jest aktywny. To umożliwia wyświetlać wewnętrzne identyfikatory różnych rzeczy w Kumo, które mogą być pomocne, jeśli jesteś deweloperem korzystającym z API Kumo'a. Kliknij logo Kumo na dole strony 5 razy, aby przełączać tryb dewelopera."
   },
   "settings.display.notification.developer-mode-deactivated.text": {
     "message": "Tryb dewelopera został wyłączony"
@@ -5934,7 +5934,7 @@
     "message": "Utwórz klucz dostępu osobistego"
   },
   "settings.pats.description": {
-    "message": "Klucze dostępu osobistego zezwalają na dostęp do API Modrinth. Mogą być dowolnie tworzone bądź unieważniane. Więcej informacji zawarte jest w <doc-link>dokumentacji API Modrinth</doc-link>."
+    "message": "Klucze dostępu osobistego zezwalają na dostęp do API Kumo. Mogą być dowolnie tworzone bądź unieważniane. Więcej informacji zawarte jest w <doc-link>dokumentacji API Kumo</doc-link>."
   },
   "settings.pats.empty-state.description": {
     "message": "Klucze, które utworzysz, pojawią się tutaj."
@@ -6006,7 +6006,7 @@
     "message": "Aktualna sesja"
   },
   "settings.sessions.description.1": {
-    "message": "Poniżej wymienione są wszystkie urządzenia zalogowane na Twoje konto Modrinth. Możesz wylogować się z każdego indywidualnie, unieważniając ich sesję. Jeżeli widzisz tu wpis, którego nie rozpoznajesz, natychmiast wyloguj to urządzenie i zmień hasło swojego konta Modrinth."
+    "message": "Poniżej wymienione są wszystkie urządzenia zalogowane na Twoje konto Kumo. Możesz wylogować się z każdego indywidualnie, unieważniając ich sesję. Jeżeli widzisz tu wpis, którego nie rozpoznajesz, natychmiast wyloguj to urządzenie i zmień hasło swojego konta Kumo."
   },
   "settings.sessions.description.2": {
     "message": "Wymienione lokalizacje mogą być niedokładne, ponieważ opierają się na adresie IP. VPNy i niektórzy dostawcy usług internetowych mogą ukrywać rzeczywistą lokalizację."
@@ -6024,7 +6024,7 @@
     "message": "Ostatnio użyte {ago}"
   },
   "settings.sessions.modrinth-app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "settings.sessions.unknown-os": {
     "message": "Nieznany system operacyjny"
@@ -6045,7 +6045,7 @@
     "message": "Zaakceptuj zaproszenie"
   },
   "shared-instance.invite.inviter.unknown": {
-    "message": "Użytkownik Modrinth"
+    "message": "Użytkownik Kumo"
   },
   "shared-instance.invite.joined-count": {
     "message": "{count, plural, one {# osoba już dołączyła} other {# osób już dołączyło}}"
@@ -6057,7 +6057,7 @@
     "message": "Użytkownik {name} zaprosił Cię do grania w"
   },
   "shared-instance.invite.trust.description": {
-    "message": "To zaproszenie zostało utworzone przez innego użytkownika Modrinth, na przez Modrinth. Akceptuj zaproszenia tylko od osób, którym ufasz."
+    "message": "To zaproszenie zostało utworzone przez innego użytkownika Kumo, na przez Kumo. Akceptuj zaproszenia tylko od osób, którym ufasz."
   },
   "shared-instance.invite.trust.heading": {
     "message": "Czy znasz tego użytkownika?"
@@ -6177,13 +6177,13 @@
     "message": ": przesłano wiadomość, która została usunięta."
   },
   "thread.message.legacy-project-message": {
-    "message": "Ten projekt został opublikowany w Modrinth, zanim dodano wątki moderacyjne i może nie mieć historii moderacji."
+    "message": "Ten projekt został opublikowany w Kumo, zanim dodano wątki moderacyjne i może nie mieć historii moderacji."
   },
   "thread.message.moderator": {
     "message": "Moderator"
   },
   "thread.message.modrinth-team": {
-    "message": "Zespół Modrinth"
+    "message": "Zespół Kumo"
   },
   "thread.message.more-options": {
     "message": "Więcej opcji"
@@ -6225,7 +6225,7 @@
     "message": ": przesłano projekt do przeglądu."
   },
   "thread.message.system": {
-    "message": "Modrinth"
+    "message": "Kumo"
   },
   "thread.message.tech-review-completed": {
     "message": ": ukończono przegląd techniczny i oznaczono projekt wynikiem <status>.</status>"
@@ -6249,7 +6249,7 @@
     "message": ": ponownie otwarto wątek."
   },
   "ui.latest-news-row.latest-news": {
-    "message": "Najnowsze aktualności z Modrinth"
+    "message": "Najnowsze aktualności z Kumo"
   },
   "ui.latest-news-row.view-all": {
     "message": "Zobacz wszystkie aktualności"
@@ -6261,7 +6261,7 @@
     "message": "Zasubskrybowano!"
   },
   "ui.newsletter-button.tooltip": {
-    "message": "Subskrybuj do newslettera Modrinth"
+    "message": "Subskrybuj do newslettera Kumo"
   },
   "ui.two-factor-code.authentication-code": {
     "message": "Sześciocyfrowy kod uwierzytelniający"
@@ -6381,10 +6381,10 @@
     "message": "Koordynaty Maven:"
   },
   "version.section.content.dev-info.maven-description": {
-    "message": "Projekty na Modrinth są automatycznie dostępne przez repozytorium Maven do użytku z narzędziami takimi jak <gradle-link>Gradle</gradle-link>. By dowiedzieć się więcej o API Maven Modrinth, <article-link>kliknij tutaj</article-link>."
+    "message": "Projekty na Kumo są automatycznie dostępne przez repozytorium Maven do użytku z narzędziami takimi jak <gradle-link>Gradle</gradle-link>. By dowiedzieć się więcej o API Maven Kumo, <article-link>kliknij tutaj</article-link>."
   },
   "version.section.content.dev-info.maven-note": {
-    "message": "Uwaga: Jeśli jest to możliwe, zalecane jest używanie repozytorium Maven od twórcy projektu, ponieważ może zawierać informacje o zależnościach, o których nie wie API Maven Modrinth. Możesz także skończyć z duplikatami niektórych zależności mieszając repozytoria Maven z i spoza Modrinth, ponieważ identyfikatory grup będą się różnić."
+    "message": "Uwaga: Jeśli jest to możliwe, zalecane jest używanie repozytorium Maven od twórcy projektu, ponieważ może zawierać informacje o zależnościach, o których nie wie API Maven Kumo. Możesz także skończyć z duplikatami niektórych zależności mieszając repozytoria Maven z i spoza Kumo, ponieważ identyfikatory grup będą się różnić."
   },
   "version.section.content.dev-info.version-id": {
     "message": "Identyfikator wersji:"

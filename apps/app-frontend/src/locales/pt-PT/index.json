@@ -1395,7 +1395,7 @@
     "message": "Versão {version} foi instalada com sucesso!"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "exemplo.modrinth.gg"
+    "message": "exemplo.kumo.gg"
   },
   "app.world.server-modal.select-an-option": {
     "message": "Seleciona uma opção"

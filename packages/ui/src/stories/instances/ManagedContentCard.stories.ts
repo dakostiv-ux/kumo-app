@@ -35,7 +35,7 @@ const modpackCard = {
 const serverCard = {
 	kind: 'server',
 	manager: {
-		name: 'Modrinth SMP',
+		name: 'Kumo SMP',
 		iconUrl: serverIcon,
 		link: '/server/modrinth-smp',
 	},
@@ -131,7 +131,7 @@ export const MissingManagerIcon: Story = {
 		data: {
 			...serverCard,
 			manager: {
-				name: 'Modrinth SMP',
+				name: 'Kumo SMP',
 			},
 		},
 	},

@@ -15,8 +15,8 @@ type Story = StoryObj<typeof ShareModal>
 export const LinkShare: Story = {
 	args: {
 		header: 'Share link',
-		shareTitle: 'Modrinth',
-		shareText: 'Check this out on Modrinth',
+		shareTitle: 'Kumo',
+		shareText: 'Check this out on Kumo',
 		link: true,
 	},
 	render: (args) => ({
@@ -40,8 +40,8 @@ export const LinkShare: Story = {
 export const TextShare: Story = {
 	args: {
 		header: 'Share text',
-		shareTitle: 'Modrinth',
-		shareText: 'Invite your friends to try Modrinth.',
+		shareTitle: 'Kumo',
+		shareText: 'Invite your friends to try Kumo.',
 		link: false,
 	},
 	render: (args) => ({

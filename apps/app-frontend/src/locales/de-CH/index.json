@@ -3795,7 +3795,7 @@
     "message": "Willkommen bei Kumo"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "example.kumo.gg"
   },
   "app.world.server-modal.select-an-option": {
     "message": "Wählen eine Option"
@@ -3960,7 +3960,7 @@
     "message": "Einladungslink oder ID der geteilten Instanz"
   },
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/..."
+    "message": "https://kumo.app/share/..."
   },
   "installation-settings.relink-shared-instance.modal.mismatch-body": {
     "message": "Diese Instanz verwendet {localLoader} {localGameVersion}, die geteilte Instanz aber {loader} {gameVersion}. Mit deinem nächsten Update wird die geteilte Instanz an diese Instanz angepasst."

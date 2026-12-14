@@ -2516,7 +2516,7 @@
     "message": "Користувацьке посилання"
   },
   "hosting-marketing.included.custom-url.description": {
-    "message": "Діліться своїм сервером за допомогою власного посилання <contrast>modrinth.gg</contrast>."
+    "message": "Діліться своїм сервером за допомогою власного посилання <contrast>kumo.gg</contrast>."
   },
   "hosting-marketing.included.description": {
     "message": "Кожен сервер оснащений набором функцій, розроблених для такого досвіду утримування сервера, який може запропонувати лише Kumo app."
@@ -5410,7 +5410,7 @@
     "message": "Експорт даних"
   },
   "settings.account.delete.confirm.description": {
-    "message": "Це **відразу видалить усі ваші дані й відстежування**, але не видалить ваші проєкти. Видалення облікового запису неможливо скасувати.<br><br>Якщо потрібна допомога з обліковим записом, зверніться до підтримки на [сервері Modrinth у Discord](https://discord.modrinth.com)."
+    "message": "Це **відразу видалить усі ваші дані й відстежування**, але не видалить ваші проєкти. Видалення облікового запису неможливо скасувати.<br><br>Якщо потрібна допомога з обліковим записом, зверніться до підтримки на [сервері Kumo у Discord](https://discord.modrinth.com)."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Видалити обліковий запис"
@@ -5815,7 +5815,7 @@
     "message": "рік"
   },
   "settings.billing.midas.benefits.ad-free": {
-    "message": "Перегляд сторінок modrinth.com і Modrinth App без реклами"
+    "message": "Перегляд сторінок Kumo і Kumo App без реклами"
   },
   "settings.billing.midas.benefits.badge": {
     "message": "Значок Kumo+ у вашому профілі"

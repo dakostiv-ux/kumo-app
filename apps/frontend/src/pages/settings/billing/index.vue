@@ -893,7 +893,7 @@ const messages = defineMessages({
 	},
 	midasBenefitAdFree: {
 		id: 'settings.billing.midas.benefits.ad-free',
-		defaultMessage: 'Ad-free browsing on modrinth.com and Kumo app',
+		defaultMessage: 'Ad-free browsing on the Kumo app',
 	},
 	midasBenefitBadge: {
 		id: 'settings.billing.midas.benefits.badge',

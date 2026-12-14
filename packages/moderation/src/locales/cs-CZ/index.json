@@ -24,13 +24,13 @@
     "defaultMessage": "Přidejte podrobnosti licence"
   },
   "nags.add-links-server.description": {
-    "defaultMessage": "Přidej jakékoli relevantní odkazy vedoucí mimo Modrinth, například webovou stránky, obchod, nebo trvalou pozvánku na Discord server."
+    "defaultMessage": "Přidej jakékoli relevantní odkazy vedoucí mimo Kumo, například webovou stránky, obchod, nebo trvalou pozvánku na Discord server."
   },
   "nags.add-links-server.title": {
     "defaultMessage": "Přidejte externí odkazy"
   },
   "nags.add-links.description": {
-    "defaultMessage": "Přidej jakékoli relevantní odkazy vedoucí mimo Modrinth, například webovou stránky, obchod, nebo trvalou pozvánku na Discord server."
+    "defaultMessage": "Přidej jakékoli relevantní odkazy vedoucí mimo Kumo, například webovou stránky, obchod, nebo trvalou pozvánku na Discord server."
   },
   "nags.add-links.title": {
     "defaultMessage": "Přidejte externí odkazy"

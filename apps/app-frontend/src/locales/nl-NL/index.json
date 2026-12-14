@@ -3753,7 +3753,7 @@
     "message": "Welkom bij Kumo"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "voorbeeld.modrinth.gg"
+    "message": "voorbeeld.kumo.gg"
   },
   "app.world.server-modal.select-an-option": {
     "message": "Kies een keuze"
@@ -3879,7 +3879,7 @@
     "message": "Geavanceerd"
   },
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/..."
+    "message": "https://kumo.app/share/..."
   },
   "installation-settings.relink-shared-instance.modal.mismatch-body": {
     "message": "Deze instantie maakt gebruik van {localLoader} {localGameVersion}, maar de gedeelde instantie gebruikt {loader} {gameVersion}. Uw volgende publicatie zal de gedeelde instantie wijzigen om deze instantie te evenaren."

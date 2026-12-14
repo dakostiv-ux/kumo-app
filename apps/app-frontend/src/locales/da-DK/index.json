@@ -822,7 +822,7 @@
     "message": "Version {version} var installeret med succes!"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "eksemple.modrinth.gg"
+    "message": "eksemple.kumo.gg"
   },
   "app.world.server-modal.select-an-option": {
     "message": "Vælg en mulighed"

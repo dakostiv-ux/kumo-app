@@ -3780,7 +3780,7 @@
     "message": "Добро пожаловать в Kumo"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "example.kumo.gg"
   },
   "app.world.server-modal.select-an-option": {
     "message": "Выберите вариант"
@@ -3945,7 +3945,7 @@
     "message": "Ссылка или ID совместной сборки"
   },
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/..."
+    "message": "https://kumo.app/share/..."
   },
   "installation-settings.relink-shared-instance.modal.mismatch-body": {
     "message": "Эта сборка использует {localLoader} {localGameVersion}, но совместная — {loader} {gameVersion}. Следующая публикация изменит совместную сборку в соответствии с этой сборкой."

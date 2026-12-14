@@ -4227,7 +4227,7 @@
     "message": "Вітаємо в Kumo"
   },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.modrinth.gg"
+    "message": "example.kumo.gg"
   },
   "app.world.server-modal.select-an-option": {
     "message": "Виберіть опцію"
@@ -4392,7 +4392,7 @@
     "message": "Запрошення або ідентифікатор спільного примірника"
   },
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/…"
+    "message": "https://kumo.app/share/…"
   },
   "installation-settings.relink-shared-instance.modal.mismatch-body": {
     "message": "Цей примірник використовує {localLoader} {localGameVersion}, але спільний примірник використовує {loader} {gameVersion}. Наступне оновлення змінить версію спільного примірника на версію цього."

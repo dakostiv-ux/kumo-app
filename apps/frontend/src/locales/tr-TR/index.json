@@ -9,7 +9,7 @@
     "message": "Tümünü kabul et"
   },
   "ads-consent.body": {
-    "message": "Reklamlar, Modrinth'i mümkün kılar ve içerik oluşturucalara yapılan ödemeleri finanse eder."
+    "message": "Reklamlar, Kumo'i mümkün kılar ve içerik oluşturucalara yapılan ödemeleri finanse eder."
   },
   "ads-consent.manage": {
     "message": "Tercihleri yönet"
@@ -18,7 +18,7 @@
     "message": "Tümünü reddet"
   },
   "ads-consent.title": {
-    "message": "Reklamlar Modrinth'i nasıl destekler ve gizliliğiniz"
+    "message": "Reklamlar Kumo'i nasıl destekler ve gizliliğiniz"
   },
   "analytics.action.add": {
     "message": "Ekle"
@@ -111,10 +111,10 @@
     "message": "Göster"
   },
   "analytics.chart.controls.modrinth-events": {
-    "message": "Modrinth etkinlikleri"
+    "message": "Kumo etkinlikleri"
   },
   "analytics.chart.controls.no-modrinth-events": {
-    "message": "Grafikte Modrinth etkinlikleri yok."
+    "message": "Grafikte Kumo etkinlikleri yok."
   },
   "analytics.chart.controls.no-project-events": {
     "message": "Grafikte proje etkinliği yok."
@@ -144,7 +144,7 @@
     "message": "Gelir elde edilen analiz detaylarını görüntüle"
   },
   "analytics.chart.legend.monetization-details.description": {
-    "message": "Sadece Modrinth üzerinden yapılan görüntülemeler ve indirmeler para kazanma kriterlerine dahil edilir ve indirmeler için kullanıcıların oturum açmış olması gerekir."
+    "message": "Sadece Kumo üzerinden yapılan görüntülemeler ve indirmeler para kazanma kriterlerine dahil edilir ve indirmeler için kullanıcıların oturum açmış olması gerekir."
   },
   "analytics.chart.legend.monetization-details.title": {
     "message": "Para kazanma analiz detayları"
@@ -228,10 +228,10 @@
     "message": "Güncelleme"
   },
   "analytics.download-source.app": {
-    "message": "Modrinth Uygulaması"
+    "message": "Kumo Uygulaması"
   },
   "analytics.download-source.website": {
-    "message": "Modrinth Websitesi"
+    "message": "Kumo Websitesi"
   },
   "analytics.downloads.suffix": {
     "message": "indirmeler"
@@ -417,7 +417,7 @@
     "message": "İndirmeler"
   },
   "analytics.stat.monetization-banner.body": {
-    "message": "Sadece Modrinth üzerinden yapılan görüntülemeler ve indirmeler para kazanmaya uygundur ve sahtekarlık önleme filtrelerinden geçmelidir. Modrinth Uygulaması indirmeleri ayrıca kullanıcının oturum açmış olmasını gerektirir. Tüm projelerin para kazandıran indirme oranları benzer olduğundan, tüm indirmeler sayılsa bile gelirinizde anlamlı bir değişiklik olmaz."
+    "message": "Sadece Kumo üzerinden yapılan görüntülemeler ve indirmeler para kazanmaya uygundur ve sahtekarlık önleme filtrelerinden geçmelidir. Kumo Uygulaması indirmeleri ayrıca kullanıcının oturum açmış olmasını gerektirir. Tüm projelerin para kazandıran indirme oranları benzer olduğundan, tüm indirmeler sayılsa bile gelirinizde anlamlı bir değişiklik olmaz."
   },
   "analytics.stat.monetization-banner.learn-more": {
     "message": "Daha fazla bilgi edinin"
@@ -456,7 +456,7 @@
     "message": "{start} - {end}"
   },
   "analytics.table.csv.filename": {
-    "message": "Modrinth Analizleri {breakdown} Ayrıntılı Bilgi - {dateRange}"
+    "message": "Kumo Analizleri {breakdown} Ayrıntılı Bilgi - {dateRange}"
   },
   "analytics.table.csv.header.playtime-seconds": {
     "message": "Oynanma süresi (saniye)"
@@ -564,7 +564,7 @@
     "message": "Linux"
   },
   "app-marketing.download.linux-disclaimer": {
-    "message": "Modrinth App'in Linux sürümleri bazı sistemlerde <issues-link>sorunlu olabilir</issues-link>. Modrinth App sisteminizde stabil değilse, <prism-link>Prism Launcher</prism-link> gibi başka uygulamalarla Modrinth içeriklerini indirmenizi tavsiye ediyoruz."
+    "message": "Kumo App'in Linux sürümleri bazı sistemlerde <issues-link>sorunlu olabilir</issues-link>. Kumo App sisteminizde stabil değilse, <prism-link>Prism Launcher</prism-link> gibi başka uygulamalarla Kumo içeriklerini indirmenizi tavsiye ediyoruz."
   },
   "app-marketing.download.mac": {
     "message": "Mac"
@@ -573,16 +573,16 @@
     "message": "İndirme seçenekleri"
   },
   "app-marketing.download.terms": {
-    "message": "Modrinth Uygulamasını indirerek <terms-link>Kullanım Şartları</terms-link> ve <privacy-link>Gizlilik Politikamızı</privacy-link> kabul etmiş olursunuz"
+    "message": "Kumo Uygulamasını indirerek <terms-link>Kullanım Şartları</terms-link> ve <privacy-link>Gizlilik Politikamızı</privacy-link> kabul etmiş olursunuz"
   },
   "app-marketing.download.title": {
-    "message": "Modrinth App'i İndir (Beta)"
+    "message": "Kumo App'i İndir (Beta)"
   },
   "app-marketing.download.windows": {
     "message": "Windows"
   },
   "app-marketing.features.importing.description": {
-    "message": "Önceki launcher'dan tüm mevcut oyun sürümlerinizi aktarın ve Modrinth App'i saniyeler içinde kullanmaya başlayın!"
+    "message": "Önceki launcher'dan tüm mevcut oyun sürümlerinizi aktarın ve Kumo App'i saniyeler içinde kullanmaya başlayın!"
   },
   "app-marketing.features.importing.gdlauncher-alt": {
     "message": "GDLauncher"
@@ -606,7 +606,7 @@
     "message": "{author} tarafından"
   },
   "app-marketing.features.mod-management.description": {
-    "message": "Modrinth tüm modlarınızı bir yerde toplayıp yönetmenizi kolaylaştırır. Tek tuşla mod kurabilir, silebilir ve güncelleyebilirsiniz."
+    "message": "Kumo tüm modlarınızı bir yerde toplayıp yönetmenizi kolaylaştırır. Tek tuşla mod kurabilir, silebilir ve güncelleyebilirsiniz."
   },
   "app-marketing.features.mod-management.installed-mods": {
     "message": "Yüklü modlar"
@@ -624,7 +624,7 @@
     "message": "Sürüm"
   },
   "app-marketing.features.open-source.description": {
-    "message": "Modrinth App tamamen açık kaynak kodludur. <github-link>GitHub</github-link> sayfamızda kaynak kodunu inceleyebilirsin!"
+    "message": "Kumo App tamamen açık kaynak kodludur. <github-link>GitHub</github-link> sayfamızda kaynak kodunu inceleyebilirsin!"
   },
   "app-marketing.features.open-source.title": {
     "message": "Açık kaynak"
@@ -636,7 +636,7 @@
     "message": "% CPU"
   },
   "app-marketing.features.performance.description": {
-    "message": "Modrinth App, bilinen çoğu başlatıcıdan daha hızlı ve performanslıdır!"
+    "message": "Kumo App, bilinen çoğu başlatıcıdan daha hızlı ve performanslıdır!"
   },
   "app-marketing.features.performance.discord": {
     "message": "Discord"
@@ -648,7 +648,7 @@
     "message": "Google Chrome"
   },
   "app-marketing.features.performance.modrinth-app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "app-marketing.features.performance.one-billion-percent": {
     "message": "% 1 milyar"
@@ -666,7 +666,7 @@
     "message": "Verimli"
   },
   "app-marketing.features.play.description": {
-    "message": "Modrinth App ile favori mod ve mod paketlerinizi indirin ve oynayın."
+    "message": "Kumo App ile favori mod ve mod paketlerinizi indirin ve oynayın."
   },
   "app-marketing.features.play.title": {
     "message": "Favori modlarınız ile oynayın"
@@ -678,7 +678,7 @@
     "message": "Ayarlarınızı eşitleyin"
   },
   "app-marketing.features.sharing.description": {
-    "message": "Modrinth'teki herhangi binlerce mod ile mod paketi oluşturun, paylaşın ve oynayın."
+    "message": "Kumo'teki herhangi binlerce mod ile mod paketi oluşturun, paylaşın ve oynayın."
   },
   "app-marketing.features.sharing.modpack": {
     "message": "Mod Paketi"
@@ -693,7 +693,7 @@
     "message": "Daha önce kullandığınız"
   },
   "app-marketing.features.website.description": {
-    "message": "Modrinth App, web sitesi ile tamamem bağlantılı, yani uygulamadan favori projelerinizin tamamına erişebilirsiniz!"
+    "message": "Kumo App, web sitesi ile tamamem bağlantılı, yani uygulamadan favori projelerinizin tamamına erişebilirsiniz!"
   },
   "app-marketing.features.website.title": {
     "message": "Website entegrasyonu"
@@ -702,19 +702,19 @@
     "message": "hiç bir başlatıcıya benzemez"
   },
   "app-marketing.hero.app-screenshot-alt": {
-    "message": "Cobblemon kurulumunun ‘İçerik’ sayfasında olduğu Modrinth App ekran görüntüsü."
+    "message": "Cobblemon kurulumunun ‘İçerik’ sayfasında olduğu Kumo App ekran görüntüsü."
   },
   "app-marketing.hero.description": {
-    "message": "Modrinth App, favori modlarınızı güncel şekilde oynayabileceğiniz özgün ve açık kaynaklı bir başlatıcıdır."
+    "message": "Kumo App, favori modlarınızı güncel şekilde oynayabileceğiniz özgün ve açık kaynaklı bir başlatıcıdır."
   },
   "app-marketing.hero.download-button": {
-    "message": "Modrinth App İndir"
+    "message": "Kumo App İndir"
   },
   "app-marketing.hero.download-modrinth-app": {
-    "message": "Modrinth App İndir"
+    "message": "Kumo App İndir"
   },
   "app-marketing.hero.download-modrinth-app-for-os": {
-    "message": "{os} için Modrinth App İndir"
+    "message": "{os} için Kumo App İndir"
   },
   "app-marketing.hero.minecraft-screenshot-alt": {
     "message": "Cobblemon kurulumunun ana menü ekranının ekran görüntüsü."
@@ -774,7 +774,7 @@
     "message": "Doğum tarihi"
   },
   "auth.create-account.date-of-birth.not-meet-age-requirement": {
-    "message": "Modrinth'te hesap oluşturmak için yaş şartını karşılamıyorsunuz."
+    "message": "Kumo'te hesap oluşturmak için yaş şartını karşılamıyorsunuz."
   },
   "auth.create-account.date-of-birth.placeholder": {
     "message": "Doğum tarihinizi seçin"
@@ -786,7 +786,7 @@
     "message": "Doğum tarihi gerekli"
   },
   "auth.create-account.date-of-birth.under13-helper": {
-    "message": "13 yaşın üzerinde olmadığınız sürece Modrinth'te hesap oluşturamazsınız."
+    "message": "13 yaşın üzerinde olmadığınız sürece Kumo'te hesap oluşturamazsınız."
   },
   "auth.create-account.info-panel.source-code-link": {
     "message": "Alakalı kaynak kodu"
@@ -801,7 +801,7 @@
     "message": "Güvenlik kontrolü"
   },
   "auth.create-account.subscribe.label": {
-    "message": "Modrinth'in çalıştığı güzel şeylerden beni email ile bilgilendir"
+    "message": "Kumo'in çalıştığı güzel şeylerden beni email ile bilgilendir"
   },
   "auth.create-account.title": {
     "message": "Hesap oluştur"
@@ -879,7 +879,7 @@
     "message": "Hesap ekle"
   },
   "auth.sign-in.choose-account": {
-    "message": "Modrinth App'de kullanılacak bir hesap seçin"
+    "message": "Kumo App'de kullanılacak bir hesap seçin"
   },
   "auth.sign-in.choose-existing-account": {
     "message": "Mevcut bir hesabı kullan"
@@ -900,25 +900,25 @@
     "message": "Son kullanılan hesap"
   },
   "auth.sign-in.launcher.callback.title": {
-    "message": "Modrinth Uygulaması oturum açma geri çağırma"
+    "message": "Kumo Uygulaması oturum açma geri çağırma"
   },
   "auth.sign-in.launcher.complete.go-to-website": {
-    "message": "Modrinth.com'a git"
+    "message": "Kumo.com'a git"
   },
   "auth.sign-in.launcher.complete.return-button": {
-    "message": "Modrinth App'i aç"
+    "message": "Kumo App'i aç"
   },
   "auth.sign-in.launcher.handoff-failed": {
-    "message": "Modrinth App'e giriş tamamlanamadı. Tekrar deneyin."
+    "message": "Kumo App'e giriş tamamlanamadı. Tekrar deneyin."
   },
   "auth.sign-in.launcher.opening.description": {
     "message": "Uygulama açılmazsa, oturum açma işlemini tamamlamak için aşağıdaki düğmeyi kullanın."
   },
   "auth.sign-in.launcher.opening.title": {
-    "message": "Modrinth Uygulaması açılıyor..."
+    "message": "Kumo Uygulaması açılıyor..."
   },
   "auth.sign-in.launcher.reauthenticate.title": {
-    "message": "Modrinth'e giriş yapın"
+    "message": "Kumo'e giriş yapın"
   },
   "auth.sign-in.no-account": {
     "message": "Hesabınız yok mu?"
@@ -927,7 +927,7 @@
     "message": "Farklı bir hesap kullanın"
   },
   "auth.sign-in.sign-in-with": {
-    "message": "Modrinth'e giriş yapın"
+    "message": "Kumo'e giriş yapın"
   },
   "auth.sign-in.title": {
     "message": "Giriş Yap"
@@ -939,7 +939,7 @@
     "message": "Email ile devam edin"
   },
   "auth.sign-up.legal-dislaimer": {
-    "message": "Bir hesap oluşturarak, Modrinth'in <terms-link>Kurallar</terms-link> ve <privacy-policy-link>Gizlilik İlkeleri </privacy-policy-link>'ni kabul etmiş bulunursunuz."
+    "message": "Bir hesap oluşturarak, Kumo'in <terms-link>Kurallar</terms-link> ve <privacy-policy-link>Gizlilik İlkeleri </privacy-policy-link>'ni kabul etmiş bulunursunuz."
   },
   "auth.sign-up.show-fewer-options": {
     "message": "Daha az seçenek göster"
@@ -1023,7 +1023,7 @@
     "message": "Bu koleksiyonu silmek istediğinizden emin misiniz?"
   },
   "collection.description": {
-    "message": "{description} - Modrinth'te {username} tarafından oluşturulan {name} koleksiyonunu göster"
+    "message": "{description} - Kumo'te {username} tarafından oluşturulan {name} koleksiyonunu göster"
   },
   "collection.description-placeholder": {
     "message": "Bu bir koleksiyonudur:"
@@ -1152,7 +1152,7 @@
     "message": "Konuyu yanıtla"
   },
   "conversation-thread.reply-modal.help-center-note": {
-    "message": "Moderasyon ekibiyle iletişime geçmeniz gerekiyorsa, lütfen <help-center-link>Modrinth Yardım Merkezi</help-center-link> adresini kullanın ve destekle iletişime geçmek için sağ alt köşedeki mavi sohbet simgesine tıklayın."
+    "message": "Moderasyon ekibiyle iletişime geçmeniz gerekiyorsa, lütfen <help-center-link>Kumo Yardım Merkezi</help-center-link> adresini kullanın ve destekle iletişime geçmek için sağ alt köşedeki mavi sohbet simgesine tıklayın."
   },
   "conversation-thread.reply.addresses": {
     "message": "Bu yanıt, talep edilen şu açıklamaları içermektedir:"
@@ -1560,7 +1560,7 @@
     "message": "Vergi formu tamamlanmamış"
   },
   "dashboard.creator-tax-form-modal.security.description": {
-    "message": "Modrinth, vergi formlarınızı güvenli bir şekilde toplamak ve saklamak için üçüncü taraf sağlayıcı Track1099'u kullanır. <security-link>Buradan daha fazla bilgi edinebilirsiniz.</security-link>"
+    "message": "Kumo, vergi formlarınızı güvenli bir şekilde toplamak ve saklamak için üçüncü taraf sağlayıcı Track1099'u kullanır. <security-link>Buradan daha fazla bilgi edinebilirsiniz.</security-link>"
   },
   "dashboard.creator-tax-form-modal.security.header": {
     "message": "Güvenlik uygulamaları"
@@ -1734,7 +1734,7 @@
     "message": "Mevcut <b>{available}</b> bakiyenizin tamamını çekmek için aşağıdaki formu doldurun. Bu vergi raporlaması için gereklidir ve sadece bir kez yapılması yeterlidir."
   },
   "dashboard.creator-withdraw-modal.tax-form-required.body-with-limit": {
-    "message": "Vergi düzenlemelerine uygun kalmamız için Modrinth'in vergi kayıtları için W-9 veya W-8 formunu doldurmanız gerekir."
+    "message": "Vergi düzenlemelerine uygun kalmamız için Kumo'in vergi kayıtları için W-9 veya W-8 formunu doldurmanız gerekir."
   },
   "dashboard.creator-withdraw-modal.tax-form-required.header": {
     "message": "Vergi formu gerekli"
@@ -1797,7 +1797,7 @@
     "message": "Doğrulanmamış E-posta"
   },
   "dashboard.creator-withdraw-modal.tremendous-details.unverified-email-message": {
-    "message": "Girdiğiniz teslimat e-postası Modrinth hesabınızla ilişkili değil. Modrinth yanlış e-posta adresine gönderilen ödülleri kurtaramaz."
+    "message": "Girdiğiniz teslimat e-postası Kumo hesabınızla ilişkili değil. Kumo yanlış e-posta adresine gönderilen ödülleri kurtaramaz."
   },
   "dashboard.creator-withdraw-modal.tremendous-details.usd-paypal-warning-header": {
     "message": "Daha düşük ücretler mevcut"
@@ -1821,7 +1821,7 @@
     "message": "<b>{withdrawLimit}</b> çekme limitinizi kadarını kullandınız. Daha fazla çekmek için vergi formunu gerekir."
   },
   "dashboard.discord-roles.banner.body": {
-    "message": "{roles} için uygunsun. Discord hesabını Modrinth üzerinden bağla, bizde bunları otomatik olarak senkronize edelim."
+    "message": "{roles} için uygunsun. Discord hesabını Kumo üzerinden bağla, bizde bunları otomatik olarak senkronize edelim."
   },
   "dashboard.discord-roles.banner.cta": {
     "message": "Discord bağla"
@@ -2004,7 +2004,7 @@
     "message": "Tahmini gelir, kullanılabilir hale gelene kadar değişikliğe tabi olabilir."
   },
   "dashboard.revenue.estimated-tooltip.msg2": {
-    "message": "Modrinth'in gelirinizi nasıl işlediği hakkında bilgi almak için tıklayın."
+    "message": "Kumo'in gelirinizi nasıl işlediği hakkında bilgi almak için tıklayın."
   },
   "dashboard.revenue.estimated-with-date": {
     "message": "Tahminen {date}"
@@ -2025,7 +2025,7 @@
     "message": "Çekilen"
   },
   "dashboard.revenue.tos": {
-    "message": "Modrinth'e proje yükleyerek ve hesabınızdan para çekerek <terms-link>Ödül Programı Şartlarımızı</terms-link> kabul etmiş olursunuz. <info-link>Ödül Programı</info-link> hakkında daha fazla bilgi edinin."
+    "message": "Kumo'e proje yükleyerek ve hesabınızdan para çekerek <terms-link>Ödül Programı Şartlarımızı</terms-link> kabul etmiş olursunuz. <info-link>Ödül Programı</info-link> hakkında daha fazla bilgi edinin."
   },
   "dashboard.revenue.transactions.btn.download-csv": {
     "message": "CSV olarak indir"
@@ -2211,7 +2211,7 @@
     "message": "Bu içerik türü, \"Discover\" platformundan bir sunucuya yüklenemez."
   },
   "discover.seo.description": {
-    "message": "Modrinth'deki binlerce Minecraft {projectType}'ini arayın ve anında, doğru sonuçlarla keşfedin. Filtrelerimiz sayesinde en iyi Minecraft {projectType}'i hızlı bir şekilde bulabilirsiniz."
+    "message": "Kumo'deki binlerce Minecraft {projectType}'ini arayın ve anında, doğru sonuçlarla keşfedin. Filtrelerimiz sayesinde en iyi Minecraft {projectType}'i hızlı bir şekilde bulabilirsiniz."
   },
   "discover.seo.title": {
     "message": "{projectType} türündeki projeleri arayın"
@@ -2226,7 +2226,7 @@
     "message": "Koleksiyon gizli olabilir."
   },
   "error.collection.404.list_item.3": {
-    "message": "Koleksiyon Modrinth'in moderasyon ekibi tarafından <tou-link>Kullanım Koşullarımızı</tou-link> ihlal ettiği için kaldırılmış olabilir."
+    "message": "Koleksiyon Kumo'in moderasyon ekibi tarafından <tou-link>Kullanım Koşullarımızı</tou-link> ihlal ettiği için kaldırılmış olabilir."
   },
   "error.collection.404.list_title": {
     "message": "Neden?"
@@ -2259,10 +2259,10 @@
     "message": "Bu içerik, yasal nedenlerden dolayı erişilemez"
   },
   "error.generic.default.list_item.1": {
-    "message": "<status-link>Durum sayfamızdan</status-link> Modrinth'in çöküp çökmediğini kontrol edin."
+    "message": "<status-link>Durum sayfamızdan</status-link> Kumo'in çöküp çökmediğini kontrol edin."
   },
   "error.generic.default.list_item.support": {
-    "message": "Bu yaşanmaya devam ederse Modrinth Ekibini <support-link>destek merkezinden</support-link> ulaşabilirsiniz."
+    "message": "Bu yaşanmaya devam ederse Kumo Ekibini <support-link>destek merkezinden</support-link> ulaşabilirsiniz."
   },
   "error.generic.default.list_title": {
     "message": "Lütfen bir kaç dakika içinde tekrar dene."
@@ -2280,7 +2280,7 @@
     "message": "Organizasyonun sahibi URL'i değiştirmiş veya silmiş olabilir."
   },
   "error.organization.404.list_item.3": {
-    "message": "Organizasyon Modrinth'in moderasyon ekibi tarafından <tou-link>Kullanım Koşullarımızı</tou-link> ihlal ettiği için kaldırılmış olabilir."
+    "message": "Organizasyon Kumo'in moderasyon ekibi tarafından <tou-link>Kullanım Koşullarımızı</tou-link> ihlal ettiği için kaldırılmış olabilir."
   },
   "error.organization.404.list_title": {
     "message": "Neden?"
@@ -2295,7 +2295,7 @@
     "message": "Projenin sahibi URL'i değiştirmiş, projeyi gizlemiş veya silmiş olabilir."
   },
   "error.project.404.list_item.3": {
-    "message": "Proje Modrinth'in moderasyon ekibi tarafından <tou-link>Kullanım Koşullarımızı</tou-link> ihlal ettiği için kaldırılmış olabilir."
+    "message": "Proje Kumo'in moderasyon ekibi tarafından <tou-link>Kullanım Koşullarımızı</tou-link> ihlal ettiği için kaldırılmış olabilir."
   },
   "error.project.404.list_title": {
     "message": "Neden?"
@@ -2310,7 +2310,7 @@
     "message": "Kullanıcı, adını değiştirmiş veya hesabını silmiş olabilir."
   },
   "error.user.404.list_item.3": {
-    "message": "Kullanıcının hesabı Modrinth'in <tou-link>Kullanım Koşullarını</tou-link> ihlal ettiği için kaldırılmış olabilir."
+    "message": "Kullanıcının hesabı Kumo'in <tou-link>Kullanım Koşullarını</tou-link> ihlal ettiği için kaldırılmış olabilir."
   },
   "error.user.404.list_title": {
     "message": "Neden?"
@@ -2352,10 +2352,10 @@
     "message": "Sunucunuz yoğun yük altında olduğunda, gecikme artışlarını ve kararsızlığı azaltmak için geçici olarak ek işlemci iş parçacığı erişimi sağlıyoruz. Bu, TPS'nin 20'nin altına düşmesini önleyerek mümkün olan en sorunsuz deneyimi sağlar. Bu ek işlemci iş parçacıkları yalnızca yüksek yük dönemlerinde kısa süreliğine kullanılabilir olduğundan, Spark raporlarında veya diğer profil oluşturma araçlarında görünmeyebilir."
   },
   "hosting-marketing.faq.cpu-kind": {
-    "message": "Modrinth Hosting sunucuları ne tür işlemcilerle çalışır?"
+    "message": "Kumo Hosting sunucuları ne tür işlemcilerle çalışır?"
   },
   "hosting-marketing.faq.cpu-kind.answer": {
-    "message": "Modrinth Hosting sunucuları, DDR5 bellek ile AMD Ryzen 7950X veya 9950X eşdeğeri işlemcilerle çalıştırılır."
+    "message": "Kumo Hosting sunucuları, DDR5 bellek ile AMD Ryzen 7950X veya 9950X eşdeğeri işlemcilerle çalıştırılır."
   },
   "hosting-marketing.faq.currency": {
     "message": "Fiyatlar hangi para birimindedir?"
@@ -2364,19 +2364,19 @@
     "message": "Tüm fiyatlar Dolar (USD) birimindedir."
   },
   "hosting-marketing.faq.ddos-protection": {
-    "message": "Modrinth Hosting sunucularında DDoS koruması var mı?"
+    "message": "Kumo Hosting sunucularında DDoS koruması var mı?"
   },
   "hosting-marketing.faq.ddos-protection.answer": {
-    "message": "Evet. Tüm Modrinth Hosting sunucuları DDoS korumasıyla gelir ve bazı konumlarda 17 Tbps’e kadar kapasiteye sahiptir."
+    "message": "Evet. Tüm Kumo Hosting sunucuları DDoS korumasıyla gelir ve bazı konumlarda 17 Tbps’e kadar kapasiteye sahiptir."
   },
   "hosting-marketing.faq.heading": {
     "message": "Sıkça Sorulan Sorular"
   },
   "hosting-marketing.faq.how-fast": {
-    "message": "Modrinth Hosting sunucuları ne kadar hızlı?"
+    "message": "Kumo Hosting sunucuları ne kadar hızlı?"
   },
   "hosting-marketing.faq.how-fast.answer.one": {
-    "message": "Modrinth Hosting sunucuları çok modern ve yüksek performanslı donanımlar kullanmaktadır. Ancak bunun sunucunuzun çalışma hızına tam olarak nasıl yansıyacağını söylemek zordur, çünkü bunu etkileyen birçok faktör vardır, örneğin sunucunuzda çalıştırdığınız modlar, veri paketleri, eklentiler veya kullanıcı davranışları gibi."
+    "message": "Kumo Hosting sunucuları çok modern ve yüksek performanslı donanımlar kullanmaktadır. Ancak bunun sunucunuzun çalışma hızına tam olarak nasıl yansıyacağını söylemek zordur, çünkü bunu etkileyen birçok faktör vardır, örneğin sunucunuzda çalıştırdığınız modlar, veri paketleri, eklentiler veya kullanıcı davranışları gibi."
   },
   "hosting-marketing.faq.how-fast.answer.two": {
     "message": "Ortaya çıkan performans sorunlarının çoğu, sunucunun gecikmesine neden olan optimize edilmemiş bir mod paketi, mod, veri paketi veya eklentinin hatasından kaynaklanmaktadır. Sunucularımız çok yüksek kaliteli olduğundan, sunucuda çalıştırdığınız içerik için uygun bir plan seçtiğiniz sürece çok fazla sorun yaşamazsınız."
@@ -2385,10 +2385,10 @@
     "message": "Sunucumun depolamasını arttırabilir miyim?"
   },
   "hosting-marketing.faq.increase-storage.answer": {
-    "message": "Evet, sunucunuzdaki depolama alanı ek ücret ödemeden artırılabilir. Daha fazla depolama alanına ihtiyacınız varsa Modrinth Destek ekibiyle iletişime geçin."
+    "message": "Evet, sunucunuzdaki depolama alanı ek ücret ödemeden artırılabilir. Daha fazla depolama alanına ihtiyacınız varsa Kumo Destek ekibiyle iletişime geçin."
   },
   "hosting-marketing.faq.location": {
-    "message": "Modrinth Hosting sunucuları nerede bulunuyor? Bölge seçebilir miyim?"
+    "message": "Kumo Hosting sunucuları nerede bulunuyor? Bölge seçebilir miyim?"
   },
   "hosting-marketing.faq.location.answer": {
     "message": "Şu anda Kuzey Amerika, Avrupa, Güneydoğu Asya ve Avustralya'da sunucu seçeneklerimiz mevcuttur ve satın alma sırasında tercih edebilirsiniz. Gelecekte daha fazla bölge de eklenecek! Bölgenizi değiştirmek isterseniz, lütfen destek ekibiyle iletişime geçin."
@@ -2397,7 +2397,7 @@
     "message": "Hangi Minecraft sürümleri ve yükleyiciler kullanılabilir?"
   },
   "hosting-marketing.faq.versions-loaders.answer.one": {
-    "message": "Modrinth Hosting sunucuları, snapshot sürümleri de dahil olmak üzere 1.2.5 sürümüne kadar geriye giden Minecraft: Java Edition'ın tüm sürümlerini çalıştırabilir."
+    "message": "Kumo Hosting sunucuları, snapshot sürümleri de dahil olmak üzere 1.2.5 sürümüne kadar geriye giden Minecraft: Java Edition'ın tüm sürümlerini çalıştırabilir."
   },
   "hosting-marketing.faq.versions-loaders.answer.two": {
     "message": "Ayrıca, modlar için Fabric, Quilt, Forge ve NeoForge, eklentiler için Paper ve Purpur dahil olmak üzere birçok mod ve eklenti yükleyicilerini destekliyoruz. Kullanılabilirlik, mod veya eklenti yükleyicisinin seçilen Minecraft sürümünü destekleyip desteklemediğine bağlıdır."
@@ -2415,10 +2415,10 @@
     "message": "Sunucunuzu başlatın"
   },
   "hosting-marketing.hero.host-with-modrinth": {
-    "message": "Bir sonraki sunucunuzu Modrinth Hosting ile açın"
+    "message": "Bir sonraki sunucunuzu Kumo Hosting ile açın"
   },
   "hosting-marketing.hero.hosting-description": {
-    "message": "Modrinth Hosting, kendi Minecraft: Java Edition sunucunuzu açmanın en kolay yoludur. Modrinth platformunda en sevdiğiniz modları ve mod paketlerini sorunsuz bir şekilde yükleyin ve oynayın."
+    "message": "Kumo Hosting, kendi Minecraft: Java Edition sunucunuzu açmanın en kolay yoludur. Kumo platformunda en sevdiğiniz modları ve mod paketlerini sorunsuz bir şekilde yükleyin ve oynayın."
   },
   "hosting-marketing.included.advanced-networking": {
     "message": "Gelişmiş ağ yönetimi"
@@ -2436,10 +2436,10 @@
     "message": "Özel URL"
   },
   "hosting-marketing.included.custom-url.description": {
-    "message": "Sunucunuzu özel bir <contrast>modrinth.gg</contrast> URL'si ile paylaşın."
+    "message": "Sunucunuzu özel bir <contrast>kumo.gg</contrast> URL'si ile paylaşın."
   },
   "hosting-marketing.included.description": {
-    "message": "Her sunucuya, yalnızca Modrinth'in sunabileceği bir deneyim sağlamak için tasarlanmış bir sürü özellik dahildir."
+    "message": "Her sunucuya, yalnızca Kumo'in sunabileceği bir deneyim sağlamak için tasarlanmış bir sürü özellik dahildir."
   },
   "hosting-marketing.included.file-manager": {
     "message": "Kullanımı kolay dosya yöneticisi"
@@ -2454,19 +2454,19 @@
     "message": "İhtiyacınız olduğunda yardım"
   },
   "hosting-marketing.included.help.description": {
-    "message": "Sunucunuzla ilgili yardım için Modrinth ekibine istediğiniz zaman ulaşabilirsiniz."
+    "message": "Sunucunuzla ilgili yardım için Kumo ekibine istediğiniz zaman ulaşabilirsiniz."
   },
   "hosting-marketing.included.powerful-console": {
     "message": "Güçlü bir konsol, sunucu özellikleri yöneticisi ve daha fazlası"
   },
   "hosting-marketing.included.powerful-console.description": {
-    "message": "Modrinth Hosting, sunucunuzu yönetmek için güçlü araçlar sunar."
+    "message": "Kumo Hosting, sunucunuzu yönetmek için güçlü araçlar sunar."
   },
   "hosting-marketing.included.sftp-access": {
     "message": "Güvenli Dosya Aktarım Protokolü erişimi"
   },
   "hosting-marketing.included.sftp-access.description": {
-    "message": "Modrinth Hosting'de yerleşik Güvenli Dosya Aktarım Protokolü ile sunucunuzun dosyalarına doğrudan erişin."
+    "message": "Kumo Hosting'de yerleşik Güvenli Dosya Aktarım Protokolü ile sunucunuzun dosyalarına doğrudan erişin."
   },
   "hosting-marketing.included.with-your-server": {
     "message": "Sunucunuza dahildir"
@@ -2508,19 +2508,19 @@
     "message": "Herkes için bir sunucu var"
   },
   "hosting-marketing.why.all-on-modrinth": {
-    "message": "Modrinth ile her şeyi yönetin"
+    "message": "Kumo ile her şeyi yönetin"
   },
   "hosting-marketing.why.all-on-modrinth.description": {
-    "message": "Sunucunuz, modlarınız, oyuncular ve daha fazlası Modrinth'te. Platformlar arasında geçiş yapmanıza gerek yok."
+    "message": "Sunucunuz, modlarınız, oyuncular ve daha fazlası Kumo'te. Platformlar arasında geçiş yapmanıza gerek yok."
   },
   "hosting-marketing.why.consistently-fast": {
     "message": "Tutarlı şekilde hızlı"
   },
   "hosting-marketing.why.consistently-fast.description": {
-    "message": "Altyapımız asla aşırı yüklenmez, yani Modrinth ile açılan her sunucu her zaman tam performansıyla çalışır."
+    "message": "Altyapımız asla aşırı yüklenmez, yani Kumo ile açılan her sunucu her zaman tam performansıyla çalışır."
   },
   "hosting-marketing.why.description": {
-    "message": "Modrinth'teki binlerce mod paketinden seçin veya kendinizinkini kullanın. Oynamaya hazır olduğunuzda arkadaşlarınızı çağırın."
+    "message": "Kumo'teki binlerce mod paketinden seçin veya kendinizinkini kullanın. Oynamaya hazır olduğunuzda arkadaşlarınızı çağırın."
   },
   "hosting-marketing.why.heading": {
     "message": "Mod paketi bulun sunucu olsun."
@@ -2529,22 +2529,22 @@
     "message": "Modern ve güvenilir hosting deneyimleyin"
   },
   "hosting-marketing.why.modern-reliable-hosting.description": {
-    "message": "Modrinth Hosting sunucuları, <contrast>DDR5 RAM ile yüksek-performans AMD İşlemcilerde</contrast> ve sunucunuzun düzgünce çalışmasını sağlamak için özel yapılmış yazılımda çalışır."
+    "message": "Kumo Hosting sunucuları, <contrast>DDR5 RAM ile yüksek-performans AMD İşlemcilerde</contrast> ve sunucunuzun düzgünce çalışmasını sağlamak için özel yapılmış yazılımda çalışır."
   },
   "hosting-marketing.why.where-mods-are": {
     "message": "Modlarınızın olduğu yerde oynayın"
   },
   "hosting-marketing.why.where-mods-are.description": {
-    "message": "Modrinth Hosting, mod ve mod paketi kurulum sürecini kesintisiz hale getirir."
+    "message": "Kumo Hosting, mod ve mod paketi kurulum sürecini kesintisiz hale getirir."
   },
   "hosting-marketing.why.why-modrinth-hosting": {
-    "message": "Niye Modrinth Hosting?"
+    "message": "Niye Kumo Hosting?"
   },
   "hosting-marketing.why.your-favorite-mods": {
     "message": "Tüm favori modlarınız"
   },
   "hosting-marketing.why.your-favorite-mods.description": {
-    "message": "Vanilla, Fabric, Forge, Quilt ve NeoForge arasından seçin. Modrinth'de varsa sunucunuzda çalışır."
+    "message": "Vanilla, Fabric, Forge, Quilt ve NeoForge arasından seçin. Kumo'de varsa sunucunuzda çalışır."
   },
   "hosting.plan.out-of-stock": {
     "message": "Stokta yok"
@@ -2559,7 +2559,7 @@
     "message": "Panele git"
   },
   "landing.creator.feature.constantly-evolving.description": {
-    "message": "Modrinth ekibinden sürekli güncellemelerle mümkün olan en iyi modlama deneyimini edinin."
+    "message": "Kumo ekibinden sürekli güncellemelerle mümkün olan en iyi modlama deneyimini edinin."
   },
   "landing.creator.feature.constantly-evolving.title": {
     "message": "Sürekli Gelişen"
@@ -2604,13 +2604,13 @@
     "message": "Sevdiğiniz projeleri takip edin"
   },
   "landing.feature.launcher.description": {
-    "message": "Modrinth'in açık-kaynak API'ı başlatıcıların Modrinth ile tam bağlantı kurmasını sağlar. Modrinth; <link>kendi uygulamamız</link> veya ATLauncher, MultiMC ve Prism Launcher gibi öne çıkan başlatıcılar aracığılıyla kullanılabilir."
+    "message": "Kumo'in açık-kaynak API'ı başlatıcıların Kumo ile tam bağlantı kurmasını sağlar. Kumo; <link>kendi uygulamamız</link> veya ATLauncher, MultiMC ve Prism Launcher gibi öne çıkan başlatıcılar aracığılıyla kullanılabilir."
   },
   "landing.feature.launcher.heading": {
     "message": "Favori başlatıcınız ile oynayın"
   },
   "landing.feature.search.description": {
-    "message": "Modrinth'in ışık hızı araması ve güçlü filtreleriyle istediğinizi bulun."
+    "message": "Kumo'in ışık hızı araması ve güçlü filtreleriyle istediğinizi bulun."
   },
   "landing.feature.search.heading": {
     "message": "İstediğinizi kolay ve hızlıca bulun"
@@ -2643,10 +2643,10 @@
     "message": "ATLauncher"
   },
   "landing.launcher.graphic-alt": {
-    "message": "Basitleştirilmiş bir Minecraft penceresinin temsili, Mojang Studios logosu Modrinth yeşilli."
+    "message": "Basitleştirilmiş bir Minecraft penceresinin temsili, Mojang Studios logosu Kumo yeşilli."
   },
   "landing.launcher.modrinth-app-label": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "landing.launcher.prism-launcher-label": {
     "message": "Prism Launcher"
@@ -2736,13 +2736,13 @@
     "message": "Hesap ayarlarını ziyaret et"
   },
   "layout.banner.add-email.description": {
-    "message": "Güvenlik sebebiyle Modrinth hesabınıza bir e-posta adresi kaydetmeniz gerek."
+    "message": "Güvenlik sebebiyle Kumo hesabınıza bir e-posta adresi kaydetmeniz gerek."
   },
   "layout.banner.build-fail.always-ignore": {
     "message": "Her zaman yok say"
   },
   "layout.banner.build-fail.description": {
-    "message": "Modrinth'in önucunun bu dağıtımı API'den durum oluşturamadı. Bu bir kesintiden veya yapılandırmadaki bir hatadan kaynaklı olabilir. API mevcutken tekrar derleyin. Hata kodları: {errors}; şu anki API adresi: {url}"
+    "message": "Kumo'in önucunun bu dağıtımı API'den durum oluşturamadı. Bu bir kesintiden veya yapılandırmadaki bir hatadan kaynaklı olabilir. API mevcutken tekrar derleyin. Hata kodları: {errors}; şu anki API adresi: {url}"
   },
   "layout.banner.build-fail.ignore": {
     "message": "Yok say"
@@ -2751,16 +2751,16 @@
     "message": "Derleme esnasında API'den durum oluştururken hata."
   },
   "layout.banner.preview.description": {
-    "message": "Eğer resmi Modrinth web sitesine erişmek istiyorsanız, {url} adresini ziyaret edin. Bu önizleme sürümü Modrinth ekibi tarafından test amaçlı kullanılmaktadır. {ref} kullanılarak derlenmiştir."
+    "message": "Eğer resmi Kumo web sitesine erişmek istiyorsanız, {url} adresini ziyaret edin. Bu önizleme sürümü Kumo ekibi tarafından test amaçlı kullanılmaktadır. {ref} kullanılarak derlenmiştir."
   },
   "layout.banner.preview.title": {
-    "message": "Bu, Modrinth web sitesinin önizleme dağıtımıdır."
+    "message": "Bu, Kumo web sitesinin önizleme dağıtımıdır."
   },
   "layout.banner.staging.description": {
-    "message": "Hazırlama ortamı, Modrinth yapım veritabanından tamamen ayrıdır. Bu test ve hata ayıklama amaçları için kullanılır ve yapım profilinden daha yeni olan Modrinth'in arka ucunun veya ön ucunun geliştirmekte olan sürümlerini çalıştırıyor olabilir. "
+    "message": "Hazırlama ortamı, Kumo yapım veritabanından tamamen ayrıdır. Bu test ve hata ayıklama amaçları için kullanılır ve yapım profilinden daha yeni olan Kumo'in arka ucunun veya ön ucunun geliştirmekte olan sürümlerini çalıştırıyor olabilir. "
   },
   "layout.banner.staging.title": {
-    "message": "Modrinth'in hazırlama ortamını görüntülüyorsunuz"
+    "message": "Kumo'in hazırlama ortamını görüntülüyorsunuz"
   },
   "layout.banner.subscription-payment-failed.button": {
     "message": "Fatura bilgisini güncelle"
@@ -2775,7 +2775,7 @@
     "message": "Vergi formunu doldurun"
   },
   "layout.banner.tax.description": {
-    "message": "Bu yıl Modrinth'ten {threshold} üzerinde çekim yaptınız. Vergi düzenlemelerine uymak için bir vergi formu doldurmanız gerekmektedir. Bu form teslim edilene kadar para çekme işlemleriniz durdurulmuştur."
+    "message": "Bu yıl Kumo'ten {threshold} üzerinde çekim yaptınız. Vergi düzenlemelerine uymak için bir vergi formu doldurmanız gerekmektedir. Bu form teslim edilene kadar para çekme işlemleriniz durdurulmuştur."
   },
   "layout.banner.tax.title": {
     "message": "Vergi formu gereklidir"
@@ -2793,7 +2793,7 @@
     "message": "Doğrulama e-postasını yeniden gönder"
   },
   "layout.banner.verify-email.description": {
-    "message": "Güvenlik sebebiyle Modrinth hesabınızın e-posta adresini doğrulamanız gerek."
+    "message": "Güvenlik sebebiyle Kumo hesabınızın e-posta adresini doğrulamanız gerek."
   },
   "layout.footer.about": {
     "message": "Hakkında"
@@ -2850,22 +2850,22 @@
     "message": "Kullanım Koşulları"
   },
   "layout.footer.modrinth-information": {
-    "message": "Modrinth bilgileri"
+    "message": "Kumo bilgileri"
   },
   "layout.footer.open-source": {
-    "message": "Modrinth <github-link>açık kaynaklıdır</github-link>."
+    "message": "Kumo <github-link>açık kaynaklıdır</github-link>."
   },
   "layout.footer.products": {
     "message": "Ürünler"
   },
   "layout.footer.products.app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "layout.footer.products.plus": {
-    "message": "Modrinth+"
+    "message": "Kumo+"
   },
   "layout.footer.products.servers": {
-    "message": "Modrinth Hosting"
+    "message": "Kumo Hosting"
   },
   "layout.footer.resources": {
     "message": "Kaynaklar"
@@ -2907,7 +2907,7 @@
     "message": "Menü aç/kapa"
   },
   "layout.meta.description": {
-    "message": "Modrinth üzerinden Minecraft modları, pluginleri, veri paketleri, shaderları, kaynak paketleri ve mod paketleri indir. Modern ve kullanımı kolay bir arayüz ve API ile Modrinth üzerinden projeler keşfet ve yayınla."
+    "message": "Kumo üzerinden Minecraft modları, pluginleri, veri paketleri, shaderları, kaynak paketleri ve mod paketleri indir. Modern ve kullanımı kolay bir arayüz ve API ile Kumo üzerinden projeler keşfet ve yayınla."
   },
   "layout.meta.og-description": {
     "message": "Minecraft içeriği keşfet ve yayınla!"
@@ -2928,7 +2928,7 @@
     "message": "Keşfet"
   },
   "layout.nav.get-modrinth-app": {
-    "message": "Modrinth App'i yükle"
+    "message": "Kumo App'i yükle"
   },
   "layout.nav.home": {
     "message": "Anasayfa"
@@ -2937,10 +2937,10 @@
     "message": "Sunucu kur"
   },
   "layout.nav.modrinth-app": {
-    "message": "Modrinth App"
+    "message": "Kumo App"
   },
   "layout.nav.modrinth-home-page": {
-    "message": "Modrinth ana sayfası"
+    "message": "Kumo ana sayfası"
   },
   "layout.nav.my-servers": {
     "message": "Sunucularım"
@@ -2973,10 +2973,10 @@
     "message": "Hesaplar değiştirilemedi. Lütfen tekrar deneyin."
   },
   "layout.nav.upgrade-to-modrinth-plus": {
-    "message": "Modrinth+ Kullan"
+    "message": "Kumo+ Kullan"
   },
   "layout.publish.email-verification-required.description": {
-    "message": "Modrinth'e paylaşmadan önce e-postanızı doğrulamanız lazım."
+    "message": "Kumo'e paylaşmadan önce e-postanızı doğrulamanız lazım."
   },
   "layout.publish.email-verification-required.title": {
     "message": "E-posta doğrulaması gerekli"
@@ -2994,19 +2994,19 @@
     "message": "Paylaşılmış içerikler değiştikçe güncel tut"
   },
   "modal.shared-instance.open-in-app.get-app": {
-    "message": "Modrinth App'i indir"
+    "message": "Kumo App'i indir"
   },
   "modal.shared-instance.open-in-app.managed-by": {
     "message": "Tarafından yönetiliyor"
   },
   "modal.shared-instance.open-in-app.opening-automatically": {
-    "message": "Modrinth App otomatik olarak açılacaktır..."
+    "message": "Kumo App otomatik olarak açılacaktır..."
   },
   "modal.shared-instance.open-in-app.title": {
-    "message": "Modrinth App açılıyor"
+    "message": "Kumo App açılıyor"
   },
   "modal.shared-instance.open-in-app.why-use": {
-    "message": "Neden Modrinth App'i kullanmalısın"
+    "message": "Neden Kumo App'i kullanmalısın"
   },
   "moderation.appearance.apply": {
     "message": "Temayı uygula"
@@ -3489,7 +3489,7 @@
     "message": "İncelemeye yeniden gönder"
   },
   "project-moderation-nags.resubmit-for-review-desc": {
-    "message": "Projeniz Modrinth personeli tarafından {status, select, rejected {reddedildi} withheld {alıkonuldu} other {{status}}}. Çoğu durumda, personelin mesajında belirtilen konuları ele aldıktan sonra inceleme için yeniden gönderebilirsiniz."
+    "message": "Projeniz Kumo personeli tarafından {status, select, rejected {reddedildi} withheld {alıkonuldu} other {{status}}}. Çoğu durumda, personelin mesajında belirtilen konuları ele aldıktan sonra inceleme için yeniden gönderebilirsiniz."
   },
   "project-moderation-nags.submit-checklist-tooltip": {
     "message": "Yayımlama kontrol listesindeki gerekli adımları tamamlamalısınız!"
@@ -3597,7 +3597,7 @@
     "message": "Mod paketini yeniden incele"
   },
   "project.actions.servers-promo.description": {
-    "message": "Modrinth Hosting arkadaşlarınla uğraşsız oynamanın en kolay yolu!"
+    "message": "Kumo Hosting arkadaşlarınla uğraşsız oynamanın en kolay yolu!"
   },
   "project.actions.servers-promo.pricing": {
     "message": "{price}<small> / ay</small>'dan başlayan fiyatlarla"
@@ -3615,10 +3615,10 @@
     "message": "{projectType} bağımlılıklarını görüntüle"
   },
   "project.ai-image-warning-modal.body.1": {
-    "message": "AI ile oluşturulmuş görselleri projenizi temsil etmek için kullanmak yasaktır. Tespiti atlatmaya çalışmak, Modrinth hesabınızın askıya alınmasına yol açabilir."
+    "message": "AI ile oluşturulmuş görselleri projenizi temsil etmek için kullanmak yasaktır. Tespiti atlatmaya çalışmak, Kumo hesabınızın askıya alınmasına yol açabilir."
   },
   "project.ai-image-warning-modal.body.2": {
-    "message": "Üretken AI politikamız hakkında daha fazla bilgi için <rules>Modrinth İçerik Kuralları</rules>’nın 6. bölümüne bakın."
+    "message": "Üretken AI politikamız hakkında daha fazla bilgi için <rules>Kumo İçerik Kuralları</rules>’nın 6. bölümüne bakın."
   },
   "project.ai-image-warning-modal.title": {
     "message": "AI tarafından oluşturulmuş resimler kabul edilmiyor"
@@ -3717,13 +3717,13 @@
     "message": "{title}, {platform} için {gameVersion} sürümünü desteklemiyor"
   },
   "project.download.install-with-app": {
-    "message": "Modrinth App'le indir"
+    "message": "Kumo App'le indir"
   },
   "project.download.manually": {
     "message": "Manuel Yükle"
   },
   "project.download.no-app": {
-    "message": "Modrinth App Yok Mu?"
+    "message": "Kumo App Yok Mu?"
   },
   "project.download.no-game-versions-found": {
     "message": "Oyun sürümleri bulunamadı"
@@ -3768,7 +3768,7 @@
     "message": "Dosyalar indirilemedi"
   },
   "project.environment.migration-no-permission.message": {
-    "message": "Daha yeni Modrinth'in Çevre sistemini yeniledik ve yeni seçenekler mevcut. Bu ayarları değiştirmek için yetkiniz yok ama projenin başka bir üyesine çevre meta verisinin doğrulanması gerektiği haberini verebilirsiniz."
+    "message": "Daha yeni Kumo'in Çevre sistemini yeniledik ve yeni seçenekler mevcut. Bu ayarları değiştirmek için yetkiniz yok ama projenin başka bir üyesine çevre meta verisinin doğrulanması gerektiği haberini verebilirsiniz."
   },
   "project.environment.migration-no-permission.title": {
     "message": "Çevre meta verisi gözden geçirilmesi gerekiyor"
@@ -3777,7 +3777,7 @@
     "message": "Bu değişiklik hakkında daha fazla öğren"
   },
   "project.environment.migration.message": {
-    "message": "Modrinth’te Ortamlar sistemini baştan sona yeniledik ve artık yeni seçenekler mevcut. Lütfen meta verilerin doğru olduğunu doğrulayın."
+    "message": "Kumo’te Ortamlar sistemini baştan sona yeniledik ve artık yeni seçenekler mevcut. Lütfen meta verilerin doğru olduğunu doğrulayın."
   },
   "project.environment.migration.review-button": {
     "message": "Ortam ayarlarını incele"
@@ -3804,10 +3804,10 @@
     "message": "Projeniz özeldir, yani yalnızca siz ve davet ettiğiniz kişiler tarafından erişilebilir."
   },
   "project.moderation.admonition.approved.body.public": {
-    "message": "Projeniz Modrinth'te yayınlandı ve keşfedilebilir."
+    "message": "Projeniz Kumo'te yayınlandı ve keşfedilebilir."
   },
   "project.moderation.admonition.approved.body.unlisted": {
-    "message": "Projeniz liste dışıdır, yani yalnızca doğrudan bir bağlantıyla erişilebilir ve Modrinth'te keşfedilemez."
+    "message": "Projeniz liste dışıdır, yani yalnızca doğrudan bir bağlantıyla erişilebilir ve Kumo'te keşfedilemez."
   },
   "project.moderation.admonition.approved.body.visibility-message": {
     "message": "Projenizin görünürlüğünü projenizin <visibility-settings-link>görünürlük ayarları</visibility-settings-link> bölümünden değiştirebilirsiniz."
@@ -3816,7 +3816,7 @@
     "message": "Proje onaylandı"
   },
   "project.moderation.admonition.draft.body": {
-    "message": "Bu, Modrinth'in moderasyon ekibi tarafından incelenmek ve onaylanmak üzere sunulana kadar başkaları tarafından görülemeyen bir taslak projedir."
+    "message": "Bu, Kumo'in moderasyon ekibi tarafından incelenmek ve onaylanmak üzere sunulana kadar başkaları tarafından görülemeyen bir taslak projedir."
   },
   "project.moderation.admonition.draft.header": {
     "message": "Taslak proje"
@@ -3831,7 +3831,7 @@
     "message": "Projenizi düzenli olarak göndermeden önce tüm moderasyon sorunlarını çözmemeniz durumunda, hesabınızın askıya alınması söz konusu olabilir."
   },
   "project.moderation.admonition.under-review.body.1": {
-    "message": "Projeniz Modrinth'in moderasyon ekibi tarafından incelenmek üzere sıraya alındı."
+    "message": "Projeniz Kumo'in moderasyon ekibi tarafından incelenmek üzere sıraya alındı."
   },
   "project.moderation.admonition.under-review.body.3": {
     "message": "Projenizi değiştirmeye devam edebilirsiniz, bu kuyruktaki konumunuzu etkilemeyecektir."
@@ -3843,7 +3843,7 @@
     "message": "Gönderileri bir hafta içinde incelemeyi amaçlıyoruz, ancak bazı projelerde gecikmeler yaşanabilir. Bu durum, gönderinizle ilgili bir sorun olduğu anlamına gelmez."
   },
   "project.moderation.admonition.under-review.body.5": {
-    "message": "<emphasis>Moderatörlerimiz Modrinth'i güvende tutmak için çok çalışırken gösterdiğiniz sabır için teşekkür ediyor ve içeriğinizi paylaşmanıza yardımcı olmayı dört gözle bekliyoruz! 💚</emphasis>"
+    "message": "<emphasis>Moderatörlerimiz Kumo'i güvende tutmak için çok çalışırken gösterdiğiniz sabır için teşekkür ediyor ve içeriğinizi paylaşmanıza yardımcı olmayı dört gözle bekliyoruz! 💚</emphasis>"
   },
   "project.moderation.admonition.under-review.header": {
     "message": "İncelenmekte olan proje"
@@ -3861,10 +3861,10 @@
     "message": "İçerik moderatörleri çoğu sorun için destek sağlayamaz ve bu konuya gönderilen mesajlar personele bildirilmez."
   },
   "project.moderation.thread.help-center-note.2": {
-    "message": "Yardıma ihtiyacınız varsa veya ek sorularınız varsa, lütfen <help-center-link>Modrinth Yardım Merkezi'ni</help-center-link> ziyaret edin ve destekle iletişime geçmek için mavi baloncuğa tıklayın."
+    "message": "Yardıma ihtiyacınız varsa veya ek sorularınız varsa, lütfen <help-center-link>Kumo Yardım Merkezi'ni</help-center-link> ziyaret edin ve destekle iletişime geçmek için mavi baloncuğa tıklayın."
   },
   "project.moderation.thread.private-description": {
-    "message": "Bu, Modrinth moderatörleri ile özel bir konuşma başlığıdır. Bu projeyle ilgili konularda size mesaj gönderebilirler."
+    "message": "Bu, Kumo moderatörleri ile özel bir konuşma başlığıdır. Bu projeyle ilgili konularda size mesaj gönderebilirler."
   },
   "project.moderation.thread.title": {
     "message": "Moderasyon mesajları"
@@ -3930,10 +3930,10 @@
     "message": "Bu projeyi silmek istediğinizden emin misiniz?"
   },
   "project.settings.delete-project.description.1": {
-    "message": "Proje Modrinth'den kalıcı olarak kaldırıldı. Kaldırılan projeler Modrinth personeli veya destek ekibi tarafından <emphasis>kurtarılamaz</emphasis>."
+    "message": "Proje Kumo'den kalıcı olarak kaldırıldı. Kaldırılan projeler Kumo personeli veya destek ekibi tarafından <emphasis>kurtarılamaz</emphasis>."
   },
   "project.settings.delete-project.description.2": {
-    "message": "Bu projeye yüklenen ve Modrinth’te barındırılan Mod Paketlerinde aktif olarak kullanılan dosyalar varlığını sürdürebilir."
+    "message": "Bu projeye yüklenen ve Kumo’te barındırılan Mod Paketlerinde aktif olarak kullanılan dosyalar varlığını sürdürebilir."
   },
   "project.settings.delete-project.title": {
     "message": "Projeyi kaldır"
@@ -3951,7 +3951,7 @@
     "message": "Projeniz reklam, sponsorluk veya diğer çalışmaların tanıtımını içeriyorsa bunu etkinleştirmeniz gerekir."
   },
   "project.settings.disclosures.advertising.note-placeholder": {
-    "message": "örn. Modrinth SMP sunucusunu sunucu listenize otomatik olarak ekler."
+    "message": "örn. Kumo SMP sunucusunu sunucu listenize otomatik olarak ekler."
   },
   "project.settings.disclosures.advertising.title": {
     "message": "Reklam içerir"
@@ -4146,7 +4146,7 @@
     "message": "isteğe bağlı"
   },
   "project.settings.monetization.description": {
-    "message": "Modrinth’teki projeler otomatik olarak <rewards-program-link>Ödül Programı</rewards-program-link>’na kaydedilir. Bu projeden gelir elde etmek istemiyorsanız (veya yasal nedenlerle edemiyorsanız), buradan kapatabilirsiniz."
+    "message": "Kumo’teki projeler otomatik olarak <rewards-program-link>Ödül Programı</rewards-program-link>’na kaydedilir. Bu projeden gelir elde etmek istemiyorsanız (veya yasal nedenlerle edemiyorsanız), buradan kapatabilirsiniz."
   },
   "project.settings.monetization.disabled-description": {
     "message": "Bu proje para kazanmaya uygun değil. Bunun bir hata olduğunu düşünüyorsanız lütfen <contact-support-link>destek ile iletişime geçin</contact-support-link>."
@@ -4164,7 +4164,7 @@
     "message": "Bilinmeyen harici içerik"
   },
   "project.settings.permissions.bad-proof.description": {
-    "message": "Modrinth moderasyon ekibi, harici içerikler için sağladığınız izin bilgilerini reddetti. Lütfen aşağıdaki reddedilen öğeleri inceleyin ve kabul edilebilir bir kanıt sağlayın veya içeriği kaldırın."
+    "message": "Kumo moderasyon ekibi, harici içerikler için sağladığınız izin bilgilerini reddetti. Lütfen aşağıdaki reddedilen öğeleri inceleyin ve kabul edilebilir bir kanıt sağlayın veya içeriği kaldırın."
   },
   "project.settings.permissions.bad-proof.title": {
     "message": "Bazı kanıtlar reddedildi"
@@ -4203,13 +4203,13 @@
     "message": "Hepsini genişlet"
   },
   "project.settings.permissions.fail.description": {
-    "message": "Projenizdeki bazı harici içerikleri yeniden dağıtma izniniz olmayabilir. Modrinth üzerinde yayınlamak için lütfen buna izin verildiğinden veya kullanma izniniz olduğuna dair kanıt sunduğunuzdan emin olun."
+    "message": "Projenizdeki bazı harici içerikleri yeniden dağıtma izniniz olmayabilir. Kumo üzerinde yayınlamak için lütfen buna izin verildiğinden veya kullanma izniniz olduğuna dair kanıt sunduğunuzdan emin olun."
   },
   "project.settings.permissions.fail.title": {
     "message": "Bazı içerikler dahil edilemez"
   },
   "project.settings.permissions.info-banner.description": {
-    "message": "Modrinth üzerinde barındırılmayan bir içerik ekliyorsanız, bunun nereden geldiğini bize bildirmeniz ve yeniden dağıtma izniniz olduğunu doğrulamanız gerekir. Emin değilseniz... <link>Daha fazla bilgi edinmek için tıklayın!</link>"
+    "message": "Kumo üzerinde barındırılmayan bir içerik ekliyorsanız, bunun nereden geldiğini bize bildirmeniz ve yeniden dağıtma izniniz olduğunu doğrulamanız gerekir. Emin değilseniz... <link>Daha fazla bilgi edinmek için tıklayın!</link>"
   },
   "project.settings.permissions.info-banner.title": {
     "message": "Dağıtım izinleri hakkında bilgi edinin"
@@ -4221,7 +4221,7 @@
     "message": "Aramanızla eşleşen harici dosya yok."
   },
   "project.settings.permissions.not-allowed.description": {
-    "message": "Dahil edilen harici içeriklerin bazıları İçerik Kurallarımızı ihlal ettiği için Modrinth üzerinde dağıtılamaz ve kaldırılması gerekir."
+    "message": "Dahil edilen harici içeriklerin bazıları İçerik Kurallarımızı ihlal ettiği için Kumo üzerinde dağıtılamaz ve kaldırılması gerekir."
   },
   "project.settings.permissions.pending-approval-count": {
     "message": "{count, plural, =0 {Onay gerektiren atıf yok} one {1 atıf onay gerektiriyor} other {# atıf onay gerektiriyor}}"
@@ -4410,7 +4410,7 @@
     "message": "{item} bulunamadı"
   },
   "report.for.violation": {
-    "message": "Modrinth <rules-link>Kuralları</rules-link> veya <terms-link>Kullanım Koşulları</terms-link> İhlali"
+    "message": "Kumo <rules-link>Kuralları</rules-link> veya <terms-link>Kullanım Koşulları</terms-link> İhlali"
   },
   "report.for.violation.description": {
     "message": "Örnekler kötü niyetli, spam, saldırgan, aldatıcı, yanıltıcı ve yasak içerikleri barındırır."
@@ -4455,7 +4455,7 @@
     "message": "Ne tür bir içerik bildiriyorsunuz?"
   },
   "report.question.report-reason": {
-    "message": "{item} hangi Modrinth kuralını ihlal ediyor?"
+    "message": "{item} hangi Kumo kuralını ihlal ediyor?"
   },
   "report.report-content": {
     "message": "Moderatörlere içerik bildir"
@@ -4662,7 +4662,7 @@
     "message": "Bildiri yaz"
   },
   "scopes.sessionAccess.description": {
-    "message": "Modrinth tarafından verilen oturumlara eriş"
+    "message": "Kumo tarafından verilen oturumlara eriş"
   },
   "scopes.sessionAccess.label": {
     "message": "Oturumlara eriş"
@@ -4758,7 +4758,7 @@
     "message": "Sunucuyla eşle"
   },
   "servers.manage.content.title": {
-    "message": "İçerik - {serverName} - Modrinth"
+    "message": "İçerik - {serverName} - Kumo"
   },
   "servers.notice.actions": {
     "message": "Eylemler"
@@ -4812,13 +4812,13 @@
     "message": "Dışa aktarma oluşturuluyor..."
   },
   "settings.account.data-export.description": {
-    "message": "Modrinth'e yüklediğiniz tüm kişisel verilerinizin bir kopyasını talep edin. Bu işlemin tamamlanması birkaç dakika sürebilir."
+    "message": "Kumo'e yüklediğiniz tüm kişisel verilerinizin bir kopyasını talep edin. Bu işlemin tamamlanması birkaç dakika sürebilir."
   },
   "settings.account.data-export.title": {
     "message": "Veri dışa aktarma"
   },
   "settings.account.delete.confirm.description": {
-    "message": "Bu işlem, **tüm kullanıcı verilerinizi ve takip ettiğiniz hesapları anında siler**. Projeleriniz silinmez. Hesabınızı silme işlemi geri alınamaz.<br><br>Hesabınızla ilgili yardıma ihtiyacınız varsa, [Modrinth Discord](https://discord.modrinth.com) üzerinden destek alabilirsiniz."
+    "message": "Bu işlem, **tüm kullanıcı verilerinizi ve takip ettiğiniz hesapları anında siler**. Projeleriniz silinmez. Hesabınızı silme işlemi geri alınamaz.<br><br>Hesabınızla ilgili yardıma ihtiyacınız varsa, [Kumo Discord](https://discord.modrinth.com) üzerinden destek alabilirsiniz."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Hesabı sil"
@@ -5091,7 +5091,7 @@
     "message": "Bu uygulamayı silmek istediğinizden emin misiniz?"
   },
   "settings.applications.description.intro": {
-    "message": "Uygulamalar, Modrinth kullanıcılarının ürünlerinizde kimlik doğrulaması yapması için kullanılabilir. Daha fazla bilgi için <docs-link>Modrinth'in API belgelerine</docs-link> göz atın."
+    "message": "Uygulamalar, Kumo kullanıcılarının ürünlerinizde kimlik doğrulaması yapması için kullanılabilir. Daha fazla bilgi için <docs-link>Kumo'in API belgelerine</docs-link> göz atın."
   },
   "settings.applications.field.description": {
     "message": "Açıklama"
@@ -5145,7 +5145,7 @@
     "message": "{user} tarafından oluşturuldu"
   },
   "settings.authorizations.description": {
-    "message": "Modrinth hesabınızla bir uygulamayı yetkilendirdiğinizde, ona hesabınıza erişim izni vermiş olursunuz. Hesabınıza verilen erişimi dilediğiniz zaman burada yönetebilir ve gözden geçirebilirsiniz."
+    "message": "Kumo hesabınızla bir uygulamayı yetkilendirdiğinizde, ona hesabınıza erişim izni vermiş olursunuz. Hesabınıza verilen erişimi dilediğiniz zaman burada yönetebilir ve gözden geçirebilirsiniz."
   },
   "settings.authorizations.empty-state.description": {
     "message": "Yetki verdiğiniz uygulamalar burada görünecektir."
@@ -5157,7 +5157,7 @@
     "message": "Yetkiler"
   },
   "settings.authorizations.official-tooltip": {
-    "message": "Bu uygulama resmi bir Modrinth hesabı tarafından oluşturulmuştur."
+    "message": "Bu uygulama resmi bir Kumo hesabı tarafından oluşturulmuştur."
   },
   "settings.authorizations.revoke.action": {
     "message": "Kaldır"
@@ -5169,19 +5169,19 @@
     "message": "Bu uygulamanın yetkisini kaldırmak istediğinizden emin misiniz?"
   },
   "settings.authorizations.unofficial-disclosure": {
-    "message": "Bu uygulama, ismine rağmen hiçbir şekilde Modrinth ile bağlı değildir."
+    "message": "Bu uygulama, ismine rağmen hiçbir şekilde Kumo ile bağlı değildir."
   },
   "settings.billing.charges.description": {
-    "message": "Modrinth hesabınıza geçmişte yapılan tüm ödemeleriniz burada listelenir:"
+    "message": "Kumo hesabınıza geçmişte yapılan tüm ödemeleriniz burada listelenir:"
   },
   "settings.billing.charges.product.medal-trial": {
     "message": "Medal Sunucu Denemesi"
   },
   "settings.billing.charges.product.midas": {
-    "message": "Modrinth Plus"
+    "message": "Kumo Plus"
   },
   "settings.billing.charges.product.pyro": {
-    "message": "Modrinth Barındırma"
+    "message": "Kumo Barındırma"
   },
   "settings.billing.charges.title": {
     "message": "Past charges"
@@ -5199,13 +5199,13 @@
     "message": "yıl"
   },
   "settings.billing.midas.benefits.ad-free": {
-    "message": "Modrinth App ve modrinth.com'da reklamsız gezinme"
+    "message": "Kumo App ve Kumo'da reklamsız gezinme"
   },
   "settings.billing.midas.benefits.badge": {
-    "message": "Profilinde Modrinth+ rozeti"
+    "message": "Profilinde Kumo+ rozeti"
   },
   "settings.billing.midas.benefits.support": {
-    "message": "Modrinth ve üreticilerini direkt olarak destekleyin"
+    "message": "Kumo ve üreticilerini direkt olarak destekleyin"
   },
   "settings.billing.midas.benefits.title": {
     "message": "Ayrıcalıklar"
@@ -5229,7 +5229,7 @@
     "message": "Ödemeniz işleme alınıyor. Ödeme tamamlandığında avantajlar etkinleştirilecektir."
   },
   "settings.billing.midas.upsell": {
-    "message": "Modrinth Plus’a abone olun!"
+    "message": "Kumo Plus’a abone olun!"
   },
   "settings.billing.modal.cancel.action": {
     "message": "Aboneliği iptal et"
@@ -5289,7 +5289,7 @@
     "message": "{shared} Paylaşımlı CPU ( {bursts} CPU’ya kadar ani yükselme)"
   },
   "settings.billing.pyro.linked-server.not-found": {
-    "message": "Bu abonelik için bağlı bir sunucu bulunamadı. Bunun birkaç olası nedeni vardır. Sunucunuzu yeni satın aldıysanız bu normaldir. Sunucunuzun hazırlanması bir saate kadar sürebilir. Eğer sunucuyu bir süre önce satın aldıysanız, büyük ihtimalle askıya alınmıştır. Eğer bunu beklemiyorsanız, lütfen aşağıdaki bilgilerle birlikte Modrinth Destek ile iletişime geçin:"
+    "message": "Bu abonelik için bağlı bir sunucu bulunamadı. Bunun birkaç olası nedeni vardır. Sunucunuzu yeni satın aldıysanız bu normaldir. Sunucunuzun hazırlanması bir saate kadar sürebilir. Eğer sunucuyu bir süre önce satın aldıysanız, büyük ihtimalle askıya alınmıştır. Eğer bunu beklemiyorsanız, lütfen aşağıdaki bilgilerle birlikte Kumo Destek ile iletişime geçin:"
   },
   "settings.billing.pyro.linked-server.server-id": {
     "message": "Sunucu Kimliği:{id}"
@@ -5301,7 +5301,7 @@
     "message": "{gb} GB RAM"
   },
   "settings.billing.pyro.resubscribe.error.text": {
-    "message": "Modrinth sunucuna yeniden abone olurken hata oluştu."
+    "message": "Kumo sunucuna yeniden abone olurken hata oluştu."
   },
   "settings.billing.pyro.resubscribe.error.title": {
     "message": "Yeniden abone olurken hata"
@@ -5328,10 +5328,10 @@
     "message": "{gb} GB Değişim"
   },
   "settings.billing.pyro_subscription.description": {
-    "message": "Modrinth Sunucu aboneliklerini yönet."
+    "message": "Kumo Sunucu aboneliklerini yönet."
   },
   "settings.billing.pyro_subscription.title": {
-    "message": "Modrinth Sunucu Abonelikleri"
+    "message": "Kumo Sunucu Abonelikleri"
   },
   "settings.billing.renews": {
     "message": "{date} tarihinde yenilenir"
@@ -5346,7 +5346,7 @@
     "message": "Abone ol"
   },
   "settings.billing.subscription.description": {
-    "message": "Modrinth aboneliklerinizi yönetin."
+    "message": "Kumo aboneliklerinizi yönetin."
   },
   "settings.billing.subscription.title": {
     "message": "Abonelikler"
@@ -5373,7 +5373,7 @@
     "message": "Geliştirme modunu devre dışı bırak"
   },
   "settings.display.banner.developer-mode.description": {
-    "message": "<strong>Geliştirme modu</strong> aktif. Modrinth'te bulunan çeşitli şeylerin dahilî kimliklerini gösterir, Modrinth API kullanan bir geliştiriciyseniz kullanışlı olabilir. Sayfanın en altındaki Modrinth logosuna 5 kere tıklayarak açılır ve kapanır."
+    "message": "<strong>Geliştirme modu</strong> aktif. Kumo'te bulunan çeşitli şeylerin dahilî kimliklerini gösterir, Kumo API kullanan bir geliştiriciyseniz kullanışlı olabilir. Sayfanın en altındaki Kumo logosuna 5 kere tıklayarak açılır ve kapanır."
   },
   "settings.display.notification.developer-mode-deactivated.text": {
     "message": "Geliştirme modu kapatıldı"
@@ -5388,7 +5388,7 @@
     "message": "Bir PAT yarat"
   },
   "settings.pats.description": {
-    "message": "PAT'ler Modrinth API’sine erişmek için kullanılabilir. Bunlar istendiği zaman oluşturulabilir ve iptal edilebilir. Daha fazla bilgi için <doc-link>Modrinth API dokümantasyonuna</doc-link> bakın."
+    "message": "PAT'ler Kumo API’sine erişmek için kullanılabilir. Bunlar istendiği zaman oluşturulabilir ve iptal edilebilir. Daha fazla bilgi için <doc-link>Kumo API dokümantasyonuna</doc-link> bakın."
   },
   "settings.pats.modal.create.action": {
     "message": "PAT oluştur"
@@ -5454,7 +5454,7 @@
     "message": "Daveti kabul et"
   },
   "shared-instance.invite.inviter.unknown": {
-    "message": "Bir Modrinth kullanıcısı"
+    "message": "Bir Kumo kullanıcısı"
   },
   "shared-instance.invite.joined-count": {
     "message": "{count, plural, one {# kişi} other {# kişi}} zaten katıldı"
@@ -5466,7 +5466,7 @@
     "message": "{name} seni oynamak için davet etti"
   },
   "shared-instance.invite.trust.description": {
-    "message": "Bu davetiye Modrinth tarafından değil, başka bir Modrinth kullanıcısı tarafından oluşturulmuştur. Sadece güvendiğiniz kişilerden gelen davetleri kabul edin."
+    "message": "Bu davetiye Kumo tarafından değil, başka bir Kumo kullanıcısı tarafından oluşturulmuştur. Sadece güvendiğiniz kişilerden gelen davetleri kabul edin."
   },
   "shared-instance.invite.trust.heading": {
     "message": "Bu kullanıcıyı tanıyor musun?"
@@ -5478,7 +5478,7 @@
     "message": "Bu davet mevcut değil"
   },
   "ui.latest-news-row.latest-news": {
-    "message": "Modrinth'ten haberler"
+    "message": "Kumo'ten haberler"
   },
   "ui.latest-news-row.view-all": {
     "message": "Bütün haberleri gör"
@@ -5490,7 +5490,7 @@
     "message": "Abone Olundu!"
   },
   "ui.newsletter-button.tooltip": {
-    "message": "Modrinth haber mektuplarına abone ol"
+    "message": "Kumo haber mektuplarına abone ol"
   },
   "ui.two-factor-code.authentication-code": {
     "message": "Altı haneli doğrulama kodu"
@@ -5607,10 +5607,10 @@
     "message": "Maven koordinatları:"
   },
   "version.section.content.dev-info.maven-description": {
-    "message": "Modrinth'teki projeler, <gradle-link>Gradle</gradle-link> gibi JVM oluşturma araçlarıyla kullanılmak üzere bir Maven deposu aracılığıyla otomatik olarak kullanılabilir. Modrinth Maven API'si hakkında daha fazla bilgi edinmek için <article-link>buraya tıklayın</article-link>."
+    "message": "Kumo'teki projeler, <gradle-link>Gradle</gradle-link> gibi JVM oluşturma araçlarıyla kullanılmak üzere bir Maven deposu aracılığıyla otomatik olarak kullanılabilir. Kumo Maven API'si hakkında daha fazla bilgi edinmek için <article-link>buraya tıklayın</article-link>."
   },
   "version.section.content.dev-info.maven-note": {
-    "message": "Not: Mümkün olduğunda, Modrinth Maven API'sinin sahip olmadığı geçişli bağımlılık bilgilerine sahip olacağından bunun yerine oluşturucunun maven deposunu kullanmalısınız. Bağımlılıklarınız için Modrinth ve Modrinth olmayan Maven depolarının bir karışımını kullanırsanız yinelenen bağımlılıklarla da karşılaşabilirsiniz, çünkü grup tanımlayıcısı Modrinth Maven API'si aracılığıyla sunulduğunda farklı olacaktır."
+    "message": "Not: Mümkün olduğunda, Kumo Maven API'sinin sahip olmadığı geçişli bağımlılık bilgilerine sahip olacağından bunun yerine oluşturucunun maven deposunu kullanmalısınız. Bağımlılıklarınız için Kumo ve Kumo olmayan Maven depolarının bir karışımını kullanırsanız yinelenen bağımlılıklarla da karşılaşabilirsiniz, çünkü grup tanımlayıcısı Kumo Maven API'si aracılığıyla sunulduğunda farklı olacaktır."
   },
   "version.section.content.dev-info.version-id": {
     "message": "Sürüm Kimliği:"
