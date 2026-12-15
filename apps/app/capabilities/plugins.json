@@ -44,9 +44,6 @@
 					"url": "https://api.purpurmc.org/*"
 				},
 				{
-					"url": "https://translate.googleapis.com/*"
-				},
-				{
 					"url": "http://localhost:8000/*"
 				},
 				{
@@ -95,6 +92,9 @@
 				}
 			]
 		},
+		"account-profile:default",
+		"account-profile:allow-account-profile-get",
+		"account-profile:allow-account-profile-save",
 		"auth:default",
 		"import:default",
 		"jre:default",
@@ -118,6 +118,8 @@
 		"settings:default",
 		"shortcuts:default",
 		"tags:default",
+		"translation:default",
+		"translation:allow-translate-texts",
 		"users:default",
 		"utils:default",
 		"ads:default",

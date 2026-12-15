@@ -1232,9 +1232,10 @@ async function search(requestParams: string) {
 	if (isServer) {
 		const hits = rawResults.result.hits ?? []
 		updateServerHits(hits)
+		void applySearchHitTranslations(hits, 'serverHits')
 		return {
 			projectHits: [],
-			serverHits: await translateSearchHits(hits),
+			serverHits: hits,
 			total_hits: rawResults.result.total_hits ?? 0,
 			per_page: rawResults.result.hits_per_page,
 		}
@@ -1256,11 +1257,30 @@ async function search(requestParams: string) {
 		return mapped
 	})
 
+	void applySearchHitTranslations(hits, 'projectHits')
 	return {
-		projectHits: await translateSearchHits(hits),
+		projectHits: hits,
 		serverHits: [],
 		total_hits: rawResults.result.total_hits,
 		per_page: rawResults.result.hits_per_page,
+	}
+}
+
+async function applySearchHitTranslations<T extends object>(
+	hits: T[],
+	kind: 'projectHits' | 'serverHits',
+) {
+	const translated = await translateSearchHits(hits)
+	if (translated === hits) return
+
+	const current =
+		kind === 'projectHits' ? searchState.projectHits.value : searchState.serverHits.value
+	if (current !== hits) return
+
+	if (kind === 'projectHits') {
+		searchState.projectHits.value = translated as typeof searchState.projectHits.value
+	} else {
+		searchState.serverHits.value = translated as typeof searchState.serverHits.value
 	}
 }
 

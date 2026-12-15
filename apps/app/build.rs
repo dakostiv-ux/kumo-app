@@ -9,6 +9,21 @@ fn main() {
         tauri_build::Attributes::new()
             .codegen(tauri_build::CodegenContext::new())
             .plugin(
+                "account-profile",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "account_profile_path",
+                        "account_profile_get",
+                        "account_profile_save",
+                        "account_profile_delete",
+                        "account_profile_export",
+                        "account_profile_import",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "auth",
                 InlinedPlugin::new()
                     .commands(&[
@@ -386,6 +401,14 @@ fn main() {
                         "tags_get_game_versions",
                         "tags_get_donation_platforms",
                     ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
+                "translation",
+                InlinedPlugin::new()
+                    .commands(&["translate_texts"])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
                     ),

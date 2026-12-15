@@ -1,5 +1,6 @@
 import { ref, watch, onMounted, type Ref, computed } from 'vue'
 import { invoke } from '@tauri-apps/api/core'
+import { openUrl } from '@tauri-apps/plugin-opener'
 
 import { isEcoModeActive } from '@/composables/use-performance-mode'
 
@@ -57,7 +58,7 @@ export function useUpdateCheck() {
 		if (!force && isEcoModeActive()) return
 		checking.value = true
 		try {
-			const result: UpdateCheckResult = await invoke('plugin:update|update_check_for_updates', {
+			const result: UpdateCheckResult = await invoke('update_check_for_updates', {
 				channel: settings.value.channel,
 			})
 			updateResult.value = result
@@ -75,14 +76,11 @@ export function useUpdateCheck() {
 		}
 	}
 
-	async function downloadAndInstall(downloadUrl: string, version: string): Promise<void> {
+	async function downloadAndInstall(downloadUrl: string, _version: string): Promise<void> {
 		try {
-			const rid: number = await invoke('plugin:updater|check_for_updates', {})
-			await invoke('plugin:updater|download_update', { rid })
-			await invoke('plugin:update|enqueue_update_for_installation', { rid })
+			await openUrl(downloadUrl)
 		} catch {
-			// If tauri updater fails, fall back to opening download URL
-			void window.open(downloadUrl, '_blank')
+			window.open(downloadUrl, '_blank')
 		}
 	}
 

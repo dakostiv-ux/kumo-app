@@ -796,19 +796,6 @@ async function setupApp() {
 		document.getElementsByTagName('html')[0].classList.add('windows')
 	}
 
-	fetch(`https://api.modrinth.com/appCriticalAnnouncement.json?version=${version}`)
-		.then((response) => response.json())
-		.then((res) => {
-			if (res && res.header && res.body) {
-				criticalErrorMessage.value = res
-			}
-		})
-		.catch(() => {
-			console.log(
-				`No critical announcement found at https://api.modrinth.com/appCriticalAnnouncement.json?version=${version}`,
-			)
-		})
-
 	traceStartupStep('Read opening command', get_opening_command).then(handleCommand)
 	traceStartupStep('Refresh startup credentials', fetchCredentials)
 
@@ -971,6 +958,12 @@ const modrinthLoginModal = ref()
 const appSettingsModal = ref()
 const newUpdateModal = ref()
 const updateDialog = ref()
+
+const {
+	updateResult: kumoUpdateResult,
+	showUpdateDialog: kumoShowUpdateDialog,
+	checkForUpdates: checkKumoUpdates,
+} = useUpdateCheck()
 
 const settingsActions = provideSettingsActions({
 	openSettings: () => appSettingsModal.value?.show(),
@@ -1736,61 +1729,59 @@ function showDelayedUpdatePopup() {
 
 async function checkUpdates() {
 	if (!(await areUpdatesEnabled())) {
-		console.log('Skipping update check as updates are disabled in this build or environment')
+		console.log(
+			'Tauri updater is disabled in this build; falling back to the Kumo update manifest',
+		)
 		updatesEnabled.value = false
 
 		if (os.value === 'Linux' && !isDevEnvironment.value) {
 			checkLinuxUpdates()
 			setInterval(checkLinuxUpdates, 5 * 60 * 1000)
 		}
+	} else {
+		await performUpdateCheck()
+	}
+
+	void checkKumoUpdates()
+	setTimeout(() => {
+		void checkUpdates()
+	}, 5 /* min */ * 60 /* sec */ * 1000 /* ms */)
+}
+
+async function performUpdateCheck() {
+	const update = await invoke('plugin:updater|check')
+	if (!update) {
+		console.log('No update available')
 		return
 	}
 
-	async function performCheck() {
-		const update = await invoke('plugin:updater|check')
-		if (!update) {
-			console.log('No update available')
-			return
-		}
+	const isExistingUpdate = update.version === availableUpdate.value?.version
 
-		const isExistingUpdate = update.version === availableUpdate.value?.version
-
-		if (isExistingUpdate) {
-			console.log('Update is already known')
-			scheduleDelayedUpdatePopup()
-			return
-		}
-
-		appUpdateDownload.progress.value = 0
-		finishedDownloading.value = false
-		downloading.value = false
-		updateSize.value = null
-		availableUpdate.value = update
-
-		console.log(`Update ${update.version} is available.`)
-
-		metered.value = await isNetworkMetered()
-		if (!metered.value) {
-			console.log('Starting download of update')
-			downloadUpdate(update)
-		} else {
-			console.log(`Metered connection detected, not auto-downloading update.`)
-			markAppUpdateActionable(update.version)
-			scheduleDelayedUpdatePopup()
-		}
-
-		getUpdateSize(update.rid).then((size) => (updateSize.value = size))
+	if (isExistingUpdate) {
+		console.log('Update is already known')
+		scheduleDelayedUpdatePopup()
+		return
 	}
 
-	await performCheck()
-	setTimeout(
-		() => {
-			checkUpdates()
-		const { checkForUpdates } = useUpdateCheck()
-		void checkForUpdates()
-		},
-		5 /* min */ * 60 /* sec */ * 1000 /* ms */,
-	)
+	appUpdateDownload.progress.value = 0
+	finishedDownloading.value = false
+	downloading.value = false
+	updateSize.value = null
+	availableUpdate.value = update
+
+	console.log(`Update ${update.version} is available.`)
+
+	metered.value = await isNetworkMetered()
+	if (!metered.value) {
+		console.log('Starting download of update')
+		downloadUpdate(update)
+	} else {
+		console.log(`Metered connection detected, not auto-downloading update.`)
+		markAppUpdateActionable(update.version)
+		scheduleDelayedUpdatePopup()
+	}
+
+	getUpdateSize(update.rid).then((size) => (updateSize.value = size))
 }
 
 async function checkLinuxUpdates() {
@@ -2266,6 +2257,17 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 		ref="updateDialog"
 		:visible="true"
 		@close="updateDialog = null"
+	/>
+	<UpdateAvailableDialog
+		v-if="kumoUpdateResult"
+		:visible="kumoShowUpdateDialog"
+		:update="{
+			version: kumoUpdateResult.latest_version,
+			currentVersion: kumoUpdateResult.current_version,
+			notes: kumoUpdateResult.notes ?? '',
+			downloadUrl: kumoUpdateResult.download_url ?? '',
+		}"
+		@close="kumoShowUpdateDialog = false"
 	/>
 	<MinecraftAuthErrorModal ref="minecraftAuthErrorModal" />
 	<MinecraftRequiredModal ref="minecraftRequiredModal" />
