@@ -3,7 +3,7 @@
 		<ProjectPageVersions
 			:loaders="loaderTags"
 			:game-versions="gameVersionTags"
-			:versions="versions"
+			:versions="displayVersions"
 			:project="project"
 			:show-environment-column="appSettings.featureFlags.show_version_environment_column"
 			:version-link="(version) => buildProjectHref(`/project/${project.id}/version/${version.id}`)"
@@ -83,9 +83,15 @@ import {
 	useVIntl,
 } from '@modrinth/ui'
 import { useRoute } from 'vue-router'
+import { shallowRef, watch } from 'vue'
 
 import { SwapIcon } from '@/assets/icons/index.js'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
+import {
+	autoTranslateEnabled,
+	translateTexts,
+	translationTargetLang,
+} from '@/features/translation/service'
 
 const { formatMessage } = useVIntl()
 const appSettings = useAppSettings()
@@ -97,7 +103,7 @@ const messages = defineMessages({
 	},
 })
 
-defineProps({
+const props = defineProps({
 	project: {
 		type: Object,
 		default: () => {},
@@ -147,6 +153,24 @@ defineProps({
 		required: true,
 	},
 })
+
+const displayVersions = shallowRef(props.versions)
+
+watch(
+	[() => props.versions, autoTranslateEnabled, translationTargetLang],
+	async ([list, enabled, targetLang]) => {
+		if (!enabled || !targetLang || !Array.isArray(list) || list.length === 0) {
+			displayVersions.value = list
+			return
+		}
+		const names = list.map((version) => version?.name ?? '')
+		const translated = await translateTexts(names)
+		displayVersions.value = list.map((version, index) =>
+			version?.name ? { ...version, name: translated[index] ?? version.name } : version,
+		)
+	},
+	{ immediate: true },
+)
 
 const route = useRoute()
 

@@ -5,7 +5,7 @@
 		</BackToParentLink>
 		<VersionPage
 			v-if="version"
-			:version="version"
+			:version="displayVersion"
 			:enrichment="enrichment"
 			:enrichment-loading="enrichmentLoading"
 			:members="members"
@@ -121,6 +121,11 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { SwapIcon } from '@/assets/icons'
+import {
+	autoTranslateEnabled,
+	translateHtmlContent,
+	translationTargetLang,
+} from '@/features/translation/service'
 import { get_project_many, get_version_many } from '@/helpers/cache.js'
 import { useBreadcrumb } from '@/shared/breadcrumbs'
 
@@ -169,6 +174,30 @@ const props = defineProps<{
 }>()
 
 const version = ref(props.versions.find((version) => version.id === route.params.version))
+const displayVersion = shallowRef(version.value)
+
+watch(
+	[version, autoTranslateEnabled, translationTargetLang],
+	async ([currentVersion, enabled, targetLang]) => {
+		if (!currentVersion) {
+			displayVersion.value = currentVersion
+			return
+		}
+		if (!enabled || !targetLang || !currentVersion.changelog) {
+			displayVersion.value = currentVersion
+			return
+		}
+		try {
+			displayVersion.value = {
+				...currentVersion,
+				changelog: await translateHtmlContent(currentVersion.changelog),
+			}
+		} catch {
+			displayVersion.value = currentVersion
+		}
+	},
+	{ immediate: true },
+)
 const serverVersionSelected = computed(
 	() => !!version.value && props.serverSelectedVersionId === version.value.id,
 )

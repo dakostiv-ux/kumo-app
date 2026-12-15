@@ -50,6 +50,10 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
+import {
+	translateNamedItems,
+	translateSearchHits,
+} from '@/features/translation/service'
 import { get_project, get_search_results_v3, get_version_many } from '@/helpers/cache.js'
 import {
 	get_installed_project_ids as getInstalledProjectIds,
@@ -277,6 +281,10 @@ const [categories, loaders, availableGameVersions] = await Promise.all([
 		.catch(handleError)
 		.then(ref<Labrinth.Tags.v2.GameVersion[]>),
 ])
+
+if (categories.value) {
+	categories.value = await translateNamedItems(categories.value)
+}
 
 const tags: Ref<Tags> = computed(() => ({
 	gameVersions: availableGameVersions.value ?? [],
@@ -1226,7 +1234,7 @@ async function search(requestParams: string) {
 		updateServerHits(hits)
 		return {
 			projectHits: [],
-			serverHits: hits,
+			serverHits: await translateSearchHits(hits),
 			total_hits: rawResults.result.total_hits ?? 0,
 			per_page: rawResults.result.hits_per_page,
 		}
@@ -1249,7 +1257,7 @@ async function search(requestParams: string) {
 	})
 
 	return {
-		projectHits: hits,
+		projectHits: await translateSearchHits(hits),
 		serverHits: [],
 		total_hits: rawResults.result.total_hits,
 		per_page: rawResults.result.hits_per_page,
