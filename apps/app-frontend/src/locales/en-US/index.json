@@ -446,17 +446,11 @@
   "app.download-manager.title": {
     "message": "Download manager"
   },
-  "app.error.copied-debug-info": {
-    "message": "Copied"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "Inspect debug info"
-  },
-  "app.error.state-init.open-backups-folder": {
-    "message": "Open backups folder"
-  },
   "app.error.close": {
     "message": "Close"
+  },
+  "app.error.copied-debug-info": {
+    "message": "Copied"
   },
   "app.error.debug-help-prefix": {
     "message": "If nothing is working and you need help, visit "
@@ -490,6 +484,9 @@
   },
   "app.error.get-support": {
     "message": "Get support"
+  },
+  "app.error.inspect-debug-info": {
+    "message": "Inspect debug info"
   },
   "app.error.minecraft-auth.game-pass-heading": {
     "message": "Using PC Game Pass, coming from Bedrock, or just bought the game?"
@@ -557,6 +554,9 @@
   "app.error.state-init.fixes-intro": {
     "message": "You may be able to fix it through one of the following ways:"
   },
+  "app.error.state-init.open-backups-folder": {
+    "message": "Open backups folder"
+  },
   "app.error.support-page": {
     "message": "our support page"
   },
@@ -574,207 +574,6 @@
   },
   "app.error.title.state-init": {
     "message": "Error initializing Kumo app"
-  },
-  "app.friends-page.action-failed": {
-    "message": "Something went wrong"
-  },
-  "app.friends-page.add-friend": {
-    "message": "Add friend"
-  },
-  "app.friends-page.streak": {
-    "message": "{days} days in a row"
-  },
-  "app.friends-page.chat": {
-    "message": "Chat & co-op"
-  },
-  "app.friends-page.chat.accept": {
-    "message": "Accept"
-  },
-  "app.friends-page.chat.accept-servers": {
-    "message": "Add servers"
-  },
-  "app.friends-page.chat.build-accepted": {
-    "message": "Creating a copy of the build and downloading mods…"
-  },
-  "app.friends-page.chat.build-label": {
-    "message": "Build to share"
-  },
-  "app.friends-page.chat.build-ready": {
-    "message": "The build copy is ready to play"
-  },
-  "app.friends-page.chat.build-sent": {
-    "message": "Build “{name}” sent"
-  },
-  "app.friends-page.chat.close": {
-    "message": "Close"
-  },
-  "app.friends-page.chat.connecting": {
-    "message": "Connecting to Kumo cloud…"
-  },
-  "app.friends-page.chat.decline": {
-    "message": "Decline"
-  },
-  "app.friends-page.chat.empty-hint": {
-    "message": "Write the first message — it is delivered instantly."
-  },
-  "app.friends-page.chat.lan-hint": {
-    "message": "First press Esc → Open to LAN in the game"
-  },
-  "app.friends-page.chat.latest-build": {
-    "message": "Most recent build"
-  },
-  "app.friends-page.chat.no-build": {
-    "message": "You do not have any builds yet"
-  },
-  "app.friends-page.chat.offer-build": {
-    "message": "{from} offers a build"
-  },
-  "app.friends-page.chat.offer-build-meta": {
-    "message": "{version} · {loader} · {count} mods"
-  },
-  "app.friends-page.chat.offer-servers": {
-    "message": "{from} offers servers"
-  },
-  "app.friends-page.chat.offer-servers-meta": {
-    "message": "{count} servers to add to your list"
-  },
-  "app.friends-page.chat.offline-hint": {
-    "message": "Your friend will see the message as soon as they open Kumo app."
-  },
-  "app.friends-page.chat.open-world": {
-    "message": "Open my world"
-  },
-  "app.friends-page.chat.placeholder": {
-    "message": "Message your friend…"
-  },
-  "app.friends-page.chat.send": {
-    "message": "Send"
-  },
-  "app.friends-page.chat.servers-added": {
-    "message": "Server list updated"
-  },
-  "app.friends-page.chat.servers-sent": {
-    "message": "Sent {count} servers"
-  },
-  "app.friends-page.chat.sync-build": {
-    "message": "Sync build"
-  },
-  "app.friends-page.chat.sync-servers": {
-    "message": "Sync servers"
-  },
-  "app.friends-page.chat.title": {
-    "message": "Chat & co-op"
-  },
-  "app.friends-page.chat.world-launching": {
-    "message": "Launching the game…"
-  },
-  "app.friends-page.empty-text": {
-    "message": "Add a nickname — the radar scans your builds and popular servers to find your friend instantly."
-  },
-  "app.friends-page.empty-title": {
-    "message": "Your friends will appear here"
-  },
-  "app.friends-page.friend-added": {
-    "message": "Friend added"
-  },
-  "app.friends-page.friend-removed": {
-    "message": "Friend removed"
-  },
-  "app.friends-page.heading": {
-    "message": "Friends"
-  },
-  "app.friends-page.java-client": {
-    "message": "Java client"
-  },
-  "app.friends-page.join": {
-    "message": "Join"
-  },
-  "app.friends-page.join-failed": {
-    "message": "Could not join the server"
-  },
-  "app.friends-page.joining": {
-    "message": "Joining…"
-  },
-  "app.friends-page.nickname-invalid": {
-    "message": "Enter a valid nickname of at least 3 characters"
-  },
-  "app.friends-page.nickname-placeholder": {
-    "message": "Enter a friend nickname…"
-  },
-  "app.friends-page.note-placeholder": {
-    "message": "Note, e.g. “Bedrock / friend”"
-  },
-  "app.friends-page.notification-decline": {
-    "message": "No"
-  },
-  "app.friends-page.notification-enable": {
-    "message": "Yes, enable"
-  },
-  "app.friends-page.notification-prompt": {
-    "message": "Get Windows notifications when a friend joins a game?"
-  },
-  "app.friends-page.notifications-label": {
-    "message": "Windows notifications"
-  },
-  "app.friends-page.notifications-off": {
-    "message": "Notifications disabled"
-  },
-  "app.friends-page.notifications-on": {
-    "message": "Notifications enabled"
-  },
-  "app.friends-page.offline": {
-    "message": "Offline"
-  },
-  "app.friends-page.online": {
-    "message": "Online"
-  },
-  "app.friends-page.pin": {
-    "message": "Pin to top"
-  },
-  "app.friends-page.playing-via-kumo": {
-    "message": "Playing via Kumo app"
-  },
-  "app.friends-page.radar-label": {
-    "message": "Auto radar: {count} servers"
-  },
-  "app.friends-page.radar-updated": {
-    "message": "updated {time}"
-  },
-  "app.friends-page.refresh": {
-    "message": "Refresh"
-  },
-  "app.friends-page.remove": {
-    "message": "Remove friend"
-  },
-  "app.friends-page.session-hours": {
-    "message": "{hours} h in game"
-  },
-  "app.friends-page.session-hours-minutes": {
-    "message": "{hours} h {minutes} min in game"
-  },
-  "app.friends-page.session-just-now": {
-    "message": "just started playing"
-  },
-  "app.friends-page.session-minutes": {
-    "message": "{count} min in game"
-  },
-  "app.friends-page.subtitle": {
-    "message": "Add a friend — the auto radar finds the server they are playing on."
-  },
-  "app.friends-page.unpin": {
-    "message": "Unpin"
-  },
-  "app.url-confirm.header": {
-    "message": "Install {name}"
-  },
-  "app.url-confirm.install": {
-    "message": "Install"
-  },
-  "app.url-confirm.installing-prefix": {
-    "message": "Installing"
-  },
-  "app.url-confirm.installing-suffix": {
-    "message": " from Kumo"
   },
   "app.export-modal.description-placeholder": {
     "message": "Enter modpack description..."
@@ -802,6 +601,15 @@
   },
   "app.export-modal.version-number-placeholder": {
     "message": "1.0.0"
+  },
+  "app.feature-flags.empty": {
+    "message": "No flags found matching \"{query}\""
+  },
+  "app.feature-flags.reset": {
+    "message": "Reset to default"
+  },
+  "app.feature-flags.search": {
+    "message": "Search flags..."
   },
   "app.features-settings.instance-pages.title": {
     "message": "Instances"
@@ -862,6 +670,264 @@
   },
   "app.file-download.waiting": {
     "message": "Waiting for the server…"
+  },
+  "app.friends-page.action-failed": {
+    "message": "Something went wrong"
+  },
+  "app.friends-page.add-friend": {
+    "message": "Add friend"
+  },
+  "app.friends-page.chat": {
+    "message": "Chat & co-op"
+  },
+  "app.friends-page.chat.accept": {
+    "message": "Accept"
+  },
+  "app.friends-page.chat.accept-servers": {
+    "message": "Add servers"
+  },
+  "app.friends-page.chat.build-accepted": {
+    "message": "Creating a copy of the build and downloading mods…"
+  },
+  "app.friends-page.chat.build-label": {
+    "message": "Build to share"
+  },
+  "app.friends-page.chat.build-sent": {
+    "message": "Build “{name}” sent"
+  },
+  "app.friends-page.chat.close": {
+    "message": "Close"
+  },
+  "app.friends-page.chat.connecting": {
+    "message": "Connecting to Kumo cloud…"
+  },
+  "app.friends-page.chat.decline": {
+    "message": "Decline"
+  },
+  "app.friends-page.chat.empty-hint": {
+    "message": "Write the first message — it is delivered instantly."
+  },
+  "app.friends-page.chat.lan-hint": {
+    "message": "First press Esc → Open to LAN in the game"
+  },
+  "app.friends-page.chat.latest-build": {
+    "message": "Most recent build"
+  },
+  "app.friends-page.chat.no-build": {
+    "message": "You do not have any builds yet"
+  },
+  "app.friends-page.chat.offer-build": {
+    "message": "{from} offers a build"
+  },
+  "app.friends-page.chat.offer-build-meta": {
+    "message": "{version} · {loader} · {count} mods"
+  },
+  "app.friends-page.chat.offer-servers": {
+    "message": "{from} offers servers"
+  },
+  "app.friends-page.chat.offer-servers-meta": {
+    "message": "{count} servers to add to your list"
+  },
+  "app.friends-page.chat.offline-hint": {
+    "message": "Your friend will see the message as soon as they open Kumo app."
+  },
+  "app.friends-page.chat.open-world": {
+    "message": "Open my world"
+  },
+  "app.friends-page.chat.open-world-meta": {
+    "message": "Join at {address}"
+  },
+  "app.friends-page.chat.placeholder": {
+    "message": "Message your friend…"
+  },
+  "app.friends-page.chat.send": {
+    "message": "Send"
+  },
+  "app.friends-page.chat.servers-added": {
+    "message": "Server list updated"
+  },
+  "app.friends-page.chat.servers-sent": {
+    "message": "Sent {count} servers"
+  },
+  "app.friends-page.chat.sync-build": {
+    "message": "Sync build"
+  },
+  "app.friends-page.chat.sync-servers": {
+    "message": "Sync servers"
+  },
+  "app.friends-page.chat.title": {
+    "message": "Chat & co-op"
+  },
+  "app.friends-page.chat.today": {
+    "message": "Today"
+  },
+  "app.friends-page.chat.typing": {
+    "message": "{name} is typing…"
+  },
+  "app.friends-page.chat.world-launched": {
+    "message": "World opened to LAN"
+  },
+  "app.friends-page.chat.world-launching": {
+    "message": "Launching the game…"
+  },
+  "app.friends-page.chat.yesterday": {
+    "message": "Yesterday"
+  },
+  "app.friends-page.empty-text": {
+    "message": "Add a nickname — the radar scans your builds and popular servers to find your friend instantly."
+  },
+  "app.friends-page.empty-title": {
+    "message": "Your friends will appear here"
+  },
+  "app.friends-page.friend-added": {
+    "message": "Friend added"
+  },
+  "app.friends-page.friend-removed": {
+    "message": "Friend removed"
+  },
+  "app.friends-page.group-offline": {
+    "message": "Offline"
+  },
+  "app.friends-page.group-online": {
+    "message": "Online"
+  },
+  "app.friends-page.group-pinned": {
+    "message": "Pinned"
+  },
+  "app.friends-page.group-playing": {
+    "message": "Playing now"
+  },
+  "app.friends-page.heading": {
+    "message": "Friends"
+  },
+  "app.friends-page.java-client": {
+    "message": "Java client"
+  },
+  "app.friends-page.join": {
+    "message": "Join"
+  },
+  "app.friends-page.join-failed": {
+    "message": "Could not join the server"
+  },
+  "app.friends-page.joining": {
+    "message": "Joining…"
+  },
+  "app.friends-page.messages-empty-text": {
+    "message": "Open a friend and write the first message — it is stored on this PC."
+  },
+  "app.friends-page.messages-empty-title": {
+    "message": "No conversations yet"
+  },
+  "app.friends-page.messages-search": {
+    "message": "Search chats…"
+  },
+  "app.friends-page.nickname-invalid": {
+    "message": "Enter a valid nickname of at least 3 characters"
+  },
+  "app.friends-page.nickname-placeholder": {
+    "message": "Enter a friend nickname…"
+  },
+  "app.friends-page.note-placeholder": {
+    "message": "Note, e.g. “Java / friend”"
+  },
+  "app.friends-page.notification-decline": {
+    "message": "No"
+  },
+  "app.friends-page.notification-enable": {
+    "message": "Yes, enable"
+  },
+  "app.friends-page.notification-prompt": {
+    "message": "Get Windows notifications when a friend joins a game?"
+  },
+  "app.friends-page.notifications-label": {
+    "message": "Windows notifications"
+  },
+  "app.friends-page.notifications-off": {
+    "message": "Notifications disabled"
+  },
+  "app.friends-page.notifications-on": {
+    "message": "Notifications enabled"
+  },
+  "app.friends-page.offline": {
+    "message": "Offline"
+  },
+  "app.friends-page.online": {
+    "message": "Online"
+  },
+  "app.friends-page.pin": {
+    "message": "Pin to top"
+  },
+  "app.friends-page.playing-via-kumo": {
+    "message": "Playing via Kumo app"
+  },
+  "app.friends-page.preview-build": {
+    "message": "Build offer"
+  },
+  "app.friends-page.preview-servers": {
+    "message": "Server list offer"
+  },
+  "app.friends-page.radar-label": {
+    "message": "Auto radar: {count} servers"
+  },
+  "app.friends-page.radar-updated": {
+    "message": "updated {time}"
+  },
+  "app.friends-page.refresh": {
+    "message": "Refresh"
+  },
+  "app.friends-page.remove": {
+    "message": "Remove friend"
+  },
+  "app.friends-page.session-hours": {
+    "message": "{hours} h in game"
+  },
+  "app.friends-page.session-hours-minutes": {
+    "message": "{hours} h {minutes} min in game"
+  },
+  "app.friends-page.session-just-now": {
+    "message": "just started playing"
+  },
+  "app.friends-page.session-minutes": {
+    "message": "{count} min in game"
+  },
+  "app.friends-page.streak": {
+    "message": "{days} days in a row"
+  },
+  "app.friends-page.subtitle": {
+    "message": "Add a friend — the auto radar finds the server they are playing on."
+  },
+  "app.friends-page.tab-friends": {
+    "message": "Friends"
+  },
+  "app.friends-page.tab-messages": {
+    "message": "Messages"
+  },
+  "app.friends-page.unpin": {
+    "message": "Unpin"
+  },
+  "app.friends-page.yesterday": {
+    "message": "yesterday"
+  },
+  "app.friends.accept": {
+    "message": "Accept"
+  },
+  "app.friends.cancel": {
+    "message": "Cancel"
+  },
+  "app.friends.ignore": {
+    "message": "Ignore"
+  },
+  "app.friends.no-pending": {
+    "message": "You have no pending friend requests :C"
+  },
+  "app.friends.request-received": {
+    "message": "Friend request from"
+  },
+  "app.friends.request-sent": {
+    "message": "Friend request sent to"
+  },
+  "app.friends.view-requests": {
+    "message": "View friend requests"
   },
   "app.home.jump-back-in.actions.label": {
     "message": "Instance actions"
@@ -976,6 +1042,9 @@
   },
   "app.instance.actions.label": {
     "message": "Instance actions"
+  },
+  "app.instance.add-from-file": {
+    "message": "Add from file"
   },
   "app.instance.add-server.add": {
     "message": "Add"
@@ -1097,6 +1166,9 @@
   "app.instance.content.managed-content.shared-header": {
     "message": "Shared content"
   },
+  "app.instance.install-content": {
+    "message": "Install content"
+  },
   "app.instance.modpack-already-installed.body": {
     "message": "This modpack is already installed in the <bold>{instanceName}</bold> instance. Are you sure you want to duplicate it?"
   },
@@ -1138,6 +1210,27 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "Back to instance"
+  },
+  "app.instance.page-header.last-played-tooltip": {
+    "message": "Last played"
+  },
+  "app.instance.page-header.loader-version-tooltip": {
+    "message": "Mod loader and Minecraft version"
+  },
+  "app.instance.page-header.locked": {
+    "message": "Locked"
+  },
+  "app.instance.page-header.locked-aria": {
+    "message": "Locked instance information"
+  },
+  "app.instance.page-header.shared": {
+    "message": "Shared"
+  },
+  "app.instance.page-header.shared-aria": {
+    "message": "Shared instance information"
+  },
+  "app.instance.page-header.total-playtime": {
+    "message": "Total playtime"
   },
   "app.instance.server.offline.description": {
     "message": "This server is currently offline. You can still launch Minecraft, but you may not be able to connect."
@@ -1778,6 +1871,51 @@
   "app.library.unpublish-shared-instance.modal.header": {
     "message": "{count, plural, one {Unpublish shared instance} other {Unpublish # shared instances}}"
   },
+  "app.minecraft-auth-error.admonition": {
+    "message": "We couldn't sign you into your Microsoft account. This may be due to account restrictions or regional limitations."
+  },
+  "app.minecraft-auth-error.contact-support": {
+    "message": "Contact support"
+  },
+  "app.minecraft-auth-error.copied": {
+    "message": "Copied"
+  },
+  "app.minecraft-auth-error.debug-information": {
+    "message": "Debug information"
+  },
+  "app.minecraft-auth-error.how-to-fix": {
+    "message": "How to fix it"
+  },
+  "app.minecraft-auth-error.inspect-debug": {
+    "message": "Inspect debug info"
+  },
+  "app.minecraft-auth-error.no-error-message": {
+    "message": "No error message."
+  },
+  "app.minecraft-auth-error.sign-in-again": {
+    "message": "Sign in again"
+  },
+  "app.minecraft-auth-error.title": {
+    "message": "Sign in Failed"
+  },
+  "app.minecraft-auth-error.unknown-description": {
+    "message": "We don't recognize this error and can't recommend specific steps to resolve it."
+  },
+  "app.minecraft-auth-error.unknown-error": {
+    "message": "Unknown error"
+  },
+  "app.minecraft-auth-error.unknown-help-intro": {
+    "message": "Try visiting"
+  },
+  "app.minecraft-auth-error.unknown-help-link": {
+    "message": "Minecraft Login"
+  },
+  "app.minecraft-auth-error.unknown-help-outro": {
+    "message": "and signing in, as it may prompt you with the necessary steps. You can also contact support and we can look into it further."
+  },
+  "app.minecraft-auth-error.what-happened": {
+    "message": "What we think happened"
+  },
   "app.modal.install-to-play.additional-context": {
     "message": "Additional context"
   },
@@ -1913,6 +2051,15 @@
   "app.modal.update-to-play.update-required-description": {
     "message": "An update is required to play <name>{name}</name>. Please update to the latest version to launch the game."
   },
+  "app.modpack-version.change-version": {
+    "message": "Change modpack version"
+  },
+  "app.modpack-version.name": {
+    "message": "Name"
+  },
+  "app.modpack-version.supports": {
+    "message": "Supports"
+  },
   "app.nav.add-account": {
     "message": "Add account"
   },
@@ -1973,11 +2120,50 @@
   "app.notification.warning": {
     "message": "Warning"
   },
+  "app.pride.day-left": {
+    "message": "day left"
+  },
+  "app.pride.days-left": {
+    "message": "days left"
+  },
+  "app.pride.dismiss": {
+    "message": "Dismiss Pride fundraiser"
+  },
+  "app.pride.of": {
+    "message": "of"
+  },
+  "app.pride.open": {
+    "message": "Open Pride fundraiser"
+  },
+  "app.pride.raised": {
+    "message": "{raised} of {target} raised"
+  },
+  "app.pride.supporter": {
+    "message": "supporter"
+  },
+  "app.pride.supporters": {
+    "message": "supporters"
+  },
+  "app.pride.title": {
+    "message": "Pride Fundraiser 2026"
+  },
   "app.project.actions.label": {
     "message": "Project actions"
   },
   "app.project.coming-soon": {
     "message": "Coming soon"
+  },
+  "app.project.description.show-original": {
+    "message": "Показати оригінал"
+  },
+  "app.project.description.show-translation": {
+    "message": "Показати переклад"
+  },
+  "app.project.description.translating": {
+    "message": "Перекладається…"
+  },
+  "app.project.gallery.open-new-tab": {
+    "message": "Open image in new tab"
   },
   "app.project.install-button.already-installed": {
     "message": "This project is already installed"
@@ -3323,8 +3509,62 @@
   "app.settings.java-installations.location.title": {
     "message": "Java {version, number} location"
   },
+  "app.settings.language.auto-translate.description": {
+    "message": "Перекладає описи, списки змін і категорії контенту Modrinth на обрану мову інтерфейсу. Переклади зберігаються в окремому кеші, який не видаляється очищенням кешу застосунку."
+  },
+  "app.settings.language.auto-translate.title": {
+    "message": "Автопереклад описів модів та збірок (Google Translate)"
+  },
   "app.settings.operating-system.macos": {
     "message": "macOS"
+  },
+  "app.settings.performance.close-after-game-start.description": {
+    "message": "Через 5 секунд після старту Minecraft процес лаунчера повністю вивантажується з пам’яті. Це має пріоритет над фоновим режимом під час гри."
+  },
+  "app.settings.performance.close-after-game-start.title": {
+    "message": "Закривати лаунчер після запуску гри"
+  },
+  "app.settings.performance.eco-mode.description": {
+    "message": "Коли лаунчер згорнуто в трей або запущено гру, анімації інтерфейсу призупиняються, а фонові перевірки оновлень не виконуються, щоб знизити навантаження на процесор."
+  },
+  "app.settings.performance.eco-mode.title": {
+    "message": "Режим низького споживання у фоні (Eco-режим)"
+  },
+  "app.settings.performance.gpu-acceleration.description": {
+    "message": "Рендеринг вікна лаунчера через відеокарту. Вимкніть, якщо гра забирає всю відеопам’ять на слабких ПК. Зміна застосується після перезапуску лаунчера."
+  },
+  "app.settings.performance.gpu-acceleration.restart": {
+    "message": "Перезапустити лаунчер"
+  },
+  "app.settings.performance.gpu-acceleration.restart-required": {
+    "message": "Потрібен перезапуск лаунчера, щоб застосувати зміну."
+  },
+  "app.settings.performance.gpu-acceleration.title": {
+    "message": "Апаратне прискорення інтерфейсу (GPU)"
+  },
+  "app.settings.performance.keep-in-background.description": {
+    "message": "Хрестик закриття вікна ховає лаунчер у системний трей, а не завершує процес. Повторний запуск ярлика або клік по іконці в треї повертає вікно менш ніж за секунду."
+  },
+  "app.settings.performance.keep-in-background.recommended": {
+    "message": "Рекомендовано"
+  },
+  "app.settings.performance.keep-in-background.title": {
+    "message": "Тримати в фоні (Швидкий запуск за <1 сек)"
+  },
+  "app.settings.performance.keep-in-background.tray-hint": {
+    "message": "У меню іконки в треї доступні «Відкрити Kumo app» та «Вийти повністю»."
+  },
+  "app.settings.performance.ram-cleanup.description": {
+    "message": "Під час запуску Minecraft лаунчер вивільняє невикористаний кеш інтерфейсу та фонових вкладок, щоб віддати максимум ОЗП самій грі."
+  },
+  "app.settings.performance.ram-cleanup.now": {
+    "message": "Очистити пам’ять зараз"
+  },
+  "app.settings.performance.ram-cleanup.running": {
+    "message": "Очищення…"
+  },
+  "app.settings.performance.ram-cleanup.title": {
+    "message": "Агресивне очищення оперативної пам’яті (RAM)"
   },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Ads make Kumo possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance. You can opt out or manage your preferences below."
@@ -3857,6 +4097,9 @@
   "app.settings.tabs.launch-hooks": {
     "message": "Launch hooks"
   },
+  "app.settings.tabs.performance": {
+    "message": "Продуктивність"
+  },
   "app.settings.tabs.privacy": {
     "message": "Privacy"
   },
@@ -3922,6 +4165,9 @@
   },
   "app.sidebar.playing-as": {
     "message": "Playing as"
+  },
+  "app.sidebar.promotion-alt": {
+    "message": "Get your next server on Kumo."
   },
   "app.skins.add-button": {
     "message": "Add skin"
@@ -4025,15 +4271,6 @@
   "app.skins.offline.animation-walk": {
     "message": "Walking"
   },
-  "app.skins.offline.arm-model": {
-    "message": "Arm model"
-  },
-  "app.skins.offline.cape-description": {
-    "message": "Upload a PNG cape file (64×32 pixels, HD capes also supported)."
-  },
-  "app.skins.offline.cape-title": {
-    "message": "Cape"
-  },
   "app.skins.offline.cape-updated": {
     "message": "Cape updated"
   },
@@ -4041,10 +4278,7 @@
     "message": "Capes"
   },
   "app.skins.offline.custom-skin-loader-hint": {
-    "message": "Kumo app will automatically install the CustomSkinLoader mod into your instance (for Fabric / Forge / NeoForge / Quilt) and apply your local skin and cape before the game starts"
-  },
-  "app.skins.offline.empty-preview": {
-    "message": "No skin uploaded yet"
+    "message": "To see your local skin and cape in-game, install the CustomSkinLoader mod in your instance. Kumo app will apply them automatically before launch."
   },
   "app.skins.offline.invalid-file-text": {
     "message": "Please choose a PNG image."
@@ -4082,20 +4316,8 @@
   "app.skins.offline.search-results": {
     "message": "Search results"
   },
-  "app.skins.offline.skin-description": {
-    "message": "Upload a PNG skin file (64×64 or 64×32 pixels)."
-  },
-  "app.skins.offline.skin-title": {
-    "message": "My skin"
-  },
   "app.skins.offline.skin-updated": {
     "message": "Skin updated"
-  },
-  "app.skins.offline.upload-cape": {
-    "message": "Upload cape"
-  },
-  "app.skins.offline.upload-skin": {
-    "message": "Upload skin"
   },
   "app.skins.preview.edit-button": {
     "message": "Edit skin"
@@ -4313,6 +4535,18 @@
   "app.update.download-error.missing-version": {
     "message": "Failed to download update: no version available"
   },
+  "app.url-confirm.header": {
+    "message": "Install {name}"
+  },
+  "app.url-confirm.install": {
+    "message": "Install"
+  },
+  "app.url-confirm.installing-prefix": {
+    "message": "Installing"
+  },
+  "app.url-confirm.installing-suffix": {
+    "message": " from Kumo"
+  },
   "app.user.project.install-to-instance": {
     "message": "Install to instance"
   },
@@ -4340,8 +4574,17 @@
   "app.welcome-screen.title": {
     "message": "Welcome to Kumo"
   },
+  "app.window.close": {
+    "message": "Close window"
+  },
+  "app.window.maximize": {
+    "message": "Toggle maximize window"
+  },
+  "app.window.minimize": {
+    "message": "Minimize window"
+  },
   "app.world.server-modal.placeholder-address": {
-    "message": "example.kumo.gg"
+    "message": "example.modrinth.gg"
   },
   "app.world.server-modal.select-an-option": {
     "message": "Select an option"
@@ -4357,6 +4600,12 @@
   },
   "app.world.world-item.players-online": {
     "message": "{count} online"
+  },
+  "button.more-options": {
+    "message": "More options"
+  },
+  "button.switch-version": {
+    "message": "Switch version"
   },
   "content.shared-instance.change-version-body": {
     "message": "Changing the version only changes your local copy. Future shared instance updates may restore or change it again."
@@ -4506,7 +4755,7 @@
     "message": "Invite link or shared instance ID"
   },
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://kumo.app/share/..."
+    "message": "https://modrinth.com/share/..."
   },
   "installation-settings.relink-shared-instance.modal.mismatch-body": {
     "message": "This instance uses {localLoader} {localGameVersion}, but the shared instance uses {loader} {gameVersion}. Your next publish will change the shared instance to match this instance."
@@ -5272,383 +5521,5 @@
   },
   "settings.sidebar.label.display": {
     "message": "Display"
-  },
-  "app.window.minimize": {
-    "message": "Minimize window"
-  },
-  "app.window.maximize": {
-    "message": "Toggle maximize window"
-  },
-  "app.window.close": {
-    "message": "Close window"
-  },
-  "app.instance.install-content": {
-    "message": "Install content"
-  },
-  "app.instance.add-from-file": {
-    "message": "Add from file"
-  },
-  "app.modpack-version.change-version": {
-    "message": "Change modpack version"
-  },
-  "app.modpack-version.name": {
-    "message": "Name"
-  },
-  "app.modpack-version.supports": {
-    "message": "Supports"
-  },
-  "app.feature-flags.search": {
-    "message": "Search flags..."
-  },
-  "app.feature-flags.reset": {
-    "message": "Reset to default"
-  },
-  "app.feature-flags.empty": {
-    "message": "No flags found matching \"{query}\""
-  },
-  "app.friends.view-requests": {
-    "message": "View friend requests"
-  },
-  "app.friends.no-pending": {
-    "message": "You have no pending friend requests :C"
-  },
-  "app.friends.request-received": {
-    "message": "Friend request from"
-  },
-  "app.friends.request-sent": {
-    "message": "Friend request sent to"
-  },
-  "app.friends.accept": {
-    "message": "Accept"
-  },
-  "app.friends.ignore": {
-    "message": "Ignore"
-  },
-  "app.friends.cancel": {
-    "message": "Cancel"
-  },
-  "app.pride.open": {
-    "message": "Open Pride fundraiser"
-  },
-  "app.pride.dismiss": {
-    "message": "Dismiss Pride fundraiser"
-  },
-  "app.pride.title": {
-    "message": "Pride Fundraiser 2026"
-  },
-  "app.pride.of": {
-    "message": "of"
-  },
-  "app.pride.supporter": {
-    "message": "supporter"
-  },
-  "app.pride.supporters": {
-    "message": "supporters"
-  },
-  "app.pride.day-left": {
-    "message": "day left"
-  },
-  "app.pride.days-left": {
-    "message": "days left"
-  },
-  "app.pride.raised": {
-    "message": "{raised} of {target} raised"
-  },
-  "app.project.gallery.open-new-tab": {
-    "message": "Open image in new tab"
-  },
-  "app.sidebar.promotion-alt": {
-    "message": "Get your next server on Kumo."
-  },
-  "app.minecraft-auth-error.title": {
-    "message": "Sign in Failed"
-  },
-  "app.minecraft-auth-error.admonition": {
-    "message": "We couldn't sign you into your Microsoft account. This may be due to account restrictions or regional limitations."
-  },
-  "app.minecraft-auth-error.what-happened": {
-    "message": "What we think happened"
-  },
-  "app.minecraft-auth-error.how-to-fix": {
-    "message": "How to fix it"
-  },
-  "app.minecraft-auth-error.unknown-error": {
-    "message": "Unknown error"
-  },
-  "app.minecraft-auth-error.unknown-description": {
-    "message": "We don't recognize this error and can't recommend specific steps to resolve it."
-  },
-  "app.minecraft-auth-error.unknown-help-intro": {
-    "message": "Try visiting"
-  },
-  "app.minecraft-auth-error.unknown-help-link": {
-    "message": "Minecraft Login"
-  },
-  "app.minecraft-auth-error.unknown-help-outro": {
-    "message": "and signing in, as it may prompt you with the necessary steps. You can also contact support and we can look into it further."
-  },
-  "app.minecraft-auth-error.contact-support": {
-    "message": "Contact support"
-  },
-  "app.minecraft-auth-error.sign-in-again": {
-    "message": "Sign in again"
-  },
-  "app.minecraft-auth-error.debug-information": {
-    "message": "Debug information"
-  },
-  "app.minecraft-auth-error.copied": {
-    "message": "Copied"
-  },
-  "app.minecraft-auth-error.inspect-debug": {
-    "message": "Inspect debug info"
-  },
-  "app.minecraft-auth-error.no-error-message": {
-    "message": "No error message."
-  },
-  "app.minecraft-auth-error.minecraft_auth_token_expired.what": {
-    "message": "Your saved Microsoft sign-in token has expired or was revoked, so Kumo app cannot refresh your Minecraft session."
-  },
-  "app.minecraft-auth-error.minecraft_auth_token_expired.step-1": {
-    "message": "Sign out of the affected Minecraft account in Kumo app"
-  },
-  "app.minecraft-auth-error.minecraft_auth_token_expired.step-2": {
-    "message": "Sign in to the account again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_token_expired.step-3": {
-    "message": "Once the new sign-in finishes, try launching Minecraft again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.what": {
-    "message": "Xbox services rejected the first sign-in response. This is most often caused by your system clock or time zone being out of sync."
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-1": {
-    "message": "Open your system date and time settings"
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-2": {
-    "message": "Turn on automatic time zone and automatic time, if available"
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-3": {
-    "message": "Use the sync option in your system settings to synchronize the clock"
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-4": {
-    "message": "Restart Kumo app"
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-5": {
-    "message": "Try signing in again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_rate_limited.what": {
-    "message": "Microsoft or Minecraft temporarily blocked the sign-in request because there were too many recent attempts."
-  },
-  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-1": {
-    "message": "Wait about an hour before trying again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-2": {
-    "message": "Restart Kumo app after waiting"
-  },
-  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-3": {
-    "message": "Try signing in once more"
-  },
-  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-4": {
-    "message": "If the same message appears, wait longer before retrying so the temporary limit can clear"
-  },
-  "app.minecraft-auth-error.minecraft_auth_service_unavailable.what": {
-    "message": "Minecraft's authentication service is returning a server error, so Kumo app cannot finish signing you in right now."
-  },
-  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-1": {
-    "message": "Wait a few minutes and try signing in again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-2": {
-    "message": "Check <a href=\"https://support.xbox.com/xbox-live-status\">Xbox Status</a> for current service issues"
-  },
-  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-3": {
-    "message": "Try signing in with the <a href=\"https://www.minecraft.net/en-us/download\">official Minecraft Launcher</a> to confirm whether Minecraft sign-in is also affected there"
-  },
-  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-4": {
-    "message": "If the service is healthy and this keeps happening, contact support with the debug information below"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.what": {
-    "message": "Minecraft services could not return a Java Edition profile for this account. This most often happens when the game was purchased recently, the Java profile has not finished being created, or the wrong Microsoft account is being used."
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.step-1": {
-    "message": "Sign in with the <a href=\"https://www.minecraft.net/en-us/download\">official Minecraft Launcher</a>"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.step-2": {
-    "message": "Launch Minecraft: Java Edition once from the official launcher"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.step-3": {
-    "message": "Wait up to an hour if the purchase or profile setup was recent"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.step-4": {
-    "message": "Make sure you are using the Microsoft account that owns Minecraft. See <a href=\"https://support.modrinth.com/en/articles/9409136-finding-the-right-xbox-account\">Finding the right Xbox account</a> for help"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.step-5": {
-    "message": "Try signing in to Kumo app again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.what": {
-    "message": "Kumo app could not connect to a Microsoft, Xbox, or Minecraft service needed for sign-in. This is usually caused by a local network, DNS, proxy, firewall, hosts file, VPN, or antivirus issue."
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.step-1": {
-    "message": "Restart Kumo app and try signing in again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.step-2": {
-    "message": "Check that your internet connection is working"
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.step-3": {
-    "message": "Allow Kumo app through your firewall, antivirus, proxy, VPN, and hosts file rules"
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.step-4": {
-    "message": "Try a different network or temporarily disable VPN/proxy software if you use one"
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.step-5": {
-    "message": "If routing or DNS is the issue, a service like Cloudflare WARP can sometimes help"
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.what": {
-    "message": "Kumo app could not connect to a Microsoft, Xbox, or Minecraft service needed for sign-in. This is usually caused by a local network, DNS, proxy, firewall, hosts file, VPN, or antivirus issue."
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-1": {
-    "message": "Restart Kumo app and try signing in again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-2": {
-    "message": "Check that your internet connection is working"
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-3": {
-    "message": "Allow Kumo app through your firewall, antivirus, proxy, VPN, and hosts file rules"
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-4": {
-    "message": "Try a different network or temporarily disable VPN/proxy software if you use one"
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-5": {
-    "message": "If routing or DNS is the issue, a service like Cloudflare WARP can sometimes help"
-  },
-  "app.minecraft-auth-error.minecraft_auth_age_verification.what": {
-    "message": "Your Minecraft/Xbox Live account requires age verification to comply with UK regulations. You must complete this before signing in."
-  },
-  "app.minecraft-auth-error.minecraft_auth_age_verification.step-1": {
-    "message": "Go to the <a href=\"https://www.minecraft.net/en-us/login\">Minecraft Login</a> page and sign in"
-  },
-  "app.minecraft-auth-error.minecraft_auth_age_verification.step-2": {
-    "message": "Follow the instructions to verify your age"
-  },
-  "app.minecraft-auth-error.minecraft_auth_age_verification.step-3": {
-    "message": "Once verified, try signing in again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_age_verification.step-4": {
-    "message": "For additional help, visit <a href=\"https://support.xbox.com/en-GB/help/family-online-safety/online-safety/UK-age-verification\">UK age verification on Xbox</a>"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.what": {
-    "message": "This account doesn't have an Xbox profile set up or doesn't own Minecraft."
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-1": {
-    "message": "Make sure Minecraft is purchased on this account"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-2": {
-    "message": "Visit <a href=\"https://www.minecraft.net/en-us/login\">Minecraft Login</a> and sign in"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-3": {
-    "message": "Complete Xbox profile setup if prompted"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-4": {
-    "message": "Once finished, try signing in again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_region_unavailable.what": {
-    "message": "Xbox Live isn't available in your region, so sign-in is blocked."
-  },
-  "app.minecraft-auth-error.minecraft_auth_region_unavailable.step-1": {
-    "message": "Xbox services must be supported in your country before you can sign in"
-  },
-  "app.minecraft-auth-error.minecraft_auth_region_unavailable.step-2": {
-    "message": "Check <a href=\"https://www.xbox.com/en-US/regions\">Xbox Availability</a> for supported regions"
-  },
-  "app.minecraft-auth-error.minecraft_auth_adult_verification.what": {
-    "message": "This account requires adult verification under South Korean regulations."
-  },
-  "app.minecraft-auth-error.minecraft_auth_adult_verification.step-1": {
-    "message": "Visit <a href=\"https://www.xbox.com\">Xbox</a> and sign in"
-  },
-  "app.minecraft-auth-error.minecraft_auth_adult_verification.step-2": {
-    "message": "Complete the identity verification process"
-  },
-  "app.minecraft-auth-error.minecraft_auth_adult_verification.step-3": {
-    "message": "Once finished, try signing in again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_underage.what": {
-    "message": "This account is underage and not linked to a Microsoft family group."
-  },
-  "app.minecraft-auth-error.minecraft_auth_underage.step-1": {
-    "message": "Review the <a href=\"https://help.minecraft.net/hc/en-us/articles/4408968616077\">Family Setup Guide</a>"
-  },
-  "app.minecraft-auth-error.minecraft_auth_underage.step-2": {
-    "message": "Join or create a family group as instructed"
-  },
-  "app.minecraft-auth-error.minecraft_auth_underage.step-3": {
-    "message": "Once finished, try signing in again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_banned.what": {
-    "message": "This account was suspended for violating Xbox Community Standards."
-  },
-  "app.minecraft-auth-error.minecraft_auth_banned.step-1": {
-    "message": "Visit <a href=\"https://support.xbox.com\">Xbox Support</a> and review the enforcement details"
-  },
-  "app.minecraft-auth-error.minecraft_auth_banned.step-2": {
-    "message": "Submit an appeal if one is available"
-  },
-  "app.minecraft-auth-error.minecraft_auth_restricted.what": {
-    "message": "This account is restricted and doesn't have permission to play online."
-  },
-  "app.minecraft-auth-error.minecraft_auth_restricted.step-1": {
-    "message": "Have a guardian sign in to <a href=\"https://account.microsoft.com/family/\">Microsoft Family</a>"
-  },
-  "app.minecraft-auth-error.minecraft_auth_restricted.step-2": {
-    "message": "Update online play permissions"
-  },
-  "app.minecraft-auth-error.minecraft_auth_restricted.step-3": {
-    "message": "Once finished, try signing in again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.what": {
-    "message": "This account hasn't accepted Xbox's Terms of Service."
-  },
-  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.step-1": {
-    "message": "Visit <a href=\"https://www.xbox.com\">Xbox</a> and sign in"
-  },
-  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.step-2": {
-    "message": "Accept the Terms if prompted"
-  },
-  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.step-3": {
-    "message": "Once finished, try signing in again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.what": {
-    "message": "Xbox services rejected the request to authorize this account for Minecraft services, but did not return a specific account restriction that Kumo app recognizes."
-  },
-  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-1": {
-    "message": "Sign in with the <a href=\"https://www.minecraft.net/en-us/download\">official Minecraft Launcher</a>"
-  },
-  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-2": {
-    "message": "Complete any prompts shown by Microsoft, Xbox, or Minecraft"
-  },
-  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-3": {
-    "message": "Try signing in to Kumo app again"
-  },
-  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-4": {
-    "message": "If the official launcher also fails, follow the error shown there or contact Xbox Support"
-  },
-  "app.instance.page-header.locked": {
-    "message": "Locked"
-  },
-  "app.instance.page-header.locked-aria": {
-    "message": "Locked instance information"
-  },
-  "app.instance.page-header.shared": {
-    "message": "Shared"
-  },
-  "app.instance.page-header.shared-aria": {
-    "message": "Shared instance information"
-  },
-  "app.instance.page-header.loader-version-tooltip": {
-    "message": "Mod loader and Minecraft version"
-  },
-  "app.instance.page-header.total-playtime": {
-    "message": "Total playtime"
-  },
-  "app.instance.page-header.last-played-tooltip": {
-    "message": "Last played"
   }
 }
