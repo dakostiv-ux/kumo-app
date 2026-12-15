@@ -50,10 +50,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
-import {
-	translateNamedItems,
-	translateSearchHits,
-} from '@/features/translation/service'
+import { translateNamedItems } from '@/features/translation/service'
 import { get_project, get_search_results_v3, get_version_many } from '@/helpers/cache.js'
 import {
 	get_installed_project_ids as getInstalledProjectIds,
@@ -1232,7 +1229,6 @@ async function search(requestParams: string) {
 	if (isServer) {
 		const hits = rawResults.result.hits ?? []
 		updateServerHits(hits)
-		void applySearchHitTranslations(hits, 'serverHits')
 		return {
 			projectHits: [],
 			serverHits: hits,
@@ -1257,30 +1253,11 @@ async function search(requestParams: string) {
 		return mapped
 	})
 
-	void applySearchHitTranslations(hits, 'projectHits')
 	return {
 		projectHits: hits,
 		serverHits: [],
 		total_hits: rawResults.result.total_hits,
 		per_page: rawResults.result.hits_per_page,
-	}
-}
-
-async function applySearchHitTranslations<T extends object>(
-	hits: T[],
-	kind: 'projectHits' | 'serverHits',
-) {
-	const translated = await translateSearchHits(hits)
-	if (translated === hits) return
-
-	const current =
-		kind === 'projectHits' ? searchState.projectHits.value : searchState.serverHits.value
-	if (current !== hits) return
-
-	if (kind === 'projectHits') {
-		searchState.projectHits.value = translated as typeof searchState.projectHits.value
-	} else {
-		searchState.serverHits.value = translated as typeof searchState.serverHits.value
 	}
 }
 
