@@ -1610,6 +1610,27 @@
   "app.notification.warning": {
     "message": "Advertencia"
   },
+  "app.plugins-page.empty": {
+    "message": "Aún no hay contribuciones de interfaz de plugins."
+  },
+  "app.plugins-page.heading": {
+    "message": "Plugins"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "No se pudo instalar el plugin: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "Plugin «{name}» instalado."
+  },
+  "app.plugins-page.manage": {
+    "message": "Gestionar plugins"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "No hay plugins instalados. Instala un archivo .plugin desde la página de ajustes para verlo aquí."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "Extensiones instaladas desde paquetes .plugin. Gestiónalas en Ajustes → Sistema → Plugins."
+  },
   "app.project.actions.label": {
     "message": "Acciones del proyecto"
   },
@@ -2954,6 +2975,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "Autor"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Eliminar"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "¿Eliminar el plugin «{name}»? Esta acción no se puede deshacer."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Eliminar plugin"
+  },
+  "app.settings.plugins.description": {
+    "message": "Instala paquetes .plugin para añadir a Kumo app pestañas, widgets y botones propios."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Desactivado"
+  },
+  "app.settings.plugins.empty": {
+    "message": "Aún no hay plugins instalados."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Activado"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Punto de entrada"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Ocultar información"
+  },
+  "app.settings.plugins.info": {
+    "message": "Información"
+  },
+  "app.settings.plugins.install": {
+    "message": "Instalar plugin"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "No se pudo instalar el plugin: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "Plugin «{name}» instalado."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Instalando…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Ubicación"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "Este plugin no solicita permisos especiales."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Abrir página de plugins"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Permisos"
+  },
+  "app.settings.plugins.title": {
+    "message": "Plugins"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "Plugin «{name}» eliminado."
+  },
+  "app.settings.plugins.version": {
+    "message": "Versión"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Los anuncios hacen posible a Kumo y financian los pagos a los creadores. Nuestros socios pueden guardar o acceder a cookies en la aplicación para personalizar anuncios y medir su rendimiento. Puedes rechazar esto o administrar tus preferencias abajo."
   },
@@ -3397,6 +3484,9 @@
   },
   "app.settings.tabs.launch-hooks": {
     "message": "Hooks de inicio"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "Plugins"
   },
   "app.settings.tabs.privacy": {
     "message": "Privacidad"

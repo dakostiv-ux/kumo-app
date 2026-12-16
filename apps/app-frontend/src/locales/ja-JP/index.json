@@ -1610,6 +1610,27 @@
   "app.notification.warning": {
     "message": "警告"
   },
+  "app.plugins-page.empty": {
+    "message": "プラグイン インターフェイス要素はまだありません。"
+  },
+  "app.plugins-page.heading": {
+    "message": "プラグイン"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "プラグインのインストールに失敗しました: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "プラグイン「{name}」がインストールされました。"
+  },
+  "app.plugins-page.manage": {
+    "message": "プラグインの管理"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "プラグインがインストールされていません。ここで確認するには、設定ページから .plugin ファイルをインストールします。"
+  },
+  "app.plugins-page.subtitle": {
+    "message": ".plugin パッケージからインストールされる拡張機能。設定 → システム → プラグインで管理します。"
+  },
   "app.project.actions.label": {
     "message": "プロジェクトの操作"
   },
@@ -2954,6 +2975,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "著者"
+  },
+  "app.settings.plugins.delete": {
+    "message": "項目の削除"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "プラグイン「{name}」を削除しますか?これを元に戻すことはできません。"
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "プラグインの削除"
+  },
+  "app.settings.plugins.description": {
+    "message": ".plugin パッケージをインストールして、カスタム タブ、ウィジェット、ボタンを使用して Kumo アプリを拡張します。"
+  },
+  "app.settings.plugins.disabled": {
+    "message": "無効"
+  },
+  "app.settings.plugins.empty": {
+    "message": "まだプラグインがインストールされていません。"
+  },
+  "app.settings.plugins.enabled": {
+    "message": "有効"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "エントリーポイント"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "情報を隠す"
+  },
+  "app.settings.plugins.info": {
+    "message": "情報"
+  },
+  "app.settings.plugins.install": {
+    "message": "プラグインのインストール"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "プラグインのインストールに失敗しました: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "プラグイン「{name}」がインストールされました。"
+  },
+  "app.settings.plugins.installing": {
+    "message": "インストール中…"
+  },
+  "app.settings.plugins.location": {
+    "message": "位置"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "このプラグインは特別な権限を要求しません。"
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "プラグインページを開く"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "権限"
+  },
+  "app.settings.plugins.title": {
+    "message": "プラグイン"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "プラグイン「{name}」が削除されました。"
+  },
+  "app.settings.plugins.version": {
+    "message": "バージョン"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Kumoは広告収益によって運営され、クリエイターへの報酬もその収益から支払われています。当社のパートナーは、広告のパーソナライズや効果測定のために、アプリ内でCookieを保存・利用する場合があります。この機能は下のボタンから個別に拒否や許可または変更することができます。"
   },
@@ -3397,6 +3484,9 @@
   },
   "app.settings.tabs.launch-hooks": {
     "message": "起動フック"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "プラグイン"
   },
   "app.settings.tabs.privacy": {
     "message": "プライバシー設定"

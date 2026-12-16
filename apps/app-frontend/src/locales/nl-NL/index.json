@@ -1610,6 +1610,27 @@
   "app.notification.warning": {
     "message": "Waarschuwing"
   },
+  "app.plugins-page.empty": {
+    "message": "Plugins hebben nog geen interface-bijdragen geleverd."
+  },
+  "app.plugins-page.heading": {
+    "message": "Plug-ins"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "Kan plug-in niet installeren: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "Plug-in '{name}' geïnstalleerd."
+  },
+  "app.plugins-page.manage": {
+    "message": "Plug-ins beheren"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "Geen plug-ins geïnstalleerd. Installeer een .plugin-bestand op de instellingenpagina om het hier te zien."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "Extensies geïnstalleerd vanuit .plugin-pakketten. Beheer ze via Instellingen → Systeem → Plug-ins."
+  },
   "app.project.actions.label": {
     "message": "Projectacties"
   },
@@ -2945,6 +2966,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "Auteur"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Verwijderen"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "Plug-in '{name}' verwijderen? Dit kan niet ongedaan worden gemaakt."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Plug-in verwijderen"
+  },
+  "app.settings.plugins.description": {
+    "message": "Installeer .plugin-pakketten om Kumo app uit te breiden met eigen tabbladen, widgets en knoppen."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Uitgeschakeld"
+  },
+  "app.settings.plugins.empty": {
+    "message": "Nog geen plug-ins geïnstalleerd."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Ingeschakeld"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Toegangspunt"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Info verbergen"
+  },
+  "app.settings.plugins.info": {
+    "message": "Info"
+  },
+  "app.settings.plugins.install": {
+    "message": "Plug-in installeren"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "Kan plug-in niet installeren: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "Plug-in '{name}' geïnstalleerd."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Installeren…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Locatie"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "Deze plug-in vraagt geen speciale machtigingen."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Plug-ins-pagina openen"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Machtigingen"
+  },
+  "app.settings.plugins.title": {
+    "message": "Plug-ins"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "Plug-in '{name}' verwijderd."
+  },
+  "app.settings.plugins.version": {
+    "message": "Versie"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Advertenties maken Kumo mogelijk en financieren de uitbetalingen aan makers. Onze partners kunnen cookies in de app opslaan of gebruiken om advertenties te personaliseren en de prestaties te meten. Je kunt je hieronder afmelden of je voorkeuren beheren."
   },
@@ -3364,6 +3451,9 @@
   },
   "app.settings.tabs.launch-hooks": {
     "message": "Opstart-hooks"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "Plug-ins"
   },
   "app.settings.tabs.privacy": {
     "message": "Privacy"

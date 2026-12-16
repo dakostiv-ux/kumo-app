@@ -1598,6 +1598,27 @@
   "app.notification.warning": {
     "message": "警告"
   },
+  "app.plugins-page.empty": {
+    "message": "插件尚未添加任何介面元素。"
+  },
+  "app.plugins-page.heading": {
+    "message": "外掛"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "安裝插件失敗：{message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "已安裝外掛程式「{name}」。"
+  },
+  "app.plugins-page.manage": {
+    "message": "管理插件"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "沒有安裝插件。從設定頁面安裝 .plugin 檔案以在此處查看。"
+  },
+  "app.plugins-page.subtitle": {
+    "message": "從 .plugin 套件安裝的擴充。在設定 → 系統 → 插件中管理它們。"
+  },
   "app.project.actions.label": {
     "message": "專案動作"
   },
@@ -2933,6 +2954,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "作者"
+  },
+  "app.settings.plugins.delete": {
+    "message": "刪除"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "刪除外掛程式“{name}”？此操作無法撤銷。"
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "刪除插件"
+  },
+  "app.settings.plugins.description": {
+    "message": "安裝 .plugin 套件以使用自訂標籤、小工具和按鈕擴展 Kumo 應用程式。"
+  },
+  "app.settings.plugins.disabled": {
+    "message": "已停用"
+  },
+  "app.settings.plugins.empty": {
+    "message": "尚未安裝任何插件。"
+  },
+  "app.settings.plugins.enabled": {
+    "message": "已開啟"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "入口點"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "隱藏訊息"
+  },
+  "app.settings.plugins.info": {
+    "message": "資訊"
+  },
+  "app.settings.plugins.install": {
+    "message": "安裝插件"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "安裝插件失敗：{message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "已安裝外掛程式「{name}」。"
+  },
+  "app.settings.plugins.installing": {
+    "message": "正在安裝..."
+  },
+  "app.settings.plugins.location": {
+    "message": "文件位置"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "該插件不需要特殊權限。"
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "開啟插件頁面"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "權限"
+  },
+  "app.settings.plugins.title": {
+    "message": "外掛"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "外掛程式“{name}”已刪除。"
+  },
+  "app.settings.plugins.version": {
+    "message": "版本"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "廣告使 Kumo 得以營運，並為創作者提供收益。我們的合作夥伴可能會在應用程式中儲存或存取 Cookie，以實現個人化廣告並衡量廣告成效。你可以在下方選擇退出或管理偏好設定。"
   },
@@ -3358,6 +3445,9 @@
   },
   "app.settings.tabs.launch-hooks": {
     "message": "啟動掛勾"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "外掛"
   },
   "app.settings.tabs.privacy": {
     "message": "隱私"

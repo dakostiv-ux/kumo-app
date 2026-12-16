@@ -1475,6 +1475,27 @@
   "app.notification.warning": {
     "message": "אזהרה"
   },
+  "app.plugins-page.empty": {
+    "message": "עדיין לא נוספו רכיבי ממשק על ידי תוספים."
+  },
+  "app.plugins-page.heading": {
+    "message": "תוספים"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "התקנת התוסף נכשלה: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "התוסף '{name}' הותקן."
+  },
+  "app.plugins-page.manage": {
+    "message": "ניהול תוספים"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "לא הותקנו תוספים. התקן קובץ .plugin מדף ההגדרות כדי לראותו כאן."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "הרחבות שהותקנו מחבילות .plugin. נהל אותן בהגדרות → מערכת → תוספים."
+  },
   "app.project.actions.label": {
     "message": "פעולות פרויקט"
   },
@@ -1748,6 +1769,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "מחבר"
+  },
+  "app.settings.plugins.delete": {
+    "message": "מחק"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "למחוק את התוסף '{name}'? לא ניתן לבטל פעולה זו."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "מחיקת תוסף"
+  },
+  "app.settings.plugins.description": {
+    "message": "התקן חבילות .plugin כדי להוסיף ל-Kumo app לשוניות, וידג׳טים וכפתורים מותאמים אישית."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "מושבת"
+  },
+  "app.settings.plugins.empty": {
+    "message": "עדיין לא הותקנו תוספים."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "מופעל"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "נקודת כניסה"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "הסתר מידע"
+  },
+  "app.settings.plugins.info": {
+    "message": "מידע"
+  },
+  "app.settings.plugins.install": {
+    "message": "התקן תוסף"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "התקנת התוסף נכשלה: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "התוסף '{name}' הותקן."
+  },
+  "app.settings.plugins.installing": {
+    "message": "מתקין…"
+  },
+  "app.settings.plugins.location": {
+    "message": "מיקום"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "תוסף זה אינו מבקש הרשאות מיוחדות."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "פתח דף תוספים"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "הרשאות"
+  },
+  "app.settings.plugins.title": {
+    "message": "תוספים"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "התוסף '{name}' הוסר."
+  },
+  "app.settings.plugins.version": {
+    "message": "גרסה"
+  },
   "app.settings.resource-management.maximum-concurrent-downloads.description": {
     "message": "מספר הקבצים שהאפליקציה יכולה להוריד בו זמנית. יש להוריד מספר זה אם ההורדות אינן אמינות בחיבור שלך. נדרש הפעלה מחדש של האפליקציה."
   },
@@ -1780,6 +1867,9 @@
   },
   "app.settings.tabs.language": {
     "message": "שפה"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "תוספים"
   },
   "app.settings.tabs.privacy": {
     "message": "פרטיות"

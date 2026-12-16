@@ -266,6 +266,9 @@
   "app.browse.project-type.mods": {
     "message": "Mods"
   },
+  "app.browse.project-type.plugins": {
+    "message": "ปลั๊กอิน"
+  },
   "app.browse.project-type.resource-packs": {
     "message": "Resource Packs"
   },
@@ -653,6 +656,27 @@
   "app.modal.update-to-play.header": {
     "message": "อัปเดตเพื่อเล่น"
   },
+  "app.plugins-page.empty": {
+    "message": "ยังไม่มีปลั๊กอินใดเพิ่มองค์ประกอบ UI"
+  },
+  "app.plugins-page.heading": {
+    "message": "ปลั๊กอิน"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "ติดตั้งปลั๊กอินไม่สำเร็จ: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "ติดตั้งปลั๊กอิน '{name}' แล้ว"
+  },
+  "app.plugins-page.manage": {
+    "message": "จัดการปลั๊กอิน"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "ยังไม่มีปลั๊กอินที่ติดตั้ง ติดตั้งไฟล์ .plugin จากหน้าการตั้งค่าเพื่อดูที่นี่"
+  },
+  "app.plugins-page.subtitle": {
+    "message": "ส่วนขยายที่ติดตั้งจากแพ็กเกจ .plugin จัดการได้ในการตั้งค่า → ระบบ → ปลั๊กอิน"
+  },
   "app.project.install-button.already-installed": {
     "message": "โปรเจคนี้ถูกติดตั้งแล้ว"
   },
@@ -685,6 +709,72 @@
   },
   "app.settings.game-options.validation.no-compatible-instances": {
     "message": "ชุดเซิร์ฟเวอร์บางรายการไม่รองรับการตั้งค่านี้"
+  },
+  "app.settings.plugins.author": {
+    "message": "ผู้เขียน"
+  },
+  "app.settings.plugins.delete": {
+    "message": "ลบ"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "ลบปลั๊กอิน '{name}'? การกระทำนี้ไม่สามารถยกเลิกได้"
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "ลบปลั๊กอิน"
+  },
+  "app.settings.plugins.description": {
+    "message": "ติดตั้งแพ็กเกจ .plugin เพื่อเพิ่มแท็บ วิดเจ็ต และปุ่มที่กำหนดเองให้ Kumo app"
+  },
+  "app.settings.plugins.disabled": {
+    "message": "ปิดใช้งาน"
+  },
+  "app.settings.plugins.empty": {
+    "message": "ยังไม่มีปลั๊กอินที่ติดตั้ง"
+  },
+  "app.settings.plugins.enabled": {
+    "message": "เปิดใช้งาน"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "จุดเริ่มต้น"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "ซ่อนข้อมูล"
+  },
+  "app.settings.plugins.info": {
+    "message": "ข้อมูล"
+  },
+  "app.settings.plugins.install": {
+    "message": "ติดตั้งปลั๊กอิน"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "ติดตั้งปลั๊กอินไม่สำเร็จ: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "ติดตั้งปลั๊กอิน '{name}' แล้ว"
+  },
+  "app.settings.plugins.installing": {
+    "message": "กำลังติดตั้ง…"
+  },
+  "app.settings.plugins.location": {
+    "message": "ตำแหน่ง"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "ปลั๊กอินนี้ไม่ได้ขอสิทธิ์พิเศษ"
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "เปิดหน้าปลั๊กอิน"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "สิทธิ์"
+  },
+  "app.settings.plugins.title": {
+    "message": "ปลั๊กอิน"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "ลบปลั๊กอิน '{name}' แล้ว"
+  },
+  "app.settings.plugins.version": {
+    "message": "เวอร์ชัน"
   },
   "app.settings.privacy.discord-rich-presence.description": {
     "message": "แสดงแอป Kumo เป็นกิจกรรมปัจจุบันของคุณบน Discord การดำเนินการนี้จะไม่ส่งผลต่อสถานะ Rich Presence ที่เพิ่มโดยม็อดในชุดเซิร์ฟเวอร์ จำเป็นต้องรีสตาร์ทแอปพลิเคชัน"
@@ -739,6 +829,9 @@
   },
   "app.settings.tabs.language": {
     "message": "ภาษา"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "ปลั๊กอิน"
   },
   "app.settings.tabs.privacy": {
     "message": "ความเป็นส่วนตัว"

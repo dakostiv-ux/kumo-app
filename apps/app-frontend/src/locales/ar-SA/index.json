@@ -266,6 +266,9 @@
   "app.browse.project-type.mods": {
     "message": "المودات"
   },
+  "app.browse.project-type.plugins": {
+    "message": "الإضافات"
+  },
   "app.browse.project-type.resource-packs": {
     "message": "الريسورسباكات"
   },
@@ -1396,6 +1399,27 @@
   },
   "app.notification.warning": {
     "message": "تحذير"
+  },
+  "app.plugins-page.empty": {
+    "message": "لم تضف أي إضافات عناصر واجهة بعد."
+  },
+  "app.plugins-page.heading": {
+    "message": "الإضافات"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "فشل تثبيت الإضافة: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "تم تثبيت الإضافة «{name}»."
+  },
+  "app.plugins-page.manage": {
+    "message": "إدارة الإضافات"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "لا توجد إضافات مثبتة. ثبّت ملف .plugin من صفحة الإعدادات لعرضه هنا."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "امتدادات مثبتة من حزم .plugin. أدرها من الإعدادات → النظام → الإضافات."
   },
   "app.project.actions.label": {
     "message": "إجراءات المشروع"
@@ -2717,6 +2741,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "المؤلف"
+  },
+  "app.settings.plugins.delete": {
+    "message": "حذف"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "حذف الإضافة «{name}»؟ لا يمكن التراجع عن هذا الإجراء."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "حذف الإضافة"
+  },
+  "app.settings.plugins.description": {
+    "message": "ثبّت حزم .plugin لإضافة علامات تبويب وودجات وأزرار مخصصة إلى Kumo app."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "معطلة"
+  },
+  "app.settings.plugins.empty": {
+    "message": "لم يتم تثبيت أي إضافات بعد."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "مفعلة"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "نقطة الدخول"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "إخفاء المعلومات"
+  },
+  "app.settings.plugins.info": {
+    "message": "معلومات"
+  },
+  "app.settings.plugins.install": {
+    "message": "تثبيت إضافة"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "فشل تثبيت الإضافة: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "تم تثبيت الإضافة «{name}»."
+  },
+  "app.settings.plugins.installing": {
+    "message": "جارٍ التثبيت…"
+  },
+  "app.settings.plugins.location": {
+    "message": "الموقع"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "هذه الإضافة لا تطلب أي أذونات خاصة."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "فتح صفحة الإضافات"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "الأذونات"
+  },
+  "app.settings.plugins.title": {
+    "message": "الإضافات"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "تمت إزالة الإضافة «{name}»."
+  },
+  "app.settings.plugins.version": {
+    "message": "الإصدار"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "الإعلانات تجعل Kumo ممكناً وتمول مدفوعات المنشئين. قد يقوم شركاؤنا بتخزين أو الوصول إلى ملفات تعريف الارتباط (cookies) في التطبيق لتخصيص الإعلانات وقياس الأداء. يمكنك إلغاء الاشتراك أو إدارة تفضيلاتك أدناه."
   },
@@ -3058,6 +3148,9 @@
   },
   "app.settings.tabs.launch-hooks": {
     "message": "إجراءات تشغيل إضافية"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "الإضافات"
   },
   "app.settings.tabs.privacy": {
     "message": "الخصوصية"

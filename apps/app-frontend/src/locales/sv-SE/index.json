@@ -1559,6 +1559,27 @@
   "app.notification.warning": {
     "message": "Varning"
   },
+  "app.plugins-page.empty": {
+    "message": "Inga plugins har ännu bidragit med gränssnittselement."
+  },
+  "app.plugins-page.heading": {
+    "message": "Plugins"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "Det gick inte att installera pluginet: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "Pluginet ”{name}” har installerats."
+  },
+  "app.plugins-page.manage": {
+    "message": "Hantera plugins"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "Inga plugins installerade. Installera en .plugin-fil på inställningssidan för att se den här."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "Tillägg installerade från .plugin-paket. Hantera dem under Inställningar → System → Plugins."
+  },
   "app.project.actions.label": {
     "message": "Projektåtgärder"
   },
@@ -2792,6 +2813,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "Författare"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Ta bort"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "Ta bort pluginet ”{name}”? Detta kan inte ångras."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Ta bort plugin"
+  },
+  "app.settings.plugins.description": {
+    "message": "Installera .plugin-paket för att lägga till egna flikar, widgets och knappar i Kumo app."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Inaktiverad"
+  },
+  "app.settings.plugins.empty": {
+    "message": "Inga plugins installerade ännu."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Aktiverad"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Startpunkt"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Dölj info"
+  },
+  "app.settings.plugins.info": {
+    "message": "Info"
+  },
+  "app.settings.plugins.install": {
+    "message": "Installera plugin"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "Det gick inte att installera pluginet: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "Pluginet ”{name}” har installerats."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Installerar…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Plats"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "Det här pluginet begär inga särskilda behörigheter."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Öppna pluginsidan"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Behörigheter"
+  },
+  "app.settings.plugins.title": {
+    "message": "Plugins"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "Pluginet ”{name}” har tagits bort."
+  },
+  "app.settings.plugins.version": {
+    "message": "Version"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Annonser gör Kumo möjligt och finansierar utbetalningar till skapare. Våra partner kan lagra eller komma åt kakor i appen för att rikta annonser och mäta statistik. Du kan välja bort eller hantera dina inställningar nedan."
   },
@@ -3070,6 +3157,9 @@
   },
   "app.settings.tabs.language": {
     "message": "Språk"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "Plugins"
   },
   "app.settings.tabs.privacy": {
     "message": "Integritet"

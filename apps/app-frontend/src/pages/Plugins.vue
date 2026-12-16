@@ -110,9 +110,9 @@ function pluginFor(id: string): KumoPluginInfo | undefined {
 }
 
 function pluginIcon(plugin: KumoPluginInfo): string | null {
-	return plugin.has_icon
-		? convertFileSrc(`${plugin.dir}/${plugin.icon_file || 'logo.png'}`)
-		: null
+	if (plugin.has_icon)
+		return convertFileSrc(`${plugin.dir}/${plugin.icon_file || 'logo.png'}`)
+	return new URL('@/assets/skins/steve.png', import.meta.url).href
 }
 
 watch(

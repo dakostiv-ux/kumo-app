@@ -281,6 +281,9 @@
   "app.browse.project-type.mods": {
     "message": "Modit"
   },
+  "app.browse.project-type.plugins": {
+    "message": "Lisäosat"
+  },
   "app.browse.project-type.resource-packs": {
     "message": "Resurssipaketit"
   },
@@ -971,6 +974,27 @@
   "app.modal.update-to-play.header": {
     "message": "Päivitä pelataksesi"
   },
+  "app.plugins-page.empty": {
+    "message": "Lisäosat eivät ole vielä lisänneet käyttöliittymäelementtejä."
+  },
+  "app.plugins-page.heading": {
+    "message": "Lisäosat"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "Lisäosan asentaminen epäonnistui: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "Lisäosa ”{name}” asennettiin."
+  },
+  "app.plugins-page.manage": {
+    "message": "Hallitse lisäosia"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "Lisäosia ei ole asennettu. Asenna .plugin-tiedosto asetussivulta nähdäksesi sen täällä."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "Laajennukset asennettu .plugin-paketeista. Hallitse niitä kohdassa Asetukset → Järjestelmä → Lisäosat."
+  },
   "app.project.install-button.already-installed": {
     "message": "Tämä projekti on jo asenntettu"
   },
@@ -988,6 +1012,72 @@
   },
   "app.settings.downloading": {
     "message": "Ladataan v{version}"
+  },
+  "app.settings.plugins.author": {
+    "message": "Tekijä"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Poista"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "Poistetaanko lisäosa ”{name}”? Tätä ei voi peruuttaa."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Poista lisäosa"
+  },
+  "app.settings.plugins.description": {
+    "message": "Asenna .plugin-paketteja lisätäksesi Kumo appiin omia välilehtiä, widgetejä ja painikkeita."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Pois käytöstä"
+  },
+  "app.settings.plugins.empty": {
+    "message": "Lisäosia ei ole vielä asennettu."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Käytössä"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Sisääntulopiste"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Piilota tiedot"
+  },
+  "app.settings.plugins.info": {
+    "message": "Tiedot"
+  },
+  "app.settings.plugins.install": {
+    "message": "Asenna lisäosa"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "Lisäosan asentaminen epäonnistui: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "Lisäosa ”{name}” asennettiin."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Asennetaan…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Sijainti"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "Tämä lisäosa ei pyydä erityisiä oikeuksia."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Avaa lisäosasivu"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Käyttöoikeudet"
+  },
+  "app.settings.plugins.title": {
+    "message": "Lisäosat"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "Lisäosa ”{name}” poistettiin."
+  },
+  "app.settings.plugins.version": {
+    "message": "Versio"
   },
   "app.settings.synced-options.game-settings.button": {
     "message": "Muokkaa peliasetuksia"
@@ -1009,6 +1099,9 @@
   },
   "app.settings.tabs.language": {
     "message": "Kieli"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "Lisäosat"
   },
   "app.settings.tabs.privacy": {
     "message": "Yksityisyys"

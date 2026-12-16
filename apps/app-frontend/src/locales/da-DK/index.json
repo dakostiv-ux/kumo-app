@@ -266,6 +266,9 @@
   "app.browse.project-type.mods": {
     "message": "Mods"
   },
+  "app.browse.project-type.plugins": {
+    "message": "Plugins"
+  },
   "app.browse.project-type.resource-packs": {
     "message": "Ressourcepakker"
   },
@@ -620,6 +623,27 @@
   "app.modal.update-to-play.update-required": {
     "message": "Opdatering krævet"
   },
+  "app.plugins-page.empty": {
+    "message": "Ingen plugins har tilføjet grænsefladeelementer endnu."
+  },
+  "app.plugins-page.heading": {
+    "message": "Plugins"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "Kunne ikke installere plugin: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "Plugin '{name}' er installeret."
+  },
+  "app.plugins-page.manage": {
+    "message": "Administrer plugins"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "Ingen plugins installeret. Installer en .plugin-fil fra indstillingssiden for at se den her."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "Udvidelser installeret fra .plugin-pakker. Administrer dem under Indstillinger → System → Plugins."
+  },
   "app.project.install-button.already-installed": {
     "message": "Dette projekt er allerede installeret"
   },
@@ -647,6 +671,72 @@
   "app.settings.downloading": {
     "message": "Downloader v{version}"
   },
+  "app.settings.plugins.author": {
+    "message": "Forfatter"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Slet"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "Slet plugin '{name}'? Dette kan ikke fortrydes."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Slet plugin"
+  },
+  "app.settings.plugins.description": {
+    "message": "Installer .plugin-pakker for at tilføje egne faner, widgets og knapper til Kumo app."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Deaktiveret"
+  },
+  "app.settings.plugins.empty": {
+    "message": "Ingen plugins installeret endnu."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Aktiveret"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Indgangspunkt"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Skjul info"
+  },
+  "app.settings.plugins.info": {
+    "message": "Info"
+  },
+  "app.settings.plugins.install": {
+    "message": "Installer plugin"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "Kunne ikke installere plugin: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "Plugin '{name}' er installeret."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Installerer…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Placering"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "Denne plugin anmoder ikke om særlige tilladelser."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Åbn pluginsiden"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Tilladelser"
+  },
+  "app.settings.plugins.title": {
+    "message": "Plugins"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "Plugin '{name}' er fjernet."
+  },
+  "app.settings.plugins.version": {
+    "message": "Version"
+  },
   "app.settings.tabs.appearance": {
     "message": "Udseende"
   },
@@ -655,6 +745,9 @@
   },
   "app.settings.tabs.language": {
     "message": "Sprog"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "Plugins"
   },
   "app.settings.tabs.privacy": {
     "message": "Privatliv"

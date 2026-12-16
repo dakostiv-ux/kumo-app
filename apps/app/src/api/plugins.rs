@@ -332,15 +332,12 @@ fn parse_plugin_package(bytes: &[u8]) -> Result<PluginPackage> {
         )
         .into());
     }
-    let icon =
+    if let Some(icon) =
         read_zip_entry(&mut archive, &icon_name, MAX_ICON_BYTES)?
-            .ok_or_else(|| {
-                anyhow::anyhow!(
-                    "Plugin archive is missing icon '{icon_name}' (a {PLUGIN_ICON_DIMENSION}x{PLUGIN_ICON_DIMENSION} PNG is required)"
-                )
-            })?;
-    validate_png_icon(&icon)?;
-    files.insert(icon_name, icon);
+    {
+        validate_png_icon(&icon)?;
+        files.insert(icon_name, icon);
+    }
 
     Ok(PluginPackage { manifest, files })
 }
@@ -868,17 +865,6 @@ mod tests {
         let archive =
             build_plugin_zip("not json", &[("main.js", b"x".as_slice())]);
         assert!(parse_plugin_package(&archive).is_err());
-    }
-
-    #[test]
-    fn rejects_missing_icon() {
-        let manifest = r#"{"id":"no-icon","name":"No Icon","version":"1.0.0"}"#;
-        let archive = build_plugin_zip(
-            manifest,
-            &[("main.js", b"x".as_slice()), ("style.css", b"y".as_slice())],
-        );
-        let error = parse_plugin_package(&archive).unwrap_err();
-        assert!(format!("{:?}", error.0).contains("missing icon"));
     }
 
     #[test]

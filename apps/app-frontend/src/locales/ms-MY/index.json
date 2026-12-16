@@ -161,6 +161,9 @@
   "app.browse.project-type.mods": {
     "message": "Mod"
   },
+  "app.browse.project-type.plugins": {
+    "message": "Plugin"
+  },
   "app.browse.server.installing": {
     "message": "Sedang memasang"
   },
@@ -418,6 +421,27 @@
   },
   "app.news.title": {
     "message": "Berita"
+  },
+  "app.plugins-page.empty": {
+    "message": "Tiada sumbangan UI plugin lagi."
+  },
+  "app.plugins-page.heading": {
+    "message": "Plugin"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "Gagal memasang plugin: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "Plugin '{name}' telah dipasang."
+  },
+  "app.plugins-page.manage": {
+    "message": "Urus plugin"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "Tiada plugin dipasang. Pasang fail .plugin daripada halaman tetapan untuk melihatnya di sini."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "Sambungan yang dipasang daripada pakej .plugin. Uruskannya dalam Tetapan → Sistem → Plugin."
   },
   "app.project.install-button.already-installed": {
     "message": "Projek ini sudah dipasang"
@@ -1466,6 +1490,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "Pengarang"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Padam"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "Padam plugin '{name}'? Tindakan ini tidak boleh dibatalkan."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Padam plugin"
+  },
+  "app.settings.plugins.description": {
+    "message": "Pasang pakej .plugin untuk menambah tab, widget dan butang tersuai pada Kumo app."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Dilumpuhkan"
+  },
+  "app.settings.plugins.empty": {
+    "message": "Tiada plugin dipasang lagi."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Didayakan"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Titik masuk"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Sembunyi info"
+  },
+  "app.settings.plugins.info": {
+    "message": "Info"
+  },
+  "app.settings.plugins.install": {
+    "message": "Pasang plugin"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "Gagal memasang plugin: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "Plugin '{name}' telah dipasang."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Memasang…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Lokasi"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "Plugin ini tidak meminta kebenaran khas."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Buka halaman plugin"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Kebenaran"
+  },
+  "app.settings.plugins.title": {
+    "message": "Plugin"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "Plugin '{name}' telah dialih keluar."
+  },
+  "app.settings.plugins.version": {
+    "message": "Versi"
+  },
   "app.settings.resource-management.store.cache-limit.unit": {
     "message": "GiB"
   },
@@ -1489,6 +1579,9 @@
   },
   "app.settings.tabs.language": {
     "message": "Bahasa"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "Plugin"
   },
   "app.settings.tabs.privacy": {
     "message": "Privasi"

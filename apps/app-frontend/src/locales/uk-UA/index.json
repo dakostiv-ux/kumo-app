@@ -446,17 +446,11 @@
   "app.download-manager.title": {
     "message": "Менеджер завантажень"
   },
-  "app.error.copied-debug-info": {
-    "message": "Скопійовано"
-  },
-  "app.error.inspect-debug-info": {
-    "message": "Переглянути інформацію налагодження"
-  },
-  "app.error.state-init.open-backups-folder": {
-    "message": "Відкрити теку резервних копій"
-  },
   "app.error.close": {
     "message": "Закрити"
+  },
+  "app.error.copied-debug-info": {
+    "message": "Скопійовано"
   },
   "app.error.debug-help-prefix": {
     "message": "Якщо нічого не допомагає і вам потрібна допомога, відвідайте "
@@ -490,6 +484,9 @@
   },
   "app.error.get-support": {
     "message": "Отримати підтримку"
+  },
+  "app.error.inspect-debug-info": {
+    "message": "Переглянути інформацію налагодження"
   },
   "app.error.minecraft-auth.game-pass-heading": {
     "message": "Використовуєте PC Game Pass, перейшли з Bedrock або щойно придбали гру?"
@@ -557,6 +554,9 @@
   "app.error.state-init.fixes-intro": {
     "message": "Можливо, це вдасться виправити одним із таких способів:"
   },
+  "app.error.state-init.open-backups-folder": {
+    "message": "Відкрити теку резервних копій"
+  },
   "app.error.support-page": {
     "message": "нашу сторінку підтримки"
   },
@@ -575,14 +575,107 @@
   "app.error.title.state-init": {
     "message": "Помилка ініціалізації Kumo app"
   },
+  "app.export-modal.description-placeholder": {
+    "message": "Уведіть опис збірки…"
+  },
+  "app.export-modal.export-button": {
+    "message": "Експортувати"
+  },
+  "app.export-modal.export-complete": {
+    "message": "Експорт завершено"
+  },
+  "app.export-modal.export-complete-description": {
+    "message": "{name} успішно експортовано."
+  },
+  "app.export-modal.header": {
+    "message": "Експортувати збірку"
+  },
+  "app.export-modal.modpack-name-label": {
+    "message": "Назва збірки"
+  },
+  "app.export-modal.modpack-name-placeholder": {
+    "message": "Назва збірки"
+  },
+  "app.export-modal.version-number-label": {
+    "message": "Номер версії"
+  },
+  "app.export-modal.version-number-placeholder": {
+    "message": "1.0.0"
+  },
+  "app.feature-flags.empty": {
+    "message": "Немає прапорців, що відповідають «{query}»"
+  },
+  "app.feature-flags.reset": {
+    "message": "Скинути до стандартних"
+  },
+  "app.feature-flags.search": {
+    "message": "Пошук прапорців..."
+  },
+  "app.features-settings.instance-pages.title": {
+    "message": "Примірники"
+  },
+  "app.features-settings.play-page.title": {
+    "message": "Сторінка з грою"
+  },
+  "app.features-settings.quick-instances.description": {
+    "message": "Виберіть максимальну кількість останніх примірників у лівій бічній панелі. Ви також можете регулювати це перетягуванням роздільника."
+  },
+  "app.features-settings.quick-instances.title": {
+    "message": "Швидкі примірники в бічній панелі"
+  },
+  "app.features-settings.show-all-screenshots.description": {
+    "message": "Показує кнопку в лівій бічній панелі для перегляду знімків з усіх ваших примірників."
+  },
+  "app.features-settings.show-all-screenshots.title": {
+    "message": "Показувати всі знімки на бічній панелі"
+  },
+  "app.features-settings.show-files-tab.title": {
+    "message": "Показувати вкладку «Файли» в примірниках"
+  },
+  "app.features-settings.show-jump-in.description": {
+    "message": "Показувати нещодавно зіграні світи та примірники у верхній частині сторінки з грою."
+  },
+  "app.features-settings.show-jump-in.title": {
+    "message": "Показувати «Швидкий перехід»"
+  },
+  "app.features-settings.show-screenshots-tab.title": {
+    "message": "Показувати вкладку «Знімки» в примірниках"
+  },
+  "app.features-settings.show-skin-selector.description": {
+    "message": "Показувати кнопку вибору скінів у лівій бічній панелі."
+  },
+  "app.features-settings.show-skin-selector.title": {
+    "message": "Показувати гардероб у бічній панелі"
+  },
+  "app.features-settings.show-worlds-tab.title": {
+    "message": "Показувати вкладку «Світи» в примірниках"
+  },
+  "app.features-settings.sidebar.title": {
+    "message": "Бічна панель"
+  },
+  "app.features-settings.sync-across-devices.description": {
+    "message": "Використовуватиме ці налаштування у всіх авторизованих пристроях. Вимкніть, щоб зберегти окремі налаштування на цьому пристрої."
+  },
+  "app.features-settings.sync-across-devices.signed-out-tooltip": {
+    "message": "Увійдіть в обліковий запис Kumo, щоб синхронізувати налаштування."
+  },
+  "app.features-settings.sync-across-devices.title": {
+    "message": "Синхронізувати налаштування між пристроями"
+  },
+  "app.file-download.canceling": {
+    "message": "Скасування завантаження…"
+  },
+  "app.file-download.preparing": {
+    "message": "Підготовка завантаження…"
+  },
+  "app.file-download.waiting": {
+    "message": "Очікування сервера…"
+  },
   "app.friends-page.action-failed": {
     "message": "Щось пішло не так"
   },
   "app.friends-page.add-friend": {
     "message": "Додати друга"
-  },
-  "app.friends-page.streak": {
-    "message": "{days} дн. поспіль"
   },
   "app.friends-page.chat": {
     "message": "Чат та спільна гра"
@@ -758,110 +851,35 @@
   "app.friends-page.session-minutes": {
     "message": "{count} хв у грі"
   },
+  "app.friends-page.streak": {
+    "message": "{days} дн. поспіль"
+  },
   "app.friends-page.subtitle": {
     "message": "Додайте друга — авторадар сам знайде сервер, на якому він грає."
   },
   "app.friends-page.unpin": {
     "message": "Відкріпити"
   },
-  "app.url-confirm.header": {
-    "message": "Встановити {name}"
+  "app.friends.accept": {
+    "message": "Прийняти"
   },
-  "app.url-confirm.install": {
-    "message": "Встановити"
+  "app.friends.cancel": {
+    "message": "Скасувати"
   },
-  "app.url-confirm.installing-prefix": {
-    "message": "Встановлення"
+  "app.friends.ignore": {
+    "message": "Ігнорувати"
   },
-  "app.url-confirm.installing-suffix": {
-    "message": " з Kumo"
+  "app.friends.no-pending": {
+    "message": "У вас немає запитів у друзі :C"
   },
-  "app.export-modal.description-placeholder": {
-    "message": "Уведіть опис збірки…"
+  "app.friends.request-received": {
+    "message": "Запит у друзі від"
   },
-  "app.export-modal.export-button": {
-    "message": "Експортувати"
+  "app.friends.request-sent": {
+    "message": "Запит у друзі надіслано для"
   },
-  "app.export-modal.export-complete": {
-    "message": "Експорт завершено"
-  },
-  "app.export-modal.export-complete-description": {
-    "message": "{name} успішно експортовано."
-  },
-  "app.export-modal.header": {
-    "message": "Експортувати збірку"
-  },
-  "app.export-modal.modpack-name-label": {
-    "message": "Назва збірки"
-  },
-  "app.export-modal.modpack-name-placeholder": {
-    "message": "Назва збірки"
-  },
-  "app.export-modal.version-number-label": {
-    "message": "Номер версії"
-  },
-  "app.export-modal.version-number-placeholder": {
-    "message": "1.0.0"
-  },
-  "app.features-settings.instance-pages.title": {
-    "message": "Примірники"
-  },
-  "app.features-settings.play-page.title": {
-    "message": "Сторінка з грою"
-  },
-  "app.features-settings.quick-instances.description": {
-    "message": "Виберіть максимальну кількість останніх примірників у лівій бічній панелі. Ви також можете регулювати це перетягуванням роздільника."
-  },
-  "app.features-settings.quick-instances.title": {
-    "message": "Швидкі примірники в бічній панелі"
-  },
-  "app.features-settings.show-all-screenshots.description": {
-    "message": "Показує кнопку в лівій бічній панелі для перегляду знімків з усіх ваших примірників."
-  },
-  "app.features-settings.show-all-screenshots.title": {
-    "message": "Показувати всі знімки на бічній панелі"
-  },
-  "app.features-settings.show-files-tab.title": {
-    "message": "Показувати вкладку «Файли» в примірниках"
-  },
-  "app.features-settings.show-jump-in.description": {
-    "message": "Показувати нещодавно зіграні світи та примірники у верхній частині сторінки з грою."
-  },
-  "app.features-settings.show-jump-in.title": {
-    "message": "Показувати «Швидкий перехід»"
-  },
-  "app.features-settings.show-screenshots-tab.title": {
-    "message": "Показувати вкладку «Знімки» в примірниках"
-  },
-  "app.features-settings.show-skin-selector.description": {
-    "message": "Показувати кнопку вибору скінів у лівій бічній панелі."
-  },
-  "app.features-settings.show-skin-selector.title": {
-    "message": "Показувати гардероб у бічній панелі"
-  },
-  "app.features-settings.show-worlds-tab.title": {
-    "message": "Показувати вкладку «Світи» в примірниках"
-  },
-  "app.features-settings.sidebar.title": {
-    "message": "Бічна панель"
-  },
-  "app.features-settings.sync-across-devices.description": {
-    "message": "Використовуватиме ці налаштування у всіх авторизованих пристроях. Вимкніть, щоб зберегти окремі налаштування на цьому пристрої."
-  },
-  "app.features-settings.sync-across-devices.signed-out-tooltip": {
-    "message": "Увійдіть в обліковий запис Kumo, щоб синхронізувати налаштування."
-  },
-  "app.features-settings.sync-across-devices.title": {
-    "message": "Синхронізувати налаштування між пристроями"
-  },
-  "app.file-download.canceling": {
-    "message": "Скасування завантаження…"
-  },
-  "app.file-download.preparing": {
-    "message": "Підготовка завантаження…"
-  },
-  "app.file-download.waiting": {
-    "message": "Очікування сервера…"
+  "app.friends.view-requests": {
+    "message": "Запити в друзі"
   },
   "app.home.jump-back-in.actions.label": {
     "message": "Дії з примірником"
@@ -977,6 +995,9 @@
   "app.instance.actions.label": {
     "message": "Дії з примірником"
   },
+  "app.instance.add-from-file": {
+    "message": "Додати з файлу"
+  },
   "app.instance.add-server.add": {
     "message": "Додати"
   },
@@ -1073,6 +1094,15 @@
   "app.instance.confirm-delete.admonition-header": {
     "message": "Цю дію неможливо скасувати"
   },
+  "app.instance.confirm-delete.bulk-admonition-body": {
+    "message": "Усі дані для цих примірників ({count}) буде остаточно видалено, включно зі світами, конфігураціями та всім встановленим вмістом."
+  },
+  "app.instance.confirm-delete.bulk-delete-button": {
+    "message": "Видалити {count} примірників"
+  },
+  "app.instance.confirm-delete.bulk-header": {
+    "message": "Видалити {count} примірників"
+  },
   "app.instance.confirm-delete.delete-button": {
     "message": "Видалити примірник"
   },
@@ -1087,6 +1117,9 @@
   },
   "app.instance.content.managed-content.shared-header": {
     "message": "Спільний уміст"
+  },
+  "app.instance.install-content": {
+    "message": "Встановити вміст"
   },
   "app.instance.modpack-already-installed.body": {
     "message": "Ця збірка вже встановлена в примірнику <bold>«{instanceName}»</bold>. Справді бажаєте її дублювати?"
@@ -1129,6 +1162,27 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "Назад до примірника"
+  },
+  "app.instance.page-header.last-played-tooltip": {
+    "message": "Останній запуск"
+  },
+  "app.instance.page-header.loader-version-tooltip": {
+    "message": "Мод-завантажувач і версія Minecraft"
+  },
+  "app.instance.page-header.locked": {
+    "message": "Заблоковано"
+  },
+  "app.instance.page-header.locked-aria": {
+    "message": "Інформація про заблокований екземпляр"
+  },
+  "app.instance.page-header.shared": {
+    "message": "Спільний"
+  },
+  "app.instance.page-header.shared-aria": {
+    "message": "Інформація про спільний екземпляр"
+  },
+  "app.instance.page-header.total-playtime": {
+    "message": "Загальний час гри"
   },
   "app.instance.server.offline.description": {
     "message": "Цей сервер поза мережею. Ви можете запустити Minecraft, але не підʼєднаєтесь до нього."
@@ -1769,6 +1823,276 @@
   "app.library.unpublish-shared-instance.modal.header": {
     "message": "{count, plural, one {Видалення публікації спільного примірника} other {Видалення публікації # спільних примірників}}"
   },
+  "app.minecraft-auth-error.admonition": {
+    "message": "Не вдалося увійти у ваш обліковий запис Microsoft. Це може бути спричинено обмеженнями облікового запису або регіональними обмеженнями."
+  },
+  "app.minecraft-auth-error.contact-support": {
+    "message": "Звернутися до підтримки"
+  },
+  "app.minecraft-auth-error.copied": {
+    "message": "Скопійовано"
+  },
+  "app.minecraft-auth-error.debug-information": {
+    "message": "Дані для налагодження"
+  },
+  "app.minecraft-auth-error.how-to-fix": {
+    "message": "Як це виправити"
+  },
+  "app.minecraft-auth-error.inspect-debug": {
+    "message": "Переглянути дані для налагодження"
+  },
+  "app.minecraft-auth-error.minecraft_auth_adult_verification.step-1": {
+    "message": "Відвідайте <a href=\"https://www.xbox.com\">Xbox</a> і увійдіть"
+  },
+  "app.minecraft-auth-error.minecraft_auth_adult_verification.step-2": {
+    "message": "Пройдіть процедуру підтвердження особи"
+  },
+  "app.minecraft-auth-error.minecraft_auth_adult_verification.step-3": {
+    "message": "Після цього спробуйте увійти знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_adult_verification.what": {
+    "message": "Цей обліковий запис потребує підтвердження повноліття згідно з законодавством Південної Кореї."
+  },
+  "app.minecraft-auth-error.minecraft_auth_age_verification.step-1": {
+    "message": "Перейдіть на сторінку <a href=\"https://www.minecraft.net/en-us/login\">Входу в Minecraft</a> і увійдіть"
+  },
+  "app.minecraft-auth-error.minecraft_auth_age_verification.step-2": {
+    "message": "Дотримуйтеся інструкцій для підтвердження віку"
+  },
+  "app.minecraft-auth-error.minecraft_auth_age_verification.step-3": {
+    "message": "Після підтвердження спробуйте увійти знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_age_verification.step-4": {
+    "message": "Додаткова допомога: <a href=\"https://support.xbox.com/en-GB/help/family-online-safety/online-safety/UK-age-verification\">перевірка віку у Великій Британії на Xbox</a>"
+  },
+  "app.minecraft-auth-error.minecraft_auth_age_verification.what": {
+    "message": "Ваш обліковий запис Minecraft/Xbox Live потребує перевірки віку відповідно до законодавства Великої Британії. Це потрібно зробити перед входом."
+  },
+  "app.minecraft-auth-error.minecraft_auth_banned.step-1": {
+    "message": "Відвідайте <a href=\"https://support.xbox.com\">Підтримку Xbox</a> і перегляньте деталі санкцій"
+  },
+  "app.minecraft-auth-error.minecraft_auth_banned.step-2": {
+    "message": "Подайте апеляцію, якщо вона доступна"
+  },
+  "app.minecraft-auth-error.minecraft_auth_banned.what": {
+    "message": "Цей обліковий запис призупинено за порушення Стандартів спільноти Xbox."
+  },
+  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-1": {
+    "message": "Відкрийте налаштування дати й часу системи"
+  },
+  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-2": {
+    "message": "Увімкніть автоматичне визначення часового поясу та часу, якщо доступно"
+  },
+  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-3": {
+    "message": "Скористайтеся опцією синхронізації в налаштуваннях системи"
+  },
+  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-4": {
+    "message": "Перезапустіть Kumo app"
+  },
+  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-5": {
+    "message": "Спробуйте увійти знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.what": {
+    "message": "Служби Xbox відхилили першу відповідь на вхід. Найчастіше це спричинено несинхронізованим системним годинником або часовим поясом."
+  },
+  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-1": {
+    "message": "Перезапустіть Kumo app і спробуйте увійти знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-2": {
+    "message": "Переконайтеся, що інтернет-з'єднання працює"
+  },
+  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-3": {
+    "message": "Дозвольте Kumo app у правилах брандмауера, антивірусу, проксі, VPN і файлу hosts"
+  },
+  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-4": {
+    "message": "Спробуйте іншу мережу або тимчасово вимкніть VPN/проксі, якщо користуєтеся ними"
+  },
+  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-5": {
+    "message": "Якщо проблема в маршрутизації чи DNS, іноді може допомогти сервіс на кшталт Cloudflare WARP"
+  },
+  "app.minecraft-auth-error.minecraft_auth_connection_refused.what": {
+    "message": "Kumo app не вдалося підключитися до служби Microsoft, Xbox або Minecraft, потрібної для входу. Зазвичай це спричинено проблемами з локальною мережею, DNS, проксі, брандмауером, файлом hosts, VPN або антивірусом."
+  },
+  "app.minecraft-auth-error.minecraft_auth_network.step-1": {
+    "message": "Перезапустіть Kumo app і спробуйте увійти знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_network.step-2": {
+    "message": "Переконайтеся, що інтернет-з'єднання працює"
+  },
+  "app.minecraft-auth-error.minecraft_auth_network.step-3": {
+    "message": "Дозвольте Kumo app у правилах брандмауера, антивірусу, проксі, VPN і файлу hosts"
+  },
+  "app.minecraft-auth-error.minecraft_auth_network.step-4": {
+    "message": "Спробуйте іншу мережу або тимчасово вимкніть VPN/проксі, якщо користуєтеся ними"
+  },
+  "app.minecraft-auth-error.minecraft_auth_network.step-5": {
+    "message": "Якщо проблема в маршрутизації чи DNS, іноді може допомогти сервіс на кшталт Cloudflare WARP"
+  },
+  "app.minecraft-auth-error.minecraft_auth_network.what": {
+    "message": "Kumo app не вдалося підключитися до служби Microsoft, Xbox або Minecraft, потрібної для входу. Зазвичай це спричинено проблемами з локальною мережею, DNS, проксі, брандмауером, файлом hosts, VPN або антивірусом."
+  },
+  "app.minecraft-auth-error.minecraft_auth_no_profile.step-1": {
+    "message": "Увійдіть через <a href=\"https://www.minecraft.net/en-us/download\">офіційний лаунчер Minecraft</a>"
+  },
+  "app.minecraft-auth-error.minecraft_auth_no_profile.step-2": {
+    "message": "Запустіть Minecraft: Java Edition один раз з офіційного лаунчера"
+  },
+  "app.minecraft-auth-error.minecraft_auth_no_profile.step-3": {
+    "message": "Зачекайте до години, якщо покупка або налаштування профілю були нещодавно"
+  },
+  "app.minecraft-auth-error.minecraft_auth_no_profile.step-4": {
+    "message": "Переконайтеся, що використовується обліковий запис Microsoft, якому належить Minecraft. Див. <a href=\"https://support.modrinth.com/en/articles/9409136-finding-the-right-xbox-account\">Як знайти правильний обліковий запис Xbox</a>"
+  },
+  "app.minecraft-auth-error.minecraft_auth_no_profile.step-5": {
+    "message": "Спробуйте знову увійти в Kumo app"
+  },
+  "app.minecraft-auth-error.minecraft_auth_no_profile.what": {
+    "message": "Служби Minecraft не змогли повернути профіль Java Edition для цього облікового запису. Найчастіше це трапляється, якщо гру придбано нещодавно, профіль Java ще не створено або використовується не той обліковий запис Microsoft."
+  },
+  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-1": {
+    "message": "Переконайтеся, що Minecraft придбано для цього облікового запису"
+  },
+  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-2": {
+    "message": "Відвідайте <a href=\"https://www.minecraft.net/en-us/login\">Вхід у Minecraft</a> і увійдіть"
+  },
+  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-3": {
+    "message": "Завершіть налаштування профілю Xbox, якщо з'явиться запит"
+  },
+  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-4": {
+    "message": "Після цього спробуйте увійти знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.what": {
+    "message": "Цей обліковий запис не має налаштованого профілю Xbox або не володіє Minecraft."
+  },
+  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-1": {
+    "message": "Зачекайте близько години, перш ніж повторити спробу"
+  },
+  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-2": {
+    "message": "Після очікування перезапустіть Kumo app"
+  },
+  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-3": {
+    "message": "Спробуйте увійти ще раз"
+  },
+  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-4": {
+    "message": "Якщо з'явиться те саме повідомлення, зачекайте довше, щоб тимчасове обмеження знялося"
+  },
+  "app.minecraft-auth-error.minecraft_auth_rate_limited.what": {
+    "message": "Microsoft або Minecraft тимчасово заблокували запит на вхід, бо останніх спроб було забагато."
+  },
+  "app.minecraft-auth-error.minecraft_auth_region_unavailable.step-1": {
+    "message": "Служби Xbox мають підтримуватися у вашій країні, перш ніж ви зможете увійти"
+  },
+  "app.minecraft-auth-error.minecraft_auth_region_unavailable.step-2": {
+    "message": "Перевірте <a href=\"https://www.xbox.com/en-US/regions\">Доступність Xbox</a> щодо підтримуваних регіонів"
+  },
+  "app.minecraft-auth-error.minecraft_auth_region_unavailable.what": {
+    "message": "Xbox Live недоступний у вашому регіоні, тому вхід заблоковано."
+  },
+  "app.minecraft-auth-error.minecraft_auth_restricted.step-1": {
+    "message": "Нехай опікун увійде в <a href=\"https://account.microsoft.com/family/\">Microsoft Family</a>"
+  },
+  "app.minecraft-auth-error.minecraft_auth_restricted.step-2": {
+    "message": "Онови дозволи на гру онлайн"
+  },
+  "app.minecraft-auth-error.minecraft_auth_restricted.step-3": {
+    "message": "Після цього спробуйте увійти знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_restricted.what": {
+    "message": "Цей обліковий запис обмежено, і він не має дозволу грати онлайн."
+  },
+  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-1": {
+    "message": "Зачекайте кілька хвилин і спробуйте увійти знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-2": {
+    "message": "Перевірте <a href=\"https://support.xbox.com/xbox-live-status\">Стан Xbox</a> щодо поточних проблем із сервісом"
+  },
+  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-3": {
+    "message": "Спробуйте увійти через <a href=\"https://www.minecraft.net/en-us/download\">офіційний лаунчер Minecraft</a>, щоб з'ясувати, чи вхід у Minecraft також не працює"
+  },
+  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-4": {
+    "message": "Якщо сервіс працює, а проблема повторюється, зверніться до підтримки з наведеними нижче даними для налагодження"
+  },
+  "app.minecraft-auth-error.minecraft_auth_service_unavailable.what": {
+    "message": "Служба автентифікації Minecraft повертає помилку сервера, тому Kumo app зараз не може завершити вхід."
+  },
+  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.step-1": {
+    "message": "Відвідайте <a href=\"https://www.xbox.com\">Xbox</a> і увійдіть"
+  },
+  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.step-2": {
+    "message": "Прийміть Умови, якщо з'явиться запит"
+  },
+  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.step-3": {
+    "message": "Після цього спробуйте увійти знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.what": {
+    "message": "Цей обліковий запис не прийняв Умови користування Xbox."
+  },
+  "app.minecraft-auth-error.minecraft_auth_token_expired.step-1": {
+    "message": "Вийдіть з відповідного облікового запису Minecraft у Kumo app"
+  },
+  "app.minecraft-auth-error.minecraft_auth_token_expired.step-2": {
+    "message": "Увійдіть в обліковий запис знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_token_expired.step-3": {
+    "message": "Коли новий вхід завершиться, спробуйте запустити Minecraft знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_token_expired.what": {
+    "message": "Термін дії збереженого маркера входу Microsoft минув або його було відкликано, тому Kumo app не може оновити сеанс Minecraft."
+  },
+  "app.minecraft-auth-error.minecraft_auth_underage.step-1": {
+    "message": "Ознайомтеся з <a href=\"https://help.minecraft.net/hc/en-us/articles/4408968616077\">Посібником із налаштування сім'ї</a>"
+  },
+  "app.minecraft-auth-error.minecraft_auth_underage.step-2": {
+    "message": "Приєднайтеся до сімейної групи або створіть її згідно з інструкціями"
+  },
+  "app.minecraft-auth-error.minecraft_auth_underage.step-3": {
+    "message": "Після цього спробуйте увійти знову"
+  },
+  "app.minecraft-auth-error.minecraft_auth_underage.what": {
+    "message": "Цей обліковий запис належить неповнолітньому та не прив'язаний до сімейної групи Microsoft."
+  },
+  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-1": {
+    "message": "Увійдіть через <a href=\"https://www.minecraft.net/en-us/download\">офіційний лаунчер Minecraft</a>"
+  },
+  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-2": {
+    "message": "Виконайте всі запити, показані Microsoft, Xbox або Minecraft"
+  },
+  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-3": {
+    "message": "Спробуйте знову увійти в Kumo app"
+  },
+  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-4": {
+    "message": "Якщо офіційний лаунчер також не працює, дотримуйтеся показаної там помилки або зверніться до підтримки Xbox"
+  },
+  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.what": {
+    "message": "Служби Xbox відхилили запит на авторизацію цього облікового запису для служб Minecraft, але не повернули конкретного обмеження, яке Kumo app розпізнає."
+  },
+  "app.minecraft-auth-error.no-error-message": {
+    "message": "Немає повідомлення про помилку."
+  },
+  "app.minecraft-auth-error.sign-in-again": {
+    "message": "Увійти знову"
+  },
+  "app.minecraft-auth-error.title": {
+    "message": "Не вдалося увійти"
+  },
+  "app.minecraft-auth-error.unknown-description": {
+    "message": "Ми не розпізнаємо цю помилку й не можемо запропонувати конкретні кроки для її усунення."
+  },
+  "app.minecraft-auth-error.unknown-error": {
+    "message": "Невідома помилка"
+  },
+  "app.minecraft-auth-error.unknown-help-intro": {
+    "message": "Спробуйте відвідати"
+  },
+  "app.minecraft-auth-error.unknown-help-link": {
+    "message": "Вхід у Minecraft"
+  },
+  "app.minecraft-auth-error.unknown-help-outro": {
+    "message": "і увійти — можливо, вам підкажуть потрібні кроки. Ви також можете звернутися до підтримки, і ми розберемося детальніше."
+  },
+  "app.minecraft-auth-error.what-happened": {
+    "message": "Що, ймовірно, сталося"
+  },
   "app.modal.install-to-play.additional-context": {
     "message": "Додатковий контекст"
   },
@@ -1838,6 +2162,9 @@
   "app.modal.install-to-play.reviewed-files": {
     "message": "Файли, які не опубліковані на Kumo, не перевіряються."
   },
+  "app.modal.install-to-play.sandbox-and-install": {
+    "message": "Запустити в пісочниці та встановити"
+  },
   "app.modal.install-to-play.shared-instance": {
     "message": "Спільний примірник"
   },
@@ -1897,6 +2224,18 @@
   },
   "app.modal.update-to-play.update-required": {
     "message": "Необхідне оновлення"
+  },
+  "app.modal.update-to-play.update-required-description": {
+    "message": "Щоб запустити гру, потрібно оновити <name>{name}</name> до останньої версії."
+  },
+  "app.modpack-version.change-version": {
+    "message": "Змінити версію модпаку"
+  },
+  "app.modpack-version.name": {
+    "message": "Назва"
+  },
+  "app.modpack-version.supports": {
+    "message": "Підтримує"
   },
   "app.nav.add-account": {
     "message": "Додати обліковий запис"
@@ -1958,11 +2297,62 @@
   "app.notification.warning": {
     "message": "Попередження"
   },
+  "app.plugins-page.empty": {
+    "message": "Плагіни ще не додали жодних елементів інтерфейсу."
+  },
+  "app.plugins-page.heading": {
+    "message": "Плагіни"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "Не вдалося встановити плагін: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "Плагін '{name}' встановлено."
+  },
+  "app.plugins-page.manage": {
+    "message": "Керувати плагінами"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "Плагіни не встановлено. Установіть файл .plugin на сторінці налаштувань, щоб побачити його тут."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "Розширення, встановлені з пакетів .plugin. Керуйте ними в Налаштування → Система → Плагіни."
+  },
+  "app.pride.day-left": {
+    "message": "день залишився"
+  },
+  "app.pride.days-left": {
+    "message": "днів залишилося"
+  },
+  "app.pride.dismiss": {
+    "message": "Закрити збір коштів Pride"
+  },
+  "app.pride.of": {
+    "message": "з"
+  },
+  "app.pride.open": {
+    "message": "Відкрити збір коштів Pride"
+  },
+  "app.pride.raised": {
+    "message": "Зібрано {raised} з {target}"
+  },
+  "app.pride.supporter": {
+    "message": "прихильник"
+  },
+  "app.pride.supporters": {
+    "message": "прихильників"
+  },
+  "app.pride.title": {
+    "message": "Збір коштів Pride 2026"
+  },
   "app.project.actions.label": {
     "message": "Дії з проєктом"
   },
   "app.project.coming-soon": {
     "message": "Незабаром"
+  },
+  "app.project.gallery.open-new-tab": {
+    "message": "Відкрити зображення в новій вкладці"
   },
   "app.project.install-button.already-installed": {
     "message": "Проєкт уже встановлено"
@@ -2194,6 +2584,15 @@
   },
   "app.settings.app-version": {
     "message": "Kumo app {version}"
+  },
+  "app.settings.appearance.accent-color.custom": {
+    "message": "Власний колір"
+  },
+  "app.settings.appearance.accent-color.description": {
+    "message": "Виберіть акцентний колір для кнопок, вкладок, перемикачів і виділень у застосунку."
+  },
+  "app.settings.appearance.accent-color.title": {
+    "message": "Акцентний колір"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Змінні середовища встановлюються, коли примірник запускається."
@@ -3302,6 +3701,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "Автор"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Видалити"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "Видалити плагін '{name}'? Цю дію неможливо скасувати."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Видалення плагіна"
+  },
+  "app.settings.plugins.description": {
+    "message": "Установлюйте пакети .plugin, щоб додавати до Kumo app власні вкладки, віджети та кнопки."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Вимкнено"
+  },
+  "app.settings.plugins.empty": {
+    "message": "Плагіни ще не встановлено."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Увімкнено"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Точка входу"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Сховати інформацію"
+  },
+  "app.settings.plugins.info": {
+    "message": "Інформація"
+  },
+  "app.settings.plugins.install": {
+    "message": "Установити плагін"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "Не вдалося встановити плагін: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "Плагін '{name}' встановлено."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Установлення…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Розташування"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "Цей плагін не запитує спеціальних дозволів."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Відкрити сторінку плагінів"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Дозволи"
+  },
+  "app.settings.plugins.title": {
+    "message": "Плагіни"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "Плагін '{name}' видалено."
+  },
+  "app.settings.plugins.version": {
+    "message": "Версія"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Реклама підтримує існування Kumo і фінансує виплати творцям. Наші партнери можуть зберігати й отримувати доступ до cookie в застосунку, щоб персоналізувати рекламу та збирати метрики. Ви можете відмовитися від них або керувати налаштуваннями нижче."
   },
@@ -3502,6 +3967,93 @@
   },
   "app.settings.resource-management.store.unused.label": {
     "message": "Залишений"
+  },
+  "app.settings.sandbox.description": {
+    "message": "Запускайте примірники в пісочниці, щоб обмежити доступ модів до ваших файлів."
+  },
+  "app.settings.sandbox.disable.confirm": {
+    "message": "Вимкнути пісочницю"
+  },
+  "app.settings.sandbox.disable.description": {
+    "message": "Якщо хтось в інтернеті або мод просить вас вимкнути пісочницю, можливо, вони намагаються отримати доступ до ваших особистих даних. Перш ніж вимикати її, підтвердьте, що ви розумієте наведені нижче ризики."
+  },
+  "app.settings.sandbox.disable.header": {
+    "message": "Вимкнути пісочницю?"
+  },
+  "app.settings.sandbox.disable.help": {
+    "message": "Якщо у вас є запитання, <support>зв’яжіться з підтримкою</support> або прочитайте нашу <article>статтю довідки</article>, перш ніж продовжити."
+  },
+  "app.settings.sandbox.disable.risk.account.description": {
+    "message": "Хтось може отримати доступ до вашого облікового запису, видати себе за вас або заблокувати вам доступ."
+  },
+  "app.settings.sandbox.disable.risk.account.title": {
+    "message": "Захопити ваш обліковий запис Minecraft"
+  },
+  "app.settings.sandbox.disable.risk.files.description": {
+    "message": "Ваші документи, фотографії та інші файли можуть бути викрадені або стерті."
+  },
+  "app.settings.sandbox.disable.risk.files.title": {
+    "message": "Читати, змінювати або видаляти ваші файли"
+  },
+  "app.settings.sandbox.disable.risk.passwords.description": {
+    "message": "Ваші паролі від Discord, браузера та банківські дані можуть бути викрадені."
+  },
+  "app.settings.sandbox.disable.risk.passwords.title": {
+    "message": "Викрасти ваші паролі та дані для входу"
+  },
+  "app.settings.sandbox.disable.risks-title": {
+    "message": "Шкідливий мод може:"
+  },
+  "app.settings.sandbox.documents": {
+    "message": "Доступ лише для читання до папки документів"
+  },
+  "app.settings.sandbox.documents.description": {
+    "message": "Дозволяє модам читати файли в папці «Документи»."
+  },
+  "app.settings.sandbox.downloads": {
+    "message": "Доступ лише для читання до папки завантажень"
+  },
+  "app.settings.sandbox.downloads.description": {
+    "message": "Дозволяє модам читати файли в папці «Завантаження»."
+  },
+  "app.settings.sandbox.folders": {
+    "message": "Доступ до інших папок"
+  },
+  "app.settings.sandbox.folders.add": {
+    "message": "Додати"
+  },
+  "app.settings.sandbox.folders.browse": {
+    "message": "Вибрати папку"
+  },
+  "app.settings.sandbox.folders.description": {
+    "message": "Дозволяє модам читати або змінювати вибрані вами файли. Додавайте лише ті папки, до яких ви готові надати їм доступ."
+  },
+  "app.settings.sandbox.folders.placeholder": {
+    "message": "Шлях до папки…"
+  },
+  "app.settings.sandbox.info": {
+    "message": "Пісочниця ізолює Minecraft, обмежуючи моди системними файлами, .minecraft і всім, що дозволяємо ми або ви нижче. Деякі моди можуть не працювати, якщо пісочниця блокує потрібний їм доступ. <link>Дізнатися більше</link>"
+  },
+  "app.settings.sandbox.instance.description": {
+    "message": "Запускати цей примірник у пісочниці, щоб обмежити доступ модів до ваших файлів."
+  },
+  "app.settings.sandbox.instance.title": {
+    "message": "Примірник із пісочницею"
+  },
+  "app.settings.sandbox.network": {
+    "message": "Доступ до мережі"
+  },
+  "app.settings.sandbox.network.description": {
+    "message": "Дозволяє підключення до інтернету, серверів для кількох гравців і онлайн-сервісів."
+  },
+  "app.settings.sandbox.settings-title": {
+    "message": "Налаштування пісочниці"
+  },
+  "app.settings.sandbox.title": {
+    "message": "Примірники в пісочниці"
+  },
+  "app.settings.sandbox.unavailable": {
+    "message": "Пісочниця недоступна в цій системі, тому примірники, яким вона потрібна, не запускатимуться: {reason}"
   },
   "app.settings.sidebar.label.instance-defaults": {
     "message": "Налаштування інстансу за замовчуванням"
@@ -3746,11 +4298,17 @@
   "app.settings.tabs.launch-hooks": {
     "message": "Параметри запуску"
   },
+  "app.settings.tabs.plugins": {
+    "message": "Плагіни"
+  },
   "app.settings.tabs.privacy": {
     "message": "Конфіденційність"
   },
   "app.settings.tabs.resources": {
     "message": "Ресурси"
+  },
+  "app.settings.tabs.sandbox": {
+    "message": "Пісочниця"
   },
   "app.settings.tabs.syncing": {
     "message": "Синхронізація"
@@ -3808,6 +4366,9 @@
   },
   "app.sidebar.playing-as": {
     "message": "Ігровий профіль"
+  },
+  "app.sidebar.promotion-alt": {
+    "message": "Отримайте власний сервер на Kumo."
   },
   "app.skins.add-button": {
     "message": "Додати скін"
@@ -4199,6 +4760,18 @@
   "app.update.download-error.missing-version": {
     "message": "Не вдалося завантажити оновлення: немає доступної версії"
   },
+  "app.url-confirm.header": {
+    "message": "Встановити {name}"
+  },
+  "app.url-confirm.install": {
+    "message": "Встановити"
+  },
+  "app.url-confirm.installing-prefix": {
+    "message": "Встановлення"
+  },
+  "app.url-confirm.installing-suffix": {
+    "message": " з Kumo"
+  },
   "app.user.project.install-to-instance": {
     "message": "Установити в примірник"
   },
@@ -4225,6 +4798,15 @@
   },
   "app.welcome-screen.title": {
     "message": "Вітаємо в Kumo"
+  },
+  "app.window.close": {
+    "message": "Закрити вікно"
+  },
+  "app.window.maximize": {
+    "message": "Розгорнути або відновити вікно"
+  },
+  "app.window.minimize": {
+    "message": "Згорнути вікно"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.kumo.gg"
@@ -4544,6 +5126,21 @@
   "instance.settings.sidebar.label.instance": {
     "message": "Примірник"
   },
+  "instance.settings.source.app-settings": {
+    "message": "Налаштування застосунку"
+  },
+  "instance.settings.source.customize": {
+    "message": "Налаштувати"
+  },
+  "instance.settings.source.reset-to-defaults": {
+    "message": "Скинути до стандартних"
+  },
+  "instance.settings.source.using-app-defaults": {
+    "message": "Використовуються стандартні налаштування застосунку."
+  },
+  "instance.settings.source.using-custom": {
+    "message": "Використовуються власні налаштування для цього примірника"
+  },
   "instance.settings.synced-options.data-override": {
     "message": "Вимкніть це перевизначення для зміни синхронізованих даних."
   },
@@ -4685,6 +5282,9 @@
   "instance.settings.tabs.hooks.pre-launch.enter": {
     "message": "Уведіть команду, що виконуватиметься перед запуском…"
   },
+  "instance.settings.tabs.hooks.settings-heading": {
+    "message": "Налаштування хуків запуску"
+  },
   "instance.settings.tabs.hooks.variables.description": {
     "message": "Параметри працюють в каталозі примірника з наступними змінними:"
   },
@@ -4754,8 +5354,20 @@
   "instance.settings.tabs.java.recommended-java-version": {
     "message": "Для версії Minecraft цього примірника радимо Java {version}."
   },
+  "instance.settings.tabs.java.settings-heading": {
+    "message": "Налаштування Java та пам’яті"
+  },
+  "instance.settings.tabs.sandbox": {
+    "message": "Пісочниця"
+  },
+  "instance.settings.tabs.sandbox.settings-heading": {
+    "message": "Налаштування пісочниці"
+  },
   "instance.settings.tabs.sharing": {
     "message": "Спільний доступ"
+  },
+  "instance.settings.tabs.synced-options.app-settings": {
+    "message": "Налаштування застосунку"
   },
   "instance.settings.tabs.synced-options.command-history": {
     "message": "Розсинхронізувати історію команд"
@@ -4783,6 +5395,9 @@
   },
   "instance.settings.tabs.synced-options.game-settings.disabled-in-app": {
     "message": "Синхронізацію налаштувань гри вимкнено в налаштуваннях застосунку."
+  },
+  "instance.settings.tabs.synced-options.heading": {
+    "message": "Синхронізовані налаштування"
   },
   "instance.settings.tabs.synced-options.hotbars-conflict.backup-description": {
     "message": "Замінена версія буде поміщена до резервної копії перед застосуванням змін."
@@ -4831,6 +5446,9 @@
   },
   "instance.settings.tabs.window.label": {
     "message": "Вікно"
+  },
+  "instance.settings.tabs.window.settings-heading": {
+    "message": "Налаштування вікна"
   },
   "instance.settings.tabs.window.width": {
     "message": "Ширина"
@@ -4991,6 +5609,24 @@
   "minecraft-account.not-signed-in": {
     "message": "Не авторизовано"
   },
+  "minecraft-account.offline-login.description": {
+    "message": "Введіть нікнейм, щоб грати в офлайн-режимі. Офлайн-акаунти не можуть приєднуватися до серверів онлайн-режиму."
+  },
+  "minecraft-account.offline-login.placeholder-username": {
+    "message": "Steve"
+  },
+  "minecraft-account.offline-login.play": {
+    "message": "Грати офлайн"
+  },
+  "minecraft-account.offline-login.title": {
+    "message": "Грати без облікового запису Microsoft"
+  },
+  "minecraft-account.offline-login.username": {
+    "message": "Нікнейм"
+  },
+  "minecraft-account.play-offline": {
+    "message": "Грати офлайн"
+  },
   "minecraft-account.remove-account": {
     "message": "Видалити обліковий запис"
   },
@@ -5104,551 +5740,5 @@
   },
   "settings.sidebar.label.display": {
     "message": "Дисплей"
-  },
-  "app.instance.confirm-delete.bulk-admonition-body": {
-    "message": "Усі дані для цих примірників ({count}) буде остаточно видалено, включно зі світами, конфігураціями та всім встановленим вмістом."
-  },
-  "app.instance.confirm-delete.bulk-delete-button": {
-    "message": "Видалити {count} примірників"
-  },
-  "app.instance.confirm-delete.bulk-header": {
-    "message": "Видалити {count} примірників"
-  },
-  "app.modal.install-to-play.sandbox-and-install": {
-    "message": "Запустити в пісочниці та встановити"
-  },
-  "app.modal.update-to-play.update-required-description": {
-    "message": "Щоб запустити гру, потрібно оновити <name>{name}</name> до останньої версії."
-  },
-  "app.settings.appearance.accent-color.custom": {
-    "message": "Власний колір"
-  },
-  "app.settings.appearance.accent-color.description": {
-    "message": "Виберіть акцентний колір для кнопок, вкладок, перемикачів і виділень у застосунку."
-  },
-  "app.settings.appearance.accent-color.title": {
-    "message": "Акцентний колір"
-  },
-  "app.settings.sandbox.description": {
-    "message": "Запускайте примірники в пісочниці, щоб обмежити доступ модів до ваших файлів."
-  },
-  "app.settings.sandbox.disable.confirm": {
-    "message": "Вимкнути пісочницю"
-  },
-  "app.settings.sandbox.disable.description": {
-    "message": "Якщо хтось в інтернеті або мод просить вас вимкнути пісочницю, можливо, вони намагаються отримати доступ до ваших особистих даних. Перш ніж вимикати її, підтвердьте, що ви розумієте наведені нижче ризики."
-  },
-  "app.settings.sandbox.disable.header": {
-    "message": "Вимкнути пісочницю?"
-  },
-  "app.settings.sandbox.disable.help": {
-    "message": "Якщо у вас є запитання, <support>зв’яжіться з підтримкою</support> або прочитайте нашу <article>статтю довідки</article>, перш ніж продовжити."
-  },
-  "app.settings.sandbox.disable.risk.account.description": {
-    "message": "Хтось може отримати доступ до вашого облікового запису, видати себе за вас або заблокувати вам доступ."
-  },
-  "app.settings.sandbox.disable.risk.account.title": {
-    "message": "Захопити ваш обліковий запис Minecraft"
-  },
-  "app.settings.sandbox.disable.risk.files.description": {
-    "message": "Ваші документи, фотографії та інші файли можуть бути викрадені або стерті."
-  },
-  "app.settings.sandbox.disable.risk.files.title": {
-    "message": "Читати, змінювати або видаляти ваші файли"
-  },
-  "app.settings.sandbox.disable.risk.passwords.description": {
-    "message": "Ваші паролі від Discord, браузера та банківські дані можуть бути викрадені."
-  },
-  "app.settings.sandbox.disable.risk.passwords.title": {
-    "message": "Викрасти ваші паролі та дані для входу"
-  },
-  "app.settings.sandbox.disable.risks-title": {
-    "message": "Шкідливий мод може:"
-  },
-  "app.settings.sandbox.documents": {
-    "message": "Доступ лише для читання до папки документів"
-  },
-  "app.settings.sandbox.documents.description": {
-    "message": "Дозволяє модам читати файли в папці «Документи»."
-  },
-  "app.settings.sandbox.downloads": {
-    "message": "Доступ лише для читання до папки завантажень"
-  },
-  "app.settings.sandbox.downloads.description": {
-    "message": "Дозволяє модам читати файли в папці «Завантаження»."
-  },
-  "app.settings.sandbox.folders": {
-    "message": "Доступ до інших папок"
-  },
-  "app.settings.sandbox.folders.add": {
-    "message": "Додати"
-  },
-  "app.settings.sandbox.folders.browse": {
-    "message": "Вибрати папку"
-  },
-  "app.settings.sandbox.folders.description": {
-    "message": "Дозволяє модам читати або змінювати вибрані вами файли. Додавайте лише ті папки, до яких ви готові надати їм доступ."
-  },
-  "app.settings.sandbox.folders.placeholder": {
-    "message": "Шлях до папки…"
-  },
-  "app.settings.sandbox.info": {
-    "message": "Пісочниця ізолює Minecraft, обмежуючи моди системними файлами, .minecraft і всім, що дозволяємо ми або ви нижче. Деякі моди можуть не працювати, якщо пісочниця блокує потрібний їм доступ. <link>Дізнатися більше</link>"
-  },
-  "app.settings.sandbox.instance.description": {
-    "message": "Запускати цей примірник у пісочниці, щоб обмежити доступ модів до ваших файлів."
-  },
-  "app.settings.sandbox.instance.title": {
-    "message": "Примірник із пісочницею"
-  },
-  "app.settings.sandbox.network": {
-    "message": "Доступ до мережі"
-  },
-  "app.settings.sandbox.network.description": {
-    "message": "Дозволяє підключення до інтернету, серверів для кількох гравців і онлайн-сервісів."
-  },
-  "app.settings.sandbox.settings-title": {
-    "message": "Налаштування пісочниці"
-  },
-  "app.settings.sandbox.title": {
-    "message": "Примірники в пісочниці"
-  },
-  "app.settings.sandbox.unavailable": {
-    "message": "Пісочниця недоступна в цій системі, тому примірники, яким вона потрібна, не запускатимуться: {reason}"
-  },
-  "app.settings.tabs.sandbox": {
-    "message": "Пісочниця"
-  },
-  "instance.settings.source.app-settings": {
-    "message": "Налаштування застосунку"
-  },
-  "instance.settings.source.customize": {
-    "message": "Налаштувати"
-  },
-  "instance.settings.source.reset-to-defaults": {
-    "message": "Скинути до стандартних"
-  },
-  "instance.settings.source.using-app-defaults": {
-    "message": "Використовуються стандартні налаштування застосунку."
-  },
-  "instance.settings.source.using-custom": {
-    "message": "Використовуються власні налаштування для цього примірника"
-  },
-  "instance.settings.tabs.hooks.settings-heading": {
-    "message": "Налаштування хуків запуску"
-  },
-  "instance.settings.tabs.java.settings-heading": {
-    "message": "Налаштування Java та пам’яті"
-  },
-  "instance.settings.tabs.sandbox": {
-    "message": "Пісочниця"
-  },
-  "instance.settings.tabs.sandbox.settings-heading": {
-    "message": "Налаштування пісочниці"
-  },
-  "instance.settings.tabs.synced-options.app-settings": {
-    "message": "Налаштування застосунку"
-  },
-  "instance.settings.tabs.synced-options.heading": {
-    "message": "Синхронізовані налаштування"
-  },
-  "instance.settings.tabs.window.settings-heading": {
-    "message": "Налаштування вікна"
-  },
-  "minecraft-account.offline-login.description": {
-    "message": "Введіть нікнейм, щоб грати в офлайн-режимі. Офлайн-акаунти не можуть приєднуватися до серверів онлайн-режиму."
-  },
-  "minecraft-account.offline-login.placeholder-username": {
-    "message": "Steve"
-  },
-  "minecraft-account.offline-login.play": {
-    "message": "Грати офлайн"
-  },
-  "minecraft-account.offline-login.title": {
-    "message": "Грати без облікового запису Microsoft"
-  },
-  "minecraft-account.offline-login.username": {
-    "message": "Нікнейм"
-  },
-  "minecraft-account.play-offline": {
-    "message": "Грати офлайн"
-  },
-  "app.window.minimize": {
-    "message": "Згорнути вікно"
-  },
-  "app.window.maximize": {
-    "message": "Розгорнути або відновити вікно"
-  },
-  "app.window.close": {
-    "message": "Закрити вікно"
-  },
-  "app.instance.install-content": {
-    "message": "Встановити вміст"
-  },
-  "app.instance.add-from-file": {
-    "message": "Додати з файлу"
-  },
-  "app.modpack-version.change-version": {
-    "message": "Змінити версію модпаку"
-  },
-  "app.modpack-version.name": {
-    "message": "Назва"
-  },
-  "app.modpack-version.supports": {
-    "message": "Підтримує"
-  },
-  "app.feature-flags.search": {
-    "message": "Пошук прапорців..."
-  },
-  "app.feature-flags.reset": {
-    "message": "Скинути до стандартних"
-  },
-  "app.feature-flags.empty": {
-    "message": "Немає прапорців, що відповідають «{query}»"
-  },
-  "app.friends.view-requests": {
-    "message": "Запити в друзі"
-  },
-  "app.friends.no-pending": {
-    "message": "У вас немає запитів у друзі :C"
-  },
-  "app.friends.request-received": {
-    "message": "Запит у друзі від"
-  },
-  "app.friends.request-sent": {
-    "message": "Запит у друзі надіслано для"
-  },
-  "app.friends.accept": {
-    "message": "Прийняти"
-  },
-  "app.friends.ignore": {
-    "message": "Ігнорувати"
-  },
-  "app.friends.cancel": {
-    "message": "Скасувати"
-  },
-  "app.pride.open": {
-    "message": "Відкрити збір коштів Pride"
-  },
-  "app.pride.dismiss": {
-    "message": "Закрити збір коштів Pride"
-  },
-  "app.pride.title": {
-    "message": "Збір коштів Pride 2026"
-  },
-  "app.pride.of": {
-    "message": "з"
-  },
-  "app.pride.supporter": {
-    "message": "прихильник"
-  },
-  "app.pride.supporters": {
-    "message": "прихильників"
-  },
-  "app.pride.day-left": {
-    "message": "день залишився"
-  },
-  "app.pride.days-left": {
-    "message": "днів залишилося"
-  },
-  "app.pride.raised": {
-    "message": "Зібрано {raised} з {target}"
-  },
-  "app.project.gallery.open-new-tab": {
-    "message": "Відкрити зображення в новій вкладці"
-  },
-  "app.sidebar.promotion-alt": {
-    "message": "Отримайте власний сервер на Kumo."
-  },
-  "app.minecraft-auth-error.title": {
-    "message": "Не вдалося увійти"
-  },
-  "app.minecraft-auth-error.admonition": {
-    "message": "Не вдалося увійти у ваш обліковий запис Microsoft. Це може бути спричинено обмеженнями облікового запису або регіональними обмеженнями."
-  },
-  "app.minecraft-auth-error.what-happened": {
-    "message": "Що, ймовірно, сталося"
-  },
-  "app.minecraft-auth-error.how-to-fix": {
-    "message": "Як це виправити"
-  },
-  "app.minecraft-auth-error.unknown-error": {
-    "message": "Невідома помилка"
-  },
-  "app.minecraft-auth-error.unknown-description": {
-    "message": "Ми не розпізнаємо цю помилку й не можемо запропонувати конкретні кроки для її усунення."
-  },
-  "app.minecraft-auth-error.unknown-help-intro": {
-    "message": "Спробуйте відвідати"
-  },
-  "app.minecraft-auth-error.unknown-help-link": {
-    "message": "Вхід у Minecraft"
-  },
-  "app.minecraft-auth-error.unknown-help-outro": {
-    "message": "і увійти — можливо, вам підкажуть потрібні кроки. Ви також можете звернутися до підтримки, і ми розберемося детальніше."
-  },
-  "app.minecraft-auth-error.contact-support": {
-    "message": "Звернутися до підтримки"
-  },
-  "app.minecraft-auth-error.sign-in-again": {
-    "message": "Увійти знову"
-  },
-  "app.minecraft-auth-error.debug-information": {
-    "message": "Дані для налагодження"
-  },
-  "app.minecraft-auth-error.copied": {
-    "message": "Скопійовано"
-  },
-  "app.minecraft-auth-error.inspect-debug": {
-    "message": "Переглянути дані для налагодження"
-  },
-  "app.minecraft-auth-error.no-error-message": {
-    "message": "Немає повідомлення про помилку."
-  },
-  "app.minecraft-auth-error.minecraft_auth_token_expired.what": {
-    "message": "Термін дії збереженого маркера входу Microsoft минув або його було відкликано, тому Kumo app не може оновити сеанс Minecraft."
-  },
-  "app.minecraft-auth-error.minecraft_auth_token_expired.step-1": {
-    "message": "Вийдіть з відповідного облікового запису Minecraft у Kumo app"
-  },
-  "app.minecraft-auth-error.minecraft_auth_token_expired.step-2": {
-    "message": "Увійдіть в обліковий запис знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_token_expired.step-3": {
-    "message": "Коли новий вхід завершиться, спробуйте запустити Minecraft знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.what": {
-    "message": "Служби Xbox відхилили першу відповідь на вхід. Найчастіше це спричинено несинхронізованим системним годинником або часовим поясом."
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-1": {
-    "message": "Відкрийте налаштування дати й часу системи"
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-2": {
-    "message": "Увімкніть автоматичне визначення часового поясу та часу, якщо доступно"
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-3": {
-    "message": "Скористайтеся опцією синхронізації в налаштуваннях системи"
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-4": {
-    "message": "Перезапустіть Kumo app"
-  },
-  "app.minecraft-auth-error.minecraft_auth_clock_out_of_sync.step-5": {
-    "message": "Спробуйте увійти знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_rate_limited.what": {
-    "message": "Microsoft або Minecraft тимчасово заблокували запит на вхід, бо останніх спроб було забагато."
-  },
-  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-1": {
-    "message": "Зачекайте близько години, перш ніж повторити спробу"
-  },
-  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-2": {
-    "message": "Після очікування перезапустіть Kumo app"
-  },
-  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-3": {
-    "message": "Спробуйте увійти ще раз"
-  },
-  "app.minecraft-auth-error.minecraft_auth_rate_limited.step-4": {
-    "message": "Якщо з'явиться те саме повідомлення, зачекайте довше, щоб тимчасове обмеження знялося"
-  },
-  "app.minecraft-auth-error.minecraft_auth_service_unavailable.what": {
-    "message": "Служба автентифікації Minecraft повертає помилку сервера, тому Kumo app зараз не може завершити вхід."
-  },
-  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-1": {
-    "message": "Зачекайте кілька хвилин і спробуйте увійти знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-2": {
-    "message": "Перевірте <a href=\"https://support.xbox.com/xbox-live-status\">Стан Xbox</a> щодо поточних проблем із сервісом"
-  },
-  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-3": {
-    "message": "Спробуйте увійти через <a href=\"https://www.minecraft.net/en-us/download\">офіційний лаунчер Minecraft</a>, щоб з'ясувати, чи вхід у Minecraft також не працює"
-  },
-  "app.minecraft-auth-error.minecraft_auth_service_unavailable.step-4": {
-    "message": "Якщо сервіс працює, а проблема повторюється, зверніться до підтримки з наведеними нижче даними для налагодження"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.what": {
-    "message": "Служби Minecraft не змогли повернути профіль Java Edition для цього облікового запису. Найчастіше це трапляється, якщо гру придбано нещодавно, профіль Java ще не створено або використовується не той обліковий запис Microsoft."
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.step-1": {
-    "message": "Увійдіть через <a href=\"https://www.minecraft.net/en-us/download\">офіційний лаунчер Minecraft</a>"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.step-2": {
-    "message": "Запустіть Minecraft: Java Edition один раз з офіційного лаунчера"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.step-3": {
-    "message": "Зачекайте до години, якщо покупка або налаштування профілю були нещодавно"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.step-4": {
-    "message": "Переконайтеся, що використовується обліковий запис Microsoft, якому належить Minecraft. Див. <a href=\"https://support.modrinth.com/en/articles/9409136-finding-the-right-xbox-account\">Як знайти правильний обліковий запис Xbox</a>"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_profile.step-5": {
-    "message": "Спробуйте знову увійти в Kumo app"
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.what": {
-    "message": "Kumo app не вдалося підключитися до служби Microsoft, Xbox або Minecraft, потрібної для входу. Зазвичай це спричинено проблемами з локальною мережею, DNS, проксі, брандмауером, файлом hosts, VPN або антивірусом."
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.step-1": {
-    "message": "Перезапустіть Kumo app і спробуйте увійти знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.step-2": {
-    "message": "Переконайтеся, що інтернет-з'єднання працює"
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.step-3": {
-    "message": "Дозвольте Kumo app у правилах брандмауера, антивірусу, проксі, VPN і файлу hosts"
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.step-4": {
-    "message": "Спробуйте іншу мережу або тимчасово вимкніть VPN/проксі, якщо користуєтеся ними"
-  },
-  "app.minecraft-auth-error.minecraft_auth_network.step-5": {
-    "message": "Якщо проблема в маршрутизації чи DNS, іноді може допомогти сервіс на кшталт Cloudflare WARP"
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.what": {
-    "message": "Kumo app не вдалося підключитися до служби Microsoft, Xbox або Minecraft, потрібної для входу. Зазвичай це спричинено проблемами з локальною мережею, DNS, проксі, брандмауером, файлом hosts, VPN або антивірусом."
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-1": {
-    "message": "Перезапустіть Kumo app і спробуйте увійти знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-2": {
-    "message": "Переконайтеся, що інтернет-з'єднання працює"
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-3": {
-    "message": "Дозвольте Kumo app у правилах брандмауера, антивірусу, проксі, VPN і файлу hosts"
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-4": {
-    "message": "Спробуйте іншу мережу або тимчасово вимкніть VPN/проксі, якщо користуєтеся ними"
-  },
-  "app.minecraft-auth-error.minecraft_auth_connection_refused.step-5": {
-    "message": "Якщо проблема в маршрутизації чи DNS, іноді може допомогти сервіс на кшталт Cloudflare WARP"
-  },
-  "app.minecraft-auth-error.minecraft_auth_age_verification.what": {
-    "message": "Ваш обліковий запис Minecraft/Xbox Live потребує перевірки віку відповідно до законодавства Великої Британії. Це потрібно зробити перед входом."
-  },
-  "app.minecraft-auth-error.minecraft_auth_age_verification.step-1": {
-    "message": "Перейдіть на сторінку <a href=\"https://www.minecraft.net/en-us/login\">Входу в Minecraft</a> і увійдіть"
-  },
-  "app.minecraft-auth-error.minecraft_auth_age_verification.step-2": {
-    "message": "Дотримуйтеся інструкцій для підтвердження віку"
-  },
-  "app.minecraft-auth-error.minecraft_auth_age_verification.step-3": {
-    "message": "Після підтвердження спробуйте увійти знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_age_verification.step-4": {
-    "message": "Додаткова допомога: <a href=\"https://support.xbox.com/en-GB/help/family-online-safety/online-safety/UK-age-verification\">перевірка віку у Великій Британії на Xbox</a>"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.what": {
-    "message": "Цей обліковий запис не має налаштованого профілю Xbox або не володіє Minecraft."
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-1": {
-    "message": "Переконайтеся, що Minecraft придбано для цього облікового запису"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-2": {
-    "message": "Відвідайте <a href=\"https://www.minecraft.net/en-us/login\">Вхід у Minecraft</a> і увійдіть"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-3": {
-    "message": "Завершіть налаштування профілю Xbox, якщо з'явиться запит"
-  },
-  "app.minecraft-auth-error.minecraft_auth_no_xbox_profile.step-4": {
-    "message": "Після цього спробуйте увійти знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_region_unavailable.what": {
-    "message": "Xbox Live недоступний у вашому регіоні, тому вхід заблоковано."
-  },
-  "app.minecraft-auth-error.minecraft_auth_region_unavailable.step-1": {
-    "message": "Служби Xbox мають підтримуватися у вашій країні, перш ніж ви зможете увійти"
-  },
-  "app.minecraft-auth-error.minecraft_auth_region_unavailable.step-2": {
-    "message": "Перевірте <a href=\"https://www.xbox.com/en-US/regions\">Доступність Xbox</a> щодо підтримуваних регіонів"
-  },
-  "app.minecraft-auth-error.minecraft_auth_adult_verification.what": {
-    "message": "Цей обліковий запис потребує підтвердження повноліття згідно з законодавством Південної Кореї."
-  },
-  "app.minecraft-auth-error.minecraft_auth_adult_verification.step-1": {
-    "message": "Відвідайте <a href=\"https://www.xbox.com\">Xbox</a> і увійдіть"
-  },
-  "app.minecraft-auth-error.minecraft_auth_adult_verification.step-2": {
-    "message": "Пройдіть процедуру підтвердження особи"
-  },
-  "app.minecraft-auth-error.minecraft_auth_adult_verification.step-3": {
-    "message": "Після цього спробуйте увійти знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_underage.what": {
-    "message": "Цей обліковий запис належить неповнолітньому та не прив'язаний до сімейної групи Microsoft."
-  },
-  "app.minecraft-auth-error.minecraft_auth_underage.step-1": {
-    "message": "Ознайомтеся з <a href=\"https://help.minecraft.net/hc/en-us/articles/4408968616077\">Посібником із налаштування сім'ї</a>"
-  },
-  "app.minecraft-auth-error.minecraft_auth_underage.step-2": {
-    "message": "Приєднайтеся до сімейної групи або створіть її згідно з інструкціями"
-  },
-  "app.minecraft-auth-error.minecraft_auth_underage.step-3": {
-    "message": "Після цього спробуйте увійти знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_banned.what": {
-    "message": "Цей обліковий запис призупинено за порушення Стандартів спільноти Xbox."
-  },
-  "app.minecraft-auth-error.minecraft_auth_banned.step-1": {
-    "message": "Відвідайте <a href=\"https://support.xbox.com\">Підтримку Xbox</a> і перегляньте деталі санкцій"
-  },
-  "app.minecraft-auth-error.minecraft_auth_banned.step-2": {
-    "message": "Подайте апеляцію, якщо вона доступна"
-  },
-  "app.minecraft-auth-error.minecraft_auth_restricted.what": {
-    "message": "Цей обліковий запис обмежено, і він не має дозволу грати онлайн."
-  },
-  "app.minecraft-auth-error.minecraft_auth_restricted.step-1": {
-    "message": "Нехай опікун увійде в <a href=\"https://account.microsoft.com/family/\">Microsoft Family</a>"
-  },
-  "app.minecraft-auth-error.minecraft_auth_restricted.step-2": {
-    "message": "Онови дозволи на гру онлайн"
-  },
-  "app.minecraft-auth-error.minecraft_auth_restricted.step-3": {
-    "message": "Після цього спробуйте увійти знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.what": {
-    "message": "Цей обліковий запис не прийняв Умови користування Xbox."
-  },
-  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.step-1": {
-    "message": "Відвідайте <a href=\"https://www.xbox.com\">Xbox</a> і увійдіть"
-  },
-  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.step-2": {
-    "message": "Прийміть Умови, якщо з'явиться запит"
-  },
-  "app.minecraft-auth-error.minecraft_auth_terms_not_accepted.step-3": {
-    "message": "Після цього спробуйте увійти знову"
-  },
-  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.what": {
-    "message": "Служби Xbox відхилили запит на авторизацію цього облікового запису для служб Minecraft, але не повернули конкретного обмеження, яке Kumo app розпізнає."
-  },
-  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-1": {
-    "message": "Увійдіть через <a href=\"https://www.minecraft.net/en-us/download\">офіційний лаунчер Minecraft</a>"
-  },
-  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-2": {
-    "message": "Виконайте всі запити, показані Microsoft, Xbox або Minecraft"
-  },
-  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-3": {
-    "message": "Спробуйте знову увійти в Kumo app"
-  },
-  "app.minecraft-auth-error.minecraft_auth_xsts_rejected.step-4": {
-    "message": "Якщо офіційний лаунчер також не працює, дотримуйтеся показаної там помилки або зверніться до підтримки Xbox"
-  },
-  "app.instance.page-header.locked": {
-    "message": "Заблоковано"
-  },
-  "app.instance.page-header.locked-aria": {
-    "message": "Інформація про заблокований екземпляр"
-  },
-  "app.instance.page-header.shared": {
-    "message": "Спільний"
-  },
-  "app.instance.page-header.shared-aria": {
-    "message": "Інформація про спільний екземпляр"
-  },
-  "app.instance.page-header.loader-version-tooltip": {
-    "message": "Мод-завантажувач і версія Minecraft"
-  },
-  "app.instance.page-header.total-playtime": {
-    "message": "Загальний час гри"
-  },
-  "app.instance.page-header.last-played-tooltip": {
-    "message": "Останній запуск"
   }
 }

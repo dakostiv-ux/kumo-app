@@ -134,8 +134,8 @@ const { data: plugins } = useQuery({
 const sortedPlugins = computed(() => plugins.value ?? [])
 
 function pluginIcon(plugin: KumoPluginInfo): string | null {
-	if (!plugin.has_icon) return null
-	return convertFileSrc(`${plugin.dir}/${plugin.icon_file || 'logo.png'}`)
+	if (plugin.has_icon) return convertFileSrc(`${plugin.dir}/${plugin.icon_file || 'logo.png'}`)
+	return new URL('@/assets/skins/steve.png', import.meta.url).href
 }
 
 const installMutation = useMutation({

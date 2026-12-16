@@ -1598,6 +1598,27 @@
   "app.notification.warning": {
     "message": "Ostrzeżenie"
   },
+  "app.plugins-page.empty": {
+    "message": "Wtyczki nie dodały jeszcze żadnych elementów interfejsu."
+  },
+  "app.plugins-page.heading": {
+    "message": "Wtyczki"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "Nie udało się zainstalować wtyczki: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "Wtyczka „{name}” została zainstalowana."
+  },
+  "app.plugins-page.manage": {
+    "message": "Zarządzaj wtyczkami"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "Brak zainstalowanych wtyczek. Zainstaluj plik .plugin na stronie ustawień, aby zobaczyć go tutaj."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "Rozszerzenia zainstalowane z pakietów .plugin. Zarządzaj nimi w Ustawienia → System → Wtyczki."
+  },
   "app.project.actions.label": {
     "message": "Akcje projektu"
   },
@@ -2942,6 +2963,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "Autor"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Usuń"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "Usunąć wtyczkę „{name}”? Tej operacji nie można cofnąć."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Usuwanie wtyczki"
+  },
+  "app.settings.plugins.description": {
+    "message": "Instaluj pakiety .plugin, aby dodać do Kumo app własne karty, widżety i przyciski."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Wyłączona"
+  },
+  "app.settings.plugins.empty": {
+    "message": "Nie zainstalowano jeszcze żadnych wtyczek."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Włączona"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Punkt wejścia"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Ukryj informacje"
+  },
+  "app.settings.plugins.info": {
+    "message": "Informacje"
+  },
+  "app.settings.plugins.install": {
+    "message": "Zainstaluj wtyczkę"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "Nie udało się zainstalować wtyczki: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "Wtyczka „{name}” została zainstalowana."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Instalowanie…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Lokalizacja"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "Ta wtyczka nie żąda specjalnych uprawnień."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Otwórz stronę wtyczek"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Uprawnienia"
+  },
+  "app.settings.plugins.title": {
+    "message": "Wtyczki"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "Wtyczka „{name}” została usunięta."
+  },
+  "app.settings.plugins.version": {
+    "message": "Wersja"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Reklamy pozwalają na dalsze działanie Kumo i finansują dochody dla twórców. Nasi partnerzy mogą gromadzić albo uzyskiwać dostęp do plików cookies w celu personalizacji reklam i mierzenia skuteczności."
   },
@@ -3385,6 +3472,9 @@
   },
   "app.settings.tabs.launch-hooks": {
     "message": "Polecenia uruchamiania"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "Wtyczki"
   },
   "app.settings.tabs.privacy": {
     "message": "Prywatność"

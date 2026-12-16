@@ -1529,6 +1529,27 @@
   "app.notification.warning": {
     "message": "Figyelmeztetés"
   },
+  "app.plugins-page.empty": {
+    "message": "A pluginok még nem adtak hozzá felületelemeket."
+  },
+  "app.plugins-page.heading": {
+    "message": "Pluginek"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "A plugin telepítése nem sikerült: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "A(z) '{name}' plugin telepítve."
+  },
+  "app.plugins-page.manage": {
+    "message": "Pluginok kezelése"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "Nincsenek telepített pluginok. Telepítsen egy .plugin fájlt a beállítások oldaláról, hogy itt megjelenjen."
+  },
+  "app.plugins-page.subtitle": {
+    "message": ".plugin csomagokból telepített bővítmények. Kezelje őket a Beállítások → Rendszer → Pluginek menüben."
+  },
   "app.project.actions.label": {
     "message": "Projektműveletek"
   },
@@ -2849,6 +2870,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "Szerző"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Törlés"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "Törli a(z) '{name}' plugint? Ez a művelet nem vonható vissza."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Plugin törlése"
+  },
+  "app.settings.plugins.description": {
+    "message": "Telepítsen .plugin csomagokat egyéni lapok, widgetek és gombok hozzáadásához a Kumo apphoz."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Letiltva"
+  },
+  "app.settings.plugins.empty": {
+    "message": "Még nincsenek telepített pluginok."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Engedélyezve"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Belépési pont"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Infó elrejtése"
+  },
+  "app.settings.plugins.info": {
+    "message": "Infó"
+  },
+  "app.settings.plugins.install": {
+    "message": "Plugin telepítése"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "A plugin telepítése nem sikerült: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "A(z) '{name}' plugin telepítve."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Telepítés…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Hely"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "Ez a plugin nem kér különleges engedélyeket."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Pluginok oldalának megnyitása"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Engedélyek"
+  },
+  "app.settings.plugins.title": {
+    "message": "Pluginek"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "A(z) '{name}' plugin eltávolítva."
+  },
+  "app.settings.plugins.version": {
+    "message": "Verzió"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "A hirdetések teszik lehetővé a Kumo működését, és biztosítják a tartalomkészítők juttatásait. Partnereink sütiket tárolhatnak vagy érhetnek el az alkalmazásban a hirdetések személyre szabása és a teljesítmény mérése céljából. Alább leiratkozhatsz erről, illetve beállíthatod a preferenciáidat."
   },
@@ -3190,6 +3277,9 @@
   },
   "app.settings.tabs.launch-hooks": {
     "message": "Indítási hookok"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "Pluginek"
   },
   "app.settings.tabs.privacy": {
     "message": "Adatvédelem"

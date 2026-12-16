@@ -1607,6 +1607,27 @@
   "app.notification.warning": {
     "message": "Varování"
   },
+  "app.plugins-page.empty": {
+    "message": "Pluginy zatím nepřidaly žádné prvky rozhraní."
+  },
+  "app.plugins-page.heading": {
+    "message": "Pluginy"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "Instalace pluginu se nezdařila: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "Plugin „{name}“ byl nainstalován."
+  },
+  "app.plugins-page.manage": {
+    "message": "Spravovat pluginy"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "Žádné pluginy nejsou nainstalovány. Nainstalujte soubor .plugin na stránce nastavení, abyste ho zde viděli."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "Rozšíření nainstalovaná z balíčků .plugin. Spravujte je v Nastavení → Systém → Pluginy."
+  },
   "app.project.actions.label": {
     "message": "Akce projektu"
   },
@@ -2951,6 +2972,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "Autor"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Odstranit"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "Odstranit plugin „{name}“? Tuto akci nelze vrátit zpět."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Odstranit plugin"
+  },
+  "app.settings.plugins.description": {
+    "message": "Instalujte balíčky .plugin a přidejte do Kumo app vlastní karty, widgety a tlačítka."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Zakázáno"
+  },
+  "app.settings.plugins.empty": {
+    "message": "Zatím nejsou nainstalovány žádné pluginy."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Povoleno"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Vstupní bod"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Skrýt informace"
+  },
+  "app.settings.plugins.info": {
+    "message": "Informace"
+  },
+  "app.settings.plugins.install": {
+    "message": "Nainstalovat plugin"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "Instalace pluginu se nezdařila: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "Plugin „{name}“ byl nainstalován."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Instalace…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Umístění"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "Tento plugin nepožaduje žádná zvláštní oprávnění."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Otevřít stránku pluginů"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Oprávnění"
+  },
+  "app.settings.plugins.title": {
+    "message": "Pluginy"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "Plugin „{name}“ byl odebrán."
+  },
+  "app.settings.plugins.version": {
+    "message": "Verze"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Reklamy umožňují provoz Kumo a vyplácí tvůrce. Naši partneři mohou ukládat či přistupovat k vašim cookies z důvodu personalizace reklam a měření výkonu. Můžete se odhlásit či upravit svoje preference níže."
   },
@@ -3220,6 +3307,9 @@
   },
   "app.settings.tabs.language": {
     "message": "Jazyk"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "Pluginy"
   },
   "app.settings.tabs.privacy": {
     "message": "Soukromí"

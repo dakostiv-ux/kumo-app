@@ -1598,6 +1598,27 @@
   "app.notification.warning": {
     "message": "Внимание"
   },
+  "app.plugins-page.empty": {
+    "message": "Плагины пока не добавили элементов интерфейса."
+  },
+  "app.plugins-page.heading": {
+    "message": "Плагины"
+  },
+  "app.plugins-page.install-failed": {
+    "message": "Не удалось установить плагин: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "Плагин '{name}' установлен."
+  },
+  "app.plugins-page.manage": {
+    "message": "Управление плагинами"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "Плагины не установлены. Установите файл .plugin на странице настроек, чтобы увидеть его здесь."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "Расширения, установленные из пакетов .plugin. Управляйте ими в Настройки → Система → Плагины."
+  },
   "app.project.actions.label": {
     "message": "Действия с проектом"
   },
@@ -2939,6 +2960,72 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.plugins.author": {
+    "message": "Автор"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Удалить"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "Удалить плагин '{name}'? Это действие нельзя отменить."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Удаление плагина"
+  },
+  "app.settings.plugins.description": {
+    "message": "Устанавливайте пакеты .plugin, чтобы добавлять в Kumo app собственные вкладки, виджеты и кнопки."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Отключён"
+  },
+  "app.settings.plugins.empty": {
+    "message": "Плагины ещё не установлены."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Включён"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Точка входа"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Скрыть информацию"
+  },
+  "app.settings.plugins.info": {
+    "message": "Информация"
+  },
+  "app.settings.plugins.install": {
+    "message": "Установить плагин"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "Не удалось установить плагин: {message}"
+  },
+  "app.settings.plugins.installed": {
+    "message": "Плагин '{name}' установлен."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Установка…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Расположение"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "Этот плагин не запрашивает специальных разрешений."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Открыть страницу плагинов"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Разрешения"
+  },
+  "app.settings.plugins.title": {
+    "message": "Плагины"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "Плагин '{name}' удалён."
+  },
+  "app.settings.plugins.version": {
+    "message": "Версия"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Реклама обеспечивает работу Kumo и выплаты авторам. Для персонализации и анализа рекламы наши партнёры могут использовать куки. Отказаться и настроить куки можно ниже."
   },
@@ -3382,6 +3469,9 @@
   },
   "app.settings.tabs.launch-hooks": {
     "message": "Команды запуска"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "Плагины"
   },
   "app.settings.tabs.privacy": {
     "message": "Приватность"
