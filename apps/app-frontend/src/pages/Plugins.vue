@@ -28,7 +28,7 @@ const messages = defineMessages({
 	subtitle: {
 		id: 'app.plugins-page.subtitle',
 		defaultMessage:
-			'Extensions installed from .kmplugin packages. Manage them in Settings → System → Plugins.',
+			'Extensions installed from .plugin packages. Manage them in Settings → System → Plugins.',
 	},
 	empty: {
 		id: 'app.plugins-page.empty',
@@ -49,7 +49,7 @@ const messages = defineMessages({
 	noPlugins: {
 		id: 'app.plugins-page.no-plugins',
 		defaultMessage:
-			'No plugins installed. Install a .kmplugin file from the settings page to see it here.',
+			'No plugins installed. Install a .plugin file from the settings page to see it here.',
 	},
 })
 
@@ -110,7 +110,9 @@ function pluginFor(id: string): KumoPluginInfo | undefined {
 }
 
 function pluginIcon(plugin: KumoPluginInfo): string | null {
-	return plugin.has_icon ? convertFileSrc(`${plugin.dir}/logo.png`) : null
+	return plugin.has_icon
+		? convertFileSrc(`${plugin.dir}/${plugin.icon_file || 'logo.png'}`)
+		: null
 }
 
 watch(

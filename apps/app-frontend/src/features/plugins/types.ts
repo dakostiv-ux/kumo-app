@@ -18,6 +18,7 @@ export interface KumoPluginInfo {
 	enabled: boolean
 	permissions: string[]
 	entrypoint: string
+	icon_file: string
 	has_icon: boolean
 	has_style: boolean
 	dir: string

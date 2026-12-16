@@ -42,7 +42,7 @@ const messages = defineMessages({
 	description: {
 		id: 'app.settings.plugins.description',
 		defaultMessage:
-			'Install .kmplugin packages to extend Kumo app with custom tabs, widgets and buttons.',
+			'Install .plugin packages to extend Kumo app with custom tabs, widgets and buttons.',
 	},
 	install: {
 		id: 'app.settings.plugins.install',
@@ -135,7 +135,7 @@ const sortedPlugins = computed(() => plugins.value ?? [])
 
 function pluginIcon(plugin: KumoPluginInfo): string | null {
 	if (!plugin.has_icon) return null
-	return convertFileSrc(`${plugin.dir}/logo.png`)
+	return convertFileSrc(`${plugin.dir}/${plugin.icon_file || 'logo.png'}`)
 }
 
 const installMutation = useMutation({
@@ -151,7 +151,7 @@ const installMutation = useMutation({
 })
 
 async function install(): Promise<void> {
-	const path = await pickFile()
+	const path = await pickFile(['plugin'])
 	if (!path) return
 	installing.value = true
 	try {

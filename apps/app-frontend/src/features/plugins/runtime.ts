@@ -377,7 +377,7 @@ function dispatchPluginWindowEvent(name: string, detail: unknown): void {
 
 /**
  * Installs the Tauri-side listeners once. Called from the app entry point so
- * `.kmplugin` files opened via the OS file association are surfaced to any
+ * `.plugin` files opened via the OS file association are surfaced to any
  * mounted plugin UI through window CustomEvents.
  */
 export function initPluginRuntime(): void {

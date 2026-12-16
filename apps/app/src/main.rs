@@ -242,7 +242,7 @@ fn main() {
                 let mut deep_link: Option<String> = None;
                 for arg in args.iter().skip(1) {
                     if api::plugins::is_plugin_file_arg(arg) {
-                        tracing::info!("Handling .kmplugin file: {arg}");
+                        tracing::info!("Handling .plugin file: {arg}");
                         let path = arg.clone();
                         let handle = app.clone();
                         tauri::async_runtime::spawn(
@@ -538,7 +538,7 @@ fn main() {
             for arg in std::env::args().skip(1) {
                 if api::plugins::is_plugin_file_arg(&arg) {
                     tracing::info!(
-                        "Installing .kmplugin file from command line: {arg}"
+                        "Installing .plugin file from command line: {arg}"
                     );
                     let handle = app.handle().clone();
                     tauri::async_runtime::spawn(

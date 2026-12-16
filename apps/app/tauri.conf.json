@@ -21,7 +21,7 @@
 		},
 		"fileAssociations": [
 			{
-				"ext": ["kmplugin"],
+				"ext": ["plugin"],
 				"name": "Kumo Plugin",
 				"description": "Kumo app plugin package",
 				"mimeType": "application/x-kumo-plugin",

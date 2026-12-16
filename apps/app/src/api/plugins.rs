@@ -97,6 +97,7 @@ pub struct PluginInfo {
     enabled: bool,
     permissions: Vec<String>,
     entrypoint: String,
+    icon_file: String,
     has_icon: bool,
     has_style: bool,
     dir: String,
@@ -255,7 +256,7 @@ fn validate_png_icon(bytes: &[u8]) -> Result<()> {
 fn parse_plugin_package(bytes: &[u8]) -> Result<PluginPackage> {
     let cursor = Cursor::new(bytes);
     let mut archive = zip::ZipArchive::new(cursor).map_err(|error| {
-        anyhow::anyhow!("File is not a valid .kmplugin archive: {error}")
+        anyhow::anyhow!("File is not a valid .plugin archive: {error}")
     })?;
 
     let manifest_bytes =
@@ -331,12 +332,15 @@ fn parse_plugin_package(bytes: &[u8]) -> Result<PluginPackage> {
         )
         .into());
     }
-    if let Some(icon) =
+    let icon =
         read_zip_entry(&mut archive, &icon_name, MAX_ICON_BYTES)?
-    {
-        validate_png_icon(&icon)?;
-        files.insert(icon_name, icon);
-    }
+            .ok_or_else(|| {
+                anyhow::anyhow!(
+                    "Plugin archive is missing icon '{icon_name}' (a {PLUGIN_ICON_DIMENSION}x{PLUGIN_ICON_DIMENSION} PNG is required)"
+                )
+            })?;
+    validate_png_icon(&icon)?;
+    files.insert(icon_name, icon);
 
     Ok(PluginPackage { manifest, files })
 }
@@ -363,6 +367,7 @@ fn collect_plugin_infos() -> Result<Vec<PluginInfo>> {
             enabled: state.enabled,
             permissions: state.permissions.clone(),
             entrypoint: manifest.entrypoint().to_string(),
+            icon_file: manifest.icon_file().to_string(),
             has_icon: dir.join(manifest.icon_file()).is_file(),
             has_style: dir.join("style.css").is_file(),
             dir: dir.to_string_lossy().to_string(),
@@ -376,7 +381,7 @@ fn collect_plugin_infos() -> Result<Vec<PluginInfo>> {
 pub fn is_plugin_file_arg(arg: &str) -> bool {
     Path::new(arg)
         .extension()
-        .is_some_and(|ext| ext.eq_ignore_ascii_case("kmplugin"))
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("plugin"))
 }
 
 fn install_plugin_file(path: &str) -> Result<PluginInfo> {
@@ -384,10 +389,10 @@ fn install_plugin_file(path: &str) -> Result<PluginInfo> {
         let source = PathBuf::from(path);
         if !source
             .extension()
-            .is_some_and(|ext| ext.eq_ignore_ascii_case("kmplugin"))
+            .is_some_and(|ext| ext.eq_ignore_ascii_case("plugin"))
         {
             return Err(anyhow::anyhow!(
-                "Only .kmplugin files can be installed"
+                "Only .plugin files can be installed"
             )
             .into());
         }
@@ -470,6 +475,7 @@ fn install_plugin_file(path: &str) -> Result<PluginInfo> {
             enabled: true,
             permissions: index.plugins[&id].permissions.clone(),
             entrypoint: package.manifest.entrypoint().to_string(),
+            icon_file: package.manifest.icon_file().to_string(),
             has_icon: package.files.contains_key(package.manifest.icon_file()),
             has_style: package.files.contains_key("style.css"),
             dir: dir.to_string_lossy().to_string(),
@@ -484,7 +490,7 @@ pub async fn plugin_install(path: String) -> Result<PluginInfo> {
         .await?
 }
 
-/// Installs a `.kmplugin` file passed on the command line (file association
+/// Installs a `.plugin` file passed on the command line (file association
 /// or drag & drop onto the executable) and notifies the frontend.
 pub async fn handle_plugin_file(app: tauri::AppHandle, path: String) {
     use tauri::{Emitter, Manager};
@@ -548,6 +554,7 @@ pub async fn plugin_get(id: String) -> Result<PluginDetail> {
                 enabled: state.enabled,
                 permissions: state.permissions,
                 entrypoint: manifest.entrypoint().to_string(),
+                icon_file: manifest.icon_file().to_string(),
                 has_icon: dir.join(manifest.icon_file()).is_file(),
                 has_style: dir.join("style.css").is_file(),
                 dir: dir.to_string_lossy().to_string(),
@@ -861,6 +868,17 @@ mod tests {
         let archive =
             build_plugin_zip("not json", &[("main.js", b"x".as_slice())]);
         assert!(parse_plugin_package(&archive).is_err());
+    }
+
+    #[test]
+    fn rejects_missing_icon() {
+        let manifest = r#"{"id":"no-icon","name":"No Icon","version":"1.0.0"}"#;
+        let archive = build_plugin_zip(
+            manifest,
+            &[("main.js", b"x".as_slice()), ("style.css", b"y".as_slice())],
+        );
+        let error = parse_plugin_package(&archive).unwrap_err();
+        assert!(format!("{:?}", error.0).contains("missing icon"));
     }
 
     #[test]

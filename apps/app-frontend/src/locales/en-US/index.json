@@ -2126,14 +2126,20 @@
   "app.plugins-page.heading": {
     "message": "Plugins"
   },
+  "app.plugins-page.install-failed": {
+    "message": "Failed to install plugin: {message}"
+  },
+  "app.plugins-page.installed": {
+    "message": "Plugin '{name}' installed."
+  },
   "app.plugins-page.manage": {
     "message": "Manage plugins"
   },
   "app.plugins-page.no-plugins": {
-    "message": "No plugins installed. Install a .kmplugin file from the settings page to see it here."
+    "message": "No plugins installed. Install a .plugin file from the settings page to see it here."
   },
   "app.plugins-page.subtitle": {
-    "message": "Extensions installed from .kmplugin packages. Manage them in Settings → System → Plugins."
+    "message": "Extensions installed from .plugin packages. Manage them in Settings → System → Plugins."
   },
   "app.pride.day-left": {
     "message": "day left"
@@ -3594,7 +3600,7 @@
     "message": "Delete plugin"
   },
   "app.settings.plugins.description": {
-    "message": "Install .kmplugin packages to extend Kumo app with custom tabs, widgets and buttons."
+    "message": "Install .plugin packages to extend Kumo app with custom tabs, widgets and buttons."
   },
   "app.settings.plugins.disabled": {
     "message": "Disabled"
@@ -3616,6 +3622,9 @@
   },
   "app.settings.plugins.install": {
     "message": "Install plugin"
+  },
+  "app.settings.plugins.install-failed": {
+    "message": "Failed to install plugin: {message}"
   },
   "app.settings.plugins.installed": {
     "message": "Plugin '{name}' installed."
