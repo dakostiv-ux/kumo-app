@@ -118,6 +118,7 @@
 		"settings:default",
 		"shortcuts:default",
 		"tags:default",
+		"kumo-plugins:default",
 		"translation:default",
 		"translation:allow-translate-texts",
 		"users:default",

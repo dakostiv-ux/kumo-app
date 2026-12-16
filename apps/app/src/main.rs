@@ -54,6 +54,10 @@ async fn initialize_state(
         .allow_directory(state.directories.icon_dir(), true)?;
     app.fs_scope()
         .allow_directory(state.directories.instances_dir(), true)?;
+    if let Some(plugins_dir) = api::plugins::plugins_dir() {
+        app.asset_protocol_scope()
+            .allow_directory(plugins_dir, true)?;
+    }
 
     tauri::async_runtime::spawn(async {
         tokio::time::sleep(std::time::Duration::from_secs(5)).await;
@@ -235,9 +239,21 @@ fn main() {
     if !multi_instance {
         builder = builder.plugin(tauri_plugin_single_instance::init(
             |app, args, _cwd| {
-                if let Some(payload) = args.get(1) {
+                let mut deep_link: Option<String> = None;
+                for arg in args.iter().skip(1) {
+                    if api::plugins::is_plugin_file_arg(arg) {
+                        tracing::info!("Handling .kmplugin file: {arg}");
+                        let path = arg.clone();
+                        let handle = app.clone();
+                        tauri::async_runtime::spawn(
+                            api::plugins::handle_plugin_file(handle, path),
+                        );
+                    } else if deep_link.is_none() {
+                        deep_link = Some(arg.clone());
+                    }
+                }
+                if let Some(payload) = deep_link {
                     tracing::info!("Handling command-line deep link");
-                    let payload = payload.clone();
                     tauri::async_runtime::spawn(api::utils::handle_command(
                         payload,
                     ));
@@ -482,6 +498,7 @@ fn main() {
         .plugin(api::metadata::init())
         .plugin(api::minecraft_skins::init())
         .plugin(api::performance::init())
+        .plugin(api::plugins::init())
         .plugin(api::process::init())
         .plugin(api::reports::init())
         .plugin(api::settings::init())
@@ -518,6 +535,18 @@ fn main() {
 
     match app {
         Ok(app) => {
+            for arg in std::env::args().skip(1) {
+                if api::plugins::is_plugin_file_arg(&arg) {
+                    tracing::info!(
+                        "Installing .kmplugin file from command line: {arg}"
+                    );
+                    let handle = app.handle().clone();
+                    tauri::async_runtime::spawn(
+                        api::plugins::handle_plugin_file(handle, arg),
+                    );
+                }
+            }
+
             app.run(|app, event| {
                 #[cfg(not(any(feature = "updater", target_os = "macos")))]
                 let _ = app;

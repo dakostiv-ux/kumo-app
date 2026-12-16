@@ -7,6 +7,7 @@ export type InstanceDefaultsTab = 'sandbox' | 'java' | 'window' | 'hooks'
  */
 export interface SettingsActions {
 	openSettings: () => void
+	openPlugins: () => void
 	openProfile: () => void
 	openFeatureFlags: () => void
 	openSyncedOptions: () => void

@@ -1,0 +1,32 @@
+.hello-root {
+	padding: 16px;
+	font-family: system-ui, sans-serif;
+	color: #e4e4e7;
+}
+
+.hello-root h2 {
+	margin: 0 0 8px;
+	font-size: 18px;
+	color: #7dd3fc;
+}
+
+.hello-root p {
+	margin: 4px 0;
+	font-size: 13px;
+	color: #a1a1aa;
+}
+
+.hello-root button {
+	margin-top: 12px;
+	padding: 6px 14px;
+	border: none;
+	border-radius: 8px;
+	background: #38bdf8;
+	color: #082f49;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.hello-root button:hover {
+	background: #0ea5e9;
+}

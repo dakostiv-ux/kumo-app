@@ -406,6 +406,23 @@ fn main() {
                     ),
             )
             .plugin(
+                "kumo-plugins",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "plugin_install",
+                        "plugin_list",
+                        "plugin_get",
+                        "plugin_set_enabled",
+                        "plugin_uninstall",
+                        "plugin_host_html",
+                        "plugin_storage_get",
+                        "plugin_storage_set",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "translation",
                 InlinedPlugin::new()
                     .commands(&["translate_texts"])

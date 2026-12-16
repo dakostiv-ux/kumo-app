@@ -1,0 +1,10 @@
+{
+	"id": "color-changer",
+	"name": "Color Changer",
+	"version": "1.0.0",
+	"author": "Kumo",
+	"description": "Changes the Kumo app accent color — click a swatch to repaint the whole launcher.",
+	"entrypoint": "main.js",
+	"icon": "logo.png",
+	"permissions": ["ui", "notifications"]
+}

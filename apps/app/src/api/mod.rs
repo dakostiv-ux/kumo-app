@@ -14,14 +14,15 @@ pub mod minecraft_skins;
 pub mod mr_auth;
 pub mod onboarding_checklist;
 pub mod performance;
+pub mod plugins;
 pub mod process;
 pub mod reports;
 pub mod settings;
 pub mod shortcuts;
 pub mod tags;
+mod thumbnails;
 pub mod translation;
 pub mod update;
-mod thumbnails;
 pub mod users;
 pub mod utils;
 
@@ -31,11 +32,11 @@ mod ads_occlusion_macos;
 #[cfg(windows)]
 mod ads_occlusion_windows;
 pub mod cache;
+pub mod cross_launcher;
 pub mod files;
 pub mod friends;
 mod friends_cloud;
 mod friends_local;
-pub mod cross_launcher;
 pub mod worlds;
 
 mod oauth_utils;

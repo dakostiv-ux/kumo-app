@@ -2120,6 +2120,21 @@
   "app.notification.warning": {
     "message": "Warning"
   },
+  "app.plugins-page.empty": {
+    "message": "No plugin UI contributions yet."
+  },
+  "app.plugins-page.heading": {
+    "message": "Plugins"
+  },
+  "app.plugins-page.manage": {
+    "message": "Manage plugins"
+  },
+  "app.plugins-page.no-plugins": {
+    "message": "No plugins installed. Install a .kmplugin file from the settings page to see it here."
+  },
+  "app.plugins-page.subtitle": {
+    "message": "Extensions installed from .kmplugin packages. Manage them in Settings → System → Plugins."
+  },
   "app.pride.day-left": {
     "message": "day left"
   },
@@ -3566,6 +3581,69 @@
   "app.settings.performance.ram-cleanup.title": {
     "message": "Агресивне очищення оперативної пам’яті (RAM)"
   },
+  "app.settings.plugins.author": {
+    "message": "Author"
+  },
+  "app.settings.plugins.delete": {
+    "message": "Delete"
+  },
+  "app.settings.plugins.delete-confirm": {
+    "message": "Delete plugin '{name}'? This cannot be undone."
+  },
+  "app.settings.plugins.delete-confirm-title": {
+    "message": "Delete plugin"
+  },
+  "app.settings.plugins.description": {
+    "message": "Install .kmplugin packages to extend Kumo app with custom tabs, widgets and buttons."
+  },
+  "app.settings.plugins.disabled": {
+    "message": "Disabled"
+  },
+  "app.settings.plugins.empty": {
+    "message": "No plugins installed yet."
+  },
+  "app.settings.plugins.enabled": {
+    "message": "Enabled"
+  },
+  "app.settings.plugins.entrypoint": {
+    "message": "Entrypoint"
+  },
+  "app.settings.plugins.hide-info": {
+    "message": "Hide info"
+  },
+  "app.settings.plugins.info": {
+    "message": "Info"
+  },
+  "app.settings.plugins.install": {
+    "message": "Install plugin"
+  },
+  "app.settings.plugins.installed": {
+    "message": "Plugin '{name}' installed."
+  },
+  "app.settings.plugins.installing": {
+    "message": "Installing…"
+  },
+  "app.settings.plugins.location": {
+    "message": "Location"
+  },
+  "app.settings.plugins.no-permissions": {
+    "message": "This plugin requests no special permissions."
+  },
+  "app.settings.plugins.open-dashboard": {
+    "message": "Open plugins page"
+  },
+  "app.settings.plugins.permissions": {
+    "message": "Permissions"
+  },
+  "app.settings.plugins.title": {
+    "message": "Plugins"
+  },
+  "app.settings.plugins.uninstalled": {
+    "message": "Plugin '{name}' removed."
+  },
+  "app.settings.plugins.version": {
+    "message": "Version"
+  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Ads make Kumo possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance. You can opt out or manage your preferences below."
   },
@@ -4099,6 +4177,9 @@
   },
   "app.settings.tabs.performance": {
     "message": "Продуктивність"
+  },
+  "app.settings.tabs.plugins": {
+    "message": "Plugins"
   },
   "app.settings.tabs.privacy": {
     "message": "Privacy"

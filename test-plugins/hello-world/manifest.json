@@ -1,0 +1,10 @@
+{
+	"id": "hello-world",
+	"name": "Hello World",
+	"version": "1.0.0",
+	"author": "Kumo",
+	"description": "A small test plugin that says hello and demonstrates the KumoPluginAPI.",
+	"entrypoint": "main.js",
+	"icon": "logo.png",
+	"permissions": ["ui", "notifications", "storage", "launcher.info"]
+}

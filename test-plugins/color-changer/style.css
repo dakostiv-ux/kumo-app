@@ -1,0 +1,40 @@
+.cc-root {
+	padding: 16px;
+	font-family: system-ui, sans-serif;
+	color: #e4e4e7;
+}
+
+.cc-root h2 {
+	margin: 0 0 12px;
+	font-size: 16px;
+}
+
+.cc-swatches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.cc-swatch {
+	width: 40px;
+	height: 40px;
+	border: 2px solid rgba(255, 255, 255, 0.25);
+	border-radius: 10px;
+	cursor: pointer;
+	transition: transform 0.15s ease;
+}
+
+.cc-swatch:hover {
+	transform: scale(1.1);
+}
+
+.cc-swatch.active {
+	border-color: #fff;
+	box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+.cc-status {
+	margin-top: 12px;
+	font-size: 13px;
+	color: #a1a1aa;
+}
