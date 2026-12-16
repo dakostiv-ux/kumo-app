@@ -66,7 +66,15 @@ import { fetch as tauriFetch } from '@tauri-apps/plugin-http'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { type } from '@tauri-apps/plugin-os'
 import { saveWindowState, StateFlags } from '@tauri-apps/plugin-window-state'
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import {
+	computed,
+	defineAsyncComponent,
+	nextTick,
+	onMounted,
+	onUnmounted,
+	ref,
+	watch,
+} from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 
 import { useRouteLoading } from '@/app/runtime/use-route-loading'
@@ -75,22 +83,14 @@ import AppSidebar from '@/app/shell/sidebar/index.vue'
 import AppTitleBar from '@/app/shell/title-bar/index.vue'
 import { trackExternalFileDownload } from '@/components/ui/download-manager/external-file-downloads'
 import ErrorModal from '@/components/ui/ErrorModal.vue'
-import HostingUpdateRequired from '@/components/ui/HostingUpdateRequired.vue'
-import UpdateAvailableDialog from '@/components/ui/UpdateAvailableDialog.vue'
 import AddServerToInstanceModal from '@/components/ui/install_flow/AddServerToInstanceModal.vue'
-import UnknownPackWarningModal from '@/components/ui/install_flow/UnknownPackWarningModal.vue'
-import IconEditorModal from '@/components/ui/instance_settings/InstanceIconEditorModal.vue'
 import MinecraftAuthErrorModal from '@/components/ui/minecraft-auth-error-modal/MinecraftAuthErrorModal.vue'
 import MinecraftRequiredModal from '@/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue'
 import InstallToPlayModal from '@/components/ui/modal/InstallToPlayModal.vue'
 import ModpackAlreadyInstalledModal from '@/components/ui/modal/ModpackAlreadyInstalledModal.vue'
-import ModrinthAccountRequiredModal from '@/components/ui/modal/ModrinthAccountRequiredModal.vue'
 import UpdateToPlayModal from '@/components/ui/modal/UpdateToPlayModal.vue'
 import NavButton from '@/components/ui/NavButton.vue'
-import QuickInstanceSwitcher from '@/components/ui/QuickInstanceSwitcher.vue'
-import SharedInstanceInviteHandler from '@/components/ui/shared-instances/shared-instance-invite-handler/index.vue'
 import SplashScreen from '@/components/ui/SplashScreen.vue'
-import SurveyPopup from '@/components/ui/SurveyPopup.vue'
 import { useCheckDisableMouseover } from '@/composables/macCssFix.js'
 import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
@@ -103,16 +103,12 @@ import { isDarkTheme, useTheme } from '@/composables/use-theme.ts'
 import { config } from '@/config'
 import ServerPlayHandler from '@/features/hosting/play-handler.vue'
 import { prefetchHostingData } from '@/features/hosting/prefetch'
-import InstanceActionModals from '@/features/instances/instance-actions/instance-action-modals.vue'
 import {
 	createInstanceLaunchState,
 	provideInstanceLaunchState,
 } from '@/features/instances/launch-state'
 import { maxMemoryQueryOptions } from '@/features/java/queries'
-import SharedInstanceLockNotice from '@/features/library/shared-instances/shared-instance-lock-notice.vue'
-import SharedInstanceModals from '@/features/library/shared-instances/shared-instance-modals.vue'
 import { provideMinecraftAccounts } from '@/features/minecraft-accounts/context'
-import AppSettingsModal from '@/features/settings/app-settings-modal/index.vue'
 import { provideSettingsActions } from '@/features/settings/settings-actions'
 import NewUpdateModal from '@/features/updates/new-update-modal/index.vue'
 import { getAccountAppearance, rememberAccountAppearance } from '@/helpers/account-appearance.ts'
@@ -695,9 +691,57 @@ function handleAdsConsentRequired(required) {
 	adsConsentPopupId = notification.id
 }
 
+const AppSettingsModal = defineAsyncComponent(
+	() => import('@/features/settings/app-settings-modal/index.vue'),
+)
+const InstanceActionModals = defineAsyncComponent(
+	() => import('@/features/instances/instance-actions/instance-action-modals.vue'),
+)
+const SharedInstanceModals = defineAsyncComponent(
+	() => import('@/features/library/shared-instances/shared-instance-modals.vue'),
+)
+const SharedInstanceLockNotice = defineAsyncComponent(
+	() => import('@/features/library/shared-instances/shared-instance-lock-notice.vue'),
+)
+const SharedInstanceInviteHandler = defineAsyncComponent(
+	() => import('@/components/ui/shared-instances/shared-instance-invite-handler/index.vue'),
+)
+const IconEditorModal = defineAsyncComponent(
+	() => import('@/components/ui/instance_settings/InstanceIconEditorModal.vue'),
+)
+const UnknownPackWarningModal = defineAsyncComponent(
+	() => import('@/components/ui/install_flow/UnknownPackWarningModal.vue'),
+)
+const ModrinthAccountRequiredModal = defineAsyncComponent(
+	() => import('@/components/ui/modal/ModrinthAccountRequiredModal.vue'),
+)
+const UpdateAvailableDialog = defineAsyncComponent(
+	() => import('@/components/ui/UpdateAvailableDialog.vue'),
+)
+const HostingUpdateRequired = defineAsyncComponent(
+	() => import('@/components/ui/HostingUpdateRequired.vue'),
+)
+const QuickInstanceSwitcher = defineAsyncComponent(
+	() => import('@/components/ui/QuickInstanceSwitcher.vue'),
+)
+const SurveyPopup = defineAsyncComponent(() => import('@/components/ui/SurveyPopup.vue'))
+
 async function setupApp() {
 	tags.initialize()
-	await traceStartupStep('Initialize onboarding checklist', () => onboardingChecklist.initialize())
+	const onboardingPromise = traceStartupStep('Initialize onboarding checklist', () =>
+		onboardingChecklist.initialize(),
+	)
+	const settingsPromise = traceStartupStep('Read startup settings', getSettings)
+	const windowStatePromise = traceStartupStep('Read window and environment state', () =>
+		Promise.all([
+			getCurrentWindow().isMaximized(),
+			getCurrentWindow().isFullscreen(),
+			getOS(),
+			isDev(),
+			getVersion(),
+			type(),
+		]),
+	)
 
 	const {
 		theme,
@@ -729,7 +773,7 @@ async function setupApp() {
 		developer_mode,
 		feature_flags,
 		pending_update_toast_for_version,
-	} = await traceStartupStep('Read startup settings', getSettings)
+	} = await settingsPromise
 
 	// Initialize locale from saved settings
 	if (locale) {
@@ -737,16 +781,11 @@ async function setupApp() {
 	}
 
 	Object.assign(appSettings.featureFlags, feature_flags)
-	isMaximized.value = await traceStartupStep('Read window maximized state', () =>
-		getCurrentWindow().isMaximized(),
-	)
-	isFullscreen.value = await traceStartupStep('Read window fullscreen state', () =>
-		getCurrentWindow().isFullscreen(),
-	)
-	os.value = await traceStartupStep('Read operating system', getOS)
-	const dev = await traceStartupStep('Read development mode', isDev)
+	const [maximized, fullscreen, osName, dev, version, osType] = await windowStatePromise
+	isMaximized.value = maximized
+	isFullscreen.value = fullscreen
+	os.value = osName
 	isDevEnvironment.value = dev
-	const version = await traceStartupStep('Read app version', getVersion)
 
 	appTheme.preferred = theme
 	appTheme.advancedRendering = advanced_rendering
@@ -775,6 +814,7 @@ async function setupApp() {
 	appSettings.friendsOfflineCollapsed = friends_offline_collapsed
 	appSettings.friendsPendingCollapsed = friends_pending_collapsed
 	appSettings.devMode = developer_mode
+	await onboardingPromise
 	await traceStartupStep('Restore account settings profile', restoreAccountProfileOnStartup)
 	startAccountProfileSync()
 	stateInitialized.value = true
@@ -789,7 +829,6 @@ async function setupApp() {
 		}),
 	)
 
-	const osType = await traceStartupStep('Read operating system type', async () => type())
 	if (osType === 'macos') {
 		document.getElementsByTagName('html')[0].classList.add('mac')
 	} else {

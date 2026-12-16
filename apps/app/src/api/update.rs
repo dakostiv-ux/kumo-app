@@ -36,7 +36,7 @@ pub async fn update_check_for_updates(channel: String) -> Result<UpdateCheckResu
     };
 
     let client = Client::builder()
-        .timeout(Duration::from_secs(10))
+        .timeout(Duration::from_secs(5))
         .build()
         .map_err(|e| crate::api::CommandError::from(e))?;
 

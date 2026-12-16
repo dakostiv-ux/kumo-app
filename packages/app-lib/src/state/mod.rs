@@ -162,9 +162,6 @@ impl State {
         {
             return Ok(());
         }
-        state.content_store.recover(None).await?;
-        crate::install::recovery::recover_interrupted_jobs(state).await?;
-        content_store::migrate(state).await?;
         state
             .startup_complete
             .store(true, std::sync::atomic::Ordering::Release);
@@ -208,6 +205,22 @@ impl State {
         });
 
         tokio::task::spawn(async move {
+            // Heavy startup recovery and migrations run in the background so
+            // they never block the UI from becoming interactive.
+            if let Err(error) = state.content_store.recover(None).await {
+                tracing::warn!("Content store recovery deferred: {error}");
+            }
+            if let Err(error) =
+                crate::install::recovery::recover_interrupted_jobs(state).await
+            {
+                tracing::warn!(
+                    "Interrupted install job recovery deferred: {error}"
+                );
+            }
+            if let Err(error) = content_store::migrate(state).await {
+                tracing::warn!("Content store migration deferred: {error}");
+            }
+
             crate::api::instance::start_game_locale_indexer(Arc::clone(state));
             instances::watcher::watch_instances_init(
                 &state.file_watcher,
