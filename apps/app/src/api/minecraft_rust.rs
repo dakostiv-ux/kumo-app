@@ -573,6 +573,19 @@ fn spawn_launch_log_reader<R>(
     });
 }
 
+fn sanitize_horizon_player_name(name: &str) -> Option<String> {
+    let cleaned: String = name
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || *c == '_')
+        .take(16)
+        .collect();
+    if cleaned.len() >= 3 {
+        Some(cleaned)
+    } else {
+        None
+    }
+}
+
 fn find_prepare_executable(dir: &Path) -> Option<PathBuf> {
     std::fs::read_dir(dir)
         .ok()?
@@ -605,14 +618,589 @@ fn prepared_resources_dir(client_dir: &Path) -> Option<PathBuf> {
     dirs.into_iter().next()
 }
 
+fn prepared_marker(client_dir: &Path) -> PathBuf {
+    client_dir.join(".local").join(".prepared")
+}
+
+fn write_prepared_marker(client_dir: &Path, resources: &Path) {
+    let marker = prepared_marker(client_dir);
+    if let Some(parent) = marker.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let _ = std::fs::write(marker, format!("{}\n", resources.display()));
+}
+
+fn horizon_lock(client_dir: &Path) -> Option<serde_json::Value> {
+    let text =
+        std::fs::read_to_string(client_dir.join("research-lock.json")).ok()?;
+    serde_json::from_str(&text).ok()
+}
+
+fn lock_string<'a>(
+    lock: &'a serde_json::Value,
+    pointer: &str,
+) -> Option<&'a str> {
+    lock.pointer(pointer).and_then(|value| value.as_str())
+}
+
+async fn fetch_version_manifest(
+    version: &str,
+    sha1: &str,
+) -> Option<(Vec<u8>, serde_json::Value)> {
+    let url = format!(
+        "https://piston-meta.mojang.com/v1/packages/{sha1}/{version}.json"
+    );
+    let response = http_client().get(&url).send().await.ok()?;
+    if !response.status().is_success() {
+        return None;
+    }
+    let bytes = response.bytes().await.ok()?;
+    let value = serde_json::from_slice(&bytes).ok()?;
+    Some((bytes.to_vec(), value))
+}
+
+fn library_artifact(lib: &serde_json::Value) -> Option<(&str, &str)> {
+    let artifact = lib.pointer("/downloads/artifact")?;
+    let path = artifact.get("path")?.as_str()?;
+    let url = artifact.get("url")?.as_str()?;
+    Some((path, url))
+}
+
+fn library_rule_matches(rule: &serde_json::Value) -> bool {
+    if let Some(os) = rule.get("os") {
+        if let Some(name) = os.get("name").and_then(|v| v.as_str()) {
+            if name != "windows" {
+                return false;
+            }
+        }
+        if let Some(arch) = os.get("arch").and_then(|v| v.as_str()) {
+            if !matches!(arch, "x86_64" | "amd64" | "x64") {
+                return false;
+            }
+        }
+    }
+    true
+}
+
+fn library_applies(lib: &serde_json::Value) -> bool {
+    let Some(rules) = lib.get("rules").and_then(|v| v.as_array()) else {
+        return true;
+    };
+    if rules.is_empty() {
+        return true;
+    }
+    for rule in rules {
+        if library_rule_matches(rule) {
+            return rule.get("action").and_then(|v| v.as_str())
+                == Some("allow");
+        }
+    }
+    false
+}
+
+fn manifest_libraries(manifest: &serde_json::Value) -> Vec<&serde_json::Value> {
+    manifest
+        .get("libraries")
+        .and_then(|v| v.as_array())
+        .map(|libs| {
+            libs.iter()
+                .filter(|lib| library_applies(lib))
+                .filter(|lib| library_artifact(lib).is_some())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+async fn choose_version_manifest(
+    client_dir: &Path,
+    lock: &serde_json::Value,
+    libraries_dir: &Path,
+    instance_id: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) -> Result<Option<(String, PathBuf, serde_json::Value)>> {
+    let version = lock_string(lock, "/minecraft/version").unwrap_or("");
+    if version.is_empty() {
+        return Ok(None);
+    }
+    let mut shas = Vec::new();
+    if let Some(sha) = lock_string(lock, "/minecraft/manifest_sha1") {
+        shas.push(sha.to_string());
+    }
+    if let Some(accepted) = lock
+        .pointer("/minecraft/accepted_manifest_sha1")
+        .and_then(|v| v.as_array())
+    {
+        for sha in accepted.iter().filter_map(|v| v.as_str()) {
+            if !shas.iter().any(|known| known == sha) {
+                shas.push(sha.to_string());
+            }
+        }
+    }
+
+    let mut best: Option<(usize, Vec<u8>, serde_json::Value)> = None;
+    for sha in shas {
+        let Some((raw, manifest)) = fetch_version_manifest(version, &sha).await
+        else {
+            continue;
+        };
+        let mut present = 0usize;
+        for lib in manifest_libraries(&manifest) {
+            if let Some((rel, _)) = library_artifact(lib) {
+                if libraries_dir.join(rel).is_file() {
+                    present += 1;
+                }
+            }
+        }
+        record_launch_line(
+            instance_id,
+            &format!(
+                "Minecraft {version} manifest {sha}: {present} libraries already present"
+            ),
+            log_file,
+            tail,
+        );
+        let replace = match &best {
+            None => true,
+            Some((score, _, _)) => present > *score,
+        };
+        if replace {
+            best = Some((present, raw, manifest));
+        }
+    }
+    let Some((_, raw, manifest)) = best else {
+        return Ok(None);
+    };
+    let manifest_path = client_dir
+        .join(".local")
+        .join("minecraft")
+        .join(version)
+        .join("manifest.json");
+    if let Some(parent) = manifest_path.parent() {
+        tokio::fs::create_dir_all(parent).await?;
+    }
+    tokio::fs::write(&manifest_path, &raw).await?;
+    Ok(Some((version.to_string(), manifest_path, manifest)))
+}
+
+async fn download_to_file(url: &str, target: &Path) -> Result<()> {
+    if let Some(parent) = target.parent() {
+        tokio::fs::create_dir_all(parent).await?;
+    }
+    let response = http_client().get(url).send().await?;
+    if !response.status().is_success() {
+        return Err(anyhow::anyhow!(
+            "download failed for {url}: {}",
+            response.status()
+        )
+        .into());
+    }
+    let bytes = response.bytes().await?;
+    tokio::fs::write(target, &bytes).await?;
+    Ok(())
+}
+
+async fn ensure_horizon_libraries(
+    manifest: &serde_json::Value,
+    libraries_dir: &Path,
+    instance_id: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) -> Result<usize> {
+    let mut downloaded = 0usize;
+    for lib in manifest_libraries(manifest) {
+        let Some((rel, url)) = library_artifact(lib) else {
+            continue;
+        };
+        let target = libraries_dir.join(rel);
+        if target.is_file() {
+            continue;
+        }
+        record_launch_line(
+            instance_id,
+            &format!("Downloading Minecraft library {rel}"),
+            log_file,
+            tail,
+        );
+        download_to_file(url, &target).await?;
+        downloaded += 1;
+    }
+    Ok(downloaded)
+}
+
+async fn ensure_horizon_client_jar(
+    state: &theseus::State,
+    client_dir: &Path,
+    version: &str,
+    manifest: &serde_json::Value,
+    instance_id: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) -> Result<PathBuf> {
+    let version_jar = state
+        .directories
+        .version_dir(version)
+        .join(format!("{version}.jar"));
+    if version_jar.is_file() {
+        return Ok(version_jar);
+    }
+    let local = client_dir
+        .join(".local")
+        .join(format!("client-{version}.jar"));
+    if local.is_file() {
+        return Ok(local);
+    }
+    let url = manifest
+        .pointer("/downloads/client/url")
+        .and_then(|v| v.as_str())
+        .ok_or_else(|| {
+            anyhow::anyhow!("version manifest has no client jar url")
+        })?;
+    record_launch_line(
+        instance_id,
+        &format!("Downloading Minecraft {version} client jar"),
+        log_file,
+        tail,
+    );
+    download_to_file(url, &local).await?;
+    Ok(local)
+}
+
+async fn ensure_horizon_server_jar(
+    client_dir: &Path,
+    version: &str,
+    manifest: &serde_json::Value,
+    instance_id: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) -> Result<Option<PathBuf>> {
+    let local = client_dir
+        .join(".local")
+        .join(format!("server-{version}.jar"));
+    if local.is_file() {
+        return Ok(Some(local));
+    }
+    let Some(url) = manifest
+        .pointer("/downloads/server/url")
+        .and_then(|v| v.as_str())
+    else {
+        return Ok(None);
+    };
+    record_launch_line(
+        instance_id,
+        &format!("Downloading Minecraft {version} server jar"),
+        log_file,
+        tail,
+    );
+    download_to_file(url, &local).await?;
+    Ok(Some(local))
+}
+
+fn link_directory(target: &Path, link: &Path) -> Result<()> {
+    if let Some(parent) = link.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    #[cfg(windows)]
+    {
+        let link = link.display().to_string().replace('\'', "''");
+        let target = target.display().to_string().replace('\'', "''");
+        let status = std::process::Command::new("powershell")
+            .arg("-NoProfile")
+            .arg("-Command")
+            .arg(format!(
+                "New-Item -ItemType Junction -Path '{link}' -Target '{target}' | Out-Null"
+            ))
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .status()?;
+        if !status.success() {
+            return Err(anyhow::anyhow!(
+                "failed to create assets directory link"
+            )
+            .into());
+        }
+    }
+    #[cfg(unix)]
+    {
+        std::os::unix::fs::symlink(target, link)?;
+    }
+    Ok(())
+}
+
+async fn ensure_horizon_assets(
+    state: &theseus::State,
+    client_dir: &Path,
+    manifest: &serde_json::Value,
+    instance_id: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) -> Result<PathBuf> {
+    let assets_root = client_dir.join(".local").join("horizon-assets");
+    let indexes_dir = assets_root.join("indexes");
+    tokio::fs::create_dir_all(&indexes_dir).await?;
+    let objects_target = state.directories.objects_dir();
+    tokio::fs::create_dir_all(&objects_target).await?;
+    let objects_link = assets_root.join("objects");
+    if !objects_link.exists() {
+        link_directory(&objects_target, &objects_link)?;
+    }
+
+    let index_id = manifest
+        .pointer("/assetIndex/id")
+        .and_then(|v| v.as_str())
+        .unwrap_or("34")
+        .to_string();
+    let index_path = indexes_dir.join(format!("{index_id}.json"));
+    if !index_path.is_file() {
+        if let Some(url) =
+            manifest.pointer("/assetIndex/url").and_then(|v| v.as_str())
+        {
+            record_launch_line(
+                instance_id,
+                "Downloading Minecraft asset index",
+                log_file,
+                tail,
+            );
+            download_to_file(url, &index_path).await?;
+        }
+    }
+
+    let index_text = tokio::fs::read_to_string(&index_path)
+        .await
+        .unwrap_or_default();
+    let index: serde_json::Value =
+        serde_json::from_str(&index_text).unwrap_or(serde_json::Value::Null);
+    let mut total = 0usize;
+    let mut missing = 0usize;
+    if let Some(objects) = index.get("objects").and_then(|v| v.as_object()) {
+        missing = objects
+            .values()
+            .filter_map(|object| object.get("hash").and_then(|v| v.as_str()))
+            .filter(|hash| hash.len() >= 2)
+            .filter(|hash| !objects_link.join(&hash[..2]).join(hash).is_file())
+            .count();
+        total = objects.len();
+    }
+    if missing > 0 {
+        record_launch_line(
+            instance_id,
+            &format!(
+                "Downloading {missing} missing Minecraft asset objects ({total} total)"
+            ),
+            log_file,
+            tail,
+        );
+        let mut downloaded = 0usize;
+        if let Some(objects) = index.get("objects").and_then(|v| v.as_object())
+        {
+            for object in objects.values() {
+                let Some(hash) = object.get("hash").and_then(|v| v.as_str())
+                else {
+                    continue;
+                };
+                if hash.len() < 2 {
+                    continue;
+                }
+                let target = objects_link.join(&hash[..2]).join(hash);
+                if target.is_file() {
+                    continue;
+                }
+                let url = format!(
+                    "https://resources.download.minecraft.net/{}/{hash}",
+                    &hash[..2]
+                );
+                if download_to_file(&url, &target).await.is_ok() {
+                    downloaded += 1;
+                    if downloaded % 100 == 0 {
+                        record_launch_line(
+                            instance_id,
+                            &format!(
+                                "Downloaded {downloaded}/{missing} asset objects"
+                            ),
+                            log_file,
+                            tail,
+                        );
+                    }
+                }
+            }
+        }
+        record_launch_line(
+            instance_id,
+            &format!("Downloaded {downloaded}/{missing} asset objects"),
+            log_file,
+            tail,
+        );
+    }
+    Ok(assets_root)
+}
+
+fn find_horizon_java_home(
+    java_versions_dir: &Path,
+    min_major: u32,
+) -> Option<PathBuf> {
+    let mut best: Option<(u32, PathBuf)> = None;
+    for entry in std::fs::read_dir(java_versions_dir).ok()?.flatten() {
+        let dir = entry.path();
+        if !dir.is_dir() {
+            continue;
+        }
+        let Ok(release) = std::fs::read_to_string(dir.join("release")) else {
+            continue;
+        };
+        let Some(version) = release
+            .lines()
+            .find_map(|line| line.strip_prefix("JAVA_VERSION="))
+        else {
+            continue;
+        };
+        let version = version.trim().trim_matches('"');
+        let Some(major) = version
+            .split('.')
+            .next()
+            .and_then(|part| part.parse::<u32>().ok())
+        else {
+            continue;
+        };
+        if major < min_major {
+            continue;
+        }
+        let better = match &best {
+            None => true,
+            Some((current, _)) => major > *current,
+        };
+        if better {
+            best = Some((major, dir));
+        }
+    }
+    best.map(|(_, dir)| dir)
+}
+
+async fn horizon_prepare_inputs(
+    state: &theseus::State,
+    client_dir: &Path,
+    lock: &serde_json::Value,
+    instance_id: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) -> Result<Vec<(String, String)>> {
+    let Some((version, manifest_path, manifest)) = choose_version_manifest(
+        client_dir,
+        lock,
+        &state.directories.libraries_dir(),
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await?
+    else {
+        return Err(anyhow::anyhow!(
+            "no usable Minecraft version manifest found"
+        )
+        .into());
+    };
+
+    let mut inputs = vec![
+        (
+            "--version-json".to_string(),
+            manifest_path.to_string_lossy().into_owned(),
+        ),
+        (
+            "--client-jar".to_string(),
+            ensure_horizon_client_jar(
+                state,
+                client_dir,
+                &version,
+                &manifest,
+                instance_id,
+                log_file,
+                tail,
+            )
+            .await?
+            .to_string_lossy()
+            .into_owned(),
+        ),
+    ];
+
+    let libraries_dir = state.directories.libraries_dir();
+    let downloaded = ensure_horizon_libraries(
+        &manifest,
+        &libraries_dir,
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await?;
+    record_launch_line(
+        instance_id,
+        &format!("Minecraft libraries ready ({downloaded} downloaded)"),
+        log_file,
+        tail,
+    );
+    inputs.push((
+        "--libraries-dir".to_string(),
+        libraries_dir.to_string_lossy().into_owned(),
+    ));
+
+    let assets_dir = ensure_horizon_assets(
+        state,
+        client_dir,
+        &manifest,
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await?;
+    inputs.push((
+        "--assets-dir".to_string(),
+        assets_dir.to_string_lossy().into_owned(),
+    ));
+
+    let java_major = lock
+        .pointer("/minecraft/java_major")
+        .and_then(|v| v.as_u64())
+        .unwrap_or(25) as u32;
+    if let Some(java_home) = find_horizon_java_home(
+        &state.directories.java_versions_dir(),
+        java_major,
+    ) {
+        inputs.push((
+            "--java-home".to_string(),
+            java_home.to_string_lossy().into_owned(),
+        ));
+    }
+
+    if let Some(server_jar) = ensure_horizon_server_jar(
+        client_dir,
+        &version,
+        &manifest,
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await?
+    {
+        inputs.push((
+            "--server-jar".to_string(),
+            server_jar.to_string_lossy().into_owned(),
+        ));
+    }
+    Ok(inputs)
+}
+
 async fn ensure_horizon_resources(
+    state: &theseus::State,
     client_dir: &Path,
     instance_id: &str,
     log_file: &LaunchLogFile,
     tail: &LaunchLogTail,
 ) -> Result<Option<PathBuf>> {
     if let Some(resources) = prepared_resources_dir(client_dir) {
+        write_prepared_marker(client_dir, &resources);
         return Ok(Some(resources));
+    }
+    let marker = prepared_marker(client_dir);
+    if marker.is_file() {
+        let _ = tokio::fs::remove_file(&marker).await;
     }
     let Some(prepare) = find_prepare_executable(client_dir) else {
         return Ok(None);
@@ -624,13 +1212,44 @@ async fn ensure_horizon_resources(
         log_file,
         tail,
     );
-    let output = tokio::process::Command::new(&prepare)
+
+    let mut command = tokio::process::Command::new(&prepare);
+    command
         .arg("--prepare")
         .arg("--progress")
         .arg("json")
-        .current_dir(client_dir)
-        .output()
-        .await?;
+        .arg("--root")
+        .arg(client_dir)
+        .current_dir(client_dir);
+    if let Some(lock) = horizon_lock(client_dir) {
+        match horizon_prepare_inputs(
+            state,
+            client_dir,
+            &lock,
+            instance_id,
+            log_file,
+            tail,
+        )
+        .await
+        {
+            Ok(inputs) => {
+                for (flag, value) in inputs {
+                    command.arg(flag).arg(value);
+                }
+            }
+            Err(error) => {
+                record_launch_line(
+                    instance_id,
+                    &format!(
+                        "Could not gather Minecraft files for prepare: {error:?}"
+                    ),
+                    log_file,
+                    tail,
+                );
+            }
+        }
+    }
+    let output = command.output().await?;
     for line in String::from_utf8_lossy(&output.stdout).lines() {
         record_launch_line(instance_id, line, log_file, tail);
     }
@@ -643,6 +1262,9 @@ async fn ensure_horizon_resources(
             output.status
         )
         .into());
+    }
+    if let Some(resources) = prepared_resources_dir(client_dir) {
+        write_prepared_marker(client_dir, &resources);
     }
     Ok(prepared_resources_dir(client_dir))
 }
@@ -693,9 +1315,14 @@ pub async fn minecraft_rust_launch_instance(
         &tail,
     );
 
-    let resources =
-        ensure_horizon_resources(&client_dir, &instance_id, &log_file, &tail)
-            .await?;
+    let resources = ensure_horizon_resources(
+        &state,
+        &client_dir,
+        &instance_id,
+        &log_file,
+        &tail,
+    )
+    .await?;
 
     let mut command = std::process::Command::new(&executable);
     command
@@ -707,8 +1334,25 @@ pub async fn minecraft_rust_launch_instance(
     if let Some(resources) = resources {
         command.arg("--resources").arg(resources);
     }
-    if !nickname.trim().is_empty() {
-        command.arg("--name").arg(nickname);
+    let account_name = {
+        let default_user = theseus::minecraft_auth::get_default_user()
+            .await
+            .ok()
+            .flatten();
+        let users = theseus::minecraft_auth::users().await.unwrap_or_default();
+        users
+            .iter()
+            .find(|user| {
+                default_user.is_some_and(|id| user.offline_profile.id == id)
+            })
+            .or_else(|| users.first())
+            .map(|user| user.offline_profile.name.clone())
+    };
+    let player_name = account_name
+        .filter(|name| !name.trim().is_empty())
+        .unwrap_or(nickname);
+    if let Some(name) = sanitize_horizon_player_name(&player_name) {
+        command.arg("--name").arg(name);
     }
     command
         .arg("--render-distance")
