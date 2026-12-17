@@ -155,12 +155,91 @@ fn platform_keywords() -> &'static [&'static str] {
     }
 }
 
-fn asset_score(name: &str) -> usize {
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum DetectedArch {
+    X64,
+    Arm64,
+    Arm,
+    X86,
+}
+
+fn detect_arch(name: &str) -> Option<DetectedArch> {
     let name = name.to_lowercase();
+    if name.contains("x86_64")
+        || name.contains("amd64")
+        || name.contains("x64")
+        || name.contains("win64")
+    {
+        return Some(DetectedArch::X64);
+    }
+    if name.contains("aarch64") || name.contains("arm64") {
+        return Some(DetectedArch::Arm64);
+    }
+    if name.contains("armv7")
+        || name.contains("armv6")
+        || name.contains("arm-")
+        || name.contains("arm_")
+        || name.contains("armel")
+        || name.contains("armhf")
+    {
+        return Some(DetectedArch::Arm);
+    }
+    if name.contains("x86")
+        || name.contains("i686")
+        || name.contains("i586")
+        || name.contains("win32")
+    {
+        return Some(DetectedArch::X86);
+    }
+    None
+}
+
+fn current_arch() -> Option<DetectedArch> {
+    match std::env::consts::ARCH {
+        "x86_64" => Some(DetectedArch::X64),
+        "aarch64" => Some(DetectedArch::Arm64),
+        "arm" => Some(DetectedArch::Arm),
+        "x86" => Some(DetectedArch::X86),
+        _ => None,
+    }
+}
+
+fn arch_matches(name: &str) -> bool {
+    let Some(detected) = detect_arch(name) else {
+        return true;
+    };
+    let Some(current) = current_arch() else {
+        return true;
+    };
+    detected == current
+}
+
+fn os_matches(name: &str) -> bool {
     platform_keywords()
         .iter()
+        .any(|keyword| name.contains(keyword))
+}
+
+fn asset_score(name: &str) -> i32 {
+    let name = name.to_lowercase();
+    if !name.starts_with("horizon")
+        || !os_matches(&name)
+        || !arch_matches(&name)
+    {
+        return 0;
+    }
+
+    let mut score = platform_keywords()
+        .iter()
         .filter(|keyword| name.contains(**keyword))
-        .count()
+        .count() as i32;
+    if detect_arch(&name).is_some() {
+        score += 2;
+    }
+    if name.contains("launcher") {
+        score -= 5;
+    }
+    score
 }
 
 #[tauri::command]
@@ -199,37 +278,59 @@ pub async fn minecraft_rust_download(
     Ok(destination)
 }
 
-fn find_executable(dir: &PathBuf) -> Option<PathBuf> {
-    let paths: Vec<PathBuf> = std::fs::read_dir(dir)
-        .ok()?
-        .flatten()
-        .map(|entry| entry.path())
-        .filter(|path| path.is_file())
-        .collect();
+#[cfg(windows)]
+fn pe_machine_type(path: &Path) -> Option<u16> {
+    use std::io::{Read, Seek, SeekFrom};
 
-    if let Some(path) = paths.iter().find(|path| {
-        path.file_name()
-            .map(|name| {
-                let name = name.to_string_lossy().to_lowercase();
-                name.starts_with("horizon")
-                    || name.starts_with("minecraft-rust")
-            })
-            .unwrap_or(false)
-    }) {
-        return Some(path.clone());
+    let mut file = std::fs::File::open(path).ok()?;
+    let mut dos_header = [0u8; 64];
+    file.read_exact(&mut dos_header).ok()?;
+    if &dos_header[0..2] != b"MZ" {
+        return None;
     }
 
+    let pe_offset =
+        u32::from_le_bytes(dos_header[0x3c..0x40].try_into().ok()?) as u64;
+    file.seek(SeekFrom::Start(pe_offset)).ok()?;
+    let mut signature = [0u8; 4];
+    file.read_exact(&mut signature).ok()?;
+    if &signature != b"PE\0\0" {
+        return None;
+    }
+
+    let mut machine = [0u8; 2];
+    file.read_exact(&mut machine).ok()?;
+    Some(u16::from_le_bytes(machine))
+}
+
+#[cfg(windows)]
+fn expected_pe_machine() -> Option<u16> {
+    match std::env::consts::ARCH {
+        "x86_64" => Some(0x8664),
+        "aarch64" => Some(0xAA64),
+        "x86" => Some(0x14C),
+        "arm" => Some(0x1C0),
+        _ => None,
+    }
+}
+
+fn executable_matches_arch(path: &Path) -> bool {
     #[cfg(windows)]
     {
-        paths.into_iter().find(|path| {
-            path.extension()
-                .is_some_and(|ext| ext.eq_ignore_ascii_case("exe"))
-        })
+        let Some(expected) = expected_pe_machine() else {
+            return true;
+        };
+        pe_machine_type(path) == Some(expected)
     }
     #[cfg(not(windows))]
     {
-        None
+        let _ = path;
+        true
     }
+}
+
+fn find_executable(dir: &PathBuf) -> Option<PathBuf> {
+    find_executable_recursive(dir)
 }
 
 #[tauri::command]
@@ -316,7 +417,7 @@ fn find_executable_recursive(dir: &Path) -> Option<PathBuf> {
                         || name.starts_with("minecraft-rust")
                         || (cfg!(windows) && name.ends_with(".exe"))
                 });
-                if is_exe {
+                if is_exe && executable_matches_arch(&path) {
                     executables.push(path);
                 }
             }
