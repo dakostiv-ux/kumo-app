@@ -1,5 +1,5 @@
 {
-	"identifier": "plugins",
+	"identifier": "main",
 	"description": "",
 	"local": true,
 	"windows": ["main"],
@@ -118,13 +118,15 @@
 		"settings:default",
 		"shortcuts:default",
 		"tags:default",
-		"kumo-plugins:default",
+		"horizon:default",
+		"minecraft-rust:default",
 		"translation:default",
 		"translation:allow-translate-texts",
 		"users:default",
 		"utils:default",
 		"ads:default",
 		"friends:default",
+		"cross-launcher:default",
 		"notification:default",
 		"worlds:default"
 	]

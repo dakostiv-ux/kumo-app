@@ -14,7 +14,6 @@ pub mod minecraft_skins;
 pub mod mr_auth;
 pub mod onboarding_checklist;
 pub mod performance;
-pub mod plugins;
 pub mod process;
 pub mod reports;
 pub mod settings;
@@ -37,6 +36,8 @@ pub mod files;
 pub mod friends;
 mod friends_cloud;
 mod friends_local;
+pub mod horizon;
+pub mod minecraft_rust;
 pub mod worlds;
 
 mod oauth_utils;

@@ -96,11 +96,11 @@ pub use offline::{
     get_offline_wardrobe, remove_offline_wardrobe_cape,
     remove_offline_wardrobe_skin, set_offline_wardrobe_variant,
 };
-pub use skin_search::{SkinSearchResult, search_skins};
 pub use rendering::{
     SkinEars, get_skin_ears, prewarm_skin_previews, render_skin_head,
     render_skin_preview,
 };
+pub use skin_search::{SkinSearchResult, search_skins};
 
 const SKIN_CHANGE_DEBOUNCE: Duration = Duration::from_secs(10);
 

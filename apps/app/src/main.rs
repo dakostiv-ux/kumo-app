@@ -54,10 +54,6 @@ async fn initialize_state(
         .allow_directory(state.directories.icon_dir(), true)?;
     app.fs_scope()
         .allow_directory(state.directories.instances_dir(), true)?;
-    if let Some(plugins_dir) = api::plugins::plugins_dir() {
-        app.asset_protocol_scope()
-            .allow_directory(plugins_dir, true)?;
-    }
 
     tauri::async_runtime::spawn(async {
         tokio::time::sleep(std::time::Duration::from_secs(5)).await;
@@ -75,9 +71,13 @@ async fn initialize_state(
 #[tracing::instrument(skip_all)]
 #[tauri::command]
 fn show_window(app: tauri::AppHandle) {
-    let win = app.get_window("main").unwrap();
+    let Some(win) = app.get_window("main") else {
+        tracing::error!("Main window is not available");
+        return;
+    };
     if let Err(e) = win.show() {
-        DialogBuilder::message()
+        tracing::error!("Cannot display application window: {e}");
+        if let Err(error) = DialogBuilder::message()
             .set_level(MessageLevel::Error)
             .set_title("Initialization error")
             .set_text(format!(
@@ -85,8 +85,11 @@ fn show_window(app: tauri::AppHandle) {
             ))
             .alert()
             .show()
-            .unwrap();
-        panic!("cannot display application window")
+        {
+            tracing::error!(
+                "Failed to show initialization error dialog: {error}"
+            );
+        }
     } else {
         let _ = win.set_focus();
     }
@@ -241,14 +244,7 @@ fn main() {
             |app, args, _cwd| {
                 let mut deep_link: Option<String> = None;
                 for arg in args.iter().skip(1) {
-                    if api::plugins::is_plugin_file_arg(arg) {
-                        tracing::info!("Handling .plugin file: {arg}");
-                        let path = arg.clone();
-                        let handle = app.clone();
-                        tauri::async_runtime::spawn(
-                            api::plugins::handle_plugin_file(handle, path),
-                        );
-                    } else if deep_link.is_none() {
+                    if deep_link.is_none() {
                         deep_link = Some(arg.clone());
                     }
                 }
@@ -453,7 +449,6 @@ fn main() {
             };
 
             let mut tray = TrayIconBuilder::new()
-                .icon(app.default_window_icon().unwrap().clone())
                 .tooltip("Kumo app")
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, event| match event.id().as_ref() {
@@ -473,6 +468,12 @@ fn main() {
                         show_main_window(tray.app_handle());
                     }
                 });
+
+            if let Some(icon) = app.default_window_icon() {
+                tray = tray.icon(icon.clone());
+            } else {
+                tracing::warn!("Default window icon is unavailable for the tray");
+            }
 
             if let Some(menu) = &tray_menu {
                 tray = tray.menu(menu);
@@ -498,7 +499,8 @@ fn main() {
         .plugin(api::metadata::init())
         .plugin(api::minecraft_skins::init())
         .plugin(api::performance::init())
-        .plugin(api::plugins::init())
+        .plugin(api::horizon::init())
+        .plugin(api::minecraft_rust::init())
         .plugin(api::process::init())
         .plugin(api::reports::init())
         .plugin(api::settings::init())
@@ -535,18 +537,6 @@ fn main() {
 
     match app {
         Ok(app) => {
-            for arg in std::env::args().skip(1) {
-                if api::plugins::is_plugin_file_arg(&arg) {
-                    tracing::info!(
-                        "Installing .plugin file from command line: {arg}"
-                    );
-                    let handle = app.handle().clone();
-                    tauri::async_runtime::spawn(
-                        api::plugins::handle_plugin_file(handle, arg),
-                    );
-                }
-            }
-
             app.run(|app, event| {
                 #[cfg(not(any(feature = "updater", target_os = "macos")))]
                 let _ = app;
@@ -631,13 +621,17 @@ fn main() {
                                 );
                                 set_changelog_toast(None);
 
-                                DialogBuilder::message()
+                                if let Err(error) = DialogBuilder::message()
                                     .set_level(MessageLevel::Error)
                                     .set_title("Update error")
                                     .set_text(format!("Failed to install update due to an error:\n{e}"))
                                     .alert()
                                     .show()
-                                    .unwrap();
+                                {
+                                    tracing::error!(
+                                        "Failed to show update error dialog: {error}"
+                                    );
+                                }
                             }
                         }
                     }
@@ -677,19 +671,23 @@ fn main() {
                 if format!("{e:?}").contains(
                     "Runtime(CreateWebview(WebView2Error(WindowsError",
                 ) {
-                    DialogBuilder::message()
+                    if let Err(error) = DialogBuilder::message()
                         .set_level(MessageLevel::Error)
                         .set_title("Initialization error")
                         .set_text("Your Microsoft Edge WebView2 installation is corrupt.\n\nMicrosoft Edge WebView2 is required to run Modrinth App.\n\nLearn how to repair it at https://support.modrinth.com/en/articles/8797765-corrupted-microsoft-edge-webview2-installation")
                         .alert()
                         .show()
-                        .unwrap();
+                    {
+                        tracing::error!(
+                            "Failed to show WebView2 error dialog: {error}"
+                        );
+                    }
 
-                    panic!("webview2 initialization failed")
+                    std::process::exit(1);
                 }
             }
 
-            DialogBuilder::message()
+            if let Err(error) = DialogBuilder::message()
                 .set_level(MessageLevel::Error)
                 .set_title("Initialization error")
                 .set_text(format!(
@@ -697,9 +695,14 @@ fn main() {
                 ))
                 .alert()
                 .show()
-                .unwrap();
+            {
+                tracing::error!(
+                    "Failed to show initialization error dialog: {error}"
+                );
+            }
 
-            panic!("{1}: {:?}", e, "error while running tauri application")
+            tracing::error!("Error while running tauri application: {:?}", e);
+            std::process::exit(1);
         }
     }
 }

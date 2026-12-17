@@ -9,7 +9,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use anyhow::{anyhow, Context};
+use anyhow::{Context, anyhow};
 use base64::Engine;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -34,10 +34,12 @@ const BORE_LOCAL_PORT: u16 = 25565;
 
 /// Tracks active bore.pub tunnels keyed by instance ID so they can be torn down
 /// when the game stops or the user closes the world share.
-static ACTIVE_TUNNELS: OnceLock<Mutex<HashMap<String, tokio::task::JoinHandle<()>>>> =
-    OnceLock::new();
+static ACTIVE_TUNNELS: OnceLock<
+    Mutex<HashMap<String, tokio::task::JoinHandle<()>>>,
+> = OnceLock::new();
 
-fn active_tunnels() -> &'static Mutex<HashMap<String, tokio::task::JoinHandle<()>>> {
+fn active_tunnels()
+-> &'static Mutex<HashMap<String, tokio::task::JoinHandle<()>>> {
     ACTIVE_TUNNELS.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
@@ -191,8 +193,9 @@ struct ScanHit {
 
 static SESSIONS: OnceLock<Mutex<HashMap<String, Instant>>> = OnceLock::new();
 static LAST_ONLINE: OnceLock<Mutex<Vec<String>>> = OnceLock::new();
-static SKIN_CACHE: OnceLock<Mutex<HashMap<String, (Instant, Option<SkinData>)>>> =
-    OnceLock::new();
+static SKIN_CACHE: OnceLock<
+    Mutex<HashMap<String, (Instant, Option<SkinData>)>>,
+> = OnceLock::new();
 static MONITOR_RUNNING: AtomicBool = AtomicBool::new(false);
 
 fn fail<T>(message: impl Into<String>) -> Result<T> {
@@ -268,7 +271,9 @@ fn split_address(address: &str, default_port: u16) -> (String, u16) {
 
 fn base_version(name: &str) -> String {
     for token in name.split(|c: char| !(c.is_ascii_digit() || c == '.')) {
-        if token.matches('.').count() >= 1 && token.chars().any(|c| c.is_ascii_digit()) {
+        if token.matches('.').count() >= 1
+            && token.chars().any(|c| c.is_ascii_digit())
+        {
             return token.trim_matches('.').to_string();
         }
     }
@@ -304,8 +309,8 @@ async fn ping_java(address: &str) -> Option<ScanHit> {
 
 async fn ping_bedrock(host: &str, port: u16) -> Option<ScanHit> {
     const MAGIC: [u8; 16] = [
-        0x00, 0xff, 0xff, 0x00, 0xfe, 0xfe, 0xfe, 0xfe, 0xfd, 0xfd, 0xfd, 0xfd, 0x12,
-        0x34, 0x56, 0x78,
+        0x00, 0xff, 0xff, 0x00, 0xfe, 0xfe, 0xfe, 0xfe, 0xfd, 0xfd, 0xfd, 0xfd,
+        0x12, 0x34, 0x56, 0x78,
     ];
 
     let socket = tokio::net::UdpSocket::bind("0.0.0.0:0").await.ok()?;
@@ -358,7 +363,8 @@ async fn scan_target(target: Target) -> Option<ScanHit> {
     let mut hit = match target.platform.as_str() {
         "java" => ping_java(&target.address).await,
         "bedrock" => {
-            let (host, port) = split_address(&target.address, DEFAULT_BEDROCK_PORT);
+            let (host, port) =
+                split_address(&target.address, DEFAULT_BEDROCK_PORT);
             ping_bedrock(&host, port).await
         }
         _ => {
@@ -366,7 +372,8 @@ async fn scan_target(target: Target) -> Option<ScanHit> {
             if java.is_some() {
                 java
             } else {
-                let (host, port) = split_address(&target.address, DEFAULT_BEDROCK_PORT);
+                let (host, port) =
+                    split_address(&target.address, DEFAULT_BEDROCK_PORT);
                 ping_bedrock(&host, port).await
             }
         }
@@ -376,7 +383,8 @@ async fn scan_target(target: Target) -> Option<ScanHit> {
 }
 
 async fn collect_targets(file: &FriendsFile) -> Vec<Target> {
-    let mut targets: Vec<Target> = Vec::with_capacity(POPULAR_SERVERS.len() + file.servers.len());
+    let mut targets: Vec<Target> =
+        Vec::with_capacity(POPULAR_SERVERS.len() + file.servers.len());
     let mut seen: HashSet<String> = HashSet::with_capacity(targets.capacity());
 
     let mut push = |name: String, address: String, platform: String| {
@@ -402,7 +410,11 @@ async fn collect_targets(file: &FriendsFile) -> Vec<Target> {
     }
 
     for server in &file.servers {
-        push(server.name.clone(), server.address.clone(), server.platform.clone());
+        push(
+            server.name.clone(),
+            server.address.clone(),
+            server.platform.clone(),
+        );
     }
 
     targets
@@ -436,7 +448,8 @@ async fn radar_scan() -> RadarResult {
 
     let cloud = friends_cloud::presence_snapshot();
     let now = now_secs();
-    let mut friends: Vec<RadarFriend> = Vec::with_capacity(friend_snapshot.len());
+    let mut friends: Vec<RadarFriend> =
+        Vec::with_capacity(friend_snapshot.len());
     let mut registry = sessions().lock().unwrap();
 
     for friend in friend_snapshot {
@@ -465,7 +478,8 @@ async fn radar_scan() -> RadarResult {
         let session_seconds = if let Some(presence) = presence {
             Some(now.saturating_sub(presence.started_at))
         } else if online {
-            let started = registry.entry(key.clone()).or_insert_with(Instant::now);
+            let started =
+                registry.entry(key.clone()).or_insert_with(Instant::now);
             Some(started.elapsed().as_secs())
         } else {
             registry.remove(&key);
@@ -509,13 +523,12 @@ async fn radar_scan() -> RadarResult {
     }
 }
 
-fn send_notification<R: tauri::Runtime>(app: &AppHandle<R>, title: &str, body: &str) {
-    let _ = app
-        .notification()
-        .builder()
-        .title(title)
-        .body(body)
-        .show();
+fn send_notification<R: tauri::Runtime>(
+    app: &AppHandle<R>,
+    title: &str,
+    body: &str,
+) {
+    let _ = app.notification().builder().title(title).body(body).show();
 }
 
 fn start_monitor<R: tauri::Runtime>(app: AppHandle<R>) {
@@ -551,9 +564,9 @@ fn start_monitor<R: tauri::Runtime>(app: AppHandle<R>) {
                 } else {
                     for friend in &result.friends {
                         if !friend.online
-                            || previous
-                                .iter()
-                                .any(|name| name.eq_ignore_ascii_case(&friend.name))
+                            || previous.iter().any(|name| {
+                                name.eq_ignore_ascii_case(&friend.name)
+                            })
                         {
                             continue;
                         }
@@ -569,7 +582,9 @@ fn start_monitor<R: tauri::Runtime>(app: AppHandle<R>) {
                         send_notification(
                             &app,
                             "Друг у грі",
-                            &format!("{where_playing} — приєднуйтесь з Kumo app!"),
+                            &format!(
+                                "{where_playing} — приєднуйтесь з Kumo app!"
+                            ),
                         );
                     }
                     *previous = online_now;
@@ -581,7 +596,9 @@ fn start_monitor<R: tauri::Runtime>(app: AppHandle<R>) {
     });
 }
 
-pub(crate) async fn start_monitor_if_enabled<R: tauri::Runtime>(app: AppHandle<R>) {
+pub(crate) async fn start_monitor_if_enabled<R: tauri::Runtime>(
+    app: AppHandle<R>,
+) {
     for _ in 0..15 {
         sleep(Duration::from_secs(2)).await;
         let Ok(file) = load_file().await else {
@@ -637,9 +654,10 @@ async fn wait_for_instance(job_id: String) -> Result<String> {
             theseus::install::InstallJobStatus::Failed
             | theseus::install::InstallJobStatus::Interrupted
             | theseus::install::InstallJobStatus::Canceled => {
-                let message = job.error.map(|error| error.message).unwrap_or_else(|| {
-                    "profile installation failed".to_string()
-                });
+                let message =
+                    job.error.map(|error| error.message).unwrap_or_else(|| {
+                        "profile installation failed".to_string()
+                    });
                 return fail(message);
             }
             _ => {}
@@ -730,7 +748,8 @@ fn open_bedrock_server(name: &str, address: &str) -> Result<()> {
 
     let (host, port) = split_address(address, DEFAULT_BEDROCK_PORT);
     let encoded_name = urlencoding::encode(name);
-    let url = format!("minecraft://?addExternalServer={encoded_name}|{host}:{port}");
+    let url =
+        format!("minecraft://?addExternalServer={encoded_name}|{host}:{port}");
 
     std::process::Command::new("cmd.exe")
         .args(["/C", "start", "", &url])
@@ -754,7 +773,8 @@ async fn join_bedrock(name: &str, address: &str) -> Result<JoinResult> {
     open_bedrock_server(name, address)?;
     Ok(JoinResult {
         kind: "bedrock".to_string(),
-        message: "Відкриваємо Minecraft Bedrock і додаємо сервер у список…".to_string(),
+        message: "Відкриваємо Minecraft Bedrock і додаємо сервер у список…"
+            .to_string(),
     })
 }
 
@@ -803,7 +823,11 @@ pub async fn local_friend_update(
     pinned: Option<bool>,
 ) -> Result<FriendsFile> {
     let mut file = load_file().await?;
-    if let Some(friend) = file.friends.iter_mut().find(|friend| friend.id == friend_id) {
+    if let Some(friend) = file
+        .friends
+        .iter_mut()
+        .find(|friend| friend.id == friend_id)
+    {
         if let Some(note) = note {
             friend.note = note.trim().to_string();
         }
@@ -863,7 +887,10 @@ pub async fn friends_radar_scan() -> Result<RadarResult> {
 }
 
 #[tauri::command]
-pub async fn friends_join(address: String, platform: Option<String>) -> Result<JoinResult> {
+pub async fn friends_join(
+    address: String,
+    platform: Option<String>,
+) -> Result<JoinResult> {
     let address = address.trim().to_string();
     if address.is_empty() {
         return fail("server address cannot be empty");
@@ -880,7 +907,8 @@ pub async fn friends_join(address: String, platform: Option<String>) -> Result<J
             if ping_java(&address).await.is_some() {
                 "java".to_string()
             } else {
-                let (host, port) = split_address(&address, DEFAULT_BEDROCK_PORT);
+                let (host, port) =
+                    split_address(&address, DEFAULT_BEDROCK_PORT);
                 if ping_bedrock(&host, port).await.is_some() {
                     "bedrock".to_string()
                 } else {
@@ -1006,7 +1034,9 @@ async fn fetch_skin(name: &str) -> Option<SkinData> {
 }
 
 #[tauri::command]
-pub async fn friends_build_manifest(instance_id: String) -> Result<BuildManifest> {
+pub async fn friends_build_manifest(
+    instance_id: String,
+) -> Result<BuildManifest> {
     let metadata = theseus::instance::get(&instance_id)
         .await?
         .context("unknown instance")?;
@@ -1086,17 +1116,17 @@ pub async fn friends_apply_build<R: tauri::Runtime>(
 }
 
 #[tauri::command]
-pub async fn friends_apply_servers(servers: Vec<ServerSyncEntry>) -> Result<FriendsFile> {
+pub async fn friends_apply_servers(
+    servers: Vec<ServerSyncEntry>,
+) -> Result<FriendsFile> {
     let mut file = load_file().await?;
     for server in servers {
         if server.address.trim().is_empty() {
             continue;
         }
-        if file
-            .servers
-            .iter()
-            .any(|existing| existing.address.eq_ignore_ascii_case(&server.address))
-        {
+        if file.servers.iter().any(|existing| {
+            existing.address.eq_ignore_ascii_case(&server.address)
+        }) {
             continue;
         }
         file.servers.push(LocalServer {
@@ -1107,7 +1137,8 @@ pub async fn friends_apply_servers(servers: Vec<ServerSyncEntry>) -> Result<Frie
                 server.name
             },
             address: server.address,
-            platform: normalize_platform(&server.platform).unwrap_or_else(|_| "auto".to_string()),
+            platform: normalize_platform(&server.platform)
+                .unwrap_or_else(|_| "auto".to_string()),
         });
     }
     save_file(&file).await?;
@@ -1134,7 +1165,9 @@ pub async fn friends_open_world_to_lan<R: tauri::Runtime>(
     // Launch the instance as a local LAN server on localhost:25565
     theseus::instance::run(
         &instance_id,
-        QuickPlayType::Server(ServerAddress::Unresolved(format!("localhost:{BORE_LOCAL_PORT}"))),
+        QuickPlayType::Server(ServerAddress::Unresolved(format!(
+            "localhost:{BORE_LOCAL_PORT}"
+        ))),
     )
     .await?;
 
@@ -1187,16 +1220,15 @@ async fn start_bore_tunnel(instance_id: String) -> Result<String> {
         let _ = child.wait().await;
     });
 
-    active_tunnels()
-        .lock()
-        .unwrap()
-        .insert(instance_id, handle);
+    active_tunnels().lock().unwrap().insert(instance_id, handle);
 
     let fallback = format!("localhost:{BORE_LOCAL_PORT}");
-    Ok(match tokio::time::timeout(Duration::from_secs(10), rx).await {
-        Ok(Ok(addr)) => addr,
-        _ => fallback,
-    })
+    Ok(
+        match tokio::time::timeout(Duration::from_secs(10), rx).await {
+            Ok(Ok(addr)) => addr,
+            _ => fallback,
+        },
+    )
 }
 
 /// Extracts a bore.pub public address from a log line.
@@ -1216,11 +1248,7 @@ fn extract_bore_address(line: &str) -> Option<String> {
 
 /// Stops the bore.pub tunnel for the given instance, if any.
 pub fn stop_tunnel_for_instance(instance_id: &str) {
-    if let Some(handle) = active_tunnels()
-        .lock()
-        .unwrap()
-        .remove(instance_id)
-    {
+    if let Some(handle) = active_tunnels().lock().unwrap().remove(instance_id) {
         handle.abort();
     }
 }

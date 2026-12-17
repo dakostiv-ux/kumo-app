@@ -23,10 +23,7 @@ fn extract_translation(data: &Value) -> String {
             segments
                 .iter()
                 .map(|segment| {
-                    segment
-                        .get(0)
-                        .and_then(Value::as_str)
-                        .unwrap_or_default()
+                    segment.get(0).and_then(Value::as_str).unwrap_or_default()
                 })
                 .collect::<String>()
         })
@@ -162,7 +159,9 @@ pub async fn translate_texts(
 
     for &index in &pending {
         let length = texts[index].len();
-        if !current_batch.is_empty() && current_length + length > MAX_BATCH_CHARS {
+        if !current_batch.is_empty()
+            && current_length + length > MAX_BATCH_CHARS
+        {
             batches.push(std::mem::take(&mut current_batch));
             current_length = 0;
         }
@@ -178,7 +177,10 @@ pub async fn translate_texts(
             .iter()
             .enumerate()
             .map(|(position, &index)| {
-                format!("{}\n{}{}__\n", texts[index], SEPARATOR_PREFIX, position)
+                format!(
+                    "{}\n{}{}__\n",
+                    texts[index], SEPARATOR_PREFIX, position
+                )
             })
             .collect::<String>();
 
@@ -209,9 +211,17 @@ pub async fn translate_texts(
                 }
             }
             Err(error) => {
-                tracing::warn!("Batched translation failed, retrying per item: {error:?}");
-                translate_each(&client, &target_lang, &texts, &batch, &mut results)
-                    .await;
+                tracing::warn!(
+                    "Batched translation failed, retrying per item: {error:?}"
+                );
+                translate_each(
+                    &client,
+                    &target_lang,
+                    &texts,
+                    &batch,
+                    &mut results,
+                )
+                .await;
             }
         }
     }

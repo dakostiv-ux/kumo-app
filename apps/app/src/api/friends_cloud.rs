@@ -8,14 +8,14 @@ use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use anyhow::{anyhow, Context};
-use async_tungstenite::tungstenite::client::IntoClientRequest;
-use async_tungstenite::tungstenite::http::header::SEC_WEBSOCKET_PROTOCOL;
-use async_tungstenite::tungstenite::http::HeaderValue;
+use anyhow::{Context, anyhow};
 use async_tungstenite::tungstenite::Message;
+use async_tungstenite::tungstenite::client::IntoClientRequest;
+use async_tungstenite::tungstenite::http::HeaderValue;
+use async_tungstenite::tungstenite::http::header::SEC_WEBSOCKET_PROTOCOL;
 use futures_util::StreamExt;
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use tauri::{AppHandle, Emitter};
 use theseus::prelude::State;
 use tokio::sync::mpsc;
@@ -146,7 +146,9 @@ fn chat_file_name(key: &str) -> String {
 
 async fn load_chat_at(dir: &Path, key: &str) -> ChatFile {
     match tokio::fs::read(dir.join(chat_file_name(key))).await {
-        Ok(bytes) => serde_json::from_slice::<ChatFile>(&bytes).unwrap_or_default(),
+        Ok(bytes) => {
+            serde_json::from_slice::<ChatFile>(&bytes).unwrap_or_default()
+        }
         Err(_) => ChatFile::default(),
     }
 }
@@ -176,18 +178,29 @@ fn message_key(entry: &Value) -> String {
     format!(
         "{:?}|{}|{}|{}",
         entry.get("type"),
-        entry.get("from").and_then(Value::as_str).unwrap_or_default(),
+        entry
+            .get("from")
+            .and_then(Value::as_str)
+            .unwrap_or_default(),
         entry.get("at").and_then(Value::as_u64).unwrap_or_default(),
-        entry.get("text").and_then(Value::as_str).unwrap_or_default()
+        entry
+            .get("text")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
     )
 }
 
-fn merge_messages(mut stored: Vec<Value>, live: &VecDeque<Value>) -> Vec<Value> {
+fn merge_messages(
+    mut stored: Vec<Value>,
+    live: &VecDeque<Value>,
+) -> Vec<Value> {
     stored.reserve(live.len());
     stored.extend(live.iter().cloned());
     let mut seen = std::collections::HashSet::with_capacity(stored.len());
     stored.retain(|entry| seen.insert(message_key(entry)));
-    stored.sort_by_key(|entry| entry.get("at").and_then(Value::as_u64).unwrap_or(0));
+    stored.sort_by_key(|entry| {
+        entry.get("at").and_then(Value::as_u64).unwrap_or(0)
+    });
     if stored.len() > HISTORY_LIMIT {
         stored.drain(..stored.len() - HISTORY_LIMIT);
     }
@@ -235,7 +248,12 @@ fn compute_streak(messages: &[Value]) -> u32 {
     streak
 }
 
-async fn persist_message(key: &str, display_name: &str, entry: Value, bump_unread: bool) {
+async fn persist_message(
+    key: &str,
+    display_name: &str,
+    entry: Value,
+    bump_unread: bool,
+) {
     let Some(dir) = chats_dir().await else {
         return;
     };
@@ -268,9 +286,9 @@ async fn update_chat(key: &str, update: impl FnOnce(&mut ChatFile)) {
 pub fn presence_snapshot() -> HashMap<String, CloudPresence> {
     let mut state = cloud().lock().unwrap();
     let now = Instant::now();
-    state
-        .presence
-        .retain(|_, presence| now.duration_since(presence.seen_at) < PRESENCE_TTL);
+    state.presence.retain(|_, presence| {
+        now.duration_since(presence.seen_at) < PRESENCE_TTL
+    });
     state.presence.clone()
 }
 
@@ -318,9 +336,9 @@ fn queue_outbound(state: &mut CloudState, bytes: Vec<u8>) -> Result<()> {
         )
         .into());
     };
-    sender
-        .send(bytes)
-        .map_err(|_| anyhow!("Немає з'єднання з хмарою Kumo. Спробуйте ще раз.").into())
+    sender.send(bytes).map_err(|_| {
+        anyhow!("Немає з'єднання з хмарою Kumo. Спробуйте ще раз.").into()
+    })
 }
 
 fn emit<R: tauri::Runtime>(app: &AppHandle<R>, payload: Value) {
@@ -360,7 +378,11 @@ fn packet(header: u8, body: &[u8]) -> Vec<u8> {
     out
 }
 
-fn connect_packet(client_id: &str, will_topic: &str, will_payload: &[u8]) -> Vec<u8> {
+fn connect_packet(
+    client_id: &str,
+    will_topic: &str,
+    will_payload: &[u8],
+) -> Vec<u8> {
     let mut body = mqtt_string("MQTT");
     body.push(4); // protocol level 3.1.1
     // clean session | will flag | will retain (keep the offline LWT retained)
@@ -412,7 +434,11 @@ fn drain_packets(buffer: &mut Vec<u8>) -> Vec<Vec<u8>> {
     packets
 }
 
-fn handle_publish<R: tauri::Runtime>(app: &AppHandle<R>, self_lower: &str, data: &[u8]) {
+fn handle_publish<R: tauri::Runtime>(
+    app: &AppHandle<R>,
+    self_lower: &str,
+    data: &[u8],
+) {
     if data.len() < 2 {
         return;
     }
@@ -430,7 +456,8 @@ fn handle_publish<R: tauri::Runtime>(app: &AppHandle<R>, self_lower: &str, data:
     if index + topic_len > data.len() {
         return;
     }
-    let topic = String::from_utf8_lossy(&data[index..index + topic_len]).to_string();
+    let topic =
+        String::from_utf8_lossy(&data[index..index + topic_len]).to_string();
     index += topic_len;
     if qos > 0 {
         index += 2;
@@ -440,13 +467,15 @@ fn handle_publish<R: tauri::Runtime>(app: &AppHandle<R>, self_lower: &str, data:
     }
     let payload = &data[index..];
 
-    if let Some(suffix) = topic.strip_prefix(&format!("{TOPIC_ROOT}/presence/")) {
+    if let Some(suffix) = topic.strip_prefix(&format!("{TOPIC_ROOT}/presence/"))
+    {
         if suffix.eq_ignore_ascii_case(self_lower) {
             return;
         }
         let key = key_of(suffix);
         if payload.is_empty() {
-            let removed = cloud().lock().unwrap().presence.remove(&key).is_some();
+            let removed =
+                cloud().lock().unwrap().presence.remove(&key).is_some();
             if removed {
                 emit(app, json!({ "kind": "presence" }));
             }
@@ -463,12 +492,11 @@ fn handle_publish<R: tauri::Runtime>(app: &AppHandle<R>, self_lower: &str, data:
         if key_of(&name) == self_lower {
             return;
         }
-        let online = value
-            .get("online")
-            .and_then(Value::as_bool)
-            .unwrap_or(true);
+        let online =
+            value.get("online").and_then(Value::as_bool).unwrap_or(true);
         if !online {
-            let removed = cloud().lock().unwrap().presence.remove(&key).is_some();
+            let removed =
+                cloud().lock().unwrap().presence.remove(&key).is_some();
             if removed {
                 emit(app, json!({ "kind": "presence" }));
             }
@@ -485,7 +513,9 @@ fn handle_publish<R: tauri::Runtime>(app: &AppHandle<R>, self_lower: &str, data:
             .unwrap_or_else(now_secs);
         let mut state = cloud().lock().unwrap();
         let changed = match state.presence.get(&key) {
-            Some(previous) => previous.instance != instance || previous.name != name,
+            Some(previous) => {
+                previous.instance != instance || previous.name != name
+            }
             None => true,
         };
         state.presence.insert(
@@ -522,12 +552,11 @@ fn handle_publish<R: tauri::Runtime>(app: &AppHandle<R>, self_lower: &str, data:
     let key = key_of(&from);
     match value.get("type").and_then(Value::as_str) {
         Some("read") => {
-            let at = value.get("at").and_then(Value::as_u64).unwrap_or_else(now_secs);
-            cloud()
-                .lock()
-                .unwrap()
-                .peer_read
-                .insert(key.clone(), at);
+            let at = value
+                .get("at")
+                .and_then(Value::as_u64)
+                .unwrap_or_else(now_secs);
+            cloud().lock().unwrap().peer_read.insert(key.clone(), at);
             persist_peer_read(key.clone(), at);
             emit(app, json!({ "kind": "read", "friend": key, "at": at }));
             return;
@@ -538,8 +567,15 @@ fn handle_publish<R: tauri::Runtime>(app: &AppHandle<R>, self_lower: &str, data:
         }
         _ => {}
     }
-    let at = value.get("at").and_then(Value::as_u64).unwrap_or_else(now_secs);
-    let id = value.get("id").and_then(Value::as_str).unwrap_or_default().to_string();
+    let at = value
+        .get("at")
+        .and_then(Value::as_u64)
+        .unwrap_or_else(now_secs);
+    let id = value
+        .get("id")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_string();
     let id = if id.is_empty() {
         Uuid::new_v4().simple().to_string()
     } else {
@@ -604,7 +640,10 @@ fn persist_peer_read(key: String, at: u64) {
     });
 }
 
-async fn run_session<R: tauri::Runtime>(app: AppHandle<R>, nickname: String) -> anyhow::Result<()> {
+async fn run_session<R: tauri::Runtime>(
+    app: AppHandle<R>,
+    nickname: String,
+) -> anyhow::Result<()> {
     let self_lower = key_of(&nickname);
     let mut request = BROKER_URL.into_client_request()?;
     request
@@ -633,12 +672,17 @@ async fn run_session<R: tauri::Runtime>(app: AppHandle<R>, nickname: String) -> 
     });
     socket
         .send(Message::Binary(
-            connect_packet(&client_id, &presence, will.to_string().as_bytes()).into(),
+            connect_packet(&client_id, &presence, will.to_string().as_bytes())
+                .into(),
         ))
         .await?;
     socket
         .send(Message::Binary(
-            subscribe_packet(1, &[format!("{TOPIC_ROOT}/presence/+"), inbox.clone()]).into(),
+            subscribe_packet(
+                1,
+                &[format!("{TOPIC_ROOT}/presence/+"), inbox.clone()],
+            )
+            .into(),
         ))
         .await?;
 
@@ -745,7 +789,9 @@ pub fn start<R: tauri::Runtime>(app: AppHandle<R>) {
             }
             match run_session(app.clone(), nickname.clone()).await {
                 Ok(()) => tracing::info!("friends cloud session closed"),
-                Err(error) => tracing::warn!("friends cloud session error: {error}"),
+                Err(error) => {
+                    tracing::warn!("friends cloud session error: {error}")
+                }
             }
             {
                 let mut state = cloud().lock().unwrap();
@@ -869,7 +915,10 @@ pub async fn friends_cloud_send(friend: String, text: String) -> Result<Value> {
     let (entry, key) = {
         let mut state = cloud().lock().unwrap();
         let Some(nickname) = state.nickname.clone() else {
-            return Err(anyhow!("Увійдіть у Minecraft-акаунт, щоб писати друзям.").into());
+            return Err(anyhow!(
+                "Увійдіть у Minecraft-акаунт, щоб писати друзям."
+            )
+            .into());
         };
         let entry = json!({
             "type": "chat",
@@ -908,7 +957,10 @@ pub async fn friends_cloud_mark_read(friend: String) -> Result<()> {
         "at": now_secs(),
     });
     if let Ok(bytes) = serde_json::to_vec(&entry) {
-        let _ = queue_outbound(&mut state, publish_bytes(&dm_topic(&friend), &bytes, false));
+        let _ = queue_outbound(
+            &mut state,
+            publish_bytes(&dm_topic(&friend), &bytes, false),
+        );
     }
     Ok(())
 }
@@ -937,12 +989,13 @@ pub async fn friends_cloud_typing(friend: String) -> Result<()> {
     };
     let entry = json!({ "type": "typing", "from": nickname });
     if let Ok(bytes) = serde_json::to_vec(&entry) {
-        let _ = queue_outbound(&mut state, publish_bytes(&dm_topic(&friend), &bytes, false));
+        let _ = queue_outbound(
+            &mut state,
+            publish_bytes(&dm_topic(&friend), &bytes, false),
+        );
     }
     Ok(())
 }
-
-
 
 #[tauri::command]
 pub async fn friends_cloud_sync_build(
@@ -986,10 +1039,14 @@ fn send_offer(friend: &str, kind: &str, extra: Value) -> Result<()> {
     payload.insert("at".into(), json!(at));
     let mut state = cloud().lock().unwrap();
     let Some(nickname) = state.nickname.clone() else {
-        return Err(anyhow!("Увійдіть у Minecraft-акаунт, щоб ділитися з друзями.").into());
+        return Err(anyhow!(
+            "Увійдіть у Minecraft-акаунт, щоб ділитися з друзями."
+        )
+        .into());
     };
     payload.insert("from".into(), Value::String(nickname.clone()));
-    let bytes = publish_value(&dm_topic(friend), &Value::Object(payload), false);
+    let bytes =
+        publish_value(&dm_topic(friend), &Value::Object(payload), false);
     queue_outbound(&mut state, bytes)?;
     let stored = if kind == "sync-build" {
         json!({
@@ -1031,10 +1088,9 @@ async fn collect_servers() -> Vec<ServerSyncEntry> {
     }
     if let Ok(file) = friends_local::load_file().await {
         for server in file.servers {
-            if entries
-                .iter()
-                .any(|entry| entry.address.eq_ignore_ascii_case(&server.address))
-            {
+            if entries.iter().any(|entry| {
+                entry.address.eq_ignore_ascii_case(&server.address)
+            }) {
                 continue;
             }
             entries.push(ServerSyncEntry {

@@ -4,7 +4,7 @@
 use serde::{Deserialize, Serialize};
 use std::io::Cursor;
 use std::path::{Path, PathBuf};
-use tauri::{command, Runtime};
+use tauri::{Runtime, command};
 
 use quartz_nbt::{NbtCompound, NbtList, NbtTag};
 
@@ -64,11 +64,13 @@ async fn read_servers(path: &Path) -> Result<Vec<NbtCompound>> {
         &mut Cursor::new(bytes),
         quartz_nbt::io::Flavor::Uncompressed,
     )
-    .map_err(|error| anyhow::anyhow!("Не вдалося прочитати servers.dat: {error}"))?;
+    .map_err(|error| {
+        anyhow::anyhow!("Не вдалося прочитати servers.dat: {error}")
+    })?;
 
-    let list = root
-        .get::<_, &NbtList>("servers")
-        .map_err(|_| anyhow::anyhow!("servers.dat не містить списку серверів"))?;
+    let list = root.get::<_, &NbtList>("servers").map_err(|_| {
+        anyhow::anyhow!("servers.dat не містить списку серверів")
+    })?;
 
     Ok(list
         .iter()
@@ -98,7 +100,9 @@ async fn write_servers(path: &Path, servers: &[NbtCompound]) -> Result<()> {
         &root,
         quartz_nbt::io::Flavor::Uncompressed,
     )
-    .map_err(|error| anyhow::anyhow!("Не вдалося записати servers.dat: {error}"))?;
+    .map_err(|error| {
+        anyhow::anyhow!("Не вдалося записати servers.dat: {error}")
+    })?;
 
     tokio::fs::write(path, bytes).await?;
     Ok(())

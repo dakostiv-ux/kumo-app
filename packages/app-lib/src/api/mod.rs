@@ -49,8 +49,7 @@ pub mod data {
 
 pub mod prelude {
     pub use crate::{
-        State,
-        account_profile,
+        State, account_profile,
         data::*,
         event::CommandPayload,
         install, instance, jre, metadata, minecraft_auth, mr_auth,

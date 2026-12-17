@@ -13,8 +13,8 @@ use url::Url;
 use uuid::Uuid;
 
 use super::{Bytes, MinecraftSkinVariant, png_util};
-use crate::util::fetch::INSECURE_REQWEST_CLIENT;
 use crate::ErrorKind;
+use crate::util::fetch::INSECURE_REQWEST_CLIENT;
 
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(20);
 const MAX_RESPONSE_BYTES: usize = 8 * 1024 * 1024;
@@ -155,8 +155,7 @@ fn parse_web_url(query: &str) -> Option<Url> {
 }
 
 fn is_uuid_like(query: &str) -> bool {
-    (query.len() == 32
-        && query.chars().all(|c| c.is_ascii_hexdigit()))
+    (query.len() == 32 && query.chars().all(|c| c.is_ascii_hexdigit()))
         || Uuid::parse_str(query).is_ok()
 }
 
@@ -196,9 +195,7 @@ async fn resolve_url(url: &Url) -> crate::Result<SkinSearchResult> {
             }
         }
 
-        bail!(ErrorKind::InputError(
-            "unsupported NameMC link".to_string()
-        ));
+        bail!(ErrorKind::InputError("unsupported NameMC link".to_string()));
     }
 
     let name = url
@@ -260,10 +257,9 @@ async fn resolve_mojang_profile(
             )
         })?;
     let payload: TexturePayload = serde_json::from_slice(&decoded)?;
-    let skin = payload
-        .textures
-        .skin
-        .ok_or_else(|| ErrorKind::InputError("player has no skin".to_string()))?;
+    let skin = payload.textures.skin.ok_or_else(|| {
+        ErrorKind::InputError("player has no skin".to_string())
+    })?;
 
     let texture_bytes = request_bytes(&skin.url, false).await?;
     let variant = if skin
@@ -295,9 +291,7 @@ async fn resolve_namemc_skin_id(id: &str) -> crate::Result<SkinSearchResult> {
     resolve_namemc_texture(&texture_id).await
 }
 
-async fn resolve_namemc_texture(
-    hash: &str,
-) -> crate::Result<SkinSearchResult> {
+async fn resolve_namemc_texture(hash: &str) -> crate::Result<SkinSearchResult> {
     let url = format!("https://namemc.com/texture/{hash}.png");
     let bytes = request_bytes(&url, true).await?;
 
@@ -385,10 +379,7 @@ async fn request_optional_bytes(
     Ok(Some(bytes))
 }
 
-async fn request_bytes(
-    url: &str,
-    browser_ua: bool,
-) -> crate::Result<Bytes> {
+async fn request_bytes(url: &str, browser_ua: bool) -> crate::Result<Bytes> {
     let bytes = build_request(url, browser_ua)
         .send()
         .await?
@@ -403,10 +394,7 @@ async fn request_bytes(
     Ok(bytes)
 }
 
-async fn request_text(
-    url: &str,
-    browser_ua: bool,
-) -> crate::Result<String> {
+async fn request_text(url: &str, browser_ua: bool) -> crate::Result<String> {
     let response = build_request(url, browser_ua)
         .send()
         .await?

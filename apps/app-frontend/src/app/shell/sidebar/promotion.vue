@@ -4,6 +4,9 @@ import { defineMessages, useVIntl } from '@modrinth/ui'
 import { useResizeObserver } from '@vueuse/core'
 import { onMounted, onScopeDispose, ref } from 'vue'
 
+import kumoIconDark from '@/assets/kumo-icon-dark.png?url'
+import kumoIconLight from '@/assets/kumo-icon-light.png?url'
+
 import { init_ads_window } from '@/helpers/ads.js'
 
 const { formatMessage } = useVIntl()
@@ -61,7 +64,7 @@ function updateAdPosition() {
 <template>
 	<a
 		ref="upgradeLink"
-		href="https://modrinth.plus?app"
+		href="https://kumo.app/plus?app"
 		class="absolute bottom-[250px] w-full flex justify-center items-center gap-1 px-4 py-3 text-purple font-medium hover:underline z-10"
 		target="_blank"
 	>
@@ -73,17 +76,17 @@ function updateAdPosition() {
 		class="ad-parent relative flex w-full justify-center cursor-pointer bg-surface-1"
 	>
 		<a
-			href="https://modrinth.com/hosting?from=app-placeholder"
+			href="https://kumo.app/hosting?from=app-placeholder"
 			target="_blank"
 			class="flex max-h-[250px] min-h-[250px] min-w-[300px] max-w-[300px] flex-col gap-4 rounded-[inherit]"
 		>
 			<img
-				src="https://cdn.modrinth.com/hosting-oct-26-light.webp"
+				:src="kumoIconLight"
 				:alt="formatMessage(messages.serverPromotionAlt)"
 				class="hidden rounded-[inherit] [.light_&]:block [.light-mode_&]:block"
 			/>
 			<img
-				src="https://cdn.modrinth.com/hosting-oct-26-dark.webp"
+				:src="kumoIconDark"
 				:alt="formatMessage(messages.serverPromotionAlt)"
 				class="rounded-[inherit] [.light_&]:hidden [.light-mode_&]:hidden"
 			/>

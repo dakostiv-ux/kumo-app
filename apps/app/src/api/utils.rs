@@ -87,7 +87,8 @@ pub fn get_os() -> OS {
 /// Gets the current app version from package metadata
 #[tauri::command]
 pub fn get_app_version() -> Result<String> {
-    Ok(std::env::var("CARGO_PKG_VERSION").unwrap_or_else(|_| "1.0.0".to_string()))
+    Ok(std::env::var("CARGO_PKG_VERSION")
+        .unwrap_or_else(|_| "1.0.0".to_string()))
 }
 
 #[tauri::command]
@@ -254,11 +255,6 @@ pub async fn get_opening_command() -> Result<Option<CommandPayload>> {
 // helper function called when redirected by a weblink (ie: modrith://do-something) or when redirected by a .mrpack file (in which case its a filepath)
 // We hijack the deep link library (which also contains functionality for instance-checking)
 pub async fn handle_command(command: String) -> Result<()> {
-    // Skip plugin file paths here - they are handled separately in main.rs
-    if crate::api::plugins::is_plugin_file_arg(&command) {
-        return Ok(());
-    }
-
     let command = normalize_deep_link_command(&command);
     if accept_auth_deeplink(&command).await {
         return Ok(());

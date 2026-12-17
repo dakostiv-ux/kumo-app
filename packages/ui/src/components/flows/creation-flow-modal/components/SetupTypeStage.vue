@@ -77,6 +77,13 @@
 				/>
 				<BigOptionButton
 					:disabled="ctx.navigating.value"
+					:icon="CpuIcon"
+					:title="formatMessage(messages.minecraftRustTitle)"
+					:description="formatMessage(messages.minecraftRustDescription)"
+					@click="selectMinecraftRust"
+				/>
+				<BigOptionButton
+					:disabled="ctx.navigating.value"
 					:icon="BoxImportIcon"
 					:title="formatMessage(messages.importInstanceTitle)"
 					:description="formatMessage(messages.importInstanceDescription)"
@@ -136,6 +143,7 @@ import {
 	BoxIcon,
 	BoxImportIcon,
 	CompassIcon,
+	CpuIcon,
 	DownloadIcon,
 	RightArrowIcon,
 	UploadIcon,
@@ -233,6 +241,15 @@ const messages = defineMessages({
 		id: 'creation-flow.modal.setup-type.option.vanilla-minecraft.description',
 		defaultMessage: 'Classic Minecraft with no mods or plugins.',
 	},
+	minecraftRustTitle: {
+		id: 'creation-flow.modal.setup-type.option.minecraft-rust.title',
+		defaultMessage: 'Minecraft Rust',
+	},
+	minecraftRustDescription: {
+		id: 'creation-flow.modal.setup-type.option.minecraft-rust.description',
+		defaultMessage:
+			'Create an optimized Minecraft Rust instance or load a preset/remix.',
+	},
 })
 
 const setupTypeTitle = computed(() => {
@@ -257,6 +274,14 @@ function setSetupType(type: 'custom' | 'vanilla') {
 function selectModpack() {
 	debug('selected: modpack')
 	_setSetupType('modpack')
+}
+
+function selectMinecraftRust() {
+	if (ctx.finishDisabled.value || ctx.navigating.value) return
+	debug('selected: minecraft-rust')
+	ctx.selectedLoader.value = 'fabric'
+	ctx.instanceName.value = 'Minecraft Rust'
+	_setSetupType('custom')
 }
 
 function proceedWithModpack() {

@@ -11,7 +11,7 @@ export function newsArticlesQueryOptions() {
 	return queryOptions({
 		queryKey: newsKeys.articles,
 		queryFn: async ({ signal }): Promise<NewsArticle[]> => {
-			const response = await fetch('https://modrinth.com/news/feed/articles.json', { signal })
+			const response = await fetch('https://kumo.app/news/feed/articles.json', { signal })
 			if (!response.ok) {
 				throw new Error(`Failed to fetch news articles: HTTP ${response.status}`)
 			}

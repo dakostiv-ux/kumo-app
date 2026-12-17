@@ -58,7 +58,12 @@ export function setupFilePickerProvider() {
 		async pickModpackFile(options) {
 			const result = await open({
 				multiple: false,
-				filters: [{ name: 'Modpack', extensions: ['mrpack'] }],
+				filters: [
+					{ name: 'Modpack', extensions: ['mrpack', 'zip', 'horizon'] },
+					{ name: 'MRPack', extensions: ['mrpack'] },
+					{ name: 'ZIP', extensions: ['zip'] },
+					{ name: 'Horizon', extensions: ['horizon', 'zip'] },
+				],
 			})
 			if (!result) return null
 			const path = getDialogPath(result)
@@ -67,12 +72,17 @@ export function setupFilePickerProvider() {
 				// Instance imports stream from the native path, keeping large packs out of JS memory.
 				return { path, previewUrl: '' }
 			}
+			const lower = path.toLowerCase()
+			const isHorizon = lower.endsWith('.horizon')
+			const fallbackName = isHorizon ? 'modpack.horizon' : 'modpack.mrpack'
+			const mimeType =
+				lower.endsWith('.mrpack')
+					? 'application/x-modrinth-modpack+zip'
+					: isHorizon
+						? 'application/x-horizon-modpack+zip'
+						: 'application/zip'
 			return {
-				file: await createFileFromPath(
-					path,
-					'modpack.mrpack',
-					'application/x-modrinth-modpack+zip',
-				),
+				file: await createFileFromPath(path, fallbackName, mimeType),
 				path,
 				previewUrl: '',
 			}

@@ -2,8 +2,8 @@ use crate::api::Result;
 
 use std::path::Path;
 use theseus::minecraft_skins::{
-    self, Bytes, Cape, MinecraftSkinVariant, OfflineWardrobe, Skin,
-    SkinEars, SkinSearchResult, UrlOrBlob,
+    self, Bytes, Cape, MinecraftSkinVariant, OfflineWardrobe, Skin, SkinEars,
+    SkinSearchResult, UrlOrBlob,
 };
 use url::Url;
 
@@ -300,4 +300,3 @@ pub async fn set_offline_wardrobe_variant(
 pub async fn search_skins(query: String) -> Result<Vec<SkinSearchResult>> {
     Ok(minecraft_skins::search_skins(query).await?)
 }
-

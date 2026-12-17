@@ -29,7 +29,9 @@ pub struct UpdateConfig {
 }
 
 #[tauri::command]
-pub async fn update_check_for_updates(channel: String) -> Result<UpdateCheckResult> {
+pub async fn update_check_for_updates(
+    channel: String,
+) -> Result<UpdateCheckResult> {
     let manifest_url = match channel.as_str() {
         "beta" => "https://dakostiv-ux.github.io/kumo-app/beta.json",
         _ => "https://dakostiv-ux.github.io/kumo-app/latest.json",
@@ -40,13 +42,16 @@ pub async fn update_check_for_updates(channel: String) -> Result<UpdateCheckResu
         .build()
         .map_err(|e| crate::api::CommandError::from(e))?;
 
-    let current_version =
-        crate::api::utils::get_app_version().unwrap_or_else(|_| "1.0.0".to_string());
+    let current_version = crate::api::utils::get_app_version()
+        .unwrap_or_else(|_| "1.0.0".to_string());
 
     let manifest: UpdateManifest = match client.get(manifest_url).send().await {
         Ok(response) => {
             if response.status().is_success() {
-                response.json().await.map_err(|e| crate::api::CommandError::from(e))?
+                response
+                    .json()
+                    .await
+                    .map_err(|e| crate::api::CommandError::from(e))?
             } else {
                 return Ok(UpdateCheckResult {
                     update_available: false,

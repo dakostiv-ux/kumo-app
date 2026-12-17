@@ -67,9 +67,7 @@ fn validated_key(account_key: &str) -> crate::Result<String> {
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_'));
 
     if !is_valid {
-        bail!(ErrorKind::InputError(
-            "invalid account key".to_string()
-        ));
+        bail!(ErrorKind::InputError("invalid account key".to_string()));
     }
 
     Ok(key.to_string())
@@ -84,11 +82,7 @@ fn is_hex_color(value: &str) -> bool {
 }
 
 pub async fn path() -> crate::Result<PathBuf> {
-    Ok(State::get()
-        .await?
-        .directories
-        .settings_dir
-        .join(FILE_NAME))
+    Ok(State::get().await?.directories.settings_dir.join(FILE_NAME))
 }
 
 async fn read_file(path: &Path) -> AccountSettingsFile {
@@ -101,7 +95,10 @@ async fn read_file(path: &Path) -> AccountSettingsFile {
     }
 }
 
-async fn write_file(path: &Path, file: &AccountSettingsFile) -> crate::Result<()> {
+async fn write_file(
+    path: &Path,
+    file: &AccountSettingsFile,
+) -> crate::Result<()> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).await?;
     }
@@ -266,9 +263,7 @@ fn profile_from_export(value: Value) -> Option<ImportedAccountProfile> {
         }
     }
 
-    if let Some(accounts) =
-        value.get("accounts").and_then(Value::as_object)
-    {
+    if let Some(accounts) = value.get("accounts").and_then(Value::as_object) {
         if accounts.len() == 1
             && let Some((key, profile)) = accounts.iter().next()
         {
@@ -309,22 +304,19 @@ pub async fn import(source: PathBuf) -> crate::Result<ImportedAccountProfile> {
     let bytes = fs::read(&source).await?;
     let value: Value = serde_json::from_slice(&bytes).map_err(|_| {
         ErrorKind::InputError(
-            "selected file is not a Kumo app account settings file"
-                .to_string(),
+            "selected file is not a Kumo app account settings file".to_string(),
         )
     })?;
 
     let Some(imported) = profile_from_export(value) else {
         bail!(ErrorKind::InputError(
-            "selected file is not a Kumo app account settings file"
-                .to_string()
+            "selected file is not a Kumo app account settings file".to_string()
         ));
     };
 
     if !imported.profile.is_object() {
         bail!(ErrorKind::InputError(
-            "selected file is not a Kumo app account settings file"
-                .to_string()
+            "selected file is not a Kumo app account settings file".to_string()
         ));
     }
 

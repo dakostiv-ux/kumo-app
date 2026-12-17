@@ -576,6 +576,34 @@ fn main() {
                     ),
             )
             .plugin(
+                "horizon",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "horizon_pack_info",
+                        "horizon_install_pack",
+                        "horizon_list_packs",
+                        "horizon_remove_pack",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
+                "minecraft-rust",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "minecraft_rust_root_dir",
+                        "minecraft_rust_get_releases",
+                        "minecraft_rust_select_asset",
+                        "minecraft_rust_download",
+                        "minecraft_rust_list_clients",
+                        "minecraft_rust_launch",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "worlds",
                 InlinedPlugin::new()
                     .commands(&[

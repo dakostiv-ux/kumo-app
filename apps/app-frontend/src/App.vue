@@ -1357,7 +1357,7 @@ const modrinthAccountMenuOptions = computed(() => [
 		label: formatMessage(messages.upgradeToModrinthPlus),
 		icon: ArrowBigUpDashIcon,
 		type: 'link',
-		href: 'https://modrinth.plus?app',
+		href: 'https://kumo.app/plus?app',
 		target: '_blank',
 		tone: 'purple',
 		shown: !hasPlus.value,
@@ -1915,7 +1915,7 @@ async function installUpdate() {
 setAppUpdateActions({
 	download: downloadAvailableUpdate,
 	install: installUpdate,
-	changelog: () => openUrl('https://modrinth.com/news/changelog?filter=app'),
+	changelog: () => openUrl('https://kumo.app/news/changelog?filter=app'),
 })
 
 async function openModrinthProjectLinkInApp(parsed) {

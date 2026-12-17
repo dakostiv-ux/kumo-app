@@ -119,7 +119,9 @@ fn apply_webview_preferences(settings: PerformanceSettings) {
                 DISABLE_GPU_ARGS,
             );
         }
-        tracing::info!("Hardware acceleration disabled; using software rendering");
+        tracing::info!(
+            "Hardware acceleration disabled; using software rendering"
+        );
     }
 
     #[cfg(not(target_os = "windows"))]
