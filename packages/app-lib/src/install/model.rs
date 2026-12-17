@@ -3,7 +3,7 @@ use crate::api::pack::import::ImportLauncherType;
 use crate::api::pack::install_from::{CreatePackInstance, CreatePackLocation};
 use crate::state::{
     IconConfig, InstanceInstallStage, InstanceLink, InstanceMetadata,
-    ModLoader, SharedInstanceRole,
+    ModLoader, RustClientSettings, SharedInstanceRole,
 };
 use anyhow::bail;
 use chrono::{DateTime, Utc};
@@ -183,6 +183,8 @@ pub enum InstallRequest {
         #[serde(default)]
         icon_config: Option<IconConfig>,
         link: InstanceLink,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        rust_client: Option<RustClientSettings>,
     },
     CreateModpackInstance {
         location: CreatePackLocation,

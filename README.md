@@ -12,7 +12,7 @@
 
 ## Kumo app
 
-**Kumo app** is a Minecraft launcher for Windows, macOS and Linux, built on top of **Modrinth App** (GNU GPL-3.0). It adds its own features on top of that base, including a Productivity tab, Minecraft: Rust Edition instances, Horizon modpack import, automatic description translation, friend chat and co-op invites, and internet tunneling for local worlds via `bore.pub`.
+**Kumo app** is a Minecraft launcher for Windows, macOS and Linux, built on top of **Modrinth App** (GNU GPL-3.0). It adds its own features on top of that base, including a Productivity tab, a built-in Minecraft Rust mode that downloads and launches the native Rust client without Java, Horizon modpack import, automatic description translation, friend chat and co-op invites, and internet tunneling for local worlds via `bore.pub`.
 
 Kumo app incorporates code and ideas from several open-source projects. All upstream sources and their licenses are listed in [NOTICE.md](NOTICE.md):
 

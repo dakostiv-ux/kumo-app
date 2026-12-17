@@ -13,7 +13,7 @@ use theseus::data::{
     EditInstance as CoreEditInstance, InstanceInstallCandidate,
     InstanceInstallTarget, InstanceLaunchOverridesPatch,
     InstanceLink as CoreInstanceLink, InstanceMetadata, InstanceTabVisibility,
-    LinkedModpackInfo,
+    LinkedModpackInfo, RustClientSettings,
     SharedInstanceAttachment as CoreSharedInstanceAttachment,
     SharedInstanceRole,
 };
@@ -174,6 +174,7 @@ pub struct Instance {
     pub memory: Option<MemorySettings>,
     pub force_fullscreen: Option<bool>,
     pub game_resolution: Option<WindowSize>,
+    pub rust_client: Option<RustClientSettings>,
     pub hooks: Hooks,
     pub sandbox: SandboxOverrides,
     pub visible_tabs: InstanceTabVisibility,
@@ -318,6 +319,7 @@ pub struct EditInstance {
         with = "serde_with::rust::double_option"
     )]
     pub game_resolution: Option<Option<WindowSize>>,
+    pub rust_client: Option<RustClientSettings>,
     pub hooks: Option<Hooks>,
     pub sandbox: Option<SandboxOverrides>,
     pub visible_tabs: Option<InstanceTabVisibility>,
@@ -360,6 +362,7 @@ impl From<InstanceMetadata> for Instance {
             memory: metadata.launch_overrides.memory,
             force_fullscreen: metadata.launch_overrides.force_fullscreen,
             game_resolution: metadata.launch_overrides.game_resolution,
+            rust_client: metadata.launch_overrides.rust_client,
             hooks: metadata.launch_overrides.hooks,
             sandbox: metadata.launch_overrides.sandbox,
             visible_tabs: metadata.launch_overrides.visible_tabs,
@@ -520,6 +523,7 @@ fn edit_to_core(edit_instance: EditInstance) -> Result<CoreEditInstance> {
             memory: edit_instance.memory,
             force_fullscreen: edit_instance.force_fullscreen,
             game_resolution: edit_instance.game_resolution,
+            rust_client: edit_instance.rust_client,
             hooks: edit_instance.hooks,
             sandbox: edit_instance.sandbox,
             visible_tabs: edit_instance.visible_tabs,

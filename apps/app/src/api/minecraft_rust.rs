@@ -1,6 +1,6 @@
 use crate::api::Result;
 use serde::Serialize;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 const RELEASES_URL: &str =
     "https://api.github.com/repos/horizon-rust/horizon/releases?per_page=10";
@@ -43,6 +43,8 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             minecraft_rust_download,
             minecraft_rust_list_clients,
             minecraft_rust_launch,
+            minecraft_rust_prepare_instance,
+            minecraft_rust_launch_instance,
         ])
         .build()
 }
@@ -277,6 +279,174 @@ pub async fn minecraft_rust_launch(
         command.current_dir(&profile_dir);
         command.arg(&profile_dir);
     }
+
+    let child = command.spawn()?;
+    Ok(child.id())
+}
+
+async fn instance_context(
+    instance_id: &str,
+) -> Result<(theseus::data::InstanceMetadata, PathBuf)> {
+    let state = theseus::State::get().await?;
+    let metadata = theseus::instance::get(instance_id)
+        .await?
+        .ok_or_else(|| anyhow::anyhow!("unknown instance {instance_id}"))?;
+    let instance_dir = state
+        .directories
+        .instances_dir()
+        .join(&metadata.instance.path);
+    Ok((metadata, instance_dir))
+}
+
+fn find_executable_recursive(dir: &Path) -> Option<PathBuf> {
+    let mut executables = Vec::new();
+    let mut stack = vec![dir.to_path_buf()];
+    while let Some(current) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&current) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                stack.push(path);
+            } else if path.is_file() {
+                let is_exe = path.file_name().is_some_and(|name| {
+                    let name = name.to_string_lossy().to_lowercase();
+                    name.starts_with("horizon")
+                        || name.starts_with("minecraft-rust")
+                        || (cfg!(windows) && name.ends_with(".exe"))
+                });
+                if is_exe {
+                    executables.push(path);
+                }
+            }
+        }
+    }
+    executables.sort_by_key(|path| {
+        let name = path
+            .file_name()
+            .map(|name| name.to_string_lossy().to_lowercase())
+            .unwrap_or_default();
+        if name == "minecraft-rust.exe" || name == "minecraft-rust" {
+            0
+        } else if name.contains("minecraft-rust") {
+            1
+        } else if name.contains("horizon") {
+            2
+        } else {
+            3
+        }
+    });
+    executables.into_iter().next()
+}
+
+async fn ensure_instance_client(instance_dir: &Path) -> Result<PathBuf> {
+    let client_dir = instance_dir.join("rust-client");
+    tokio::fs::create_dir_all(&client_dir).await?;
+    if let Some(executable) = find_executable_recursive(&client_dir) {
+        return Ok(executable);
+    }
+
+    let releases = minecraft_rust_get_releases().await?;
+    for release in releases {
+        let mut assets = release.assets;
+        assets.sort_by_key(|asset| std::cmp::Reverse(asset_score(&asset.name)));
+        let Some(asset) = assets
+            .into_iter()
+            .find(|asset| asset_score(&asset.name) > 0)
+        else {
+            continue;
+        };
+        let response = http_client().get(&asset.url).send().await?;
+        if !response.status().is_success() {
+            continue;
+        }
+        let bytes = response.bytes().await?;
+        let archive_path = client_dir.join(&asset.name);
+        tokio::fs::write(&archive_path, &bytes).await?;
+
+        let name = asset.name.to_lowercase();
+        if name.ends_with(".zip") {
+            let file = std::fs::File::open(&archive_path)?;
+            let mut archive = zip::ZipArchive::new(file)?;
+            archive.extract(&client_dir)?;
+        } else if cfg!(windows) && name.ends_with(".exe") {
+            tokio::fs::copy(
+                &archive_path,
+                client_dir.join("minecraft-rust.exe"),
+            )
+            .await?;
+        } else if !name.ends_with(".dmg") && !name.ends_with(".pkg") {
+            tokio::fs::copy(&archive_path, client_dir.join(&asset.name))
+                .await?;
+        } else {
+            continue;
+        }
+        let _ = tokio::fs::remove_file(&archive_path).await;
+        if let Some(executable) = find_executable_recursive(&client_dir) {
+            return Ok(executable);
+        }
+    }
+
+    Err(
+        anyhow::anyhow!("no compatible Minecraft Rust client release found")
+            .into(),
+    )
+}
+
+#[tauri::command]
+pub async fn minecraft_rust_prepare_instance(
+    instance_id: String,
+) -> Result<PathBuf> {
+    let (metadata, instance_dir) = instance_context(&instance_id).await?;
+    if metadata.launch_overrides.rust_client.is_none() {
+        return Err(anyhow::anyhow!(
+            "instance is not a Minecraft Rust instance"
+        )
+        .into());
+    }
+    ensure_instance_client(&instance_dir).await
+}
+
+#[tauri::command]
+pub async fn minecraft_rust_launch_instance(
+    instance_id: String,
+    nickname: String,
+    server_address: Option<String>,
+) -> Result<u32> {
+    let (metadata, instance_dir) = instance_context(&instance_id).await?;
+    let settings =
+        metadata
+            .launch_overrides
+            .rust_client
+            .clone()
+            .ok_or_else(|| {
+                anyhow::anyhow!("instance is not a Minecraft Rust instance")
+            })?;
+    let executable = ensure_instance_client(&instance_dir).await?;
+
+    let mut command = std::process::Command::new(&executable);
+    command
+        .current_dir(&instance_dir)
+        .arg(&instance_dir)
+        .arg("--nickname")
+        .arg(nickname)
+        .arg("--graphics-api")
+        .arg(match settings.graphics_api {
+            theseus::data::RustGraphicsApi::Auto => "auto",
+            theseus::data::RustGraphicsApi::Vulkan => "vulkan",
+            theseus::data::RustGraphicsApi::Dx12 => "dx12",
+        })
+        .arg("--render-distance")
+        .arg(settings.render_distance.to_string());
+    let server = server_address.or(settings.server_address);
+    if let Some(server) = server.filter(|server| !server.trim().is_empty()) {
+        command.arg("--server").arg(server);
+    }
+    command
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null());
 
     let child = command.spawn()?;
     Ok(child.id())

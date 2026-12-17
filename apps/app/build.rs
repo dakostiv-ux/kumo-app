@@ -598,6 +598,8 @@ fn main() {
                         "minecraft_rust_download",
                         "minecraft_rust_list_clients",
                         "minecraft_rust_launch",
+                        "minecraft_rust_prepare_instance",
+                        "minecraft_rust_launch_instance",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,

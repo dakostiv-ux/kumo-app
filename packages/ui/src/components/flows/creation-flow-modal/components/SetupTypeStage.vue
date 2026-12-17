@@ -279,9 +279,16 @@ function selectModpack() {
 function selectMinecraftRust() {
 	if (ctx.finishDisabled.value || ctx.navigating.value) return
 	debug('selected: minecraft-rust')
-	ctx.selectedLoader.value = 'fabric'
+	ctx.selectedLoader.value = 'vanilla'
+	ctx.selectedGameVersion.value = '1.21.1'
+	ctx.selectedLoaderVersion.value = null
 	ctx.instanceName.value = 'Minecraft Rust'
 	_setSetupType('custom')
+	ctx.rustClient.value = {
+		graphics_api: 'auto',
+		render_distance: 12,
+		server_address: null,
+	}
 }
 
 function proceedWithModpack() {

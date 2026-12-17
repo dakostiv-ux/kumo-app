@@ -174,6 +174,7 @@ export function setupCreationModal(
 				loaderVersion,
 				iconPath,
 				iconConfig: iconPath ? getGeneratedIconConfig?.(iconPath) : null,
+				rustClient: config.rustClient.value ?? null,
 			})
 			await navigateToCreatedInstance(job)
 		} catch (err) {

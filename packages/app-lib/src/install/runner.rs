@@ -31,7 +31,7 @@ use crate::state::instances::adapters::sqlite::content_rows;
 use crate::state::instances::commands::resolve_icon_path;
 use crate::state::{
     CachedEntry, ContentSourceKind, IconConfig, InstanceInstallStage,
-    InstanceLink, ModLoader, ProjectType, State,
+    InstanceLink, ModLoader, ProjectType, RustClientSettings, State,
 };
 use crate::util::fetch::DownloadReason;
 use anyhow::{Context, bail};
@@ -92,6 +92,7 @@ pub async fn create_instance(
     icon_path: Option<String>,
     icon_config: Option<IconConfig>,
     link: InstanceLink,
+    rust_client: Option<RustClientSettings>,
 ) -> crate::Result<InstallJobSnapshot> {
     start(InstallRequest::CreateInstance {
         name,
@@ -101,6 +102,7 @@ pub async fn create_instance(
         icon_path,
         icon_config,
         link,
+        rust_client,
     })
     .await
 }
@@ -647,6 +649,7 @@ async fn prepare_initial_instance(
             icon_path,
             icon_config,
             link,
+            rust_client,
         } => {
             diagnostics::install_step(
                 job_id,
@@ -667,7 +670,27 @@ async fn prepare_initial_instance(
                         metadata.instance.name,
                         metadata.instance.icon_path,
                     );
-                    set_instance_id(job_state, metadata.instance.id);
+                    let instance_id = metadata.instance.id.clone();
+                    set_instance_id(job_state, instance_id.clone());
+                    if let Some(rust_client) = rust_client {
+                        crate::state::edit_instance(
+                            &instance_id,
+                            crate::state::EditInstance {
+                                install_stage: Some(
+                                    InstanceInstallStage::Installed,
+                                ),
+                                launch_overrides: Some(
+                                    crate::state::InstanceLaunchOverridesPatch {
+                                        rust_client: Some(rust_client),
+                                        ..Default::default()
+                                    },
+                                ),
+                                ..Default::default()
+                            },
+                            state,
+                        )
+                        .await?;
+                    }
                     Ok(())
                 },
             )
@@ -1233,6 +1256,7 @@ async fn run_request(
             icon_path: _,
             icon_config: _,
             link: _,
+            rust_client,
         } => {
             diagnostics::install_step(
                 job_id,
@@ -1253,17 +1277,19 @@ async fn run_request(
                         InstallPhaseDetails::Instance { name: name.clone() },
                     )
                     .await?;
-                    update_progress(
-                        job_id,
-                        job_state,
-                        &state.pool,
-                        InstallPhaseId::DownloadingMinecraft,
-                        InstallPhaseDetails::Minecraft {
-                            game_version,
-                            loader,
-                        },
-                    )
-                    .await?;
+                    if rust_client.is_none() {
+                        update_progress(
+                            job_id,
+                            job_state,
+                            &state.pool,
+                            InstallPhaseId::DownloadingMinecraft,
+                            InstallPhaseDetails::Minecraft {
+                                game_version,
+                                loader,
+                            },
+                        )
+                        .await?;
+                    }
                     let context =
                 crate::state::instances::commands::get_instance_launch_context(
                     &instance_id,
@@ -1271,6 +1297,9 @@ async fn run_request(
                 )
                 .await?
                 .ok_or(ErrorKind::InputError("unknown instance".to_string()))?;
+                    if rust_client.is_some() {
+                        return Ok(Some(instance_id));
+                    }
                     crate::launcher::install_minecraft_with_reporter(
                         &context,
                         false,

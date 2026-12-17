@@ -1,12 +1,20 @@
 <script setup lang="ts">
-import { defineMessages, injectNotificationManager, Input, useVIntl } from '@modrinth/ui'
+import {
+	Chips,
+	defineMessages,
+	injectNotificationManager,
+	Input,
+	useVIntl,
+} from '@modrinth/ui'
 import { useQuery } from '@tanstack/vue-query'
 import { computed } from 'vue'
 
 import JavaSelector from '@/features/java/java-selector/index.vue'
 import MemorySlider from '@/features/java/memory-slider.vue'
 import { javaVersionsQueryOptions } from '@/features/java/queries'
+import { edit } from '@/helpers/instance'
 import { appSettingsQueryOptions, parseEnvVars, serializeEnvVars } from '@/helpers/settings.ts'
+import type { RustClientSettings, RustGraphicsApi } from '@/helpers/types'
 import { instanceRecommendedJavaQueryOptions } from '@/pages/instance/query-options'
 
 import { injectInstanceSettings } from './instance-settings-context'
@@ -17,6 +25,25 @@ const { handleError } = injectNotificationManager()
 const { formatMessage } = useVIntl()
 
 const { instance } = injectInstanceSettings()
+
+const isRust = computed(() => !!instance.value?.rust_client)
+const rustGraphicsApi = computed<RustGraphicsApi>(
+	() => instance.value?.rust_client?.graphics_api ?? 'auto',
+)
+const rustRenderDistance = computed(
+	() => instance.value?.rust_client?.render_distance ?? 12,
+)
+const rustServerAddress = computed(
+	() => instance.value?.rust_client?.server_address ?? '',
+)
+
+async function updateRustClient(patch: Partial<RustClientSettings>) {
+	const current = instance.value
+	if (!current?.rust_client) return
+	await edit(current.id, {
+		rust_client: { ...current.rust_client, ...patch },
+	})
+}
 
 const settingsQuery = useQuery(appSettingsQueryOptions())
 const javaVersionsQuery = useQuery(javaVersionsQueryOptions())
@@ -117,6 +144,22 @@ const messages = defineMessages({
 		id: 'instance.settings.tabs.java.hooks',
 		defaultMessage: 'Hooks',
 	},
+	rustHeading: {
+		id: 'instance.settings.tabs.java.rust-heading',
+		defaultMessage: 'Rust client settings',
+	},
+	graphicsApi: {
+		id: 'instance.settings.tabs.java.graphics-api',
+		defaultMessage: 'Graphics API',
+	},
+	renderDistance: {
+		id: 'instance.settings.tabs.java.render-distance',
+		defaultMessage: 'Render distance',
+	},
+	directServerIp: {
+		id: 'instance.settings.tabs.java.direct-server-ip',
+		defaultMessage: 'Direct server IP',
+	},
 })
 </script>
 
@@ -125,10 +168,57 @@ const messages = defineMessages({
 		<SettingsSourceHeader
 			v-model="source"
 			tab="java"
-			:title="formatMessage(messages.settingsHeading)"
+			:title="isRust ? formatMessage(messages.rustHeading) : formatMessage(messages.settingsHeading)"
 		/>
 
+		<div v-if="isRust" class="flex flex-col gap-6">
+			<section class="flex flex-col">
+				<h2 class="m-0 text-lg font-semibold text-contrast">
+					{{ formatMessage(messages.graphicsApi) }}
+				</h2>
+				<div class="pt-3">
+					<Chips
+						:model-value="rustGraphicsApi"
+						:items="['auto', 'vulkan', 'dx12']"
+						:format-label="(value) => String(value)"
+						@update:model-value="(value) => updateRustClient({ graphics_api: value as RustGraphicsApi })"
+					/>
+				</div>
+			</section>
+			<section class="flex flex-col">
+				<h2 class="m-0 text-lg font-semibold text-contrast">
+					{{ formatMessage(messages.renderDistance) }}
+				</h2>
+				<div class="pt-3">
+					<Input
+						id="rust-render-distance"
+						:model-value="rustRenderDistance"
+						type="number"
+						autocomplete="off"
+						wrapper-class="w-full"
+						@update:model-value="(value) => updateRustClient({ render_distance: Number(value) })"
+					/>
+				</div>
+			</section>
+			<section class="flex flex-col">
+				<h2 class="m-0 text-lg font-semibold text-contrast">
+					{{ formatMessage(messages.directServerIp) }}
+				</h2>
+				<div class="pt-3">
+					<Input
+						id="rust-server-address"
+						:model-value="rustServerAddress"
+						placeholder="host:port"
+						autocomplete="off"
+						wrapper-class="w-full"
+						@update:model-value="(value) => updateRustClient({ server_address: String(value ?? '') })"
+					/>
+				</div>
+			</section>
+		</div>
+
 		<div
+			v-else
 			class="flex flex-col gap-6 transition-opacity"
 			:class="{ 'opacity-60': source === 'app' }"
 			:inert="source === 'app'"

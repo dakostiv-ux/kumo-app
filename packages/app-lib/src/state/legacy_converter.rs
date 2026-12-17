@@ -640,6 +640,7 @@ where
         memory: input.memory,
         force_fullscreen: input.force_fullscreen,
         game_resolution: input.game_resolution,
+        rust_client: None,
         hooks: input.hooks,
         sandbox: SandboxOverrides::default(),
         visible_tabs: InstanceTabVisibility::default(),

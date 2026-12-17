@@ -10,7 +10,7 @@ import type { InstallProgress } from '@/generated/app-events/InstallProgress'
 import type { InstallProgressSecondary } from '@/generated/app-events/InstallProgressSecondary'
 import type { AppEvents } from '@/providers/app-events'
 
-import type { InstanceLink, InstanceLoader } from './types'
+import type { InstanceLink, InstanceLoader, RustClientSettings } from './types'
 
 export type {
 	InstallErrorView,
@@ -59,6 +59,7 @@ export interface InstallCreateInstanceRequest {
 	iconPath: string | null
 	iconConfig?: IconConfig | null
 	link?: InstanceLink | null
+	rustClient?: RustClientSettings | null
 }
 
 export interface InstallPostInstallEdit {

@@ -1,7 +1,7 @@
 use crate::ErrorKind;
 use crate::state::instances::{
     ContentSourceKind, IconConfig, Instance, InstanceLaunchOverrides,
-    InstanceLink, InstanceTabVisibility,
+    InstanceLink, InstanceTabVisibility, RustClientSettings,
     adapters::sqlite::{content_rows, instance_rows},
 };
 use crate::state::{
@@ -82,6 +82,8 @@ pub struct InstanceLaunchOverridesPatch {
         with = "serde_with::rust::double_option"
     )]
     pub game_resolution: Option<Option<WindowSize>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rust_client: Option<RustClientSettings>,
     pub hooks: Option<Hooks>,
     pub sandbox: Option<SandboxOverrides>,
     pub visible_tabs: Option<InstanceTabVisibility>,
@@ -303,6 +305,9 @@ fn apply_launch_overrides_patch(
     }
     if let Some(game_resolution) = patch.game_resolution {
         overrides.game_resolution = game_resolution;
+    }
+    if let Some(rust_client) = patch.rust_client {
+        overrides.rust_client = Some(rust_client);
     }
     if let Some(hooks) = patch.hooks {
         overrides.hooks = hooks;

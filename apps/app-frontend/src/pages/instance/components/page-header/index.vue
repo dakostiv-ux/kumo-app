@@ -362,9 +362,13 @@ const { formatMessage } = useVIntl()
 
 const isInstalling = computed(() => installingStages.includes(props.instance.install_stage))
 
-const loaderDisplayName = computed(() => formatLoaderLabel(props.instance.loader) as ServerLoader)
+const loaderDisplayName = computed(() =>
+	props.instance.rust_client ? 'Rust' : (formatLoaderLabel(props.instance.loader) as ServerLoader),
+)
 const loaderLabel = computed(() =>
-	[loaderDisplayName.value, props.instance.game_version].filter(Boolean).join(' '),
+	props.instance.rust_client
+		? 'Rust Native'
+		: [loaderDisplayName.value, props.instance.game_version].filter(Boolean).join(' '),
 )
 const sharedInstanceTooltip = computed(() =>
 	formatMessage(

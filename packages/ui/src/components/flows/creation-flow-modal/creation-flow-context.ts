@@ -140,6 +140,12 @@ export interface ProjectInstallSelection {
 	releaseGameVersions: Set<string>
 }
 
+export interface CreationRustClientSettings {
+	graphics_api: 'auto' | 'vulkan' | 'dx12'
+	render_distance: number
+	server_address?: string | null
+}
+
 export interface ProjectInstallCreateData {
 	name: string
 	iconPath: string | null
@@ -192,6 +198,7 @@ export interface CreationFlowContextValue {
 	instanceIcon: Ref<File | null>
 	instanceIconUrl: Ref<string | null>
 	instanceIconPath: Ref<string | null>
+	rustClient: Ref<CreationRustClientSettings | null>
 	randomizeInstanceIcon: (() => Promise<GeneratedInstanceIcon | null>) | null
 	customizeInstanceIcon: (() => void) | null
 
@@ -382,6 +389,7 @@ export function createCreationFlowContext(
 	const instanceIcon = ref<File | null>(null)
 	const instanceIconUrl = ref<string | null>(null)
 	const instanceIconPath = ref<string | null>(null)
+	const rustClient = ref<CreationRustClientSettings | null>(null)
 
 	// Revoke old object URL when icon is cleared to avoid memory leaks
 	watch(instanceIconUrl, (_newUrl, oldUrl) => {
@@ -451,7 +459,7 @@ export function createCreationFlowContext(
 	const cancelBackup = ref<(() => void) | null>(null)
 
 	// hideLoaderChips: hides the entire loader chips section (only for vanilla world type in world/server flows)
-	const hideLoaderChips = computed(() => setupType.value === 'vanilla')
+	const hideLoaderChips = computed(() => setupType.value === 'vanilla' || rustClient.value !== null)
 
 	// hideLoaderVersion: hides the loader version section (vanilla world type OR vanilla selected as loader chip)
 	const hideLoaderVersion = computed(
@@ -565,6 +573,7 @@ export function createCreationFlowContext(
 		instanceIconUrl.value = null
 		instanceIcon.value = null
 		instanceIconPath.value = null
+		rustClient.value = null
 
 		selectedLoader.value = null
 		selectedGameVersion.value = null
@@ -599,6 +608,7 @@ export function createCreationFlowContext(
 
 	function setSetupType(type: SetupType) {
 		debug('setSetupType:', type)
+		rustClient.value = null
 		isImportMode.value = false
 		projectInstall.value = null
 		setupType.value = type
@@ -826,6 +836,7 @@ export function createCreationFlowContext(
 		instanceIcon,
 		instanceIconUrl,
 		instanceIconPath,
+		rustClient,
 		randomizeInstanceIcon,
 		customizeInstanceIcon,
 		selectedLoader,

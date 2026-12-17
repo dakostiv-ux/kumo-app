@@ -544,12 +544,12 @@ const messages = defineMessages({
 	},
 	minecraftRust: {
 		id: 'app-marketing.new-features.minecraft-rust.title',
-		defaultMessage: 'Create Minecraft Rust instances',
+		defaultMessage: 'Minecraft Rust without Java',
 	},
 	minecraftRustDescription: {
 		id: 'app-marketing.new-features.minecraft-rust.description',
 		defaultMessage:
-			'Pick Minecraft: Rust Edition when creating a new instance and launch it right alongside your Java instances.',
+			'Kumo app includes a built-in Minecraft Rust mode that downloads and launches the native Rust client directly — no Java installation required.',
 	},
 	horizonImport: {
 		id: 'app-marketing.new-features.horizon-import.title',

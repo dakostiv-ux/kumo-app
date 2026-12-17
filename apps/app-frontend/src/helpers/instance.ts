@@ -594,6 +594,14 @@ export async function run(
 	instanceId: string,
 	serverAddress: string | null = null,
 ): Promise<unknown> {
+	const instance = await get(instanceId)
+	if (instance?.rust_client) {
+		return await invoke('plugin:minecraft-rust|minecraft_rust_launch_instance', {
+			instanceId,
+			nickname: instance.name,
+			serverAddress: serverAddress ?? instance.rust_client.server_address ?? null,
+		})
+	}
 	return await invoke('plugin:instance|instance_run', { instanceId, serverAddress })
 }
 

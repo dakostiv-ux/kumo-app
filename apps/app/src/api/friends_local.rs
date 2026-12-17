@@ -689,6 +689,7 @@ async fn join_java(address: &str) -> Result<JoinResult> {
             None,
             None,
             InstanceLink::Unmanaged,
+            None,
         )
         .await?;
         wait_for_instance(snapshot.job_id).await?
@@ -1079,6 +1080,7 @@ pub async fn friends_apply_build<R: tauri::Runtime>(
         None,
         None,
         InstanceLink::Unmanaged,
+        None,
     )
     .await?;
     let job_id = snapshot.job_id;

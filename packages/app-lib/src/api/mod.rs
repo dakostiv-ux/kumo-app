@@ -35,10 +35,10 @@ pub mod data {
         InstanceTabVisibility, JavaVersion, LinkedModpackInfo, MemorySettings,
         ModLoader, ModrinthCredentials, OnboardingChecklist, Organization,
         OwnerType, ProcessMetadata, Project, ProjectType, ProjectV3,
-        SandboxMode, SandboxOverrides, SandboxSettings, SearchResult,
-        SearchResults, SearchResultsV3, Settings, SharedInstanceAttachment,
-        SharedInstanceRole, TeamMember, Theme, User, UserFriend, Version,
-        WindowSize,
+        RustClientSettings, RustGraphicsApi, SandboxMode, SandboxOverrides,
+        SandboxSettings, SearchResult, SearchResults, SearchResultsV3,
+        Settings, SharedInstanceAttachment, SharedInstanceRole, TeamMember,
+        Theme, User, UserFriend, Version, WindowSize,
     };
     pub use ariadne::users::UserStatus;
     pub use modrinth_content_management::{

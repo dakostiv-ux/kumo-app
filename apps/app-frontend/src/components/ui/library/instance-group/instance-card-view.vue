@@ -33,6 +33,10 @@ const thumbnail = useImageThumbnail(
 const iconSrc = computed(() =>
 	localIcon.value ? thumbnail.value : getInstanceIconUrl(props.instance.icon_path),
 )
+const isRust = computed(() => 'rust_client' in props.instance && !!props.instance.rust_client)
+const versionLabel = computed(() =>
+	isRust.value ? 'Rust Native' : `${props.instance.loader} ${props.instance.game_version}`,
+)
 
 const nameRef = ref<HTMLElement | null>(null)
 const versionRef = ref<HTMLElement | null>(null)
@@ -90,10 +94,10 @@ const versionRef = ref<HTMLElement | null>(null)
 			</p>
 			<p
 				ref="versionRef"
-				v-tooltip="truncatedTooltip(versionRef, `${instance.loader} ${instance.game_version}`)"
+				v-tooltip="truncatedTooltip(versionRef, versionLabel)"
 				class="m-0 w-full truncate text-sm font-medium capitalize leading-[18px] text-primary"
 			>
-				{{ instance.loader }} {{ instance.game_version }}
+				{{ versionLabel }}
 			</p>
 		</div>
 		<slot name="overlay" :compact="compactMode" />

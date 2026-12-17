@@ -21,6 +21,39 @@ impl Default for InstanceTabVisibility {
     }
 }
 
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RustGraphicsApi {
+    #[default]
+    Auto,
+    Vulkan,
+    Dx12,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct RustClientSettings {
+    #[serde(default)]
+    pub graphics_api: RustGraphicsApi,
+    #[serde(default = "default_rust_render_distance")]
+    pub render_distance: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub server_address: Option<String>,
+}
+
+fn default_rust_render_distance() -> u32 {
+    12
+}
+
+impl Default for RustClientSettings {
+    fn default() -> Self {
+        Self {
+            graphics_api: RustGraphicsApi::default(),
+            render_distance: default_rust_render_distance(),
+            server_address: None,
+        }
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct InstanceLaunchOverrides {
     pub instance_id: String,
@@ -30,6 +63,8 @@ pub struct InstanceLaunchOverrides {
     pub memory: Option<MemorySettings>,
     pub force_fullscreen: Option<bool>,
     pub game_resolution: Option<WindowSize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rust_client: Option<RustClientSettings>,
     pub hooks: Hooks,
     #[serde(default)]
     pub sandbox: SandboxOverrides,
@@ -47,6 +82,7 @@ impl InstanceLaunchOverrides {
             memory: None,
             force_fullscreen: None,
             game_resolution: None,
+            rust_client: None,
             hooks: Hooks {
                 pre_launch: None,
                 wrapper: None,
@@ -72,6 +108,8 @@ pub(crate) struct InstanceLaunchOverridesData {
     pub force_fullscreen: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub game_resolution: Option<WindowSize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rust_client: Option<RustClientSettings>,
     #[serde(default)]
     pub hooks: Hooks,
     #[serde(default, skip_serializing_if = "SandboxOverrides::is_empty")]
@@ -93,6 +131,7 @@ impl InstanceLaunchOverridesData {
             memory: self.memory,
             force_fullscreen: self.force_fullscreen,
             game_resolution: self.game_resolution,
+            rust_client: self.rust_client,
             hooks: self.hooks,
             sandbox: self.sandbox,
             visible_tabs: self.visible_tabs,
@@ -109,6 +148,7 @@ impl From<&InstanceLaunchOverrides> for InstanceLaunchOverridesData {
             memory: overrides.memory,
             force_fullscreen: overrides.force_fullscreen,
             game_resolution: overrides.game_resolution,
+            rust_client: overrides.rust_client.clone(),
             hooks: overrides.hooks.clone(),
             sandbox: overrides.sandbox.clone(),
             visible_tabs: overrides.visible_tabs,

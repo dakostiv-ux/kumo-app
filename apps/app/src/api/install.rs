@@ -56,6 +56,7 @@ pub struct InstallCreateInstanceRequest {
     pub icon_path: Option<String>,
     pub icon_config: Option<theseus::data::IconConfig>,
     pub link: Option<InstanceLink>,
+    pub rust_client: Option<theseus::data::RustClientSettings>,
 }
 
 #[derive(Deserialize)]
@@ -103,6 +104,7 @@ pub async fn install_create_instance(
             Some(link) => link.into_core()?,
             None => theseus::data::InstanceLink::Unmanaged,
         },
+        request.rust_client,
     )
     .await?)
 }
