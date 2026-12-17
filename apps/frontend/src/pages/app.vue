@@ -529,7 +529,64 @@ const messages = defineMessages({
 		id: 'app-marketing.features.importing.multimc-alt',
 		defaultMessage: 'MultiMC',
 	},
+	newInKumo: {
+		id: 'app-marketing.new-features.title',
+		defaultMessage: 'New in Kumo app',
+	},
+	productivityTab: {
+		id: 'app-marketing.new-features.productivity-tab.title',
+		defaultMessage: 'Productivity tab',
+	},
+	productivityTabDescription: {
+		id: 'app-marketing.new-features.productivity-tab.description',
+		defaultMessage:
+			'A dedicated Productivity tab keeps your instances, worlds, and performance tools organized in one place.',
+	},
+	minecraftRust: {
+		id: 'app-marketing.new-features.minecraft-rust.title',
+		defaultMessage: 'Create Minecraft Rust instances',
+	},
+	minecraftRustDescription: {
+		id: 'app-marketing.new-features.minecraft-rust.description',
+		defaultMessage:
+			'Pick Minecraft: Rust Edition when creating a new instance and launch it right alongside your Java instances.',
+	},
+	horizonImport: {
+		id: 'app-marketing.new-features.horizon-import.title',
+		defaultMessage: 'Import Horizon modpacks',
+	},
+	horizonImportDescription: {
+		id: 'app-marketing.new-features.horizon-import.description',
+		defaultMessage:
+			'Bring your Horizon modpacks into Kumo app with a single import — mods, overrides, and configs included.',
+	},
+	autoTranslate: {
+		id: 'app-marketing.new-features.auto-translate.title',
+		defaultMessage: 'Automatic description translation',
+	},
+	autoTranslateDescription: {
+		id: 'app-marketing.new-features.auto-translate.description',
+		defaultMessage:
+			'Project descriptions are translated automatically, so you can read them in your own language.',
+	},
+	boreTunnel: {
+		id: 'app-marketing.new-features.bore-tunnel.title',
+		defaultMessage: 'Play over the internet with bore.pub',
+	},
+	boreTunnelDescription: {
+		id: 'app-marketing.new-features.bore-tunnel.description',
+		defaultMessage:
+			'Expose your local world with a public bore.pub tunnel — no port forwarding or router setup required.',
+	},
 })
+
+const newFeatures = [
+	{ title: messages.productivityTab, description: messages.productivityTabDescription },
+	{ title: messages.minecraftRust, description: messages.minecraftRustDescription },
+	{ title: messages.horizonImport, description: messages.horizonImportDescription },
+	{ title: messages.autoTranslate, description: messages.autoTranslateDescription },
+	{ title: messages.boreTunnel, description: messages.boreTunnelDescription },
+]
 
 const title = 'Download Kumo app!'
 const description =
@@ -1043,6 +1100,19 @@ useSeoMeta({
 						<h3>{{ formatMessage(messages.manageSkins) }}</h3>
 					</div>
 					<div class="description">{{ formatMessage(messages.manageSkinsDescription) }}</div>
+				</div>
+			</div>
+		</div>
+		<div class="new-features">
+			<h2 class="new-features__title">{{ formatMessage(messages.newInKumo) }}</h2>
+			<div class="new-features__grid">
+				<div
+					v-for="feature in newFeatures"
+					:key="feature.title.id"
+					class="new-feature gradient-border"
+				>
+					<h3>{{ formatMessage(feature.title) }}</h3>
+					<p>{{ formatMessage(feature.description) }}</p>
 				</div>
 			</div>
 		</div>
@@ -2210,6 +2280,55 @@ useSeoMeta({
 	}
 }
 
+.new-features {
+	background: var(--landing-transition-gradient-end);
+	padding: 4rem 1rem;
+	text-align: center;
+
+	&__title {
+		font-size: var(--font-size-2xl);
+		font-weight: 600;
+		color: var(--landing-color-heading);
+		margin: 0 auto 2rem;
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: var(--gap-lg);
+		max-width: 1096px;
+		margin: 0 auto;
+	}
+}
+
+.new-feature {
+	padding: var(--gap-lg);
+	text-align: left;
+	background: radial-gradient(
+		50% 50% at 50% 50%,
+		rgba(44, 48, 79, 0.35) 0%,
+		rgba(32, 35, 50, 0.27) 100%
+	);
+	box-shadow:
+		2px 2px 12px 0px rgba(0, 0, 0, 0.16),
+		2px 2px 64px 0px rgba(57, 61, 94, 0.45) inset;
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+
+	h3 {
+		font-size: var(--font-size-lg);
+		font-weight: 500;
+		color: var(--landing-color-heading);
+		margin: 0 0 0.375rem;
+	}
+
+	p {
+		font-size: var(--font-size-md);
+		color: var(--landing-color-subheading);
+		margin: 0;
+	}
+}
+
 .icon-logo {
 	background: var(--color-accent-contrast);
 	width: 5rem;
@@ -2361,8 +2480,21 @@ useSeoMeta({
 
 .light-mode {
 	.footer,
-	.features {
+	.features,
+	.new-features {
 		background: #f8f7f8;
+	}
+
+	.new-feature {
+		background: radial-gradient(
+			50% 50% at 50% 50%,
+			rgba(255, 255, 255, 0.35) 0%,
+			rgba(255, 255, 255, 0.27) 100%
+		) !important;
+		box-shadow:
+			2px 2px 64px 0px rgba(255, 255, 255, 0.45) inset,
+			2px 2px 12px 0px rgba(0, 0, 0, 0.16) !important;
+		border: none !important;
 	}
 
 	.bottom-transition {

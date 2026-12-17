@@ -10,6 +10,19 @@
 ![Commit Activity](https://img.shields.io/github/commit-activity/m/Modrinth/code?color=c78aff&label=commits&style=for-the-badge)
 ![Last Commit](https://img.shields.io/github/last-commit/Modrinth/code?color=c78aff&label=last%20commit&style=for-the-badge)
 
+## Kumo app
+
+**Kumo app** is a Minecraft launcher for Windows, macOS and Linux, built on top of **Modrinth App** (GNU GPL-3.0). It adds its own features on top of that base, including a Productivity tab, Minecraft: Rust Edition instances, Horizon modpack import, automatic description translation, friend chat and co-op invites, and internet tunneling for local worlds via `bore.pub`.
+
+Kumo app incorporates code and ideas from several open-source projects. All upstream sources and their licenses are listed in [NOTICE.md](NOTICE.md):
+
+- **Modrinth App** — the base launcher core (GNU GPL-3.0).
+- **Millida Launcher (Мілліда Лаунчер)** — ported authored modules for friend chat, co-op invites, and user features.
+- **Horizon** — ideas and support/import code for Horizon modpacks, used under its open-source license.
+- **bore (`bore-cli`)** — built-in network tunneling for local worlds (MIT license).
+
+The launcher itself is licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
+
 ## Modrinth Monorepo
 
 Welcome to the Modrinth Monorepo, the primary codebase for the Modrinth website, app, API and documentation. It contains ![Lines of code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge%3Fformat%3Dhuman&logoColor=white&color=black&label=) lines of code and has ![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=black&label=) contributors!
@@ -51,4 +64,4 @@ If you need help with the Modrinth web interface or app, please visit our [suppo
 
 ## License
 
-All packages in this repository are licensed under their respective licenses. See the [copying guidelines](COPYING.md) for details, including restrictions on Modrinth branding.
+Kumo app is licensed under the GNU GPL-3.0 (see [LICENSE](LICENSE)). All packages in this repository are licensed under their respective licenses — see the [copying guidelines](COPYING.md) and the full attribution list in [NOTICE.md](NOTICE.md), including the Modrinth App (GPL-3.0), Millida Launcher, Horizon, and bore (MIT) components.
