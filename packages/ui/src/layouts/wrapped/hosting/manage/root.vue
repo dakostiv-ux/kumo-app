@@ -178,7 +178,7 @@
 									:tooltip="formatMessage(manageMessages.copyAddressTooltip)"
 									:action="copyServerAddress"
 								>
-									{{ serverData.net.domain }}.modrinth.gg
+									{{ serverData.net.domain }}.kumo.gg
 								</PageHeaderMetadataItem>
 								<PageHeaderMetadataItem v-if="showServerUptime" :icon="TimerIcon">
 									{{ formattedUptime }}
@@ -225,7 +225,7 @@
 			<ServerOnboardingPanelPage
 				v-if="isOnboarding"
 				:class="fillLayout ? 'my-auto' : 'mt-16'"
-				:site-url="siteUrl ?? 'https://modrinth.com'"
+				:site-url="siteUrl ?? 'https://kumo.app'"
 			/>
 
 			<template v-if="!isOnboarding">
@@ -903,7 +903,7 @@ function copyServerAddress() {
 	const domain = serverData.value?.net?.domain
 	if (!domain) return
 
-	void navigator.clipboard.writeText(`${domain}.modrinth.gg`)
+	void navigator.clipboard.writeText(`${domain}.kumo.gg`)
 	addNotification({
 		title: formatMessage(manageMessages.addressCopiedTitle),
 		text: formatMessage(manageMessages.addressCopiedText),

@@ -5340,7 +5340,7 @@
     "message": "Eksport danych"
   },
   "settings.account.delete.confirm.description": {
-    "message": "Spowoduje to **natychmiastowe usunięcie wszystkich Twoich projektów i obserwujących**. Usunięcie konta nie może być cofnięte.<br><br>Jeśli potrzebujesz pomocy ze swoim kontem, uzyskaj wsparcie na [Kumo Discord](https://discord.modrinth.com)."
+    "message": "Spowoduje to **natychmiastowe usunięcie wszystkich Twoich projektów i obserwujących**. Usunięcie konta nie może być cofnięte.<br><br>Jeśli potrzebujesz pomocy ze swoim kontem, uzyskaj wsparcie na [Kumo Discord](https://discord.gg/kumo)."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Usuń to konto"

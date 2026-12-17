@@ -11,10 +11,7 @@ import { overlayScrollbarsDirective } from '@/directives/overlayScrollbars'
 import { debugStartup, traceStartupStep } from '@/helpers/startup-debug'
 import i18nPlugin from '@/plugins/i18n'
 import i18nDebugPlugin from '@/plugins/i18n-debug'
-import { initPluginRuntime } from '@/features/plugins/runtime'
 import router from '@/routes'
-
-initPluginRuntime()
 
 debugStartup('Frontend entry module evaluated')
 const app = createApp(App)

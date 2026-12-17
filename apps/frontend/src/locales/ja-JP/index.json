@@ -5346,7 +5346,7 @@
     "message": "データのエクスポート"
   },
   "settings.account.delete.confirm.description": {
-    "message": "これにより**即座にあなたのすべてのユーザーデータとフォローが削除されます**。プロジェクトは削除されません。アカウントの削除は取り消せません。<br><br>アカウントについてサポートが必要な場合は、[Kumo Discord](https://discord.modrinth.com)にてご連絡ください。"
+    "message": "これにより**即座にあなたのすべてのユーザーデータとフォローが削除されます**。プロジェクトは削除されません。アカウントの削除は取り消せません。<br><br>アカウントについてサポートが必要な場合は、[Kumo Discord](https://discord.gg/kumo)にてご連絡ください。"
   },
   "settings.account.delete.confirm.proceed": {
     "message": "このアカウントを削除"

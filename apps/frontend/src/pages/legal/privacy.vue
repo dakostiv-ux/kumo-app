@@ -5,13 +5,13 @@
 
 		<h2>Introduction</h2>
 		<p>
-			<a href="https://modrinth.com">Kumo app</a> is part of Rinth, Inc. ("Company", "us", "we",
+			<a href="https://kumo.app">Kumo app</a> is part of Rinth, Inc. ("Company", "us", "we",
 			"our"). This privacy policy explains how we collect data, process it, and your rights relative
 			to your data.
 		</p>
 		<p>
 			This policy describes the types of information we may collect from you or that you may provide
-			when you use www.modrinth.com, api.modrinth.com, or the Kumo app ("Service" or "Website"),
+			when you use kumo.app, api.modrinth.com, or the Kumo app ("Service" or "Website"),
 			and our practices for collecting, using, maintaining, protecting, and disclosing that
 			information.
 		</p>

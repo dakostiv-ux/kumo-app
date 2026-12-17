@@ -81,7 +81,7 @@
 				<div
 					class="flex h-8 items-center justify-between gap-2 rounded-xl bg-surface-1 px-2.5 text-sm font-medium text-primary"
 				>
-					<span class="truncate">https://modrinth.com/server/abc123</span>
+					<span class="truncate">https://kumo.app/server/abc123</span>
 					<ClipboardCopyIcon class="size-4 shrink-0 text-secondary" />
 				</div>
 			</div>

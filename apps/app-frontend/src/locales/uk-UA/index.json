@@ -1941,7 +1941,7 @@
     "message": "Зачекайте до години, якщо покупка або налаштування профілю були нещодавно"
   },
   "app.minecraft-auth-error.minecraft_auth_no_profile.step-4": {
-    "message": "Переконайтеся, що використовується обліковий запис Microsoft, якому належить Minecraft. Див. <a href=\"https://support.modrinth.com/en/articles/9409136-finding-the-right-xbox-account\">Як знайти правильний обліковий запис Xbox</a>"
+    "message": "Переконайтеся, що використовується обліковий запис Microsoft, якому належить Minecraft. Див. <a href=\"https://support.kumo.app/en/articles/9409136-finding-the-right-xbox-account\">Як знайти правильний обліковий запис Xbox</a>"
   },
   "app.minecraft-auth-error.minecraft_auth_no_profile.step-5": {
     "message": "Спробуйте знову увійти в Kumo app"

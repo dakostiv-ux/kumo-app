@@ -17,7 +17,7 @@ interface SocialLink {
 
 const socialLinks = Object.freeze<readonly SocialLink[]>([
 	{
-		href: 'https://discord.modrinth.com',
+		href: 'https://discord.gg/kumo',
 		alt: 'Discord',
 		src: 'https://cdn.modrinth.com/email/discord.png',
 	},
@@ -81,11 +81,11 @@ const socialLinks = Object.freeze<readonly SocialLink[]>([
 			<Container class="max-w-[600px]">
 				<Row>
 					<Column class="align-middle">
-						<VLink href="https://modrinth.com" aria-label="Kumo app">
+						<VLink href="https://kumo.app" aria-label="Kumo app">
 							<Img
 								src="https://cdn.modrinth.com/email/bd3357dfae4b1d266250372db3a0988f.png"
 								width="175"
-								alt="modrinth logo"
+								alt="Kumo logo"
 								class="block h-auto"
 							/>
 						</VLink>
@@ -119,7 +119,7 @@ const socialLinks = Object.freeze<readonly SocialLink[]>([
 		>
 			This email was sent to you as a registered user of Kumo app. You can customize the
 			emails you recieve in your
-			<VLink href="https://modrinth.com/settings/notifications" class="text-green underline"
+			<VLink href="https://kumo.app/settings/notifications" class="text-green underline"
 				>notification settings</VLink
 			>. Some emails are required to keep your account secure and cannot be disabled.
 		</Text> -->
@@ -153,7 +153,7 @@ const socialLinks = Object.freeze<readonly SocialLink[]>([
 				</span>
 				<!-- <span class="block break-words">
 					<span> <b>Notification settings:</b><br /> </span>
-					https://modrinth.com/settings/notifications
+					https://kumo.app/settings/notifications
 				</span> -->
 			</Text>
 		</Section>

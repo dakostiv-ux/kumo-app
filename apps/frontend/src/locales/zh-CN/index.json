@@ -5349,7 +5349,7 @@
     "message": "数据导出"
   },
   "settings.account.delete.confirm.description": {
-    "message": "这将**立即删除你的所有用户数据和关注**。此操作不会删除你的项目。删除账户操作不可撤销。<br><br>若你的账户需要帮助，请在 [Kumo Discord](https://discord.modrinth.com) 获取支持。"
+    "message": "这将**立即删除你的所有用户数据和关注**。此操作不会删除你的项目。删除账户操作不可撤销。<br><br>若你的账户需要帮助，请在 [Kumo Discord](https://discord.gg/kumo) 获取支持。"
   },
   "settings.account.delete.confirm.proceed": {
     "message": "删除该账户"

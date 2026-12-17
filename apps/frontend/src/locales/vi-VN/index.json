@@ -4965,7 +4965,7 @@
     "message": "Xuất dữ liệu"
   },
   "settings.account.delete.confirm.description": {
-    "message": "Hành động này sẽ **ngay lập tức xóa toàn bộ dữ liệu người dùng và các theo dõi của bạn**. Các dự án của bạn sẽ không bị xóa. Việc xóa tài khoản là không thể hoàn tác.<br><br>Nếu bạn cần hỗ trợ về tài khoản, hãy liên hệ tại [server Discord của Kumo](https://discord.modrinth.com)."
+    "message": "Hành động này sẽ **ngay lập tức xóa toàn bộ dữ liệu người dùng và các theo dõi của bạn**. Các dự án của bạn sẽ không bị xóa. Việc xóa tài khoản là không thể hoàn tác.<br><br>Nếu bạn cần hỗ trợ về tài khoản, hãy liên hệ tại [server Discord của Kumo](https://discord.gg/kumo)."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Xoá tài khoản này"

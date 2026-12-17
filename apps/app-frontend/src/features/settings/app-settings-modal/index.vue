@@ -8,7 +8,6 @@ import {
 	LanguagesIcon,
 	LightBulbIcon,
 	ModrinthIcon,
-	PackageIcon,
 	PaintbrushIcon,
 	RefreshCwIcon,
 	Settings2Icon,
@@ -49,7 +48,6 @@ import SandboxSettings from '@/features/settings/instance-defaults/sandbox-setti
 import WindowSettings from '@/features/settings/instance-defaults/window-settings.vue'
 import type { InstanceDefaultsTab } from '@/features/settings/settings-actions'
 import PerformanceSettings from '@/features/settings/performance/performance-settings.vue'
-import PluginsSettings from '@/features/settings/system/plugins-settings.vue'
 import SyncingSettings from '@/features/settings/syncing/syncing-settings.vue'
 import ResourceManagementSettings from '@/features/settings/system/resource-management-settings/index.vue'
 import TroubleshootingSettings from '@/features/settings/system/troubleshooting-settings.vue'
@@ -222,15 +220,6 @@ const tabs = [
 	},
 	{
 		name: defineMessage({
-			id: 'app.settings.tabs.plugins',
-			defaultMessage: 'Plugins',
-		}),
-		category: tabCategories.system,
-		icon: PackageIcon,
-		content: PluginsSettings,
-	},
-	{
-		name: defineMessage({
 			id: 'app.settings.tabs.troubleshooting',
 			defaultMessage: 'Troubleshooting',
 		}),
@@ -277,13 +266,6 @@ function showSyncedOptions(): void {
 	modal.value?.show(undefined, syncedOptionsTabIndex >= 0 ? syncedOptionsTabIndex : undefined)
 }
 
-function showPlugins(): void {
-	const pluginsTabIndex = availableTabs.value.findIndex(
-		(tab) => tab.content === PluginsSettings,
-	)
-	modal.value?.show(undefined, pluginsTabIndex >= 0 ? pluginsTabIndex : undefined)
-}
-
 function showInstanceDefaults(tab: InstanceDefaultsTab): void {
 	const content = {
 		sandbox: SandboxSettings,
@@ -295,7 +277,7 @@ function showInstanceDefaults(tab: InstanceDefaultsTab): void {
 	modal.value?.show(undefined, tabIndex >= 0 ? tabIndex : undefined)
 }
 
-defineExpose({ show, showProfile, showFeatureFlags, showSyncedOptions, showPlugins, showInstanceDefaults })
+defineExpose({ show, showProfile, showFeatureFlags, showSyncedOptions, showInstanceDefaults })
 
 const { progress, version: downloadingVersion } = injectAppUpdateDownloadProgress()
 

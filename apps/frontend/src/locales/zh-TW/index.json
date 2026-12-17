@@ -5349,7 +5349,7 @@
     "message": "資料匯出"
   },
   "settings.account.delete.confirm.description": {
-    "message": "這個動作將會**立即刪除您的所有使用者資料與追蹤清單**。這不會刪除你的專案。帳號刪除後將無法還原。<br><br>若你需要帳號相關協助，請至 [Kumo Discord](https://discord.modrinth.com) 取得支援。"
+    "message": "這個動作將會**立即刪除您的所有使用者資料與追蹤清單**。這不會刪除你的專案。帳號刪除後將無法還原。<br><br>若你需要帳號相關協助，請至 [Kumo Discord](https://discord.gg/kumo) 取得支援。"
   },
   "settings.account.delete.confirm.proceed": {
     "message": "刪除這個帳號"

@@ -3417,7 +3417,7 @@
     "message": "Exportação de dados"
   },
   "settings.account.delete.confirm.description": {
-    "message": "Isto irá **eliminar imediatamente todos os teus dados e seguidos**. Isto não vai apagar os teus projetos. Eliminar a tua conta não pode ser revertido.<br><br>Se precisares de ajuda com a tua conta, obtém ajuda no [Discord do Kumo](https://discord.modrinth.com)."
+    "message": "Isto irá **eliminar imediatamente todos os teus dados e seguidos**. Isto não vai apagar os teus projetos. Eliminar a tua conta não pode ser revertido.<br><br>Se precisares de ajuda com a tua conta, obtém ajuda no [Discord do Kumo](https://discord.gg/kumo)."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Apagar esta conta"

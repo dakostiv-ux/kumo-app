@@ -79,11 +79,6 @@ export default new createRouter({
 			component: () => import('@/pages/Friends.vue'),
 		},
 		{
-			path: '/plugins',
-			name: 'Plugins',
-			component: () => import('@/pages/Plugins.vue'),
-		},
-		{
 			path: '/user/:user/:projectType?',
 			name: 'User',
 			component: () => import('@/pages/User.vue'),

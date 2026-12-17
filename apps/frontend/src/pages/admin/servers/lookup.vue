@@ -14,7 +14,7 @@
 					v-model="subdomainInput"
 					:icon="ServerIcon"
 					:error="submitted && !!validationError"
-					placeholder="example or example.modrinth.gg"
+					placeholder="example or example.kumo.gg"
 					autocomplete="off"
 					autocapitalize="none"
 					:spellcheck="false"
@@ -53,7 +53,7 @@ const lookupError = ref('')
 const normalizedSubdomain = computed(() =>
 	subdomainInput.value
 		.trim()
-		.replace(/\.modrinth\.gg$/i, '')
+		.replace(/\.kumo\.gg$/i, '')
 		.toLowerCase(),
 )
 const validationError = computed(() => {
@@ -73,7 +73,7 @@ const validationError = computed(() => {
 })
 
 watch(subdomainInput, (value) => {
-	const withoutDomain = value.replace(/\.modrinth\.gg$/i, '')
+	const withoutDomain = value.replace(/\.kumo\.gg$/i, '')
 	if (withoutDomain !== value) {
 		subdomainInput.value = withoutDomain
 	}
@@ -100,7 +100,7 @@ async function lookupServer() {
 		await navigateTo(`/hosting/manage/${server.id}`)
 	} catch (error) {
 		if (error instanceof ModrinthApiError && error.statusCode === 404) {
-			lookupError.value = `No server was found for ${normalizedSubdomain.value}.modrinth.gg.`
+			lookupError.value = `No server was found for ${normalizedSubdomain.value}.kumo.gg.`
 		} else {
 			lookupError.value = 'The server could not be looked up. Try again.'
 		}

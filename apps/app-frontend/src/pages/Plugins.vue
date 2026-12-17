@@ -109,9 +109,14 @@ function pluginFor(id: string): KumoPluginInfo | undefined {
 	return pluginById.value.get(id)
 }
 
-function pluginIcon(plugin: KumoPluginInfo): string | null {
-	if (plugin.has_icon)
-		return convertFileSrc(`${plugin.dir}/${plugin.icon_file || 'logo.png'}`)
+function pluginIcon(plugin: KumoPluginInfo): string {
+	if (plugin.has_icon) {
+		try {
+			return convertFileSrc(`${plugin.dir}/${plugin.icon_file || 'logo.png'}`)
+		} catch {
+			return new URL('@/assets/skins/steve.png', import.meta.url).href
+		}
+	}
 	return new URL('@/assets/skins/steve.png', import.meta.url).href
 }
 

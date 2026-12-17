@@ -1006,7 +1006,6 @@ const {
 
 const settingsActions = provideSettingsActions({
 	openSettings: () => appSettingsModal.value?.show(),
-	openPlugins: () => appSettingsModal.value?.showPlugins(),
 	openProfile: () => appSettingsModal.value?.showProfile(),
 	openFeatureFlags: () => appSettingsModal.value?.showFeatureFlags(),
 	openSyncedOptions: () => appSettingsModal.value?.showSyncedOptions(),

@@ -3522,7 +3522,7 @@
     "message": "Pengeksportan data"
   },
   "settings.account.delete.confirm.description": {
-    "message": "Ini akan **dengan segera memadamkan semua projek** dan ikutan anda. Ini tidak akan memadamkan projek anda. Pemadaman akaun anda tidak boleh dibatalkan.<br><br>Jika anda memerlukan bantuan dengan akaun anda, dapatkan sokongan di [Discord Kumo](https://discord.modrinth.com)."
+    "message": "Ini akan **dengan segera memadamkan semua projek** dan ikutan anda. Ini tidak akan memadamkan projek anda. Pemadaman akaun anda tidak boleh dibatalkan.<br><br>Jika anda memerlukan bantuan dengan akaun anda, dapatkan sokongan di [Discord Kumo](https://discord.gg/kumo)."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Padam akaun ini"

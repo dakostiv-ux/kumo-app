@@ -133,8 +133,14 @@ const { data: plugins } = useQuery({
 
 const sortedPlugins = computed(() => plugins.value ?? [])
 
-function pluginIcon(plugin: KumoPluginInfo): string | null {
-	if (plugin.has_icon) return convertFileSrc(`${plugin.dir}/${plugin.icon_file || 'logo.png'}`)
+function pluginIcon(plugin: KumoPluginInfo): string {
+	if (plugin.has_icon) {
+		try {
+			return convertFileSrc(`${plugin.dir}/${plugin.icon_file || 'logo.png'}`)
+		} catch {
+			return new URL('@/assets/skins/steve.png', import.meta.url).href
+		}
+	}
 	return new URL('@/assets/skins/steve.png', import.meta.url).href
 }
 
@@ -176,7 +182,7 @@ const uninstallMutation = useMutation({
 			name: plugin.name,
 		}), {
 			title: formatMessage(messages.deleteConfirmTitle),
-			kind: 'warning',
+			kind: 'info',
 		})
 		if (!accepted) return null
 		return uninstallPlugin(plugin.id)
@@ -267,6 +273,7 @@ onBeforeUnmount(() => {
 						:src="pluginIcon(plugin)!"
 						:alt="plugin.name"
 						class="h-12 w-12 rounded-lg object-cover"
+						@error="(e) => (e.target.src = new URL('@/assets/skins/steve.png', import.meta.url).href)"
 					/>
 					<PackageIcon v-else class="h-12 w-12 text-secondary" />
 					<div class="min-w-0 flex-1">

@@ -285,7 +285,7 @@
 								class="ooh-shiny absolute right-4 top-4 flex items-center justify-center rounded-full bg-bg-raised p-4"
 							>
 								<span class="font-bold text-contrast">{{ currentText }}</span
-								>.modrinth.gg
+								>.kumo.gg
 							</div>
 						</div>
 						<div class="relative flex flex-col gap-4 rounded-2xl bg-bg p-6 text-left md:p-12">
@@ -786,7 +786,7 @@ const messages = defineMessages({
 	},
 	customUrlDescription: {
 		id: 'hosting-marketing.included.custom-url.description',
-		defaultMessage: 'Share your server with a custom <contrast>modrinth.gg</contrast> URL.',
+		defaultMessage: 'Share your server with a custom <contrast>kumo.gg</contrast> URL.',
 	},
 	backupsIncluded: {
 		id: 'hosting-marketing.included.backups-included',

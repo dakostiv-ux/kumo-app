@@ -4464,7 +4464,7 @@
     "message": "Data export"
   },
   "settings.account.delete.confirm.description": {
-    "message": "Du kommer **direkt att radera all din användar data och följande**. Det här kommer inte radera dina projekt. Kontoradering kan inte ångras.<br><br>Om du behöver hjälp med ditt konto kan du få hjälp på [Kumo Discord](https://discord.modrinth.com)."
+    "message": "Du kommer **direkt att radera all din användar data och följande**. Det här kommer inte radera dina projekt. Kontoradering kan inte ångras.<br><br>Om du behöver hjälp med ditt konto kan du få hjälp på [Kumo Discord](https://discord.gg/kumo)."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Radera kontot"

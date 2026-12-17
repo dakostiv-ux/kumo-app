@@ -3222,7 +3222,7 @@
     "message": "Dataeksport"
   },
   "settings.account.delete.confirm.description": {
-    "message": "Dette kommer til å **slette alle brukerdataene dine og følgerene dine med en gang**. Dette kommer ikke til å slette prosjekta dine. Du kan ikke angre sletting av kontoen din.<br><br>Viss du trenger hjelp med kontoen din, få støtte fra [Kumo Discord]-en(https://discord.modrinth.com)."
+    "message": "Dette kommer til å **slette alle brukerdataene dine og følgerene dine med en gang**. Dette kommer ikke til å slette prosjekta dine. Du kan ikke angre sletting av kontoen din.<br><br>Viss du trenger hjelp med kontoen din, få støtte fra [Kumo Discord]-en(https://discord.gg/kumo)."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Slett denne kontoen"

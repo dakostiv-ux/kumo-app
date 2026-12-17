@@ -48,7 +48,7 @@
 								@blur="subdomainTouched = true"
 								@keyup.enter="saveGeneral"
 							>
-								<template #suffix>.modrinth.gg</template>
+								<template #suffix>.kumo.gg</template>
 							</Input>
 							<span>Your friends can connect to your server using this address.</span>
 							<div v-if="showSubdomainErrors" class="text-red font-medium">
@@ -463,7 +463,7 @@ const getServerSpecs = (product?: Labrinth.Billing.Internal.Product | null) => {
 }
 
 const serverHostname = computed(() =>
-	serverSubdomain.value ? `${serverSubdomain.value}.modrinth.gg` : 'Unknown',
+	serverSubdomain.value ? `${serverSubdomain.value}.kumo.gg` : 'Unknown',
 )
 
 const serverSpecs = computed(() => getServerSpecs(serverProduct.value))

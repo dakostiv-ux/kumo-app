@@ -213,7 +213,7 @@ const messages = defineMessages({
 	},
 	inputPlaceholder: {
 		id: 'installation-settings.relink-shared-instance.modal.input-placeholder',
-		defaultMessage: 'https://modrinth.com/share/...',
+		defaultMessage: 'https://kumo.app/share/...',
 	},
 	findButton: {
 		id: 'installation-settings.relink-shared-instance.modal.find-button',

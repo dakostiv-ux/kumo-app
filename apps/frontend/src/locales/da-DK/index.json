@@ -2805,7 +2805,7 @@
     "message": "Data eksport"
   },
   "settings.account.delete.confirm.description": {
-    "message": "Dette vil **med det samme slette alt dit bruger data og følgere**. Dine projekter vil ikke blive slettet. Sletning af din konto kan ikke blive fortrudt.<br><br>Hvis du har brug for hjælp med din konto, kan du få support på [Kumo Discord'en](https://discord.modrinth.com)."
+    "message": "Dette vil **med det samme slette alt dit bruger data og følgere**. Dine projekter vil ikke blive slettet. Sletning af din konto kan ikke blive fortrudt.<br><br>Hvis du har brug for hjælp med din konto, kan du få support på [Kumo Discord'en](https://discord.gg/kumo)."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Slet denne konto"

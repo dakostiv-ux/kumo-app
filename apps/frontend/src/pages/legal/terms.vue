@@ -7,9 +7,9 @@
 			These terms of use are entered into by and between You and Rinth, Inc.
 			(<strong>"Company"</strong>, <strong>"we"</strong> or <strong>"us"</strong>). The following
 			terms and conditions, together with any documents they expressly incorporate by reference
-			(collectively, these "Terms of Use"), govern your access to and use of www.modrinth.com,
+			(collectively, these "Terms of Use"), govern your access to and use of kumo.app,
 			api.modrinth.com, or the Kumo app, including any content, functionality and services
-			offered on or through www.modrinth.com, api.modrinth.com, or the Kumo app (the "Service"),
+			offered on or through kumo.app, api.modrinth.com, or the Kumo app (the "Service"),
 			whether as a guest or a registered user.
 		</p>
 		<p>

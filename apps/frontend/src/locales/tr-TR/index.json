@@ -4818,7 +4818,7 @@
     "message": "Veri dışa aktarma"
   },
   "settings.account.delete.confirm.description": {
-    "message": "Bu işlem, **tüm kullanıcı verilerinizi ve takip ettiğiniz hesapları anında siler**. Projeleriniz silinmez. Hesabınızı silme işlemi geri alınamaz.<br><br>Hesabınızla ilgili yardıma ihtiyacınız varsa, [Kumo Discord](https://discord.modrinth.com) üzerinden destek alabilirsiniz."
+    "message": "Bu işlem, **tüm kullanıcı verilerinizi ve takip ettiğiniz hesapları anında siler**. Projeleriniz silinmez. Hesabınızı silme işlemi geri alınamaz.<br><br>Hesabınızla ilgili yardıma ihtiyacınız varsa, [Kumo Discord](https://discord.gg/kumo) üzerinden destek alabilirsiniz."
   },
   "settings.account.delete.confirm.proceed": {
     "message": "Hesabı sil"
