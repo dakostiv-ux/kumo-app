@@ -457,6 +457,24 @@ pub fn clear_live_log_buffer(instance_id: &str) {
     crate::state::remove_log_buffer(instance_id);
 }
 
+pub fn push_live_log_line(instance_id: &str, line: &str) {
+    crate::state::push_log_line(instance_id, line.to_string());
+
+    #[cfg(feature = "tauri")]
+    {
+        if let Some(event_state) = crate::EventState::try_get() {
+            let _ = event_state.send(crate::event::AppEvent::Log(
+                crate::event::LogPayload {
+                    instance_id: instance_id.to_string(),
+                    event: crate::event::LogEvent::Legacy {
+                        message: line.to_string(),
+                    },
+                },
+            ));
+        }
+    }
+}
+
 #[tracing::instrument]
 pub async fn get_latest_log_cursor(
     instance_id: &str,

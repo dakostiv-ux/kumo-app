@@ -1,6 +1,10 @@
 use crate::api::Result;
 use serde::Serialize;
+use std::collections::VecDeque;
+use std::io::{BufRead, Write};
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
 
 const RELEASES_URL: &str =
     "https://api.github.com/repos/horizon-rust/horizon/releases?per_page=10";
@@ -329,7 +333,7 @@ fn executable_matches_arch(path: &Path) -> bool {
     }
 }
 
-fn find_executable(dir: &PathBuf) -> Option<PathBuf> {
+fn find_executable(dir: &Path) -> Option<PathBuf> {
     find_executable_recursive(dir)
 }
 
@@ -428,14 +432,26 @@ fn find_executable_recursive(dir: &Path) -> Option<PathBuf> {
             .file_name()
             .map(|name| name.to_string_lossy().to_lowercase())
             .unwrap_or_default();
-        if name == "minecraft-rust.exe" || name == "minecraft-rust" {
+        if name == "minecraft-rust.exe"
+            || name == "minecraft-rust"
+            || name == "horizon-client.exe"
+            || name == "horizon-client"
+            || name == "horizon.exe"
+            || name == "horizon"
+        {
             0
         } else if name.contains("minecraft-rust") {
             1
-        } else if name.contains("horizon") {
+        } else if name.contains("horizon-client") || name.contains("client") {
             2
-        } else {
+        } else if name.contains("horizon")
+            && !(name.contains("ctl")
+                || name.contains("prepare")
+                || name.contains("server"))
+        {
             3
+        } else {
+            4
         }
     });
     executables.into_iter().next()
@@ -509,6 +525,128 @@ pub async fn minecraft_rust_prepare_instance(
     ensure_instance_client(&instance_dir).await
 }
 
+type LaunchLogFile = Arc<Mutex<std::fs::File>>;
+type LaunchLogTail = Arc<Mutex<VecDeque<String>>>;
+
+fn record_launch_line(
+    instance_id: &str,
+    line: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) {
+    let line = line.trim_end();
+    if line.is_empty() {
+        return;
+    }
+    if let Ok(mut file) = log_file.lock() {
+        let _ = file.write_all(line.as_bytes());
+        let _ = file.write_all(b"\n");
+        let _ = file.flush();
+    }
+    theseus::logs::push_live_log_line(instance_id, line);
+    if let Ok(mut tail) = tail.lock() {
+        if tail.len() >= 200 {
+            tail.pop_front();
+        }
+        tail.push_back(line.to_string());
+    }
+}
+
+fn spawn_launch_log_reader<R>(
+    reader: R,
+    instance_id: String,
+    log_file: LaunchLogFile,
+    tail: LaunchLogTail,
+) where
+    R: std::io::Read + Send + 'static,
+{
+    std::thread::spawn(move || {
+        let reader = std::io::BufReader::new(reader);
+        for line in reader.lines() {
+            match line {
+                Ok(line) => {
+                    record_launch_line(&instance_id, &line, &log_file, &tail)
+                }
+                Err(_) => break,
+            }
+        }
+    });
+}
+
+fn find_prepare_executable(dir: &Path) -> Option<PathBuf> {
+    std::fs::read_dir(dir)
+        .ok()?
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|path| path.is_file())
+        .find(|path| {
+            let name = path
+                .file_name()
+                .map(|name| name.to_string_lossy().to_lowercase())
+                .unwrap_or_default();
+            name.starts_with("horizon-prepare")
+                && if cfg!(windows) {
+                    name.ends_with(".exe")
+                } else {
+                    !name.contains('.')
+                }
+        })
+}
+
+fn prepared_resources_dir(client_dir: &Path) -> Option<PathBuf> {
+    let base = client_dir.join(".local").join("horizon-client");
+    let mut dirs = std::fs::read_dir(base)
+        .ok()?
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|path| path.is_dir())
+        .collect::<Vec<_>>();
+    dirs.sort();
+    dirs.into_iter().next()
+}
+
+async fn ensure_horizon_resources(
+    client_dir: &Path,
+    instance_id: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) -> Result<Option<PathBuf>> {
+    if let Some(resources) = prepared_resources_dir(client_dir) {
+        return Ok(Some(resources));
+    }
+    let Some(prepare) = find_prepare_executable(client_dir) else {
+        return Ok(None);
+    };
+
+    record_launch_line(
+        instance_id,
+        &format!("Preparing Horizon resources with {}", prepare.display()),
+        log_file,
+        tail,
+    );
+    let output = tokio::process::Command::new(&prepare)
+        .arg("--prepare")
+        .arg("--progress")
+        .arg("json")
+        .current_dir(client_dir)
+        .output()
+        .await?;
+    for line in String::from_utf8_lossy(&output.stdout).lines() {
+        record_launch_line(instance_id, line, log_file, tail);
+    }
+    for line in String::from_utf8_lossy(&output.stderr).lines() {
+        record_launch_line(instance_id, line, log_file, tail);
+    }
+    if !output.status.success() {
+        return Err(anyhow::anyhow!(
+            "horizon-prepare failed with {}",
+            output.status
+        )
+        .into());
+    }
+    Ok(prepared_resources_dir(client_dir))
+}
+
 #[tauri::command]
 pub async fn minecraft_rust_launch_instance(
     instance_id: String,
@@ -525,30 +663,139 @@ pub async fn minecraft_rust_launch_instance(
                 anyhow::anyhow!("instance is not a Minecraft Rust instance")
             })?;
     let executable = ensure_instance_client(&instance_dir).await?;
+    let client_dir = executable
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| instance_dir.clone());
+
+    let state = theseus::State::get().await?;
+    let logs_dir = state.directories.instance_logs_dir(&metadata.instance.path);
+    tokio::fs::create_dir_all(&logs_dir).await?;
+    let log_path = logs_dir.join("launcher_log.txt");
+    let mut log_file = std::fs::OpenOptions::new()
+        .create(true)
+        .write(true)
+        .truncate(true)
+        .open(&log_path)?;
+    let header = format!(
+        "# Minecraft Rust launcher log started at {}\n# Instance: {}\n\n\n",
+        chrono::Local::now().format("%Y-%m-%d %H:%M:%S"),
+        metadata.instance.path
+    );
+    log_file.write_all(header.as_bytes())?;
+    let log_file = Arc::new(Mutex::new(log_file));
+    let tail = Arc::new(Mutex::new(VecDeque::new()));
+    theseus::logs::clear_live_log_buffer(&instance_id);
+    record_launch_line(
+        &instance_id,
+        &format!("Launching Minecraft Rust client: {}", executable.display()),
+        &log_file,
+        &tail,
+    );
+
+    let resources =
+        ensure_horizon_resources(&client_dir, &instance_id, &log_file, &tail)
+            .await?;
 
     let mut command = std::process::Command::new(&executable);
     command
-        .current_dir(&instance_dir)
+        .current_dir(&client_dir)
+        .arg("--game-dir")
         .arg(&instance_dir)
-        .arg("--nickname")
-        .arg(nickname)
-        .arg("--graphics-api")
-        .arg(match settings.graphics_api {
-            theseus::data::RustGraphicsApi::Auto => "auto",
-            theseus::data::RustGraphicsApi::Vulkan => "vulkan",
-            theseus::data::RustGraphicsApi::Dx12 => "dx12",
-        })
+        .arg("--player-dir")
+        .arg(&instance_dir);
+    if let Some(resources) = resources {
+        command.arg("--resources").arg(resources);
+    }
+    if !nickname.trim().is_empty() {
+        command.arg("--name").arg(nickname);
+    }
+    command
         .arg("--render-distance")
-        .arg(settings.render_distance.to_string());
+        .arg(settings.render_distance.clamp(2, 128).to_string());
     let server = server_address.or(settings.server_address);
     if let Some(server) = server.filter(|server| !server.trim().is_empty()) {
         command.arg("--server").arg(server);
     }
+    if metadata.launch_overrides.force_fullscreen == Some(true) {
+        command.arg("--fullscreen");
+    }
+    if let Some(window) = metadata.launch_overrides.game_resolution {
+        command
+            .arg("--width")
+            .arg(window.0.to_string())
+            .arg("--height")
+            .arg(window.1.to_string());
+    }
+    match settings.graphics_api {
+        theseus::data::RustGraphicsApi::Auto => {
+            command.env_remove("WGPU_BACKEND");
+        }
+        theseus::data::RustGraphicsApi::Vulkan => {
+            command.env("WGPU_BACKEND", "vulkan");
+        }
+        theseus::data::RustGraphicsApi::Dx12 => {
+            command.env("WGPU_BACKEND", "dx12");
+        }
+    }
     command
         .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::null())
-        .stderr(std::process::Stdio::null());
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped());
 
-    let child = command.spawn()?;
-    Ok(child.id())
+    let mut child = command.spawn()?;
+    if let Some(stdout) = child.stdout.take() {
+        spawn_launch_log_reader(
+            stdout,
+            instance_id.clone(),
+            log_file.clone(),
+            tail.clone(),
+        );
+    }
+    if let Some(stderr) = child.stderr.take() {
+        spawn_launch_log_reader(
+            stderr,
+            instance_id.clone(),
+            log_file.clone(),
+            tail.clone(),
+        );
+    }
+
+    let pid = child.id();
+    let deadline = Instant::now() + Duration::from_secs(5);
+    let mut early_exit = None;
+    while Instant::now() < deadline {
+        if let Ok(Some(status)) = child.try_wait() {
+            early_exit = Some(status);
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    if let Some(status) = early_exit {
+        std::thread::sleep(Duration::from_millis(300));
+        if !status.success() {
+            let last_line = tail
+                .lock()
+                .ok()
+                .and_then(|tail| {
+                    tail.iter()
+                        .rev()
+                        .find(|line| !line.trim().is_empty())
+                        .cloned()
+                })
+                .unwrap_or_else(|| "no output".to_string());
+            return Err(anyhow::anyhow!(
+                "Minecraft Rust client exited with {status}: {last_line}"
+            )
+            .into());
+        }
+    }
+
+    record_launch_line(
+        &instance_id,
+        &format!("Minecraft Rust client started (pid {pid})"),
+        &log_file,
+        &tail,
+    );
+    Ok(pid)
 }
