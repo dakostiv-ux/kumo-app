@@ -7,6 +7,8 @@ import type { IconConfig, Labrinth } from '@modrinth/api-client'
 import type { ContentItem, ContentOwner } from '@modrinth/ui'
 import { Channel, convertFileSrc, invoke } from '@tauri-apps/api/core'
 
+import { preparingHorizonInstances } from '@/features/instances/horizon-preparation'
+
 import type { InstallJobSnapshot, SharedInstanceUpdateDiff } from './install'
 import type {
 	CacheBehaviour,
@@ -596,11 +598,16 @@ export async function run(
 ): Promise<unknown> {
 	const instance = await get(instanceId)
 	if (instance?.rust_client) {
-		return await invoke('plugin:minecraft-rust|minecraft_rust_launch_instance', {
-			instanceId,
-			nickname: instance.name,
-			serverAddress: serverAddress ?? instance.rust_client.server_address ?? null,
-		})
+		preparingHorizonInstances.add(instanceId)
+		try {
+			return await invoke('plugin:minecraft-rust|minecraft_rust_launch_instance', {
+				instanceId,
+				nickname: instance.name,
+				serverAddress: serverAddress ?? instance.rust_client.server_address ?? null,
+			})
+		} finally {
+			preparingHorizonInstances.delete(instanceId)
+		}
 	}
 	return await invoke('plugin:instance|instance_run', { instanceId, serverAddress })
 }

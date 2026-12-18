@@ -280,7 +280,7 @@ function selectMinecraftRust() {
 	if (ctx.finishDisabled.value || ctx.navigating.value) return
 	debug('selected: minecraft-rust')
 	ctx.selectedLoader.value = 'vanilla'
-	ctx.selectedGameVersion.value = '1.21.1'
+	ctx.selectedGameVersion.value = null
 	ctx.selectedLoaderVersion.value = null
 	ctx.instanceName.value = 'Minecraft Rust'
 	_setSetupType('custom')

@@ -369,6 +369,7 @@ const {
 	handleBrowseModpacks,
 	searchProjects,
 	getLoaderManifest,
+	getMinecraftRustSupportedVersions,
 	setModpackAlreadyInstalledModal,
 	handleModpackDuplicateCreateAnyway,
 	handleModpackDuplicateGoToInstance,
@@ -2051,6 +2052,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 			:prepare-project-install="prepareCreationProjectInstall"
 			:create-project-install="handleCreateAndInstall"
 			:get-loader-manifest="getLoaderManifest"
+			:get-rust-supported-versions="getMinecraftRustSupportedVersions"
 			:randomize-instance-icon="randomizeCreationIcon"
 			:customize-instance-icon="customizeCreationIcon"
 			@create="handleCreate"

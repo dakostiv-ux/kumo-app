@@ -20,6 +20,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { useAppEvent } from '@/composables/use-app-event'
+import { preparingHorizonInstances } from '@/features/instances/horizon-preparation'
 import { handleSevereError } from '@/composables/use-error.js'
 import { install_existing_instance, install_pack_to_existing_instance } from '@/helpers/install'
 import { getInstanceIconUrl, kill, run } from '@/helpers/instance'
@@ -30,6 +31,10 @@ const { handleError } = injectNotificationManager()
 const { formatMessage } = useVIntl()
 const formatRelativeTime = useRelativeTime()
 const messages = defineMessages({
+	preparingHorizon: {
+		id: 'app.instance.card.preparing-horizon',
+		defaultMessage: 'Downloading and preparing Horizon version...',
+	},
 	instanceIcon: { id: 'app.instance.card.icon-alt', defaultMessage: 'Instance icon' },
 	stop: { id: 'app.instance.card.stop', defaultMessage: 'Stop' },
 	loading: { id: 'app.instance.card.loading', defaultMessage: 'Instance is loading...' },
@@ -185,8 +190,8 @@ onMounted(() => {
 				</IconButton>
 				<IconButton
 					v-else-if="modLoading"
-					v-tooltip="formatMessage(messages.loading)"
-					:label="formatMessage(messages.loading)"
+					v-tooltip="formatMessage(preparingHorizonInstances.has(instance.id) ? messages.preparingHorizon : messages.loading)"
+					:label="formatMessage(preparingHorizonInstances.has(instance.id) ? messages.preparingHorizon : messages.loading)"
 					disabled
 				>
 					<SpinnerIcon class="animate-spin" />
@@ -251,7 +256,7 @@ onMounted(() => {
 					</IconButton>
 					<SpinnerIcon
 						v-else-if="modLoading || installing"
-						v-tooltip="formatMessage(modLoading ? messages.loading : messages.installing)"
+						v-tooltip="formatMessage(preparingHorizonInstances.has(instance.id) ? messages.preparingHorizon : modLoading ? messages.loading : messages.installing)"
 						class="animate-spin w-8 h-8"
 						tabindex="-1"
 					/>

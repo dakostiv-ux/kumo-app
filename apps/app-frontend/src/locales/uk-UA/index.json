@@ -1082,6 +1082,9 @@
   "app.instance.card.played": {
     "message": "Зіграно: {relativeTime}"
   },
+  "app.instance.card.preparing-horizon": {
+    "message": "Завантаження та підготовка версії Horizon..."
+  },
   "app.instance.card.repair": {
     "message": "Полагодити"
   },
@@ -5038,6 +5041,9 @@
   },
   "instance.action.open-folder": {
     "message": "Відкрити теку"
+  },
+  "instance.action.preparing-horizon": {
+    "message": "Завантаження та підготовка версії Horizon..."
   },
   "instance.action.repair": {
     "message": "Виправити"

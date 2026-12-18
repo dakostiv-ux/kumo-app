@@ -26,6 +26,7 @@ import {
 import {
 	edit,
 	get_linked_modpack_info,
+	prepare_rust_client,
 	unlink_shared_instance,
 	update_managed_modrinth_version,
 	update_repair_modrinth,
@@ -388,7 +389,11 @@ provideInstallationSettings({
 
 	afterSave: async () => {
 		debug('afterSave: installing', { instanceId: instance.value.id })
-		await install_existing_instance(instance.value.id, false).catch(handleError)
+		if (instance.value.rust_client) {
+			await prepare_rust_client(instance.value.id).catch(handleError)
+		} else {
+			await install_existing_instance(instance.value.id, false).catch(handleError)
+		}
 		debug('afterSave: done')
 	},
 

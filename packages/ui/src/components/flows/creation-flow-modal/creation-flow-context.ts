@@ -1,5 +1,5 @@
 import type { Archon, Kyros, LauncherMeta, LocalFile, UploadProgress } from '@modrinth/api-client'
-import { useQueryClient } from '@tanstack/vue-query'
+import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, type ComputedRef, nextTick, type Ref, ref, type ShallowRef, watch } from 'vue'
 import type { ComponentExposed } from 'vue-component-type-helpers'
 
@@ -199,6 +199,8 @@ export interface CreationFlowContextValue {
 	instanceIconUrl: Ref<string | null>
 	instanceIconPath: Ref<string | null>
 	rustClient: Ref<CreationRustClientSettings | null>
+	rustVersions: ComputedRef<string[]>
+	rustVersionsLoading: ComputedRef<boolean>
 	randomizeInstanceIcon: (() => Promise<GeneratedInstanceIcon | null>) | null
 	customizeInstanceIcon: (() => void) | null
 
@@ -328,6 +330,7 @@ export interface CreationFlowOptions {
 	createProjectInstall?: (data: ProjectInstallCreateData) => Promise<void>
 	getProjectVersions?: (projectId: string) => Promise<{ id: string }[]>
 	getLoaderManifest?: LoaderManifestResolver
+	getRustSupportedVersions?: () => Promise<string[]>
 	getCurseForgeTarget?: () => Promise<CurseForgeTarget>
 	randomizeInstanceIcon?: () => Promise<GeneratedInstanceIcon | null>
 	customizeInstanceIcon?: () => void
@@ -390,6 +393,14 @@ export function createCreationFlowContext(
 	const instanceIconUrl = ref<string | null>(null)
 	const instanceIconPath = ref<string | null>(null)
 	const rustClient = ref<CreationRustClientSettings | null>(null)
+	const rustVersionsQuery = useQuery({
+		queryKey: ['minecraft-rust', 'supported-versions'],
+		queryFn: () => options.getRustSupportedVersions!(),
+		enabled: computed(() => !!rustClient.value && !!options.getRustSupportedVersions),
+		networkMode: 'always',
+	})
+	const rustVersions = computed(() => rustVersionsQuery.data.value ?? [])
+	const rustVersionsLoading = computed(() => rustVersionsQuery.isLoading.value)
 
 	// Revoke old object URL when icon is cleared to avoid memory leaks
 	watch(instanceIconUrl, (_newUrl, oldUrl) => {
@@ -837,6 +848,8 @@ export function createCreationFlowContext(
 		instanceIconUrl,
 		instanceIconPath,
 		rustClient,
+		rustVersions,
+		rustVersionsLoading,
 		randomizeInstanceIcon,
 		customizeInstanceIcon,
 		selectedLoader,

@@ -438,6 +438,7 @@ function toApiLoaderName(loader: string): string {
 }
 
 const gameVersionsLoading = computed(() => {
+	if (ctx.rustClient.value) return ctx.rustVersionsLoading.value
 	if (ctx.projectInstall.value) return false
 	const loader = selectedLoader.value
 	if (!loader || loader === 'vanilla') return false
@@ -448,6 +449,9 @@ const gameVersionsLoading = computed(() => {
 
 // Game versions from tags provider, filtered by loader support
 const gameVersionOptions = computed<ComboboxOption<string>[]>(() => {
+	if (ctx.rustClient.value) {
+		return ctx.rustVersions.value.map((version) => ({ value: version, label: version }))
+	}
 	if (ctx.projectInstall.value) {
 		const versions =
 			ctx.showSnapshots.value || ctx.projectInstall.value.releaseGameVersions.size === 0

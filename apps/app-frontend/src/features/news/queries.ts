@@ -28,7 +28,29 @@ const installationBanner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
   <text x="600" y="435" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" fill="#f2f5f3">Налаштування інсталяції</text>
 </svg>`
 
+const horizonBanner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#0c493d"/>
+      <stop offset="1" stop-color="#1b2526"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="1050" cy="110" r="280" fill="#2b7461" opacity=".24"/>
+  <text x="600" y="240" text-anchor="middle" font-family="Arial,sans-serif" font-size="88" font-weight="700" fill="#f2f5f3">Kumo app</text>
+  <text x="600" y="345" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#a6dfca">Minecraft Rust · Horizon</text>
+  <text x="600" y="435" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" fill="#f2f5f3">26.3 · 26.2 · 26.1.2 · 26.1.1 · 26.1</text>
+</svg>`
+
 const articles: NewsArticle[] = [
+	{
+		path: '/',
+		thumbnail: `data:image/svg+xml,${encodeURIComponent(horizonBanner)}`,
+		title: 'Оновлення Kumo app: усі версії Horizon',
+		summary:
+			'Завантажуйте та перемикайте підтримувані версії Minecraft Rust (Horizon), зокрема 26.3, 26.2, 26.1.2, 26.1.1, 26.1 та інші доступні релізи.',
+		date: '2026-12-18',
+	},
 	{
 		path: '/',
 		thumbnail: `data:image/svg+xml,${encodeURIComponent(installationBanner)}`,

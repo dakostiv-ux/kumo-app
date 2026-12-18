@@ -1130,6 +1130,9 @@
   "app.instance.card.played": {
     "message": "Played {relativeTime}"
   },
+  "app.instance.card.preparing-horizon": {
+    "message": "Downloading and preparing Horizon version..."
+  },
   "app.instance.card.repair": {
     "message": "Repair"
   },
@@ -4906,6 +4909,9 @@
   },
   "instance.action.open-folder": {
     "message": "Open folder"
+  },
+  "instance.action.preparing-horizon": {
+    "message": "Downloading and preparing Horizon version..."
   },
   "instance.action.repair": {
     "message": "Repair"

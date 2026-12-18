@@ -23,6 +23,7 @@ import {
 import { list, prepare_rust_client } from '@/helpers/instance'
 import { get_loader_versions as getLoaderManifest } from '@/helpers/metadata.js'
 import type { InstanceLoader } from '@/helpers/types'
+import { getMinecraftRustSupportedVersions } from '@/platform/app-lib/instances/commands'
 
 export function setupCreationModal(
 	notificationManager: AbstractWebNotificationManager,
@@ -233,6 +234,7 @@ export function setupCreationModal(
 		handleBrowseModpacks,
 		searchProjects,
 		getLoaderManifest,
+		getMinecraftRustSupportedVersions,
 		setModpackAlreadyInstalledModal,
 		handleModpackDuplicateCreateAnyway,
 		handleModpackDuplicateGoToInstance,

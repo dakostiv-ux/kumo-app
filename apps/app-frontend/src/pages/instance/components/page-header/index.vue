@@ -149,7 +149,7 @@
 					{{ formatMessage(commonMessages.playButton) }}
 				</Button>
 				<Button v-else type="colored" color="brand" size="xl" native-type="button" disabled>{{
-					formatMessage(messages.starting)
+					formatMessage(preparingHorizonInstances.has(instance.id) ? messages.preparingHorizon : messages.starting)
 				}}</Button>
 
 				<IconButton
@@ -214,11 +214,16 @@ import {
 import { computed } from 'vue'
 
 import { libraryInstanceMessages } from '@/features/library/messages'
+import { preparingHorizonInstances } from '@/features/instances/horizon-preparation'
 import type { GameInstance } from '@/helpers/types'
 
 import InstanceHeaderServerMetadata from './instance-page-header-server-metadata.vue'
 
 const messages = defineMessages({
+	preparingHorizon: {
+		id: 'instance.action.preparing-horizon',
+		defaultMessage: 'Downloading and preparing Horizon version...',
+	},
 	createShortcut: {
 		id: 'instance.action.create-shortcut',
 		defaultMessage: 'Create shortcut',

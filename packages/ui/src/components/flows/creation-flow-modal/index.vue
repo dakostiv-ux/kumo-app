@@ -51,6 +51,7 @@ const props = withDefaults(
 		createProjectInstall?: (data: ProjectInstallCreateData) => Promise<void>
 		getProjectVersions?: (projectId: string) => Promise<{ id: string }[]>
 		getLoaderManifest?: LoaderManifestResolver
+		getRustSupportedVersions?: () => Promise<string[]>
 		getCurseForgeTarget?: () => Promise<CurseForgeTarget>
 		randomizeInstanceIcon?: () => Promise<{ path: string; previewUrl: string } | null>
 		customizeInstanceIcon?: () => void
@@ -102,6 +103,7 @@ const ctx = createCreationFlowContext(
 		createProjectInstall: props.createProjectInstall,
 		getProjectVersions: props.getProjectVersions,
 		getLoaderManifest: props.getLoaderManifest,
+		getRustSupportedVersions: props.getRustSupportedVersions,
 		getCurseForgeTarget: props.getCurseForgeTarget,
 		randomizeInstanceIcon: props.randomizeInstanceIcon,
 		customizeInstanceIcon: props.customizeInstanceIcon,

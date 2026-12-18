@@ -125,6 +125,7 @@ export const Instance: Story = {
 			const createProjectInstall = async (data: ProjectInstallCreateData) => {
 				lastEvent.value = `project instance created — ${data.name}`
 			}
+			const getRustSupportedVersions = async () => ['26.3', '26.2', '26.1.2', '26.1.1', '26.1']
 			const searchProjects = async () => ({
 				hits: [
 					{
@@ -151,6 +152,7 @@ export const Instance: Story = {
 				onCreate,
 				prepareProjectInstall,
 				createProjectInstall,
+				getRustSupportedVersions,
 				searchProjects,
 			}
 		},
@@ -165,6 +167,7 @@ export const Instance: Story = {
 					:search-projects="searchProjects"
 					:prepare-project-install="prepareProjectInstall"
 					:create-project-install="createProjectInstall"
+					:get-rust-supported-versions="getRustSupportedVersions"
 					@hide="() => {}"
 					@browse-modpacks="() => console.log('browse-modpacks emitted')"
 					@create="onCreate"

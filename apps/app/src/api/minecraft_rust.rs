@@ -3,18 +3,27 @@ use serde::Serialize;
 use std::collections::VecDeque;
 use std::io::{BufRead, Write};
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
+use std::sync::{Arc, LazyLock, Mutex};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-const RELEASES_URL: &str =
-    "https://api.github.com/repos/horizon-rust/horizon/releases?per_page=10";
+const RELEASES_API_URL: &str =
+    "https://api.github.com/repos/horizon-rust/horizon/releases";
+const RELEASES_PER_PAGE: usize = 100;
+const RELEASES_MAX_PAGES: usize = 5;
 const CLIENTS_DIR: &str = "clients";
 const DOWNLOADS_DIR: &str = "downloads";
+const HORIZON_CLIENT_DIR: &str = "horizon-client";
+const HORIZON_RELEASES_CACHE_FILE: &str = "releases-cache.json";
+const WINDOWS_X64_CLIENT_ASSET: &str = "horizon-windows-x64.zip";
 const FALLBACK_HORIZON_MINECRAFT_VERSION: &str = "26.3";
+const FALLBACK_HORIZON_MINECRAFT_VERSIONS: &[&str] =
+    &["26.3", "26.2", "26.1.2", "26.1.1", "26.1"];
+const RELEASES_MEMORY_TTL: Duration = Duration::from_secs(10 * 60);
+const RELEASES_DISK_TTL_SECS: u64 = 6 * 60 * 60;
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x08000000;
 
-#[derive(Serialize, serde::Deserialize)]
+#[derive(Clone, Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MinecraftRustAsset {
     pub name: String,
@@ -22,16 +31,37 @@ pub struct MinecraftRustAsset {
     pub size: u64,
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MinecraftRustRelease {
     pub tag: String,
     pub name: Option<String>,
     pub url: String,
     pub published_at: Option<String>,
+    #[serde(default)]
     pub prerelease: bool,
+    #[serde(default)]
+    pub body: Option<String>,
     pub assets: Vec<MinecraftRustAsset>,
 }
+
+#[derive(Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct HorizonReleasesDiskCache {
+    fetched_at: u64,
+    releases: Vec<MinecraftRustRelease>,
+}
+
+struct HorizonReleasesMemoryCache {
+    fetched_at: Instant,
+    releases: Vec<MinecraftRustRelease>,
+}
+
+static HORIZON_RELEASES_MEMORY_CACHE: LazyLock<
+    tokio::sync::Mutex<Option<HorizonReleasesMemoryCache>>,
+> = LazyLock::new(|| tokio::sync::Mutex::new(None));
+static HORIZON_RELEASES_FETCH_LOCK: LazyLock<tokio::sync::Mutex<()>> =
+    LazyLock::new(|| tokio::sync::Mutex::new(()));
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -75,12 +105,16 @@ fn http_client() -> reqwest::Client {
 static HORIZON_CACHE_LOCK: tokio::sync::Mutex<()> =
     tokio::sync::Mutex::const_new(());
 
-fn shared_client_dir(state: &theseus::State) -> PathBuf {
-    state
-        .directories
-        .metadata_dir()
-        .join("horizon-client")
-        .join("client")
+fn horizon_client_root(state: &theseus::State) -> PathBuf {
+    state.directories.metadata_dir().join(HORIZON_CLIENT_DIR)
+}
+
+fn versioned_client_dir(state: &theseus::State, version: &str) -> PathBuf {
+    horizon_client_root(state).join(version)
+}
+
+fn legacy_shared_client_dir(state: &theseus::State) -> PathBuf {
+    horizon_client_root(state).join("client")
 }
 
 fn path_is_link(path: &Path) -> bool {
@@ -322,293 +356,508 @@ fn skip_horizon_scan_dir(name: &str) -> bool {
         )
 }
 
-fn horizon_lock_files(root: &Path) -> Vec<PathBuf> {
-    let mut locks = Vec::new();
-    let mut queue = VecDeque::from([(root.to_path_buf(), 0usize)]);
-    while let Some((dir, depth)) = queue.pop_front() {
-        let Ok(entries) = std::fs::read_dir(&dir) else {
-            continue;
-        };
-        let mut children = Vec::new();
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if path.is_file() {
-                if path.file_name().is_some_and(|name| {
-                    name.to_string_lossy() == "research-lock.json"
-                }) {
-                    locks.push(path);
-                }
-            } else if path.is_dir() && depth < 4 {
-                let name = entry.file_name().to_string_lossy().to_string();
-                if !skip_horizon_scan_dir(&name) {
-                    children.push((path, depth + 1));
-                }
-            }
-        }
-        children.sort_by(|a, b| a.0.cmp(&b.0));
-        queue.extend(children);
-    }
-    locks
+fn unix_timestamp_secs() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_secs())
+        .unwrap_or(0)
 }
 
-fn horizon_lock_roots(root: &Path) -> Vec<(PathBuf, String)> {
-    let mut roots = Vec::new();
-    for lock_path in horizon_lock_files(root) {
-        let Some(lock) = read_lock_file(&lock_path) else {
-            continue;
-        };
-        let Some(version) = lock_version(&lock) else {
-            continue;
-        };
-        let Some(dir) = lock_path.parent() else {
-            continue;
-        };
-        if !roots.iter().any(|(known, _)| known == dir) {
-            roots.push((dir.to_path_buf(), version));
-        }
+fn parse_github_release(value: serde_json::Value) -> Option<MinecraftRustRelease> {
+    let tag = value
+        .get("tag_name")
+        .and_then(|v| v.as_str())?
+        .trim()
+        .to_string();
+    if tag.is_empty() {
+        return None;
     }
-    roots
+    let assets = value
+        .get("assets")
+        .and_then(|v| v.as_array())
+        .map(|assets| {
+            assets
+                .iter()
+                .filter_map(|asset| {
+                    Some(MinecraftRustAsset {
+                        name: asset
+                            .get("name")
+                            .and_then(|v| v.as_str())?
+                            .to_string(),
+                        url: asset
+                            .get("browser_download_url")
+                            .and_then(|v| v.as_str())?
+                            .to_string(),
+                        size: asset
+                            .get("size")
+                            .and_then(|v| v.as_u64())
+                            .unwrap_or(0),
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    Some(MinecraftRustRelease {
+        tag,
+        name: value
+            .get("name")
+            .and_then(|v| v.as_str())
+            .map(ToString::to_string),
+        url: value
+            .get("html_url")
+            .and_then(|v| v.as_str())
+            .unwrap_or_default()
+            .to_string(),
+        published_at: value
+            .get("published_at")
+            .and_then(|v| v.as_str())
+            .map(ToString::to_string),
+        prerelease: value
+            .get("prerelease")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false),
+        body: value
+            .get("body")
+            .and_then(|v| v.as_str())
+            .map(ToString::to_string),
+        assets,
+    })
 }
 
-fn prepare_executables(root: &Path) -> Vec<PathBuf> {
-    let mut executables = Vec::new();
-    let mut queue = VecDeque::from([(root.to_path_buf(), 0usize)]);
-    while let Some((dir, depth)) = queue.pop_front() {
-        if let Some(prepare) = find_prepare_executable(&dir) {
-            executables.push(prepare);
+async fn fetch_remote_horizon_releases() -> Result<Vec<MinecraftRustRelease>> {
+    let client = http_client();
+    let mut releases = Vec::new();
+    for page in 1..=RELEASES_MAX_PAGES {
+        let url = format!(
+            "{RELEASES_API_URL}?per_page={RELEASES_PER_PAGE}&page={page}"
+        );
+        let response = client
+            .get(&url)
+            .header("Accept", "application/vnd.github+json")
+            .send()
+            .await?;
+        if !response.status().is_success() {
+            return Err(anyhow::anyhow!(
+                "failed to fetch Minecraft Rust releases: {}",
+                response.status()
+            )
+            .into());
         }
-        if depth >= 4 {
-            continue;
+        let values: Vec<serde_json::Value> = response.json().await?;
+        let count = values.len();
+        releases.extend(values.into_iter().filter_map(parse_github_release));
+        if count < RELEASES_PER_PAGE {
+            break;
         }
-        let Ok(entries) = std::fs::read_dir(&dir) else {
-            continue;
-        };
-        let mut children = Vec::new();
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if path.is_dir() {
-                let name = entry.file_name().to_string_lossy().to_string();
-                if !skip_horizon_scan_dir(&name) {
-                    children.push((path, depth + 1));
-                }
-            }
-        }
-        children.sort_by(|a, b| a.0.cmp(&b.0));
-        queue.extend(children);
     }
-    executables
+    if releases.is_empty() {
+        return Err(anyhow::anyhow!(
+            "no Minecraft Rust releases returned by GitHub"
+        )
+        .into());
+    }
+    Ok(releases)
 }
 
-fn versions_from_launch_api(
-    executable: &Path,
-    root: Option<&Path>,
-) -> Vec<String> {
-    let Some(api) = launch_api_json(executable, root) else {
-        return Vec::new();
+async fn releases_cache_path() -> Option<PathBuf> {
+    root_dir()
+        .await
+        .ok()
+        .map(|root| root.join(HORIZON_RELEASES_CACHE_FILE))
+}
+
+fn read_releases_disk_cache(path: &Path) -> Option<HorizonReleasesDiskCache> {
+    let text = std::fs::read_to_string(path).ok()?;
+    serde_json::from_str(&text).ok()
+}
+
+async fn write_releases_disk_cache(
+    path: &Path,
+    releases: &[MinecraftRustRelease],
+) {
+    if let Some(parent) = path.parent() {
+        let _ = tokio::fs::create_dir_all(parent).await;
+    }
+    let cache = HorizonReleasesDiskCache {
+        fetched_at: unix_timestamp_secs(),
+        releases: releases.to_vec(),
     };
-    let mut versions = Vec::new();
-    if let Some(version) = api.get("minecraft").and_then(|v| v.as_str()) {
-        push_supported_version(&mut versions, version);
+    if let Ok(bytes) = serde_json::to_vec(&cache) {
+        let _ = tokio::fs::write(path, bytes).await;
     }
-    for key in ["minecraft_versions", "supported_versions", "versions"] {
-        if let Some(items) = api.get(key).and_then(|v| v.as_array()) {
-            for item in items {
-                if let Some(version) = item
-                    .as_str()
-                    .or_else(|| item.get("version").and_then(|v| v.as_str()))
-                    .or_else(|| item.get("id").and_then(|v| v.as_str()))
-                {
-                    push_supported_version(&mut versions, version);
-                }
-            }
+}
+
+async fn cached_releases_from_memory() -> Option<Vec<MinecraftRustRelease>> {
+    let guard = HORIZON_RELEASES_MEMORY_CACHE.lock().await;
+    guard
+        .as_ref()
+        .filter(|cache| cache.fetched_at.elapsed() < RELEASES_MEMORY_TTL)
+        .map(|cache| cache.releases.clone())
+}
+
+async fn store_releases_in_memory(releases: &[MinecraftRustRelease]) {
+    let mut guard = HORIZON_RELEASES_MEMORY_CACHE.lock().await;
+    *guard = Some(HorizonReleasesMemoryCache {
+        fetched_at: Instant::now(),
+        releases: releases.to_vec(),
+    });
+}
+
+async fn fetch_horizon_releases() -> Result<Vec<MinecraftRustRelease>> {
+    if let Some(releases) = cached_releases_from_memory().await {
+        return Ok(releases);
+    }
+
+    let _fetch_guard = HORIZON_RELEASES_FETCH_LOCK.lock().await;
+    if let Some(releases) = cached_releases_from_memory().await {
+        return Ok(releases);
+    }
+
+    let cache_path = releases_cache_path().await;
+    let disk_cache = cache_path.as_deref().and_then(read_releases_disk_cache);
+    if let Some(cache) = &disk_cache {
+        let fresh = !cache.releases.is_empty()
+            && unix_timestamp_secs().saturating_sub(cache.fetched_at)
+                <= RELEASES_DISK_TTL_SECS;
+        if fresh {
+            store_releases_in_memory(&cache.releases).await;
+            return Ok(cache.releases.clone());
         }
+    }
+
+    match fetch_remote_horizon_releases().await {
+        Ok(releases) => {
+            if let Some(path) = cache_path.as_deref() {
+                write_releases_disk_cache(path, &releases).await;
+            }
+            store_releases_in_memory(&releases).await;
+            Ok(releases)
+        }
+        Err(error) => {
+            if let Some(cache) =
+                disk_cache.filter(|cache| !cache.releases.is_empty())
+            {
+                store_releases_in_memory(&cache.releases).await;
+                return Ok(cache.releases);
+            }
+            Err(error)
+        }
+    }
+}
+
+fn is_plausible_minecraft_version(version: &str) -> bool {
+    if !is_safe_version_component(version) {
+        return false;
+    }
+    let parts = version.split('.').collect::<Vec<_>>();
+    if parts.len() < 2 || parts.len() > 4 {
+        return false;
+    }
+    if !parts.iter().all(|part| {
+        !part.is_empty() && part.chars().all(|c| c.is_ascii_digit())
+    }) {
+        return false;
+    }
+    let Ok(first) = parts[0].parse::<u32>() else {
+        return false;
+    };
+    let Ok(second) = parts[1].parse::<u32>() else {
+        return false;
+    };
+    match first {
+        1 => (8..=99).contains(&second),
+        20..=40 => second < 100,
+        _ => false,
+    }
+}
+
+fn plausible_version_tokens(text: &str) -> Vec<(usize, usize, String)> {
+    let bytes = text.as_bytes();
+    let mut tokens = Vec::new();
+    let mut index = 0usize;
+    while index < bytes.len() {
+        let starts_token = bytes[index].is_ascii_digit()
+            && (index == 0
+                || (!bytes[index - 1].is_ascii_digit()
+                    && bytes[index - 1] != b'.'));
+        if !starts_token {
+            index += 1;
+            continue;
+        }
+        let start = index;
+        let mut end = index;
+        while end < bytes.len()
+            && (bytes[end].is_ascii_digit() || bytes[end] == b'.')
+        {
+            end += 1;
+        }
+        let mut token = &text[start..end];
+        while token.ends_with('.') {
+            token = &token[..token.len() - 1];
+        }
+        let token_end = start + token.len();
+        let followed_by_identifier = token_end < bytes.len()
+            && (bytes[token_end].is_ascii_alphanumeric()
+                || matches!(bytes[token_end], b'_' | b'-'));
+        if !followed_by_identifier && is_plausible_minecraft_version(token) {
+            tokens.push((start, token_end, token.to_string()));
+        }
+        index = end.max(index + 1);
+    }
+    tokens
+}
+
+fn tail_chars(text: &str, max_chars: usize) -> &str {
+    let mut count = 0usize;
+    for (index, _) in text.char_indices().rev() {
+        count += 1;
+        if count >= max_chars {
+            return &text[index..];
+        }
+    }
+    text
+}
+
+fn prefix_mentions_minecraft_version(prefix: &str) -> bool {
+    let prefix = tail_chars(prefix, 200).to_ascii_lowercase();
+    let words = prefix
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|word| !word.is_empty())
+        .collect::<Vec<_>>();
+    let mut index = words.len();
+    while index > 0 {
+        let word = words[index - 1];
+        let filler = matches!(
+            word,
+            "v"
+                | "version"
+                | "java"
+                | "edition"
+                | "minecraft"
+                | "the"
+                | "of"
+                | "for"
+                | "on"
+                | "in"
+                | "to"
+                | "a"
+                | "an"
+                | "is"
+                | "supports"
+                | "support"
+                | "supported"
+                | "targets"
+                | "target"
+                | "targeting"
+                | "requires"
+                | "require"
+                | "required"
+                | "using"
+                | "with"
+                | "copy"
+                | "reimplementation"
+                | "rewrite"
+        );
+        if !filler {
+            break;
+        }
+        if matches!(
+            word,
+            "minecraft"
+                | "java"
+                | "supports"
+                | "support"
+                | "supported"
+                | "targets"
+                | "target"
+                | "targeting"
+                | "requires"
+                | "require"
+                | "required"
+        ) {
+            return true;
+        }
+        index -= 1;
+    }
+    false
+}
+
+fn extract_identifier_minecraft_versions(text: &str) -> Vec<String> {
+    plausible_version_tokens(text)
+        .into_iter()
+        .map(|(_, _, version)| version)
+        .collect()
+}
+
+fn extract_text_minecraft_versions(text: &str) -> Vec<String> {
+    plausible_version_tokens(text)
+        .into_iter()
+        .filter(|(start, _, _)| {
+            prefix_mentions_minecraft_version(&text[..*start])
+        })
+        .map(|(_, _, version)| version)
+        .collect()
+}
+
+fn release_minecraft_versions(
+    release: &MinecraftRustRelease,
+) -> Vec<String> {
+    let mut versions = Vec::new();
+    let mut push_versions = |items: Vec<String>| {
+        for version in items {
+            push_supported_version(&mut versions, &version);
+        }
+    };
+    push_versions(extract_identifier_minecraft_versions(&release.tag));
+    if let Some(name) = &release.name {
+        push_versions(extract_identifier_minecraft_versions(name));
+    }
+    if let Some(body) = &release.body {
+        push_versions(extract_text_minecraft_versions(body));
+    }
+    for asset in &release.assets {
+        push_versions(extract_identifier_minecraft_versions(&asset.name));
     }
     versions
 }
 
-fn horizon_root_for_executable(
-    shared_root: &Path,
-    executable: &Path,
-) -> PathBuf {
-    let mut current = executable.parent().map(Path::to_path_buf);
-    while let Some(dir) = current {
-        if dir.join("research-lock.json").is_file() {
-            return dir;
-        }
-        if dir == shared_root {
-            break;
-        }
-        current = dir.parent().map(Path::to_path_buf);
+fn asset_is_windows_x64_client(name: &str) -> bool {
+    let name = name.to_ascii_lowercase();
+    if !name.starts_with("horizon")
+        || name.contains("launcher")
+        || name.contains("server")
+    {
+        return false;
     }
-    executable
-        .parent()
-        .map(Path::to_path_buf)
-        .unwrap_or_else(|| shared_root.to_path_buf())
+    let windows = name.contains("windows")
+        || name.contains("win64")
+        || name.contains("win-")
+        || name.contains("win_");
+    let x64 = name.contains("x64")
+        || name.contains("x86_64")
+        || name.contains("amd64")
+        || name.contains("win64");
+    windows
+        && x64
+        && !name.contains("arm64")
+        && !name.contains("aarch64")
 }
 
-fn supported_versions_for_dir(dir: &Path) -> Vec<String> {
-    let mut default_version = None;
-    let mut versions = Vec::new();
-    if let Some(executable) =
-        cached_executable(dir).or_else(|| find_executable_recursive(dir))
-    {
-        let root = horizon_root_for_executable(dir, &executable);
-        if let Some(lock) = horizon_lock(&root) {
-            default_version = lock_version(&lock);
-            collect_lock_versions(&lock, &mut versions);
-        }
+fn windows_x64_asset_rank(name: &str) -> i32 {
+    let name = name.to_ascii_lowercase();
+    let mut score = 0;
+    if name == WINDOWS_X64_CLIENT_ASSET {
+        score += 100;
     }
-    for (root, version) in horizon_lock_roots(dir) {
-        if find_executable_recursive(&root).is_none() {
+    if name.ends_with(".zip") {
+        score += 20;
+    } else if name.ends_with(".exe") {
+        score += 5;
+    }
+    if name.contains("client") {
+        score += 2;
+    }
+    score
+}
+
+fn release_has_windows_x64_client(release: &MinecraftRustRelease) -> bool {
+    release
+        .assets
+        .iter()
+        .any(|asset| asset_is_windows_x64_client(&asset.name))
+}
+
+fn release_client_asset(
+    release: &MinecraftRustRelease,
+) -> Option<&MinecraftRustAsset> {
+    let windows_asset = release
+        .assets
+        .iter()
+        .filter(|asset| asset_is_windows_x64_client(&asset.name))
+        .max_by_key(|asset| windows_x64_asset_rank(&asset.name));
+    if windows_asset.is_some() || cfg!(windows) {
+        return windows_asset;
+    }
+    release
+        .assets
+        .iter()
+        .filter(|asset| asset_score(&asset.name) > 0)
+        .max_by_key(|asset| asset_score(&asset.name))
+}
+
+fn ordered_releases_for_version<'a>(
+    releases: &'a [MinecraftRustRelease],
+    version: &str,
+) -> Vec<&'a MinecraftRustRelease> {
+    let mut exact = Vec::new();
+    let mut remaining = Vec::new();
+    for release in releases {
+        if !release_has_windows_x64_client(release) {
             continue;
         }
-        if let Some(lock) = horizon_lock(&root) {
-            collect_lock_versions(&lock, &mut versions);
+        if release_minecraft_versions(release)
+            .iter()
+            .any(|known| known == version)
+        {
+            exact.push(release);
         } else {
+            remaining.push(release);
+        }
+    }
+    exact.extend(remaining);
+    exact
+}
+
+fn compare_versions(a: &str, b: &str) -> std::cmp::Ordering {
+    let parts = |version: &str| {
+        version
+            .split('.')
+            .map(|part| part.parse::<u64>().unwrap_or(0))
+            .collect::<Vec<_>>()
+    };
+    parts(a).cmp(&parts(b)).then_with(|| a.cmp(b))
+}
+
+fn supported_versions_for_releases(
+    releases: &[MinecraftRustRelease],
+) -> Vec<String> {
+    let mut versions = Vec::new();
+    for version in FALLBACK_HORIZON_MINECRAFT_VERSIONS {
+        push_supported_version(&mut versions, version);
+    }
+    for release in releases {
+        if !release_has_windows_x64_client(release) {
+            continue;
+        }
+        for version in release_minecraft_versions(release) {
             push_supported_version(&mut versions, &version);
         }
     }
-    if versions.is_empty() {
-        for prepare in prepare_executables(dir) {
-            let root = prepare.parent();
-            for version in versions_from_launch_api(&prepare, root) {
-                push_supported_version(&mut versions, &version);
-            }
-            if !versions.is_empty() {
-                default_version.get_or_insert_with(|| versions[0].clone());
-                break;
-            }
-        }
-    }
-
-    let default_version = default_version
-        .filter(|version| versions.iter().any(|known| known == version))
-        .or_else(|| versions.first().cloned())
-        .unwrap_or_else(|| FALLBACK_HORIZON_MINECRAFT_VERSION.to_string());
-    let mut ordered = Vec::new();
-    push_supported_version(&mut ordered, &default_version);
-    let mut remaining = versions
-        .into_iter()
-        .filter(|version| version != &default_version)
-        .collect::<Vec<_>>();
-    remaining.sort_by(|a, b| b.cmp(a));
-    for version in remaining {
-        push_supported_version(&mut ordered, &version);
-    }
-    ordered
+    versions.sort_by(|a, b| compare_versions(b, a));
+    versions
 }
 
 fn resolve_instance_version(
     metadata: &theseus::data::InstanceMetadata,
-    shared_root: &Path,
 ) -> String {
-    let supported = supported_versions_for_dir(shared_root);
     let selected = metadata.applied_content_set.game_version.trim();
-    if is_safe_version_component(selected)
-        && supported.iter().any(|version| version == selected)
-    {
-        return selected.to_string();
+    if is_safe_version_component(selected) {
+        selected.to_string()
+    } else {
+        FALLBACK_HORIZON_MINECRAFT_VERSION.to_string()
     }
-    supported
-        .first()
-        .cloned()
-        .unwrap_or_else(|| FALLBACK_HORIZON_MINECRAFT_VERSION.to_string())
-}
-
-fn client_root_and_executable_for_version(
-    shared_root: &Path,
-    fallback_executable: &Path,
-    version: &str,
-) -> (PathBuf, PathBuf) {
-    let fallback_root =
-        horizon_root_for_executable(shared_root, fallback_executable);
-    if let Some(lock) = horizon_lock(&fallback_root)
-        && lock_version(&lock).as_deref() == Some(version)
-    {
-        return (fallback_root, fallback_executable.to_path_buf());
-    }
-    for (root, lock_version) in horizon_lock_roots(shared_root) {
-        if lock_version != version {
-            continue;
-        }
-        if let Some(executable) = find_executable_recursive(&root) {
-            return (root, executable);
-        }
-    }
-    (fallback_root, fallback_executable.to_path_buf())
 }
 
 #[tauri::command]
 pub async fn minecraft_rust_supported_versions() -> Result<Vec<String>> {
-    let state = theseus::State::get().await?;
-    Ok(supported_versions_for_dir(&shared_client_dir(&state)))
+    let releases = fetch_horizon_releases().await.unwrap_or_default();
+    Ok(supported_versions_for_releases(&releases))
 }
 
 #[tauri::command]
 pub async fn minecraft_rust_get_releases() -> Result<Vec<MinecraftRustRelease>>
 {
-    let response = http_client().get(RELEASES_URL).send().await?;
-    if !response.status().is_success() {
-        return Err(anyhow::anyhow!(
-            "failed to fetch Minecraft Rust releases: {}",
-            response.status()
-        )
-        .into());
-    }
-    let releases: Vec<serde_json::Value> = response.json().await?;
-    Ok(releases
-        .into_iter()
-        .map(|release| MinecraftRustRelease {
-            tag: release
-                .get("tag_name")
-                .and_then(|v| v.as_str())
-                .unwrap_or_default()
-                .to_string(),
-            name: release
-                .get("name")
-                .and_then(|v| v.as_str())
-                .map(ToString::to_string),
-            url: release
-                .get("html_url")
-                .and_then(|v| v.as_str())
-                .unwrap_or_default()
-                .to_string(),
-            published_at: release
-                .get("published_at")
-                .and_then(|v| v.as_str())
-                .map(ToString::to_string),
-            prerelease: release
-                .get("prerelease")
-                .and_then(|v| v.as_bool())
-                .unwrap_or(false),
-            assets: release
-                .get("assets")
-                .and_then(|v| v.as_array())
-                .map(|assets| {
-                    assets
-                        .iter()
-                        .filter_map(|asset| {
-                            Some(MinecraftRustAsset {
-                                name: asset
-                                    .get("name")
-                                    .and_then(|v| v.as_str())?
-                                    .to_string(),
-                                url: asset
-                                    .get("browser_download_url")
-                                    .and_then(|v| v.as_str())?
-                                    .to_string(),
-                                size: asset
-                                    .get("size")
-                                    .and_then(|v| v.as_u64())
-                                    .unwrap_or(0),
-                            })
-                        })
-                        .collect()
-                })
-                .unwrap_or_default(),
-        })
-        .filter(|release| !release.tag.is_empty())
-        .collect())
+    fetch_horizon_releases().await
 }
 
 fn platform_keywords() -> &'static [&'static str] {
@@ -804,6 +1053,18 @@ fn executable_matches_arch(path: &Path) -> bool {
     }
 }
 
+fn executable_verifies_windows_x64(path: &Path) -> bool {
+    #[cfg(windows)]
+    {
+        pe_machine_type(path) == Some(0x8664)
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = path;
+        true
+    }
+}
+
 fn find_executable(dir: &Path) -> Option<PathBuf> {
     find_executable_recursive(dir)
 }
@@ -934,44 +1195,58 @@ fn find_executable_recursive(dir: &Path) -> Option<PathBuf> {
     executables.into_iter().next()
 }
 
-async fn download_client_release(client_dir: &Path) -> Result<Option<PathBuf>> {
-    let releases = minecraft_rust_get_releases().await?;
-    for release in releases {
-        let mut assets = release.assets;
-        assets.sort_by_key(|asset| std::cmp::Reverse(asset_score(&asset.name)));
-        let Some(asset) = assets
-            .into_iter()
-            .find(|asset| asset_score(&asset.name) > 0)
-        else {
+async fn download_client_release(
+    client_dir: &Path,
+    version: &str,
+) -> Result<Option<PathBuf>> {
+    let releases = fetch_horizon_releases().await?;
+    let candidates = ordered_releases_for_version(&releases, version);
+    for release in candidates {
+        let Some(asset) = release_client_asset(release) else {
             continue;
         };
-        let response = http_client().get(&asset.url).send().await?;
+        let Ok(response) = http_client().get(&asset.url).send().await else {
+            continue;
+        };
         if !response.status().is_success() {
             continue;
         }
-        let bytes = response.bytes().await?;
+        let Ok(bytes) = response.bytes().await else {
+            continue;
+        };
         let archive_path = client_dir.join(&asset.name);
         tokio::fs::write(&archive_path, &bytes).await?;
 
-        let name = asset.name.to_lowercase();
-        if name.ends_with(".zip") {
-            let file = std::fs::File::open(&archive_path)?;
-            let mut archive = zip::ZipArchive::new(file)?;
-            archive.extract(client_dir)?;
+        let name = asset.name.to_ascii_lowercase();
+        let extracted = if name.ends_with(".zip") {
+            match std::fs::File::open(&archive_path) {
+                Ok(file) => match zip::ZipArchive::new(file) {
+                    Ok(mut archive) => archive.extract(client_dir).is_ok(),
+                    Err(_) => false,
+                },
+                Err(_) => false,
+            }
         } else if cfg!(windows) && name.ends_with(".exe") {
             tokio::fs::copy(
                 &archive_path,
                 client_dir.join("minecraft-rust.exe"),
             )
-            .await?;
+            .await
+            .is_ok()
         } else if !name.ends_with(".dmg") && !name.ends_with(".pkg") {
             tokio::fs::copy(&archive_path, client_dir.join(&asset.name))
-                .await?;
+                .await
+                .is_ok()
         } else {
+            false
+        };
+        let _ = tokio::fs::remove_file(&archive_path).await;
+        if !extracted {
             continue;
         }
-        let _ = tokio::fs::remove_file(&archive_path).await;
-        if let Some(executable) = find_executable_recursive(client_dir) {
+        if let Some(executable) = find_executable_recursive(client_dir)
+            && executable_verifies_windows_x64(&executable)
+        {
             return Ok(Some(executable));
         }
     }
@@ -981,47 +1256,81 @@ async fn download_client_release(client_dir: &Path) -> Result<Option<PathBuf>> {
 async fn ensure_instance_client(
     state: &theseus::State,
     instance_dir: &Path,
-) -> Result<PathBuf> {
-    let shared = shared_client_dir(state);
+    version: &str,
+) -> Result<(PathBuf, PathBuf)> {
+    let client_dir = versioned_client_dir(state, version);
     let legacy = instance_dir.join("rust-client");
 
-    if let Some(executable) = cached_executable(&shared)
-        && link_points_to(&legacy, &shared)
+    if let Some(executable) = cached_executable(&client_dir)
+        && link_points_to(&legacy, &client_dir)
     {
-        return Ok(executable);
+        return Ok((client_dir, executable));
     }
 
     let _guard = HORIZON_CACHE_LOCK.lock().await;
-    if let Some(executable) = cached_executable(&shared)
-        && link_points_to(&legacy, &shared)
+    if let Some(executable) = cached_executable(&client_dir)
+        && link_points_to(&legacy, &client_dir)
     {
-        return Ok(executable);
+        return Ok((client_dir, executable));
     }
 
-    let mut executable = cached_executable(&shared)
-        .or_else(|| find_executable_recursive(&shared));
+    let mut executable = cached_executable(&client_dir)
+        .or_else(|| find_executable_recursive(&client_dir));
+
+    let legacy_shared = legacy_shared_client_dir(state);
+    if executable.is_none()
+        && legacy_shared.is_dir()
+        && !path_is_link(&legacy_shared)
+    {
+        let legacy_lock_version =
+            horizon_lock(&legacy_shared).and_then(|lock| lock_version(&lock));
+        if legacy_lock_version.as_deref() == Some(version)
+            || legacy_lock_version.is_none()
+        {
+            if find_executable_recursive(&legacy_shared).is_some() {
+                if client_dir.exists() {
+                    move_dir_contents(&legacy_shared, &client_dir).await?;
+                    let _ = tokio::fs::remove_dir_all(&legacy_shared).await;
+                } else if tokio::fs::rename(&legacy_shared, &client_dir)
+                    .await
+                    .is_err()
+                {
+                    move_dir_contents(&legacy_shared, &client_dir).await?;
+                    let _ = tokio::fs::remove_dir_all(&legacy_shared).await;
+                }
+                executable = cached_executable(&client_dir)
+                    .or_else(|| find_executable_recursive(&client_dir));
+            }
+        }
+    }
 
     if executable.is_none()
         && legacy.is_dir()
         && !path_is_link(&legacy)
         && find_executable_recursive(&legacy).is_some()
     {
-        if shared.exists() {
-            move_dir_contents(&legacy, &shared).await?;
-            let _ = tokio::fs::remove_dir_all(&legacy).await;
-        } else if tokio::fs::rename(&legacy, &shared).await.is_err() {
-            move_dir_contents(&legacy, &shared).await?;
-            let _ = tokio::fs::remove_dir_all(&legacy).await;
+        let legacy_lock_version =
+            horizon_lock(&legacy).and_then(|lock| lock_version(&lock));
+        if legacy_lock_version.as_deref() == Some(version)
+            || legacy_lock_version.is_none()
+        {
+            if client_dir.exists() {
+                move_dir_contents(&legacy, &client_dir).await?;
+                let _ = tokio::fs::remove_dir_all(&legacy).await;
+            } else if tokio::fs::rename(&legacy, &client_dir).await.is_err() {
+                move_dir_contents(&legacy, &client_dir).await?;
+                let _ = tokio::fs::remove_dir_all(&legacy).await;
+            }
+            executable = find_executable_recursive(&client_dir);
         }
-        executable = find_executable_recursive(&shared);
     }
 
     if executable.is_none() {
-        tokio::fs::create_dir_all(&shared).await?;
-        executable = download_client_release(&shared).await?;
+        tokio::fs::create_dir_all(&client_dir).await?;
+        executable = download_client_release(&client_dir, version).await?;
         if executable.is_none() {
             return Err(anyhow::anyhow!(
-                "no compatible Minecraft Rust client release found"
+                "no compatible Horizon release found for Minecraft {version}"
             )
             .into());
         }
@@ -1029,33 +1338,35 @@ async fn ensure_instance_client(
 
     if !path_is_link(&legacy) {
         let legacy_local = legacy.join(".local");
-        let shared_local = shared.join(".local");
-        if path_present(&legacy_local) && !path_present(&shared_local) {
-            let _ = tokio::fs::rename(&legacy_local, &shared_local).await;
+        let client_local = client_dir.join(".local");
+        if path_present(&legacy_local) && !path_present(&client_local) {
+            let _ = tokio::fs::rename(&legacy_local, &client_local).await;
         }
         let legacy_resources = legacy_local.join("horizon-client");
-        let shared_resources = shared_local.join("horizon-client");
-        if !has_any_prepared_resources(&shared)
+        let client_resources = client_local.join("horizon-client");
+        if !has_any_prepared_resources(&client_dir)
             && path_present(&legacy_resources)
         {
-            if let Some(parent) = shared_resources.parent() {
+            if let Some(parent) = client_resources.parent() {
                 let _ = tokio::fs::create_dir_all(parent).await;
             }
             let _ =
-                tokio::fs::rename(&legacy_resources, &shared_resources).await;
+                tokio::fs::rename(&legacy_resources, &client_resources).await;
         }
     }
 
-    if !link_points_to(&legacy, &shared) {
+    if !link_points_to(&legacy, &client_dir) {
         remove_path_for_junction(&legacy)?;
-        link_directory(&shared, &legacy)?;
+        link_directory(&client_dir, &legacy)?;
     }
 
     let executable = executable.ok_or_else(|| {
-        anyhow::anyhow!("no compatible Minecraft Rust client release found")
+        anyhow::anyhow!(
+            "no compatible Horizon client release found for Minecraft {version}"
+        )
     })?;
-    write_executable_marker(&shared, &executable);
-    Ok(executable)
+    write_executable_marker(&client_dir, &executable);
+    Ok((client_dir, executable))
 }
 
 #[tauri::command]
@@ -1070,15 +1381,9 @@ pub async fn minecraft_rust_prepare_instance(
         .into());
     }
     let state = theseus::State::get().await?;
-    let primary_executable =
-        ensure_instance_client(&state, &instance_dir).await?;
-    let shared_root = shared_client_dir(&state);
-    let version = resolve_instance_version(&metadata, &shared_root);
-    let (_, executable) = client_root_and_executable_for_version(
-        &shared_root,
-        &primary_executable,
-        &version,
-    );
+    let version = resolve_instance_version(&metadata);
+    let (_, executable) =
+        ensure_instance_client(&state, &instance_dir, &version).await?;
     spawn_horizon_resources_prepare(instance_id, version);
     Ok(executable)
 }
@@ -1116,17 +1421,11 @@ fn spawn_horizon_resources_prepare(instance_id: String, version: String) {
         let _ = log_file.write_all(header.as_bytes());
         let log_file = Arc::new(Mutex::new(log_file));
         let tail = Arc::new(Mutex::new(VecDeque::new()));
-        let Ok(primary_executable) =
-            ensure_instance_client(&state, &instance_dir).await
+        let Ok((client_dir, _)) =
+            ensure_instance_client(&state, &instance_dir, &version).await
         else {
             return;
         };
-        let shared_root = shared_client_dir(&state);
-        let (client_dir, _) = client_root_and_executable_for_version(
-            &shared_root,
-            &primary_executable,
-            &version,
-        );
         let selected = metadata.applied_content_set.game_version.trim();
         if !selected.is_empty() && selected != version {
             record_launch_line(
@@ -2034,15 +2333,9 @@ pub async fn minecraft_rust_launch_instance(
                 anyhow::anyhow!("instance is not a Minecraft Rust instance")
             })?;
     let state = theseus::State::get().await?;
-    let primary_executable =
-        ensure_instance_client(&state, &instance_dir).await?;
-    let shared_root = shared_client_dir(&state);
-    let version = resolve_instance_version(&metadata, &shared_root);
-    let (client_dir, executable) = client_root_and_executable_for_version(
-        &shared_root,
-        &primary_executable,
-        &version,
-    );
+    let version = resolve_instance_version(&metadata);
+    let (client_dir, executable) =
+        ensure_instance_client(&state, &instance_dir, &version).await?;
 
     let logs_dir = state.directories.instance_logs_dir(&metadata.instance.path);
     tokio::fs::create_dir_all(&logs_dir).await?;
