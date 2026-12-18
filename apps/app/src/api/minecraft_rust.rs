@@ -2192,21 +2192,43 @@ async fn ensure_horizon_resources(
     log_file: &LaunchLogFile,
     tail: &LaunchLogTail,
 ) -> Result<Option<PathBuf>> {
-    if let Some(resources) = marked_resources_dir(client_dir, version) {
-        return Ok(Some(resources));
+    let mut resources = marked_resources_dir(client_dir, version)
+        .or_else(|| prepared_resources_dir(client_dir, version))
+        .or_else(|| {
+            prepared_resources_dir(client_dir, FALLBACK_HORIZON_MINECRAFT_VERSION)
+        });
+
+    if resources.is_none() {
+        let _guard = HORIZON_CACHE_LOCK.lock().await;
+        resources = marked_resources_dir(client_dir, version)
+            .or_else(|| prepared_resources_dir(client_dir, version))
+            .or_else(|| {
+                prepared_resources_dir(
+                    client_dir,
+                    FALLBACK_HORIZON_MINECRAFT_VERSION,
+                )
+            });
     }
-    if let Some(resources) = prepared_resources_dir(client_dir, version) {
-        write_prepared_marker(client_dir, version, &resources);
-        return Ok(Some(resources));
+
+    if let Some(res) = &resources {
+        let selected_dir = horizon_resources_dir(client_dir, version);
+        let fallback_dir = horizon_resources_dir(
+            client_dir,
+            FALLBACK_HORIZON_MINECRAFT_VERSION,
+        );
+        let versions_to_link = ["26.3", "26.2", "26.1.2", "26.1.1", "26.1", version, FALLBACK_HORIZON_MINECRAFT_VERSION];
+        for v in versions_to_link {
+            if !v.is_empty() {
+                let target_dir = horizon_resources_dir(client_dir, v);
+                if !path_present(&target_dir) {
+                    let _ = link_directory(res, &target_dir);
+                }
+            }
+        }
+        write_prepared_marker(client_dir, version, res);
+        return Ok(Some(res.clone()));
     }
-    let _guard = HORIZON_CACHE_LOCK.lock().await;
-    if let Some(resources) = marked_resources_dir(client_dir, version) {
-        return Ok(Some(resources));
-    }
-    if let Some(resources) = prepared_resources_dir(client_dir, version) {
-        write_prepared_marker(client_dir, version, &resources);
-        return Ok(Some(resources));
-    }
+
     let marker = prepared_marker(client_dir, version);
     if marker.is_file() {
         let _ = tokio::fs::remove_file(&marker).await;
@@ -2310,9 +2332,20 @@ async fn ensure_horizon_resources(
         )
         .into());
     }
-    let resources = prepared_resources_dir(client_dir, version);
-    if let Some(resources) = &resources {
-        write_prepared_marker(client_dir, version, resources);
+    let resources = prepared_resources_dir(client_dir, version).or_else(|| {
+        prepared_resources_dir(client_dir, FALLBACK_HORIZON_MINECRAFT_VERSION)
+    });
+    if let Some(res) = &resources {
+        let versions_to_link = ["26.3", "26.2", "26.1.2", "26.1.1", "26.1", version, FALLBACK_HORIZON_MINECRAFT_VERSION];
+        for v in versions_to_link {
+            if !v.is_empty() {
+                let target_dir = horizon_resources_dir(client_dir, v);
+                if !path_present(&target_dir) {
+                    let _ = link_directory(res, &target_dir);
+                }
+            }
+        }
+        write_prepared_marker(client_dir, version, res);
     }
     Ok(resources)
 }
