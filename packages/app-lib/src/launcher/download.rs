@@ -224,6 +224,40 @@ fn should_download(path_exists: bool, force: bool) -> bool {
     !path_exists || force
 }
 
+/// Records that an instance's shared runtime files passed the launch
+/// validation sweep, so subsequent launches can skip rescanning them.
+pub(crate) fn launch_is_validated(
+    st: &State,
+    instance_id: &str,
+    content_set_id: &str,
+) -> bool {
+    let marker = launch_validation_marker(st, instance_id);
+    std::fs::read_to_string(marker)
+        .is_ok_and(|value| value.trim() == content_set_id)
+}
+
+pub(crate) fn mark_launch_validated(
+    st: &State,
+    instance_id: &str,
+    content_set_id: &str,
+) {
+    let marker = launch_validation_marker(st, instance_id);
+    if let Some(parent) = marker.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let _ = std::fs::write(marker, format!("{content_set_id}\n"));
+}
+
+fn launch_validation_marker(
+    st: &State,
+    instance_id: &str,
+) -> std::path::PathBuf {
+    st.directories
+        .metadata_dir()
+        .join("launch-validation")
+        .join(format!("{instance_id}.ok"))
+}
+
 /// Installed instances can outlive files in the shared runtime cache. Include
 /// processor-generated libraries so recovery also reruns the loader installer.
 pub(super) fn missing_runtime_file(

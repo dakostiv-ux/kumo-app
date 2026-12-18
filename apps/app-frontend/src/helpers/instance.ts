@@ -605,6 +605,10 @@ export async function run(
 	return await invoke('plugin:instance|instance_run', { instanceId, serverAddress })
 }
 
+export async function prepare_rust_client(instanceId: string): Promise<unknown> {
+	return await invoke('plugin:minecraft-rust|minecraft_rust_prepare_instance', { instanceId })
+}
+
 export async function kill(instanceId: string): Promise<void> {
 	return await invoke('plugin:instance|instance_kill', { instanceId })
 }

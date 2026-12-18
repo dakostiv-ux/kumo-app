@@ -283,6 +283,19 @@ async fn run_credentials(
         QuickPlayType::Server(_) => "QuickPlayServer",
     };
 
+    let runtime_already_validated =
+        crate::launcher::download::launch_is_validated(
+            &state,
+            &context.instance.id,
+            &context.applied_content_set.id,
+        );
+    if runtime_already_validated {
+        info!(
+            "Skipping Minecraft runtime validation for instance '{}'",
+            context.instance.id
+        );
+    }
+
     crate::minecraft_skins::flush_pending_skin_change().await?;
 
     if credentials.is_offline() {
@@ -326,6 +339,7 @@ async fn run_credentials(
         &context,
         quick_play_type,
         &state,
+        runtime_already_validated,
     )
     .await?;
 

@@ -20,7 +20,7 @@ import {
 	install_get_modpack_preview,
 	installJobInstanceId,
 } from '@/helpers/install'
-import { list } from '@/helpers/instance'
+import { list, prepare_rust_client } from '@/helpers/instance'
 import { get_loader_versions as getLoaderManifest } from '@/helpers/metadata.js'
 import type { InstanceLoader } from '@/helpers/types'
 
@@ -176,6 +176,10 @@ export function setupCreationModal(
 				iconConfig: iconPath ? getGeneratedIconConfig?.(iconPath) : null,
 				rustClient: config.rustClient.value ?? null,
 			})
+			const instanceId = installJobInstanceId(job)
+			if (instanceId && config.rustClient.value) {
+				void prepare_rust_client(instanceId).catch(() => {})
+			}
 			await navigateToCreatedInstance(job)
 		} catch (err) {
 			handleError(err as Error)

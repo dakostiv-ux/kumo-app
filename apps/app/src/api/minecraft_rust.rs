@@ -68,6 +68,75 @@ fn http_client() -> reqwest::Client {
         .unwrap_or_else(|_| reqwest::Client::new())
 }
 
+static HORIZON_CACHE_LOCK: tokio::sync::Mutex<()> =
+    tokio::sync::Mutex::const_new(());
+
+fn shared_client_dir(state: &theseus::State) -> PathBuf {
+    state
+        .directories
+        .metadata_dir()
+        .join("horizon-client")
+        .join("client")
+}
+
+fn path_is_link(path: &Path) -> bool {
+    std::fs::symlink_metadata(path)
+        .map(|meta| meta.file_type().is_symlink())
+        .unwrap_or(false)
+}
+
+fn path_present(path: &Path) -> bool {
+    std::fs::symlink_metadata(path).is_ok()
+}
+
+fn link_points_to(link: &Path, target: &Path) -> bool {
+    let (Ok(link), Ok(target)) =
+        (std::fs::canonicalize(link), std::fs::canonicalize(target))
+    else {
+        return false;
+    };
+    link == target
+}
+
+fn executable_marker(client_dir: &Path) -> PathBuf {
+    client_dir.join(".local").join(".client-executable")
+}
+
+fn cached_executable(client_dir: &Path) -> Option<PathBuf> {
+    let marker = executable_marker(client_dir);
+    let executable =
+        PathBuf::from(std::fs::read_to_string(marker).ok()?.trim());
+    (executable.is_file() && executable_matches_arch(&executable))
+        .then_some(executable)
+}
+
+fn write_executable_marker(client_dir: &Path, executable: &Path) {
+    let marker = executable_marker(client_dir);
+    if let Some(parent) = marker.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let _ = std::fs::write(marker, format!("{}\n", executable.display()));
+}
+
+fn remove_path_for_junction(path: &Path) -> Result<()> {
+    if !path_present(path) {
+        return Ok(());
+    }
+    if std::fs::remove_dir(path).is_err() {
+        std::fs::remove_dir_all(path)?;
+    }
+    Ok(())
+}
+
+async fn move_dir_contents(from: &Path, to: &Path) -> Result<()> {
+    tokio::fs::create_dir_all(to).await?;
+    let mut entries = tokio::fs::read_dir(from).await?;
+    while let Some(entry) = entries.next_entry().await? {
+        tokio::fs::rename(entry.path(), to.join(entry.file_name())).await?;
+    }
+    Ok(())
+}
+
 #[tauri::command]
 pub async fn minecraft_rust_root_dir() -> Result<PathBuf> {
     root_dir().await
@@ -457,13 +526,7 @@ fn find_executable_recursive(dir: &Path) -> Option<PathBuf> {
     executables.into_iter().next()
 }
 
-async fn ensure_instance_client(instance_dir: &Path) -> Result<PathBuf> {
-    let client_dir = instance_dir.join("rust-client");
-    tokio::fs::create_dir_all(&client_dir).await?;
-    if let Some(executable) = find_executable_recursive(&client_dir) {
-        return Ok(executable);
-    }
-
+async fn download_client_release(client_dir: &Path) -> Result<Option<PathBuf>> {
     let releases = minecraft_rust_get_releases().await?;
     for release in releases {
         let mut assets = release.assets;
@@ -486,7 +549,7 @@ async fn ensure_instance_client(instance_dir: &Path) -> Result<PathBuf> {
         if name.ends_with(".zip") {
             let file = std::fs::File::open(&archive_path)?;
             let mut archive = zip::ZipArchive::new(file)?;
-            archive.extract(&client_dir)?;
+            archive.extract(client_dir)?;
         } else if cfg!(windows) && name.ends_with(".exe") {
             tokio::fs::copy(
                 &archive_path,
@@ -500,15 +563,86 @@ async fn ensure_instance_client(instance_dir: &Path) -> Result<PathBuf> {
             continue;
         }
         let _ = tokio::fs::remove_file(&archive_path).await;
-        if let Some(executable) = find_executable_recursive(&client_dir) {
-            return Ok(executable);
+        if let Some(executable) = find_executable_recursive(client_dir) {
+            return Ok(Some(executable));
+        }
+    }
+    Ok(None)
+}
+
+async fn ensure_instance_client(
+    state: &theseus::State,
+    instance_dir: &Path,
+) -> Result<PathBuf> {
+    let shared = shared_client_dir(state);
+    let legacy = instance_dir.join("rust-client");
+
+    if let Some(executable) = cached_executable(&shared)
+        && link_points_to(&legacy, &shared)
+    {
+        return Ok(executable);
+    }
+
+    let _guard = HORIZON_CACHE_LOCK.lock().await;
+    if let Some(executable) = cached_executable(&shared)
+        && link_points_to(&legacy, &shared)
+    {
+        return Ok(executable);
+    }
+
+    if find_executable_recursive(&shared).is_none()
+        && legacy.is_dir()
+        && !path_is_link(&legacy)
+        && find_executable_recursive(&legacy).is_some()
+    {
+        if shared.exists() {
+            move_dir_contents(&legacy, &shared).await?;
+            let _ = tokio::fs::remove_dir_all(&legacy).await;
+        } else if tokio::fs::rename(&legacy, &shared).await.is_err() {
+            move_dir_contents(&legacy, &shared).await?;
+            let _ = tokio::fs::remove_dir_all(&legacy).await;
         }
     }
 
-    Err(
+    if find_executable_recursive(&shared).is_none() {
+        tokio::fs::create_dir_all(&shared).await?;
+        if download_client_release(&shared).await?.is_none() {
+            return Err(anyhow::anyhow!(
+                "no compatible Minecraft Rust client release found"
+            )
+            .into());
+        }
+    }
+
+    if !path_is_link(&legacy) {
+        let legacy_local = legacy.join(".local");
+        let shared_local = shared.join(".local");
+        if path_present(&legacy_local) && !path_present(&shared_local) {
+            let _ = tokio::fs::rename(&legacy_local, &shared_local).await;
+        }
+        let legacy_resources = legacy_local.join("horizon-client");
+        let shared_resources = shared_local.join("horizon-client");
+        if prepared_resources_dir(&shared).is_none()
+            && path_present(&legacy_resources)
+        {
+            if let Some(parent) = shared_resources.parent() {
+                let _ = tokio::fs::create_dir_all(parent).await;
+            }
+            let _ =
+                tokio::fs::rename(&legacy_resources, &shared_resources).await;
+        }
+    }
+
+    if !link_points_to(&legacy, &shared) {
+        remove_path_for_junction(&legacy)?;
+        link_directory(&shared, &legacy)?;
+    }
+
+    let executable = find_executable_recursive(&shared).ok_or_else(|| {
         anyhow::anyhow!("no compatible Minecraft Rust client release found")
-            .into(),
-    )
+    })?;
+    write_executable_marker(&shared, &executable);
+    Ok(executable)
 }
 
 #[tauri::command]
@@ -522,7 +656,63 @@ pub async fn minecraft_rust_prepare_instance(
         )
         .into());
     }
-    ensure_instance_client(&instance_dir).await
+    let state = theseus::State::get().await?;
+    let executable = ensure_instance_client(&state, &instance_dir).await?;
+    spawn_horizon_resources_prepare(instance_id);
+    Ok(executable)
+}
+
+fn spawn_horizon_resources_prepare(instance_id: String) {
+    tauri::async_runtime::spawn(async move {
+        let Ok(state) = theseus::State::get().await else {
+            return;
+        };
+        let Ok(Some(metadata)) = theseus::instance::get(&instance_id).await
+        else {
+            return;
+        };
+        let instance_dir = state
+            .directories
+            .instances_dir()
+            .join(&metadata.instance.path);
+        let logs_dir =
+            state.directories.instance_logs_dir(&metadata.instance.path);
+        if tokio::fs::create_dir_all(&logs_dir).await.is_err() {
+            return;
+        }
+        let log_path = logs_dir.join("horizon_prepare.log");
+        let Ok(mut log_file) = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(&log_path)
+        else {
+            return;
+        };
+        let header = format!(
+            "\n# Horizon resources prepare started at {}\n\n",
+            chrono::Local::now().format("%Y-%m-%d %H:%M:%S")
+        );
+        let _ = log_file.write_all(header.as_bytes());
+        let log_file = Arc::new(Mutex::new(log_file));
+        let tail = Arc::new(Mutex::new(VecDeque::new()));
+        let Ok(executable) =
+            ensure_instance_client(&state, &instance_dir).await
+        else {
+            return;
+        };
+        let Some(client_dir) = executable.parent().map(Path::to_path_buf)
+        else {
+            return;
+        };
+        let _ = ensure_horizon_resources(
+            &state,
+            &client_dir,
+            &instance_id,
+            &log_file,
+            &tail,
+        )
+        .await;
+    });
 }
 
 type LaunchLogFile = Arc<Mutex<std::fs::File>>;
@@ -606,13 +796,32 @@ fn find_prepare_executable(dir: &Path) -> Option<PathBuf> {
         })
 }
 
+fn dir_has_any_file(dir: &Path) -> bool {
+    let mut stack = vec![dir.to_path_buf()];
+    while let Some(current) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&current) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_file() {
+                return true;
+            }
+            if path.is_dir() {
+                stack.push(path);
+            }
+        }
+    }
+    false
+}
+
 fn prepared_resources_dir(client_dir: &Path) -> Option<PathBuf> {
     let base = client_dir.join(".local").join("horizon-client");
     let mut dirs = std::fs::read_dir(base)
         .ok()?
         .flatten()
         .map(|entry| entry.path())
-        .filter(|path| path.is_dir())
+        .filter(|path| path.is_dir() && dir_has_any_file(path))
         .collect::<Vec<_>>();
     dirs.sort();
     dirs.into_iter().next()
@@ -628,6 +837,12 @@ fn write_prepared_marker(client_dir: &Path, resources: &Path) {
         let _ = std::fs::create_dir_all(parent);
     }
     let _ = std::fs::write(marker, format!("{}\n", resources.display()));
+}
+
+fn marked_resources_dir(client_dir: &Path) -> Option<PathBuf> {
+    let marker = prepared_marker(client_dir);
+    let resources = PathBuf::from(std::fs::read_to_string(marker).ok()?.trim());
+    (resources.is_dir() && dir_has_any_file(&resources)).then_some(resources)
 }
 
 fn horizon_lock(client_dir: &Path) -> Option<serde_json::Value> {
@@ -1194,6 +1409,17 @@ async fn ensure_horizon_resources(
     log_file: &LaunchLogFile,
     tail: &LaunchLogTail,
 ) -> Result<Option<PathBuf>> {
+    if let Some(resources) = marked_resources_dir(client_dir) {
+        return Ok(Some(resources));
+    }
+    if let Some(resources) = prepared_resources_dir(client_dir) {
+        write_prepared_marker(client_dir, &resources);
+        return Ok(Some(resources));
+    }
+    let _guard = HORIZON_CACHE_LOCK.lock().await;
+    if let Some(resources) = marked_resources_dir(client_dir) {
+        return Ok(Some(resources));
+    }
     if let Some(resources) = prepared_resources_dir(client_dir) {
         write_prepared_marker(client_dir, &resources);
         return Ok(Some(resources));
@@ -1221,6 +1447,8 @@ async fn ensure_horizon_resources(
         .arg("--root")
         .arg(client_dir)
         .current_dir(client_dir);
+    #[cfg(windows)]
+    command.creation_flags(0x08000000);
     if let Some(lock) = horizon_lock(client_dir) {
         match horizon_prepare_inputs(
             state,
@@ -1284,13 +1512,13 @@ pub async fn minecraft_rust_launch_instance(
             .ok_or_else(|| {
                 anyhow::anyhow!("instance is not a Minecraft Rust instance")
             })?;
-    let executable = ensure_instance_client(&instance_dir).await?;
+    let state = theseus::State::get().await?;
+    let executable = ensure_instance_client(&state, &instance_dir).await?;
     let client_dir = executable
         .parent()
         .map(Path::to_path_buf)
         .unwrap_or_else(|| instance_dir.clone());
 
-    let state = theseus::State::get().await?;
     let logs_dir = state.directories.instance_logs_dir(&metadata.instance.path);
     tokio::fs::create_dir_all(&logs_dir).await?;
     let log_path = logs_dir.join("launcher_log.txt");

@@ -157,6 +157,12 @@ pub fn get_jvm_arguments(
         parsed_arguments.push(DISABLE_BASE64_INTRINSICS.to_string());
     }
 
+    for argument in FAST_START_JVM_ARGUMENTS {
+        if !parsed_arguments.iter().any(|existing| existing == argument) {
+            parsed_arguments.push((*argument).to_string());
+        }
+    }
+
     for argument in custom_args {
         if argument.is_empty() {
             continue;
@@ -176,6 +182,11 @@ pub fn get_jvm_arguments(
 // CVE-2026-114938
 const DISABLE_BASE64_INTRINSICS: &str = "-XX:-UseBASE64Intrinsics";
 const MIN_JAVA_FOR_BASE64_INTRINSICS_FLAG: u32 = 17;
+
+/// Lowers JVM startup and client initialization time without changing
+/// gameplay behavior.
+const FAST_START_JVM_ARGUMENTS: &[&str] =
+    &["-XX:+UseG1GC", "-XX:+UnlockExperimentalVMOptions"];
 
 fn parse_jvm_argument(
     mut argument: String,

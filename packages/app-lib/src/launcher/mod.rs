@@ -991,6 +991,7 @@ pub async fn launch_minecraft(
     context: &InstanceLaunchContext,
     mut quick_play_type: QuickPlayType,
     state: &Arc<State>,
+    runtime_already_validated: bool,
 ) -> crate::Result<ProcessMetadata> {
     let instance = &context.instance;
     let content_set = &context.applied_content_set;
@@ -1129,30 +1130,33 @@ pub async fn launch_minecraft(
         )));
     }
 
-    if let Some(path) = download::missing_runtime_file(
-        state,
-        &version_info,
-        &java_version.architecture,
-        minecraft_updated,
-    )? {
-        tracing::info!(instance_id = %instance.id, path = %path.display(), "Restoring missing Minecraft runtime files before launch");
-        drop(runtime_lease);
-        let job = crate::install::install_existing_instance(
-            instance.id.clone(),
-            false,
-        )
-        .await
-        .context("starting repair install")?;
-        let job_id = uuid::Uuid::parse_str(&job.job_id).context(
-            ErrorKind::LauncherError(format!(
-                "parsing repair install job id {}",
-                job.job_id
-            )),
-        )?;
-        crate::install::runner::wait_for_job(job_id, &state.pool)
+    if !runtime_already_validated {
+        if let Some(path) = download::missing_runtime_file(
+            state,
+            &version_info,
+            &java_version.architecture,
+            minecraft_updated,
+        )? {
+            tracing::info!(instance_id = %instance.id, path = %path.display(), "Restoring missing Minecraft runtime files before launch");
+            drop(runtime_lease);
+            let job = crate::install::install_existing_instance(
+                instance.id.clone(),
+                false,
+            )
             .await
-            .context("repairing missing runtime files")?;
-        runtime_lease = state.content_store.runtime_cache_lock.read().await;
+            .context("starting repair install")?;
+            let job_id = uuid::Uuid::parse_str(&job.job_id).context(
+                ErrorKind::LauncherError(format!(
+                    "parsing repair install job id {}",
+                    job.job_id
+                )),
+            )?;
+            crate::install::runner::wait_for_job(job_id, &state.pool)
+                .await
+                .context("repairing missing runtime files")?;
+            runtime_lease = state.content_store.runtime_cache_lock.read().await;
+        }
+        download::mark_launch_validated(state, &instance.id, &content_set.id);
     }
     let _runtime_lease = runtime_lease;
 

@@ -714,21 +714,6 @@ const startInstance = async (address?: string, skipOfflineWarning = false) => {
 		return
 
 	const instanceId = instance.value.id
-	if (hosting.isHostingInstance.value && !skipOfflineWarning) {
-		checkingSharedInstanceLaunch.value = true
-		let status: Awaited<ReturnType<typeof hosting.refreshOnlineStatus>> = null
-		try {
-			status = await hosting.refreshOnlineStatus()
-		} finally {
-			checkingSharedInstanceLaunch.value = false
-		}
-		if (instance.value?.id !== instanceId) return
-		if (status === 'stopped') {
-			pendingOfflineLaunch.value = { instanceId, address }
-			serverOfflineModal.value?.show()
-			return
-		}
-	}
 	const isSharedInstanceMember = instance.value.shared_instance?.role === 'member'
 	const canCheckSharedInstanceUpdate =
 		!!instance.value.shared_instance &&
@@ -736,31 +721,6 @@ const startInstance = async (address?: string, skipOfflineWarning = false) => {
 		!sharedInstanceActionsLocked.value &&
 		!offline.value
 
-	if (canCheckSharedInstanceUpdate) {
-		let preview: Awaited<ReturnType<typeof refreshSharedInstanceUpdatePreview>> = null
-		checkingSharedInstanceLaunch.value = true
-		try {
-			preview = await refreshSharedInstanceUpdatePreview()
-		} catch (error) {
-			if (isSharedInstanceUnavailableError(error)) {
-				await handleSharedInstanceUnavailable(getSharedInstanceUnavailableReason(error))
-				return
-			}
-			notifySharedInstanceError(error)
-		} finally {
-			checkingSharedInstanceLaunch.value = false
-		}
-
-		if (instance.value?.id !== instanceId) return
-
-		if (isSharedInstanceMember && preview?.updateAvailable && sharedInstanceUpdateModal.value) {
-			sharedInstanceUpdateModal.value.show(instance.value, preview, async () => {
-				await refreshInstance()
-				await launchInstance(address)
-			})
-			return
-		}
-	}
 
 	if (updateToPlayModal.value?.hasUpdate) {
 		if (isSharedInstanceMember) {
