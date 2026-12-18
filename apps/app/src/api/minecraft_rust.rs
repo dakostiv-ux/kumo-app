@@ -10,6 +10,8 @@ const RELEASES_URL: &str =
     "https://api.github.com/repos/horizon-rust/horizon/releases?per_page=10";
 const CLIENTS_DIR: &str = "clients";
 const DOWNLOADS_DIR: &str = "downloads";
+#[cfg(windows)]
+const CREATE_NO_WINDOW: u32 = 0x08000000;
 
 #[derive(Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -590,7 +592,10 @@ async fn ensure_instance_client(
         return Ok(executable);
     }
 
-    if find_executable_recursive(&shared).is_none()
+    let mut executable = cached_executable(&shared)
+        .or_else(|| find_executable_recursive(&shared));
+
+    if executable.is_none()
         && legacy.is_dir()
         && !path_is_link(&legacy)
         && find_executable_recursive(&legacy).is_some()
@@ -602,11 +607,13 @@ async fn ensure_instance_client(
             move_dir_contents(&legacy, &shared).await?;
             let _ = tokio::fs::remove_dir_all(&legacy).await;
         }
+        executable = find_executable_recursive(&shared);
     }
 
-    if find_executable_recursive(&shared).is_none() {
+    if executable.is_none() {
         tokio::fs::create_dir_all(&shared).await?;
-        if download_client_release(&shared).await?.is_none() {
+        executable = download_client_release(&shared).await?;
+        if executable.is_none() {
             return Err(anyhow::anyhow!(
                 "no compatible Minecraft Rust client release found"
             )
@@ -638,7 +645,7 @@ async fn ensure_instance_client(
         link_directory(&shared, &legacy)?;
     }
 
-    let executable = find_executable_recursive(&shared).ok_or_else(|| {
+    let executable = executable.ok_or_else(|| {
         anyhow::anyhow!("no compatible Minecraft Rust client release found")
     })?;
     write_executable_marker(&shared, &executable);
@@ -796,6 +803,10 @@ fn find_prepare_executable(dir: &Path) -> Option<PathBuf> {
         })
 }
 
+fn dir_has_any_entry(dir: &Path) -> bool {
+    std::fs::read_dir(dir).is_ok_and(|mut entries| entries.next().is_some())
+}
+
 fn dir_has_any_file(dir: &Path) -> bool {
     let mut stack = vec![dir.to_path_buf()];
     while let Some(current) = stack.pop() {
@@ -842,7 +853,7 @@ fn write_prepared_marker(client_dir: &Path, resources: &Path) {
 fn marked_resources_dir(client_dir: &Path) -> Option<PathBuf> {
     let marker = prepared_marker(client_dir);
     let resources = PathBuf::from(std::fs::read_to_string(marker).ok()?.trim());
-    (resources.is_dir() && dir_has_any_file(&resources)).then_some(resources)
+    (resources.is_dir() && dir_has_any_entry(&resources)).then_some(resources)
 }
 
 fn horizon_lock(client_dir: &Path) -> Option<serde_json::Value> {
@@ -1448,7 +1459,7 @@ async fn ensure_horizon_resources(
         .arg(client_dir)
         .current_dir(client_dir);
     #[cfg(windows)]
-    command.creation_flags(0x08000000);
+    command.creation_flags(CREATE_NO_WINDOW);
     if let Some(lock) = horizon_lock(client_dir) {
         match horizon_prepare_inputs(
             state,
@@ -1491,10 +1502,11 @@ async fn ensure_horizon_resources(
         )
         .into());
     }
-    if let Some(resources) = prepared_resources_dir(client_dir) {
-        write_prepared_marker(client_dir, &resources);
+    let resources = prepared_resources_dir(client_dir);
+    if let Some(resources) = &resources {
+        write_prepared_marker(client_dir, resources);
     }
-    Ok(prepared_resources_dir(client_dir))
+    Ok(resources)
 }
 
 #[tauri::command]

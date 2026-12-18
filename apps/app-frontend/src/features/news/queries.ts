@@ -3,7 +3,7 @@ import { queryOptions } from '@tanstack/vue-query'
 
 const articles: NewsArticle[] = [
 	{
-		path: 'https://kumo.app/news',
+		path: '/',
 		thumbnail: '',
 		title: 'Welcome to Kumo app',
 		summary: 'News and updates from Kumo app.',

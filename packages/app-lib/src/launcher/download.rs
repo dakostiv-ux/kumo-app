@@ -224,28 +224,61 @@ fn should_download(path_exists: bool, force: bool) -> bool {
     !path_exists || force
 }
 
+/// Identifies the runtime files an instance needs, so a marker written for one
+/// game version or loader does not validate a different runtime.
+pub(crate) fn launch_validation_key(
+    content_set: &crate::state::instances::ContentSet,
+) -> String {
+    format!(
+        "{}:{}:{}:{}",
+        content_set.id,
+        content_set.game_version,
+        content_set.loader.as_str(),
+        content_set.loader_version.as_deref().unwrap_or_default()
+    )
+}
+
 /// Records that an instance's shared runtime files passed the launch
 /// validation sweep, so subsequent launches can skip rescanning them.
 pub(crate) fn launch_is_validated(
     st: &State,
     instance_id: &str,
-    content_set_id: &str,
+    validation_key: &str,
 ) -> bool {
+    if validation_key.is_empty() {
+        return false;
+    }
     let marker = launch_validation_marker(st, instance_id);
     std::fs::read_to_string(marker)
-        .is_ok_and(|value| value.trim() == content_set_id)
+        .is_ok_and(|value| value.trim() == validation_key)
 }
 
 pub(crate) fn mark_launch_validated(
     st: &State,
     instance_id: &str,
-    content_set_id: &str,
+    validation_key: &str,
 ) {
-    let marker = launch_validation_marker(st, instance_id);
-    if let Some(parent) = marker.parent() {
-        let _ = std::fs::create_dir_all(parent);
+    if validation_key.is_empty() {
+        return;
     }
-    let _ = std::fs::write(marker, format!("{content_set_id}\n"));
+    let marker = launch_validation_marker(st, instance_id);
+    if let Some(parent) = marker.parent()
+        && let Err(error) = std::fs::create_dir_all(parent)
+    {
+        tracing::warn!(
+            instance_id,
+            path = %parent.display(),
+            "Failed to create launch validation marker directory: {error}"
+        );
+        return;
+    }
+    if let Err(error) = std::fs::write(&marker, format!("{validation_key}\n")) {
+        tracing::warn!(
+            instance_id,
+            path = %marker.display(),
+            "Failed to write launch validation marker: {error}"
+        );
+    }
 }
 
 fn launch_validation_marker(

@@ -1156,7 +1156,11 @@ pub async fn launch_minecraft(
                 .context("repairing missing runtime files")?;
             runtime_lease = state.content_store.runtime_cache_lock.read().await;
         }
-        download::mark_launch_validated(state, &instance.id, &content_set.id);
+        download::mark_launch_validated(
+            state,
+            &instance.id,
+            &download::launch_validation_key(content_set),
+        );
     }
     let _runtime_lease = runtime_lease;
 

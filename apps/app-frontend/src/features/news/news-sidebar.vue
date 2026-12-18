@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import { ButtonLink, defineMessages, NewsArticleCard, useVIntl } from '@modrinth/ui'
+import { defineMessages, NewsArticleCard, useVIntl } from '@modrinth/ui'
 import { useQuery } from '@tanstack/vue-query'
 import { watch } from 'vue'
-
-import kumoLogo from '@/assets/kumo-icon-dark.png?url'
 
 import { newsArticlesQueryOptions } from './queries'
 
@@ -12,10 +10,6 @@ const messages = defineMessages({
 	news: {
 		id: 'app.news.title',
 		defaultMessage: 'Kumo app news',
-	},
-	viewAllNews: {
-		id: 'app.news.view-all',
-		defaultMessage: 'View all news',
 	},
 })
 
@@ -36,17 +30,6 @@ watch(error, (error) => {
 		</h3>
 		<div class="space-y-4 flex flex-col items-center w-full">
 			<NewsArticleCard v-for="item in news" :key="item.path" :article="item" />
-			<ButtonLink
-				type="colored"
-				color="brand"
-				size="xl"
-				href="https://kumo.app/news"
-				target="_blank"
-				class="my-4"
-			>
-				<img :src="kumoLogo" alt="Kumo app" class="h-5 w-5" />
-				{{ formatMessage(messages.viewAllNews) }}
-			</ButtonLink>
 		</div>
 	</div>
 </template>

@@ -1915,7 +1915,7 @@ async function installUpdate() {
 setAppUpdateActions({
 	download: downloadAvailableUpdate,
 	install: installUpdate,
-	changelog: () => openUrl('https://kumo.app/news/changelog?filter=app'),
+	changelog: () => router.push('/'),
 })
 
 async function openModrinthProjectLinkInApp(parsed) {

@@ -283,11 +283,15 @@ async fn run_credentials(
         QuickPlayType::Server(_) => "QuickPlayServer",
     };
 
+    let runtime_validation_key =
+        crate::launcher::download::launch_validation_key(
+            &context.applied_content_set,
+        );
     let runtime_already_validated =
         crate::launcher::download::launch_is_validated(
             &state,
             &context.instance.id,
-            &context.applied_content_set.id,
+            &runtime_validation_key,
         );
     if runtime_already_validated {
         info!(
