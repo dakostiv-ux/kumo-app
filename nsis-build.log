@@ -1,0 +1,1401 @@
+$ tauri build --bundles nsis
+        Info `tauri-build` dependency has workspace inheritance enabled. The features array won't be automatically rewritten. Expected features: []
+        Info `tauri` dependency has workspace inheritance enabled. The features array won't be automatically rewritten. Expected features: [macos-private-api, protocol-asset]
+        Info Looking up installed tauri packages to check mismatched versions...
+     Running beforeBuildCommand `pnpm turbo run build --filter=@modrinth/app-frontend`
+
+   • turbo 2.11.5
+   • Packages in scope: @modrinth/app-frontend
+   • Running build in 1 package
+   • Remote caching disabled
+
+//:i18n:coverage: cache miss, executing 5ce0ec68ab279b5f
+//:i18n:coverage: $ node scripts/run.mjs coverage-i18n --write packages/ui/src/layouts/wrapped/settings/language-settings/language-settings-coverage.generated.ts --quiet
+@modrinth/api-client:build: cache miss, executing 42764a0e66570d6c
+@modrinth/api-client:build: $ pnpm run clean && node esbuild.config.mjs
+@modrinth/api-client:build: $ node --eval "require('node:fs').rmSync('dist', { recursive: true, force: true })"
+@modrinth/api-client:build: 
+@modrinth/api-client:build: [unplugin:dts] Start generate declaration files...
+@modrinth/api-client:build: [unplugin:dts] Start bundling declaration files...
+@modrinth/api-client:build: Analysis will use the bundled TypeScript version 5.9.3
+@modrinth/api-client:build: [unplugin:dts] Declaration files built in 2628ms.
+@modrinth/api-client:build: 
+@modrinth/app-frontend:build: cache miss, executing d3bc2b2b89e9ee1b
+@modrinth/app-frontend:build: $ vue-tsc --noEmit && vite build
+@modrinth/app-frontend:build: vite v8.0.3 building client environment for production...
+@modrinth/app-frontend:build: [2K
+@modrinth/app-frontend:build: transforming...✓ 4139 modules transformed.
+@modrinth/app-frontend:build: rendering chunks...
+@modrinth/app-frontend:build: computing gzip size...
+@modrinth/app-frontend:build: dist/assets/michael-_EI9zTLZ.png                              4.93 kB
+@modrinth/app-frontend:build: dist/assets/minecraft_server_icon-CoIOGspJ.png                6.73 kB
+@modrinth/app-frontend:build: dist/index.html                                              10.07 kB │ gzip:   2.11 kB
+@modrinth/app-frontend:build: dist/assets/prospector-91LBduqz.png                          10.82 kB
+@modrinth/app-frontend:build: dist/assets/geometrically-CDQfhNqt.png                       13.63 kB
+@modrinth/app-frontend:build: dist/assets/modrinth-smp-CBPBwN4s.png                        16.61 kB
+@modrinth/app-frontend:build: dist/assets/ears-mod-Dxq3wybd.png                            18.56 kB
+@modrinth/app-frontend:build: dist/assets/boris-Dhtfd0Tv.png                               23.65 kB
+@modrinth/app-frontend:build: dist/assets/fetch-CcR5N5_6.png                               27.09 kB
+@modrinth/app-frontend:build: dist/assets/imb11-Dx7FLMAK.png                               27.30 kB
+@modrinth/app-frontend:build: dist/assets/index-C83tY6CP.json                              28.08 kB │ gzip:   5.70 kB
+@modrinth/app-frontend:build: dist/assets/saya-CKoias3q.png                                28.62 kB
+@modrinth/app-frontend:build: dist/assets/index-Dw-CNZy_.json                              28.85 kB │ gzip:   5.92 kB
+@modrinth/app-frontend:build: dist/assets/angry-BwOlavtt.webp                              29.55 kB
+@modrinth/app-frontend:build: dist/assets/sobbing-DAGQesoO.webp                            30.35 kB
+@modrinth/app-frontend:build: dist/assets/intercom_bubble_icon-CZoAkR_K.png                32.34 kB
+@modrinth/app-frontend:build: dist/assets/annoyed-BhLJVpJY.webp                            33.01 kB
+@modrinth/app-frontend:build: dist/assets/sad-Ao3iPqLA.webp                                34.00 kB
+@modrinth/app-frontend:build: dist/assets/sleeping-BTA-8PPk.webp                           34.08 kB
+@modrinth/app-frontend:build: dist/assets/index-BFBZ26Bq.json                              34.87 kB │ gzip:   6.75 kB
+@modrinth/app-frontend:build: dist/assets/index-lRAYXeR6.json                              35.36 kB │ gzip:   6.88 kB
+@modrinth/app-frontend:build: dist/assets/josh-BALIVi12.png                                38.44 kB
+@modrinth/app-frontend:build: dist/assets/laughing-DeOt2D5I.webp                           38.76 kB
+@modrinth/app-frontend:build: dist/assets/index-DkyETAvx.json                              40.68 kB │ gzip:   8.22 kB
+@modrinth/app-frontend:build: dist/assets/index-DN9_3WHi.json                              40.89 kB │ gzip:   6.79 kB
+@modrinth/app-frontend:build: dist/assets/thinking-n4DEenOh.webp                           41.35 kB
+@modrinth/app-frontend:build: dist/assets/index-CuZAybOh.json                              42.30 kB │ gzip:   8.61 kB
+@modrinth/app-frontend:build: dist/assets/excited-CdX6dbtq.webp                            42.68 kB
+@modrinth/app-frontend:build: dist/assets/waving-Bo3gtURY.webp                             43.18 kB
+@modrinth/app-frontend:build: dist/assets/confused-DV57Xvjg.webp                           44.56 kB
+@modrinth/app-frontend:build: dist/assets/tiny-potato-BpzR58ge.png                         48.31 kB
+@modrinth/app-frontend:build: dist/assets/steve-look-up-left-DWgx5Gxk.webp                 51.02 kB
+@modrinth/app-frontend:build: dist/assets/index-JjAz48JX.json                              52.47 kB │ gzip:  10.31 kB
+@modrinth/app-frontend:build: dist/assets/index-L8i2SvA0.json                              52.51 kB │ gzip:  10.51 kB
+@modrinth/app-frontend:build: dist/assets/index-DOH53Qxj.json                              56.67 kB │ gzip:  10.35 kB
+@modrinth/app-frontend:build: dist/assets/index-Dl0dAJWZ.json                              60.97 kB │ gzip:  10.54 kB
+@modrinth/app-frontend:build: dist/assets/index-VgL3upSE.json                              63.54 kB │ gzip:  12.10 kB
+@modrinth/app-frontend:build: dist/assets/index-ANQ9rsY-.json                              65.02 kB │ gzip:  11.50 kB
+@modrinth/app-frontend:build: dist/assets/index-WMQfEK-q.json                              67.11 kB │ gzip:  11.97 kB
+@modrinth/app-frontend:build: dist/assets/index-oKb1Zsyg.json                              68.77 kB │ gzip:  10.74 kB
+@modrinth/app-frontend:build: dist/assets/cake-BcWH_kco.png                                69.50 kB
+@modrinth/app-frontend:build: dist/assets/wrench-rinth-BgT-aObD.png                        73.48 kB
+@modrinth/app-frontend:build: dist/assets/pickaxe-Dg2owcuq.png                             73.66 kB
+@modrinth/app-frontend:build: dist/assets/index-B_LwiOE1.json                              75.87 kB │ gzip:  13.47 kB
+@modrinth/app-frontend:build: dist/assets/lantern-CfRp_8i5.png                             76.03 kB
+@modrinth/app-frontend:build: dist/assets/fabric-BhDtYH1O.png                              78.73 kB
+@modrinth/app-frontend:build: dist/assets/index-CtJh5HTu.json                              79.34 kB │ gzip:  14.40 kB
+@modrinth/app-frontend:build: dist/assets/forge-C5kLBCcb.png                               80.66 kB
+@modrinth/app-frontend:build: dist/assets/skeleton-mD_51IcE.png                            80.69 kB
+@modrinth/app-frontend:build: dist/assets/index-mN4c9UT0.json                              80.84 kB │ gzip:  14.16 kB
+@modrinth/app-frontend:build: dist/assets/skillet-C6spv2t9.png                             81.14 kB
+@modrinth/app-frontend:build: dist/assets/grass-block-BeEYI7ru.png                         82.66 kB
+@modrinth/app-frontend:build: dist/assets/invite-bg-E_WomRfx.webp                          83.23 kB
+@modrinth/app-frontend:build: dist/assets/index-CUSciACF.json                              83.26 kB │ gzip:  14.35 kB
+@modrinth/app-frontend:build: dist/assets/gizmo-cUhJClOE.png                               85.29 kB
+@modrinth/app-frontend:build: dist/assets/index-7r2F3YQu.json                              86.96 kB │ gzip:  16.04 kB
+@modrinth/app-frontend:build: dist/assets/orb-JXmPQUrs.png                                 87.75 kB
+@modrinth/app-frontend:build: dist/assets/poke-ball-DGtxW4xn.png                           89.92 kB
+@modrinth/app-frontend:build: dist/assets/sword-LpnTxmax.png                               90.22 kB
+@modrinth/app-frontend:build: dist/assets/zombie-Ba_vihGG.png                              90.52 kB
+@modrinth/app-frontend:build: dist/assets/cooking-pot-BuirdiXR.png                         93.02 kB
+@modrinth/app-frontend:build: dist/assets/neoforge-zgeivVT4.png                            97.40 kB
+@modrinth/app-frontend:build: dist/assets/moobloom-EWlzSvtA.png                            98.19 kB
+@modrinth/app-frontend:build: dist/assets/ender-dragon-DO4nRbu6.png                        98.39 kB
+@modrinth/app-frontend:build: dist/assets/sculk-sensor-B7ply6xt.png                       101.67 kB
+@modrinth/app-frontend:build: dist/assets/terminal-i5puC2nh.png                           102.17 kB
+@modrinth/app-frontend:build: dist/assets/campfire-8SUWPh-P.png                           102.41 kB
+@modrinth/app-frontend:build: dist/assets/blue-shark-Bjej1Apv.png                         104.75 kB
+@modrinth/app-frontend:build: dist/assets/space-helmet-B9B7-vyM.png                       106.52 kB
+@modrinth/app-frontend:build: dist/assets/brown-bear-C2XkLJAd.png                         107.64 kB
+@modrinth/app-frontend:build: dist/assets/index-XoQ3vH-a.json                             110.38 kB │ gzip:  19.49 kB
+@modrinth/app-frontend:build: dist/assets/chest-C2fjANKp.png                              110.81 kB
+@modrinth/app-frontend:build: dist/assets/wrench-BsKv-0Qg.png                             112.80 kB
+@modrinth/app-frontend:build: dist/assets/slime-block-B-FYu_F2.png                        113.24 kB
+@modrinth/app-frontend:build: dist/assets/ender-chest-CfJAn2Qn.png                        115.48 kB
+@modrinth/app-frontend:build: dist/assets/cogwheel-BJuxz2XC.png                           121.57 kB
+@modrinth/app-frontend:build: dist/assets/mr-pack-nx-Fx_6q.png                            123.31 kB
+@modrinth/app-frontend:build: dist/assets/quilt-BwkhgTLP.png                              124.22 kB
+@modrinth/app-frontend:build: dist/assets/creeper-hEHvNmuS.png                            125.44 kB
+@modrinth/app-frontend:build: dist/assets/redstone-block-rGrfCRmS.png                     125.73 kB
+@modrinth/app-frontend:build: dist/assets/beacon-BnRD5O9o.png                             127.36 kB
+@modrinth/app-frontend:build: dist/assets/tire-DmRgDkLV.png                               130.22 kB
+@modrinth/app-frontend:build: dist/assets/couch-BH8XzJMg.png                              130.60 kB
+@modrinth/app-frontend:build: dist/assets/oxygen-distributor-C5fWGItY.png                 130.80 kB
+@modrinth/app-frontend:build: dist/assets/slim-player-D3xiRWD7.gltf                       131.09 kB
+@modrinth/app-frontend:build: dist/assets/classic-player-BVY2DxI2.gltf                    131.10 kB
+@modrinth/app-frontend:build: dist/assets/globe-D9f9j6kT.png                              131.45 kB
+@modrinth/app-frontend:build: dist/assets/furnace-DRbbZ1P8.png                            135.31 kB
+@modrinth/app-frontend:build: dist/assets/index-CjjZ4Ih8.json                             136.18 kB │ gzip:  25.68 kB
+@modrinth/app-frontend:build: dist/assets/index-D48g2VQv.json                             137.03 kB │ gzip:  25.25 kB
+@modrinth/app-frontend:build: dist/assets/index-BY7pK9FN.json                             139.09 kB │ gzip:  24.51 kB
+@modrinth/app-frontend:build: dist/assets/enchanting-table-1T5g9cfX.png                   140.56 kB
+@modrinth/app-frontend:build: dist/assets/bookshelf-BrMUoYkc.png                          141.09 kB
+@modrinth/app-frontend:build: dist/assets/crafting-table-Cmq0942s.png                     142.56 kB
+@modrinth/app-frontend:build: dist/assets/sticky-piston-hT7g16_D.png                      146.43 kB
+@modrinth/app-frontend:build: dist/assets/backpack-XEeFloth.png                           146.72 kB
+@modrinth/app-frontend:build: dist/assets/tnt-7JN9AYqN.png                                147.01 kB
+@modrinth/app-frontend:build: dist/assets/server-invite-friends-BbPTPUcM.png              151.75 kB
+@modrinth/app-frontend:build: dist/assets/index-Bu2AsP0n.json                             153.31 kB │ gzip:  25.01 kB
+@modrinth/app-frontend:build: dist/assets/index-C_Ef_on_.json                             155.97 kB │ gzip:  25.37 kB
+@modrinth/app-frontend:build: dist/assets/index-BF62kv_8.json                             157.99 kB │ gzip:  29.46 kB
+@modrinth/app-frontend:build: dist/assets/index-CDDXoXKt.json                             158.50 kB │ gzip:  30.29 kB
+@modrinth/app-frontend:build: dist/assets/index-C42f2aS5.json                             158.92 kB │ gzip:  28.79 kB
+@modrinth/app-frontend:build: dist/assets/index-DFwXWb7W.json                             163.82 kB │ gzip:  29.09 kB
+@modrinth/app-frontend:build: dist/assets/engine-p1imBGgL.png                             164.54 kB
+@modrinth/app-frontend:build: dist/assets/command-block-Cmh2j4BK.png                      165.17 kB
+@modrinth/app-frontend:build: dist/assets/index-bmERTwnM.json                             165.79 kB │ gzip:  28.44 kB
+@modrinth/app-frontend:build: dist/assets/index-CjAzz_u8.json                             166.25 kB │ gzip:  28.47 kB
+@modrinth/app-frontend:build: dist/assets/pancakes-voG39ffE.png                           169.97 kB
+@modrinth/app-frontend:build: dist/assets/index-Dc_2fYRE.json                             170.56 kB │ gzip:  29.86 kB
+@modrinth/app-frontend:build: dist/assets/index-xJh4_Dae.json                             171.36 kB │ gzip:  29.91 kB
+@modrinth/app-frontend:build: dist/assets/index-CXcPgMvc.json                             171.53 kB │ gzip:  30.34 kB
+@modrinth/app-frontend:build: dist/assets/index-odveh2PB.json                             171.79 kB │ gzip:  29.96 kB
+@modrinth/app-frontend:build: dist/assets/index-iYX1-ktn.json                             172.17 kB │ gzip:  30.34 kB
+@modrinth/app-frontend:build: dist/assets/index-BUInCABK.json                             173.26 kB │ gzip:  30.53 kB
+@modrinth/app-frontend:build: dist/assets/index-DSoB1kAw.json                             173.34 kB │ gzip:  30.44 kB
+@modrinth/app-frontend:build: dist/assets/index-Bcl7s-1u.json                             173.57 kB │ gzip:  31.52 kB
+@modrinth/app-frontend:build: dist/assets/index-DaoyupvQ.json                             174.25 kB │ gzip:  30.77 kB
+@modrinth/app-frontend:build: dist/assets/index-C7zxUkNc.json                             188.31 kB │ gzip:  32.04 kB
+@modrinth/app-frontend:build: dist/assets/server-play-demo-6HLnxbbT.webp                  189.43 kB
+@modrinth/app-frontend:build: dist/assets/index-CmQmrKoI.json                             189.65 kB │ gzip:  33.06 kB
+@modrinth/app-frontend:build: dist/assets/index-CoMhy7Ym.json                             199.67 kB │ gzip:  33.37 kB
+@modrinth/app-frontend:build: dist/assets/index-DlycugC9.json                             205.71 kB │ gzip:  35.89 kB
+@modrinth/app-frontend:build: dist/assets/index-P117qj_P.json                             232.58 kB │ gzip:  40.50 kB
+@modrinth/app-frontend:build: dist/assets/index-sOYq1fF7.json                             234.85 kB │ gzip:  39.12 kB
+@modrinth/app-frontend:build: dist/assets/index-D2cZE_ZI.json                             240.12 kB │ gzip:  41.36 kB
+@modrinth/app-frontend:build: dist/assets/index-Bz1qNnYk.json                             252.42 kB │ gzip:  41.57 kB
+@modrinth/app-frontend:build: dist/assets/index-DgEXGpFW.json                             255.55 kB │ gzip:  43.31 kB
+@modrinth/app-frontend:build: dist/assets/index-fk5M8tQe.json                             265.57 kB │ gzip:  45.05 kB
+@modrinth/app-frontend:build: dist/assets/index-DPLOvD4F.json                             267.37 kB │ gzip:  47.20 kB
+@modrinth/app-frontend:build: dist/assets/index-CS5yPc2P.json                             270.25 kB │ gzip:  47.58 kB
+@modrinth/app-frontend:build: dist/assets/cube-FjxyQgGa.png                               276.32 kB
+@modrinth/app-frontend:build: dist/assets/index-B_RRmUR3.json                             290.71 kB │ gzip:  53.34 kB
+@modrinth/app-frontend:build: dist/assets/index-CeHvb4WO.json                             298.87 kB │ gzip:  49.73 kB
+@modrinth/app-frontend:build: dist/assets/index-BP1flW90.json                             298.97 kB │ gzip:  47.54 kB
+@modrinth/app-frontend:build: dist/assets/index-DFo7ZYkd.json                             307.84 kB │ gzip:  52.51 kB
+@modrinth/app-frontend:build: dist/assets/index-CyF44qdb.json                             308.19 kB │ gzip:  53.79 kB
+@modrinth/app-frontend:build: dist/assets/index-BnVMlW0-.json                             308.80 kB │ gzip:  52.48 kB
+@modrinth/app-frontend:build: dist/assets/index-BUk1Fa8W.json                             308.83 kB │ gzip:  51.97 kB
+@modrinth/app-frontend:build: dist/assets/index-D416Tv55.json                             309.23 kB │ gzip:  52.51 kB
+@modrinth/app-frontend:build: dist/assets/index-CiNm1b7b.json                             310.49 kB │ gzip:  52.91 kB
+@modrinth/app-frontend:build: dist/assets/index-fFJ4yOHv.json                             311.22 kB │ gzip:  52.81 kB
+@modrinth/app-frontend:build: dist/assets/index-DENDGNuQ.json                             338.16 kB │ gzip:  56.19 kB
+@modrinth/app-frontend:build: dist/assets/cube-light-LjvxPjsF.webp                        341.87 kB
+@modrinth/app-frontend:build: dist/assets/index-CxYBk2mT.json                             357.05 kB │ gzip:  57.64 kB
+@modrinth/app-frontend:build: dist/assets/index-CCSJEHOT.json                             376.91 kB │ gzip:  61.22 kB
+@modrinth/app-frontend:build: dist/assets/kumo-icon-dark-BpYFqjV5.png                     576.02 kB
+@modrinth/app-frontend:build: dist/assets/kumo-icon-light-DsHLZ2p9.png                    658.25 kB
+@modrinth/app-frontend:build: dist/assets/icon-texture-CE23Oui4.png                       959.04 kB
+@modrinth/app-frontend:build: dist/assets/server-play-demo-C99zpRN7.webm                5,826.39 kB
+@modrinth/app-frontend:build: dist/assets/Version-DJnMYK7Q.css                              0.04 kB │ gzip:   0.06 kB
+@modrinth/app-frontend:build: dist/assets/InputFrame-BD7ivYNn.css                           0.04 kB │ gzip:   0.06 kB
+@modrinth/app-frontend:build: dist/assets/Checkbox-BdfxInj5.css                             0.06 kB │ gzip:   0.07 kB
+@modrinth/app-frontend:build: dist/assets/screenshots-page-JTEz7u1n.css                     0.07 kB │ gzip:   0.09 kB
+@modrinth/app-frontend:build: dist/assets/FilterPills-C_D5dLny.css                          0.08 kB │ gzip:   0.09 kB
+@modrinth/app-frontend:build: dist/assets/ServerStatCard-Cwmp4Wae.css                       0.08 kB │ gzip:   0.09 kB
+@modrinth/app-frontend:build: dist/assets/server-install-content-D2JmpreO.css               0.08 kB │ gzip:   0.09 kB
+@modrinth/app-frontend:build: dist/assets/layout-kQbOvJDw.css                               0.09 kB │ gzip:   0.09 kB
+@modrinth/app-frontend:build: dist/assets/UpdateAvailableDialog-CA5Qe9E3.css                0.17 kB │ gzip:   0.11 kB
+@modrinth/app-frontend:build: dist/assets/SkinPreviewRendererImpl-Bm-8tBzM.css              0.17 kB │ gzip:   0.15 kB
+@modrinth/app-frontend:build: dist/assets/backups-page-QI3EgMMt.css                         0.23 kB │ gzip:   0.16 kB
+@modrinth/app-frontend:build: dist/assets/Card-CL5IxwSO.css                                 0.23 kB │ gzip:   0.15 kB
+@modrinth/app-frontend:build: dist/assets/Admonition-Bzq1z6CK.css                           0.28 kB │ gzip:   0.18 kB
+@modrinth/app-frontend:build: dist/assets/overview-page-Co4R5QaK.css                        0.30 kB │ gzip:   0.20 kB
+@modrinth/app-frontend:build: dist/assets/ReadyTransition-CXLWLAQi.css                      0.34 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/managed-content-BdJLVvbL.css                      0.40 kB │ gzip:   0.26 kB
+@modrinth/app-frontend:build: dist/assets/Accordion-HLDTLYd0.css                            0.40 kB │ gzip:   0.19 kB
+@modrinth/app-frontend:build: dist/assets/SurveyPopup-DDURxY4X.css                          0.41 kB │ gzip:   0.20 kB
+@modrinth/app-frontend:build: dist/assets/synced-packs-modal-BBJTRDNw.css                   0.46 kB │ gzip:   0.18 kB
+@modrinth/app-frontend:build: dist/assets/Chips-EzQAigD_.css                                0.46 kB │ gzip:   0.24 kB
+@modrinth/app-frontend:build: dist/assets/MultiSelect-CgaKGi0F.css                          0.50 kB │ gzip:   0.24 kB
+@modrinth/app-frontend:build: dist/assets/i18n-debug-COpGyEac.css                           0.51 kB │ gzip:   0.30 kB
+@modrinth/app-frontend:build: dist/assets/ContentCardTable-OaLCDAjO.css                     0.52 kB │ gzip:   0.21 kB
+@modrinth/app-frontend:build: dist/assets/Gallery-DB7_wyhe.css                              0.53 kB │ gzip:   0.26 kB
+@modrinth/app-frontend:build: dist/assets/Combobox-Bo4MRvua.css                             0.62 kB │ gzip:   0.23 kB
+@modrinth/app-frontend:build: dist/assets/page-header-metadata-item-BrgBMVeT.css            0.65 kB │ gzip:   0.26 kB
+@modrinth/app-frontend:build: dist/assets/DropdownFilterBar-DPfiKjJ5.css                    0.69 kB │ gzip:   0.27 kB
+@modrinth/app-frontend:build: dist/assets/WorldItem-DtT-qTEW.css                            0.73 kB │ gzip:   0.34 kB
+@modrinth/app-frontend:build: dist/assets/User-oUeHcmi-.css                                 0.74 kB │ gzip:   0.31 kB
+@modrinth/app-frontend:build: dist/assets/TabbedModal-q9J2Ifkw.css                          0.84 kB │ gzip:   0.34 kB
+@modrinth/app-frontend:build: dist/assets/icon-editor-modal-CE9W61Mp.css                    0.84 kB │ gzip:   0.30 kB
+@modrinth/app-frontend:build: dist/assets/creation-flow-modal-o0uDW-Le.css                  0.99 kB │ gzip:   0.34 kB
+@modrinth/app-frontend:build: dist/assets/Avatar-DgZDvDdL.css                               1.10 kB │ gzip:   0.42 kB
+@modrinth/app-frontend:build: dist/assets/Button-BrJ3fd1o.css                               1.13 kB │ gzip:   0.45 kB
+@modrinth/app-frontend:build: dist/assets/duration-Cr3MZvej.css                             1.16 kB │ gzip:   0.42 kB
+@modrinth/app-frontend:build: dist/assets/QuickInstanceSwitcher-CHRx98f2.css                1.31 kB │ gzip:   0.34 kB
+@modrinth/app-frontend:build: dist/assets/layout-C4sSivKf.css                               1.34 kB │ gzip:   0.45 kB
+@modrinth/app-frontend:build: dist/assets/app-settings-modal-03i0l8c0.css                   1.38 kB │ gzip:   0.45 kB
+@modrinth/app-frontend:build: dist/assets/FloatingActionBar-CDetUDZ-.css                    1.48 kB │ gzip:   0.48 kB
+@modrinth/app-frontend:build: dist/assets/Index-DmSxsADi.css                                1.52 kB │ gzip:   0.60 kB
+@modrinth/app-frontend:build: dist/assets/ButtonMenuSubmenu-BzPMedzA.css                    1.75 kB │ gzip:   0.39 kB
+@modrinth/app-frontend:build: dist/assets/layout-CZqZxEhW.css                               1.75 kB │ gzip:   0.62 kB
+@modrinth/app-frontend:build: dist/assets/Versions-AUiJeJ1M.css                             1.76 kB │ gzip:   0.54 kB
+@modrinth/app-frontend:build: dist/assets/layout-ojoKyHPY.css                               1.76 kB │ gzip:   0.56 kB
+@modrinth/app-frontend:build: dist/assets/SplitButton-e2RgmOtU.css                          1.80 kB │ gzip:   0.33 kB
+@modrinth/app-frontend:build: dist/assets/browse-page-5rhAgv2O.css                          1.86 kB │ gzip:   0.56 kB
+@modrinth/app-frontend:build: dist/assets/Slider-CNAQ1QaQ.css                               1.99 kB │ gzip:   0.53 kB
+@modrinth/app-frontend:build: dist/assets/access-page-DOYU0pCR.css                          2.00 kB │ gzip:   0.53 kB
+@modrinth/app-frontend:build: dist/assets/CollapsibleAdmonition-jHjH2U4m.css                2.01 kB │ gzip:   0.33 kB
+@modrinth/app-frontend:build: dist/assets/ProjectCardList-BIquLNyn.css                      2.57 kB │ gzip:   0.68 kB
+@modrinth/app-frontend:build: dist/assets/servers-page-C9zT8S8U.css                         2.76 kB │ gzip:   0.76 kB
+@modrinth/app-frontend:build: dist/assets/SmartClickable-DOUJR75o.css                       3.35 kB │ gzip:   0.44 kB
+@modrinth/app-frontend:build: dist/assets/NewModal-BEEMxE3G.css                             3.41 kB │ gzip:   0.96 kB
+@modrinth/app-frontend:build: dist/assets/MarkdownEditorImpl-D4iufFDT.css                   3.48 kB │ gzip:   0.99 kB
+@modrinth/app-frontend:build: dist/assets/image-viewer-editor-BflMCxFh.css                  3.75 kB │ gzip:   0.82 kB
+@modrinth/app-frontend:build: dist/assets/Index-CFCrC5Wc.css                                3.96 kB │ gzip:   1.21 kB
+@modrinth/app-frontend:build: dist/assets/Skins-aiBEPWnX.css                                4.17 kB │ gzip:   1.28 kB
+@modrinth/app-frontend:build: dist/assets/xterm-CJdt64tq.css                                4.25 kB │ gzip:   1.03 kB
+@modrinth/app-frontend:build: dist/assets/overlayscrollbars-DE67Uw0U.css                   14.51 kB │ gzip:   2.58 kB
+@modrinth/app-frontend:build: dist/assets/DatePicker-CL2VBPE8.css                          30.92 kB │ gzip:   4.66 kB
+@modrinth/app-frontend:build: dist/assets/core-C6toGoY9.css                                51.70 kB │ gzip:  10.00 kB
+@modrinth/app-frontend:build: dist/assets/index-Dgo4F-JM.css                              217.83 kB │ gzip:  36.78 kB
+@modrinth/app-frontend:build: dist/assets/queryOptions-CNGdpcJU.js                          0.03 kB │ gzip:   0.05 kB
+@modrinth/app-frontend:build: dist/assets/debug-logger-C07in1ms.js                          0.04 kB │ gzip:   0.06 kB
+@modrinth/app-frontend:build: dist/assets/dist-js-DU7Ho-1s.js                               0.06 kB │ gzip:   0.07 kB
+@modrinth/app-frontend:build: dist/assets/ModrinthAccountRequiredModal-CBGQ1R9p.js          0.06 kB │ gzip:   0.07 kB
+@modrinth/app-frontend:build: dist/assets/InstanceIconEditorModal-BmtHR_H_.js               0.07 kB │ gzip:   0.09 kB
+@modrinth/app-frontend:build: dist/assets/file-picker-DmYfsOCn.js                           0.08 kB │ gzip:   0.10 kB
+@modrinth/app-frontend:build: dist/assets/auth-S3W79UoZ.js                                  0.08 kB │ gzip:   0.10 kB
+@modrinth/app-frontend:build: dist/assets/tags-DF1XURm1.js                                  0.08 kB │ gzip:   0.10 kB
+@modrinth/app-frontend:build: dist/assets/instance-context-glN8TJeG.js                      0.08 kB │ gzip:   0.10 kB
+@modrinth/app-frontend:build: dist/assets/app-events-J-rjBA-7.js                            0.09 kB │ gzip:   0.10 kB
+@modrinth/app-frontend:build: dist/assets/page-context-DtQ_26nb.js                          0.09 kB │ gzip:   0.10 kB
+@modrinth/app-frontend:build: dist/assets/api-client-BOF-ZcfH.js                            0.09 kB │ gzip:   0.11 kB
+@modrinth/app-frontend:build: dist/assets/classPrivateMethodInitSpec-BCjTqvXD.js            0.09 kB │ gzip:   0.11 kB
+@modrinth/app-frontend:build: dist/assets/support-links-IcqRZzAV.js                         0.09 kB │ gzip:   0.10 kB
+@modrinth/app-frontend:build: dist/assets/server-context-DFFQ7xwo.js                        0.10 kB │ gzip:   0.12 kB
+@modrinth/app-frontend:build: dist/assets/server-settings-modal-yaFS9BTO.js                 0.11 kB │ gzip:   0.12 kB
+@modrinth/app-frontend:build: dist/assets/dist-js-CuD_ZmUt.js                               0.12 kB │ gzip:   0.13 kB
+@modrinth/app-frontend:build: dist/assets/floating-menu-BfyEA6G2.js                         0.12 kB │ gzip:   0.11 kB
+@modrinth/app-frontend:build: dist/assets/use-ready-state-CsJoK19-.js                       0.13 kB │ gzip:   0.14 kB
+@modrinth/app-frontend:build: dist/assets/use-app-event-DJoD4w5n.js                         0.16 kB │ gzip:   0.15 kB
+@modrinth/app-frontend:build: dist/assets/mode-text-CctGBFJM.js                             0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/d-DA6MN8Hp.js                                     0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/ada-k49qLIhl.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/aql-CJdzdvb2.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/asl-DLu_arZH.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/csp-Bi2i6klK.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/csv-s0HH2yOg.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/dot-BtxXz7Cj.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/ejs-D6BPrMWs.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/elm-DYN8bZr3.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/ftl-BWn_-nIC.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/ini-DSw8Y4bj.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/ion-D9ud0X-X.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/jsx-hhXVCCOE.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/mel-Ckh9CNcj.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/nim-B6VD-ql3.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/nix-H_TJplIK.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/pig-DGLceAIh.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/qml-CZAj4Dss.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/red-Cq1FxbRE.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/sac-CxmFgh1K.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/sjs-BEmDDWL2.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/svg-PqsLOX64.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/tsv-4H58hGHD.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/tsx-B9fh9LNG.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/vue-CJsMMuSV.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/xml-naSR3kpg.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/zig-myC462tJ.js                                   0.19 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/abap-DU5kcOTE.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/alda-BkyyK7TW.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/apex-CL2Dmae-.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/clue-CzHBvnD-.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/flix-DbCAsKsJ.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/glsl-DD8oK7IT.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/haxe-Dq79vHwo.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/jack-WPhigkWP.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/jade-BGbesRG_.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/jexl-jCLl6ueA.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/json-D-Y2pXUW.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/jssm-SBIokZWx.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/less-B3aoJ6sZ.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/lisp-D5UooGsD.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/mask-D_ME-OgX.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/mips-dnIkjMaf.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/nsis-Ct2Rv2Vw.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/odin-BiwsHoFT.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/prql-BgETjEqB.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/raku-nOEzzOpi.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/rdoc-DbfrgpZi.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/rust-D6Ib1euP.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/sass-CzKKkrxQ.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/scad-D0kw4uUP.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/scss-CuxxENwc.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/slim-Cymw-vi_.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/text-CifSiBTs.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/toml-CFTJH1V3.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/twig-Degs4KrE.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/vhdl-CnKjj8fe.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/yaml-KpQc0QsC.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/zeek-ImlzGF38.js                                  0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/astro-CkVrS7nO.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/basic-KKBPvSEo.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/cirru-juIlEp9D.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/cobol-D-Ltxgol.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/curly-CMeUwWZg.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/forth-CpTxCJ1D.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/gcode-CgtPWFq0.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/hjson-CFFREtFc.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/json5-DnH6h641.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/julia-D3-Vsg33.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/latex-C5qZPGru.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/latte-DRg1VbiN.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/mixal-Nkmp2uep.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/mysql-B8340w9I.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/nasal-BXaY74j1.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/nginx-DDV3fHen.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/ocaml-PsY-KIKC.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/pgsql-D-62CeWq.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/plsql-Fsdqe91J.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/praat-etytujT1.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/rhtml-Dl02pFyG.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/scala-cU1MaDPc.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/space-BudDCbNE.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/swift-D0drOo_t.js                                 0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/bibtex-BxqbzXhb.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/csharp-_punEW6h.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/eiffel-BlgYZLfT.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/elixir-CEHXnfvE.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/fsharp-BfeBigIc.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/golang-Cmp1hcP4.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/groovy-DvL4aelA.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/kotlin-C2gagr_X.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/logiql-BQWONuzy.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/lucene-Cza4juE2.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/matlab-4ffm4jSA.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/pascal-BfGwjB4u.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/prisma-DcMQRDOC.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/prolog-ClGGEo1_.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/puppet-DuU0CeNT.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/scheme-QyjtiEMX.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/scrypt-BQn2HgWB.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/smarty-BUeSHdlF.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/smithy-BUQB2OYu.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/sparql-CTcxDHY-.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/stylus-BIblZQKO.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/turtle-BAIZoiXq.js                                0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/crystal-Ffk_OIcD.js                               0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/ext-error_marker-CDhOTgS-.js                      0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/fortran-Dz73A9fW.js                               0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/gherkin-D_0fRlIS.js                               0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/logtalk-CjDjKbH5.js                               0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/luapage-LTyRs2Hj.js                               0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/partiql-Czzv4T6p.js                               0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/verilog-Cej-bHxN.js                               0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/asciidoc-Btuh78LX.js                              0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/c9search-C7Md5oKq.js                              0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/mushcode-DhGBN48k.js                              0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/nunjucks-CzKwHj_9.js                              0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/protobuf-DGlg8ptH.js                              0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/redshift-CkNm90qX.js                              0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/vbscript-yNFy56MB.js                              0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/batchfile-BiEZFDa0.js                             0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/gitignore-DE6sDEkk.js                             0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/html_ruby-CzG4x_bS.js                             0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/mediawiki-DmZ8tmRw.js                             0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/terraform-g9parLKM.js                             0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/autohotkey-D_r22vDJ.js                            0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/coldfusion-DBDMJ8pm.js                            0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/cuttlefish-Dn7qMh3d.js                            0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/dockerfile-BzRJWcjb.js                            0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/handlebars-CWHkiHy3.js                            0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/livescript-C3bOgtAG.js                            0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/objectivec-CM0tG6of.js                            0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/plain_text-CXZtfBnp.js                            0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/powershell-DESyVIfL.js                            0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/properties-C2yoiOpI.js                            0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/typescript-zHuFvK3Q.js                            0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/apache_conf-6GkXHSId.js                           0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/applescript-CRovsCKl.js                           0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/html_elixir-5EMxriUx.js                           0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/visualforce-C1WndYii.js                           0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/assembly_x86-CfG6NwhR.js                          0.20 kB │ gzip:   0.18 kB
+@modrinth/app-frontend:build: dist/assets/csound_score-Cjr5DD0c.js                          0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/soy_template-WFbQwfvJ.js                          0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/haskell_cabal-D81mVMrk.js                         0.20 kB │ gzip:   0.17 kB
+@modrinth/app-frontend:build: dist/assets/assembly_arm32-BkQCUVVn.js                        0.21 kB │ gzip:   0.18 kB
+@modrinth/app-frontend:build: dist/assets/php_laravel_blade-B6iqrudC.js                     0.21 kB │ gzip:   0.18 kB
+@modrinth/app-frontend:build: dist/assets/truncate-CsimU7nI.js                              0.22 kB │ gzip:   0.19 kB
+@modrinth/app-frontend:build: dist/assets/enable-instance-sandbox-Gqsd3q7V.js               0.25 kB │ gzip:   0.19 kB
+@modrinth/app-frontend:build: dist/assets/page-header-actions-CL4QgiZG.js                   0.26 kB │ gzip:   0.22 kB
+@modrinth/app-frontend:build: dist/assets/tags-OM71k-3h.js                                  0.27 kB │ gzip:   0.16 kB
+@modrinth/app-frontend:build: dist/assets/server-preferences-BK8LDcwx.js                    0.27 kB │ gzip:   0.22 kB
+@modrinth/app-frontend:build: dist/assets/BulletDivider-DMLp8LEm.js                         0.31 kB │ gzip:   0.25 kB
+@modrinth/app-frontend:build: dist/assets/use-cached-server-icon-CNvRWw6K.js                0.32 kB │ gzip:   0.24 kB
+@modrinth/app-frontend:build: dist/assets/FormattedTag-BRyzzdAo.js                          0.33 kB │ gzip:   0.25 kB
+@modrinth/app-frontend:build: dist/assets/screenshots-_Zm8Kgzd.js                           0.33 kB │ gzip:   0.25 kB
+@modrinth/app-frontend:build: dist/assets/queries-BwNv2W8q.js                               0.34 kB │ gzip:   0.24 kB
+@modrinth/app-frontend:build: dist/assets/TagIcon-Ds-D-STE.js                               0.38 kB │ gzip:   0.28 kB
+@modrinth/app-frontend:build: dist/assets/library-instance-CPdDTAKl.js                      0.39 kB │ gzip:   0.22 kB
+@modrinth/app-frontend:build: dist/assets/create-context-DiIoLSnK.js                        0.40 kB │ gzip:   0.31 kB
+@modrinth/app-frontend:build: dist/assets/classPrivateFieldGet2-BalOzly3.js                 0.42 kB │ gzip:   0.25 kB
+@modrinth/app-frontend:build: dist/assets/queries-QEa_pG5T.js                               0.43 kB │ gzip:   0.27 kB
+@modrinth/app-frontend:build: dist/assets/removal-DpPzJ1eO.js                               0.44 kB │ gzip:   0.24 kB
+@modrinth/app-frontend:build: dist/assets/theme-textmate-CRU2ZotM.js                        0.46 kB │ gzip:   0.28 kB
+@modrinth/app-frontend:build: dist/assets/razor-DfgJdZHD.js                                 0.50 kB │ gzip:   0.27 kB
+@modrinth/app-frontend:build: dist/assets/use-offer-sandbox-C6BdeiPj.js                     0.53 kB │ gzip:   0.34 kB
+@modrinth/app-frontend:build: dist/assets/loaders-CDjRMUsG.js                               0.54 kB │ gzip:   0.32 kB
+@modrinth/app-frontend:build: dist/assets/makefile-DBak77Lk.js                              0.55 kB │ gzip:   0.29 kB
+@modrinth/app-frontend:build: dist/assets/maze-mbuGVThI.js                                  0.60 kB │ gzip:   0.33 kB
+@modrinth/app-frontend:build: dist/assets/format-bytes-CgApKYK-.js                          0.61 kB │ gzip:   0.30 kB
+@modrinth/app-frontend:build: dist/assets/mr_auth-Ddmsyne9.js                               0.63 kB │ gzip:   0.27 kB
+@modrinth/app-frontend:build: dist/assets/instance-groups-BDVK54PU.js                       0.64 kB │ gzip:   0.26 kB
+@modrinth/app-frontend:build: dist/assets/snippets-CdNAQTXi.js                              0.64 kB │ gzip:   0.32 kB
+@modrinth/app-frontend:build: dist/assets/SmartClickable-DxDjysJO.js                        0.64 kB │ gzip:   0.39 kB
+@modrinth/app-frontend:build: dist/assets/PaperChannelBadge-OPcAd3xV.js                     0.65 kB │ gzip:   0.40 kB
+@modrinth/app-frontend:build: dist/assets/Screenshots-B2Ax5ksr.js                           0.65 kB │ gzip:   0.41 kB
+@modrinth/app-frontend:build: dist/assets/fsl-COkRHwPk.js                                   0.66 kB │ gzip:   0.34 kB
+@modrinth/app-frontend:build: dist/assets/csound_document-DlR2ctpo.js                       0.67 kB │ gzip:   0.32 kB
+@modrinth/app-frontend:build: dist/assets/GeneratedIcon-W281WAnG.js                         0.67 kB │ gzip:   0.46 kB
+@modrinth/app-frontend:build: dist/assets/use-error-Hsg_zzuY.js                             0.68 kB │ gzip:   0.31 kB
+@modrinth/app-frontend:build: dist/assets/mode-plain_text-BFXxhOZh.js                       0.69 kB │ gzip:   0.37 kB
+@modrinth/app-frontend:build: dist/assets/drools-DwusSP-r.js                                0.70 kB │ gzip:   0.35 kB
+@modrinth/app-frontend:build: dist/assets/TagItem-KPAnymut.js                               0.73 kB │ gzip:   0.46 kB
+@modrinth/app-frontend:build: dist/assets/settings-CeYoK3Ge.js                              0.73 kB │ gzip:   0.43 kB
+@modrinth/app-frontend:build: dist/assets/rst-DvuENYd-.js                                   0.76 kB │ gzip:   0.39 kB
+@modrinth/app-frontend:build: dist/assets/haml-C8MUVwWW.js                                  0.77 kB │ gzip:   0.36 kB
+@modrinth/app-frontend:build: dist/assets/queries-B92wo42l.js                               0.81 kB │ gzip:   0.49 kB
+@modrinth/app-frontend:build: dist/assets/performance-Dc8t0TLx.js                           0.81 kB │ gzip:   0.39 kB
+@modrinth/app-frontend:build: dist/assets/chunk-BEqpzyXh.js                                 0.81 kB │ gzip:   0.46 kB
+@modrinth/app-frontend:build: dist/assets/lua-DEJtaw1Y.js                                   0.83 kB │ gzip:   0.40 kB
+@modrinth/app-frontend:build: dist/assets/defineProperty-CmppZYW3.js                        0.83 kB │ gzip:   0.45 kB
+@modrinth/app-frontend:build: dist/assets/textile-D3RdJ7DH.js                               0.87 kB │ gzip:   0.46 kB
+@modrinth/app-frontend:build: dist/assets/diff-Dw8dxq_j.js                                  0.88 kB │ gzip:   0.51 kB
+@modrinth/app-frontend:build: dist/assets/TagTagItem-BrUVfhTE.js                            0.89 kB │ gzip:   0.53 kB
+@modrinth/app-frontend:build: dist/assets/commands-DuG4MqOo.js                              0.90 kB │ gzip:   0.29 kB
+@modrinth/app-frontend:build: dist/assets/IconButton-CVuCk2AG.js                            0.94 kB │ gzip:   0.52 kB
+@modrinth/app-frontend:build: dist/assets/regions-bOuMaFzj.js                               0.96 kB │ gzip:   0.34 kB
+@modrinth/app-frontend:build: dist/assets/AutoLink-CKfLriD9.js                              0.96 kB │ gzip:   0.52 kB
+@modrinth/app-frontend:build: dist/assets/invite-link-Bc11lcde.js                           0.97 kB │ gzip:   0.54 kB
+@modrinth/app-frontend:build: dist/assets/velocity-vd2H7Zz1.js                              0.99 kB │ gzip:   0.47 kB
+@modrinth/app-frontend:build: dist/assets/graphqlschema-BXfMcK7_.js                         1.01 kB │ gzip:   0.42 kB
+@modrinth/app-frontend:build: dist/assets/instance-action-modals-CkktzAZp.js                1.07 kB │ gzip:   0.59 kB
+@modrinth/app-frontend:build: dist/assets/mode-gitignore-COZEhiid.js                        1.07 kB │ gzip:   0.47 kB
+@modrinth/app-frontend:build: dist/assets/ext-linking-D6KAxxhh.js                           1.07 kB │ gzip:   0.49 kB
+@modrinth/app-frontend:build: dist/assets/CopyCode-Bva52wWE.js                              1.10 kB │ gzip:   0.70 kB
+@modrinth/app-frontend:build: dist/assets/ReadyTransition-nHxE61eY.js                       1.10 kB │ gzip:   0.66 kB
+@modrinth/app-frontend:build: dist/assets/Card-DS5s1kZO.js                                  1.12 kB │ gzip:   0.61 kB
+@modrinth/app-frontend:build: dist/assets/how-ago-BcGTdejJ.js                               1.13 kB │ gzip:   0.60 kB
+@modrinth/app-frontend:build: dist/assets/ace-mode-log-BUa83I1D.js                          1.13 kB │ gzip:   0.49 kB
+@modrinth/app-frontend:build: dist/assets/ext-statusbar-CiIqIPlR.js                         1.15 kB │ gzip:   0.62 kB
+@modrinth/app-frontend:build: dist/assets/ButtonLink-BAGJ2pfv.js                            1.16 kB │ gzip:   0.62 kB
+@modrinth/app-frontend:build: dist/assets/use-app-settings-CtSDevKz.js                      1.18 kB │ gzip:   0.64 kB
+@modrinth/app-frontend:build: dist/assets/preload-helper-CE2YJT0S.js                        1.22 kB │ gzip:   0.69 kB
+@modrinth/app-frontend:build: dist/assets/EmptyState-Dzqz2lPh.js                            1.23 kB │ gzip:   0.68 kB
+@modrinth/app-frontend:build: dist/assets/UnknownFileSandboxNotice-K_DTWOKC.js              1.23 kB │ gzip:   0.70 kB
+@modrinth/app-frontend:build: dist/assets/addon-fit-CBCvh-tP.js                             1.23 kB │ gzip:   0.51 kB
+@modrinth/app-frontend:build: dist/assets/UnknownPackWarningModal-nzJV0bs2.js               1.26 kB │ gzip:   0.70 kB
+@modrinth/app-frontend:build: dist/assets/abc-FH0MJowl.js                                   1.27 kB │ gzip:   0.55 kB
+@modrinth/app-frontend:build: dist/assets/sql-Do39bOu_.js                                   1.27 kB │ gzip:   0.53 kB
+@modrinth/app-frontend:build: dist/assets/mode-properties-DNgPiBTL.js                       1.27 kB │ gzip:   0.53 kB
+@modrinth/app-frontend:build: dist/assets/sticky-observer-BH7vdJSz.js                       1.29 kB │ gzip:   0.68 kB
+@modrinth/app-frontend:build: dist/assets/page-header-metadata-time-item-CZ4Q1rOy.js        1.32 kB │ gzip:   0.67 kB
+@modrinth/app-frontend:build: dist/assets/page-header-metadata-number-item-CH1pbKkg.js      1.36 kB │ gzip:   0.67 kB
+@modrinth/app-frontend:build: dist/assets/io-BIuNAaTu.js                                    1.40 kB │ gzip:   0.63 kB
+@modrinth/app-frontend:build: dist/assets/InstanceIconEditorModal-n1Lt6IxS.js               1.40 kB │ gzip:   0.76 kB
+@modrinth/app-frontend:build: dist/assets/mode-csp-CoSknRpS.js                              1.41 kB │ gzip:   0.71 kB
+@modrinth/app-frontend:build: dist/assets/ext-spellcheck-Lv-FwpXm.js                        1.43 kB │ gzip:   0.68 kB
+@modrinth/app-frontend:build: dist/assets/csound_orchestra-DGdnD9AS.js                      1.43 kB │ gzip:   0.51 kB
+@modrinth/app-frontend:build: dist/assets/cache-CDL7ps7V.js                                 1.44 kB │ gzip:   0.31 kB
+@modrinth/app-frontend:build: dist/assets/relativeTime-B1snh4u2.js                          1.44 kB │ gzip:   0.78 kB
+@modrinth/app-frontend:build: dist/assets/FilterPills-Bhu5gkAm.js                           1.48 kB │ gzip:   0.84 kB
+@modrinth/app-frontend:build: dist/assets/server-content-toggle-state-Cm_VNx3a.js           1.48 kB │ gzip:   0.63 kB
+@modrinth/app-frontend:build: dist/assets/mode-cuttlefish-BCDyCKoA.js                       1.49 kB │ gzip:   0.63 kB
+@modrinth/app-frontend:build: dist/assets/ServerStatCard-B4rgbn5I.js                        1.51 kB │ gzip:   0.82 kB
+@modrinth/app-frontend:build: dist/assets/InputFrame-U2-YHzlz.js                            1.52 kB │ gzip:   0.75 kB
+@modrinth/app-frontend:build: dist/assets/server-permissions-CSpy7i6H.js                    1.54 kB │ gzip:   0.82 kB
+@modrinth/app-frontend:build: dist/assets/wollok-C2aoOjoy.js                                1.55 kB │ gzip:   0.69 kB
+@modrinth/app-frontend:build: dist/assets/useInstanceConsole-BcLoBTZn.js                    1.58 kB │ gzip:   0.61 kB
+@modrinth/app-frontend:build: dist/assets/Chips-7t32TZQC.js                                 1.58 kB │ gzip:   0.88 kB
+@modrinth/app-frontend:build: dist/assets/dart-CYSSKoV2.js                                  1.61 kB │ gzip:   0.66 kB
+@modrinth/app-frontend:build: dist/assets/ace-mode-mcfunction-CwnbRnQf.js                   1.62 kB │ gzip:   0.60 kB
+@modrinth/app-frontend:build: dist/assets/mode-gcode-Dd770n3y.js                [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/utils/user-restrictions.ts:82:7 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m82 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mb[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249mB[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249mI[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m([0m[38;5;249ms[0m[38;5;249mh[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249mt[0m[38;5;249m)[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m          ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m           ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build:             1.63 kB │ gzip:   0.76 kB
+@modrinth/app-frontend:build: dist/assets/Toggle-BBM9UUsr.js                                1.68 kB │ gzip:   0.78 kB
+@modrinth/app-frontend:build: dist/assets/mode-csv-YpL2VLRu.js                              1.68 kB │ gzip:   0.80 kB
+@modrinth/app-frontend:build: dist/assets/ext-themelist-CUYTkpYE.js                         1.75 kB │ gzip:   0.78 kB
+@modrinth/app-frontend:build: dist/assets/IntlFormatted-COe6VdeP.js                         1.76 kB │ gzip:   0.95 kB
+@modrinth/app-frontend:build: dist/assets/Description-8EaCZQXh.js                           1.79 kB │ gzip:   0.97 kB
+@modrinth/app-frontend:build: dist/assets/steve-BYRKg61d.js                                 1.79 kB │ gzip:   1.40 kB
+@modrinth/app-frontend:build: dist/assets/ext-hardwrap-BU4W9GYv.js                          1.83 kB │ gzip:   0.94 kB
+@modrinth/app-frontend:build: dist/assets/web-notifications-DqH6Z4Zu.js                     1.84 kB │ gzip:   0.73 kB
+@modrinth/app-frontend:build: dist/assets/SharedInstancePublishModal-DN7k_Gi9.js            1.84 kB │ gzip:   0.90 kB
+@modrinth/app-frontend:build: dist/assets/EnvironmentTags-CasVTF7r.js                       1.86 kB │ gzip:   0.68 kB
+@modrinth/app-frontend:build: dist/assets/robot-EUvMa30Y.js                                 1.90 kB │ gzip:   0.70 kB
+@modrinth/app-frontend:build: dist/assets/ServerSharePushModal-BZRb0GQ-.js                  1.92 kB │ gzip:   0.92 kB
+@modrinth/app-frontend:build: dist/assets/Gallery-dGEAr67m.js                               1.94 kB │ gzip:   1.08 kB
+@modrinth/app-frontend:build: dist/assets/page-header-badge-item-ljn48zvd.js                1.96 kB │ gzip:   0.88 kB
+@modrinth/app-frontend:build: dist/assets/tcl-BfbuVI_H.js                                   1.97 kB │ gzip:   0.78 kB
+@modrinth/app-frontend:build: dist/assets/Checkbox-Db3DCuPj.js                              1.99 kB │ gzip:   0.97 kB
+@modrinth/app-frontend:build: dist/assets/server-download-_FxS3gt4.js                       2.00 kB │ gzip:   0.85 kB
+@modrinth/app-frontend:build: dist/assets/jsoniq-Cs5DHhz8.js                                2.05 kB │ gzip:   0.71 kB
+@modrinth/app-frontend:build: dist/assets/xquery-wghVNT-w.js                                2.05 kB │ gzip:   0.71 kB
+@modrinth/app-frontend:build: dist/assets/errors-CEbYrfpO.js                                2.09 kB │ gzip:   0.78 kB
+@modrinth/app-frontend:build: dist/assets/SplitButton-DEDJK4MY.js                           2.10 kB │ gzip:   0.96 kB
+@modrinth/app-frontend:build: dist/assets/core-RAw8tJZR.js                                  2.12 kB │ gzip:   0.90 kB
+@modrinth/app-frontend:build: dist/assets/mode-lisp-MLAaOWOy.js                             2.12 kB │ gzip:   0.94 kB
+@modrinth/app-frontend:build: dist/assets/ext-simple_tokenizer-Bwvon8p5.js                  2.17 kB │ gzip:   0.93 kB
+@modrinth/app-frontend:build: dist/assets/mode-tsv-x7wAhZjT.js                              2.25 kB │ gzip:   0.88 kB
+@modrinth/app-frontend:build: dist/assets/kyros-session-upload-zohwf1qJ.js                  2.28 kB │ gzip:   0.90 kB
+@modrinth/app-frontend:build: dist/assets/mode-textile-DVKinv3Q.js                          2.28 kB │ gzip:   0.89 kB
+@modrinth/app-frontend:build: dist/assets/file-drop-miat-7v3.js                             2.30 kB │ gzip:   1.02 kB
+@modrinth/app-frontend:build: dist/assets/haskell-BpGijSkZ.js                               2.30 kB │ gzip:   0.99 kB
+@modrinth/app-frontend:build: dist/assets/queries-DGlz4w14.js                               2.31 kB │ gzip:   0.93 kB
+@modrinth/app-frontend:build: dist/assets/markdown-Eku0Fcun.js                              2.32 kB │ gzip:   0.85 kB
+@modrinth/app-frontend:build: dist/assets/sh-DLW6gbnv.js                                    2.32 kB │ gzip:   0.99 kB
+@modrinth/app-frontend:build: dist/assets/mode-toml-DuovplOc.js                             2.32 kB │ gzip:   0.97 kB
+@modrinth/app-frontend:build: dist/assets/FileButton-B3RWYtkn.js                            2.32 kB │ gzip:   1.19 kB
+@modrinth/app-frontend:build: dist/assets/theme-gruvbox-D5IGd3qU.js                         2.35 kB │ gzip:   0.89 kB
+@modrinth/app-frontend:build: dist/assets/mode-vhdl-CSKa2Hhc.js                             2.36 kB │ gzip:   1.16 kB
+@modrinth/app-frontend:build: dist/assets/clojure-Bg6Eivm9.js                               2.38 kB │ gzip:   0.87 kB
+@modrinth/app-frontend:build: dist/assets/use-theme-B96QuBhD.js                             2.40 kB │ gzip:   1.05 kB
+@modrinth/app-frontend:build: dist/assets/mode-ada-C2VNcSh0.js                              2.42 kB │ gzip:   1.19 kB
+@modrinth/app-frontend:build: dist/assets/auto-icons-CZo-9rQ0.js                            2.42 kB │ gzip:   1.09 kB
+@modrinth/app-frontend:build: dist/assets/mode-haskell_cabal-Bk11G_5g.js                    2.43 kB │ gzip:   0.95 kB
+@modrinth/app-frontend:build: dist/assets/ext-rtl-VS6zaO8Z.js                               2.44 kB │ gzip:   0.97 kB
+@modrinth/app-frontend:build: dist/assets/mode-space-DuLU2lta.js                            2.45 kB │ gzip:   0.89 kB
+@modrinth/app-frontend:build: dist/assets/sqlserver-BitVQ7hE.js                             2.46 kB │ gzip:   1.03 kB
+@modrinth/app-frontend:build: dist/assets/mode-cobol-CoSLpW1h.js                            2.48 kB │ gzip:   1.35 kB
+@modrinth/app-frontend:build: dist/assets/mode-gherkin-BDq3InLE.js                          2.55 kB │ gzip:   1.01 kB
+@modrinth/app-frontend:build: dist/assets/coffee-B-ZGCyM7.js                                2.56 kB │ gzip:   0.85 kB
+@modrinth/app-frontend:build: dist/assets/mode-diff-CPJ_-mCy.js                             2.57 kB │ gzip:   0.99 kB
+@modrinth/app-frontend:build: dist/assets/Textarea-tiEvZg0m.js                              2.59 kB │ gzip:   1.24 kB
+@modrinth/app-frontend:build: dist/assets/mode-lucene-DQAAzBj6.js                           2.61 kB │ gzip:   0.91 kB
+@modrinth/app-frontend:build: dist/assets/Accordion-CGn9rd7E.js                             2.62 kB │ gzip:   1.14 kB
+@modrinth/app-frontend:build: dist/assets/theme-nord_dark-DAeoWUGP.js                       2.67 kB │ gzip:   0.82 kB
+@modrinth/app-frontend:build: dist/assets/virtual-scroll-C0b2YVEi.js                        2.70 kB │ gzip:   1.13 kB
+@modrinth/app-frontend:build: dist/assets/mode-mixal-Chw7vQai.js                            2.72 kB │ gzip:   1.12 kB
+@modrinth/app-frontend:build: dist/assets/ContextMenu-Cur8DJjc.js                           2.75 kB │ gzip:   1.40 kB
+@modrinth/app-frontend:build: dist/assets/HostingUpdateRequired-DoT_g80M.js                 2.75 kB │ gzip:   1.31 kB
+@modrinth/app-frontend:build: dist/assets/theme-xcode-B2s58xvz.js                           2.79 kB │ gzip:   1.11 kB
+@modrinth/app-frontend:build: dist/assets/use-hidden-instances-DmpS4fnW.js                  2.83 kB │ gzip:   1.15 kB
+@modrinth/app-frontend:build: dist/assets/mode-ini-yfdz2IzD.js                              2.85 kB │ gzip:   1.09 kB
+@modrinth/app-frontend:build: dist/assets/theme-clouds-B4wDN_Tg.js                          2.88 kB │ gzip:   1.06 kB
+@modrinth/app-frontend:build: dist/assets/theme-eclipse-C6XoYE88.js                         2.92 kB │ gzip:   1.06 kB
+@modrinth/app-frontend:build: dist/assets/theme-vibrant_ink-nzvyzgqJ.js                     2.92 kB │ gzip:   0.97 kB
+@modrinth/app-frontend:build: dist/assets/r-CMW0ZAij.js                                     2.93 kB │ gzip:   0.91 kB
+@modrinth/app-frontend:build: dist/assets/theme-merbivore-PO5eKZee.js                       2.94 kB │ gzip:   0.98 kB
+@modrinth/app-frontend:build: dist/assets/mode-tex-BuiIKOYY.js                              2.95 kB │ gzip:   1.00 kB
+@modrinth/app-frontend:build: dist/assets/c_cpp-LDibqCAg.js                                 2.97 kB │ gzip:   1.07 kB
+@modrinth/app-frontend:build: dist/assets/pure-q-YYpBkb.js                                  2.98 kB │ gzip:   1.41 kB
+@modrinth/app-frontend:build: dist/assets/theme-idle_fingers-DP5E8Yc5.js                    2.98 kB │ gzip:   1.00 kB
+@modrinth/app-frontend:build: dist/assets/mode-eiffel-DI3r6Lo5.js                           3.01 kB │ gzip:   1.22 kB
+@modrinth/app-frontend:build: dist/assets/theme-kr_theme-DVesFxFr.js                        3.02 kB │ gzip:   1.05 kB
+@modrinth/app-frontend:build: dist/assets/mode-edifact-DN2fRuF4.js                          3.03 kB │ gzip:   1.43 kB
+@modrinth/app-frontend:build: dist/assets/theme-solarized_dark-vNsGfsL6.js                  3.03 kB │ gzip:   1.00 kB
+@modrinth/app-frontend:build: dist/assets/ext-whitespace-CuOCvtwi.js                        3.06 kB │ gzip:   1.43 kB
+@modrinth/app-frontend:build: dist/assets/theme-dawn-BRefvwx1.js                            3.06 kB │ gzip:   1.13 kB
+@modrinth/app-frontend:build: dist/assets/ConfirmUnlinkModal-VUoYdei1.js                    3.06 kB │ gzip:   1.30 kB
+@modrinth/app-frontend:build: dist/assets/mode-verilog-DdxpY8l9.js                          3.07 kB │ gzip:   1.35 kB
+@modrinth/app-frontend:build: dist/assets/theme-kuroir-Bvar3Qs4.js                          3.08 kB │ gzip:   1.25 kB
+@modrinth/app-frontend:build: dist/assets/theme-cobalt-DmT4lym-.js                          3.09 kB │ gzip:   1.05 kB
+@modrinth/app-frontend:build: dist/assets/theme-monokai-BToW2Mhd.js                         3.09 kB │ gzip:   1.03 kB
+@modrinth/app-frontend:build: dist/assets/theme-gob-DG1Y8AHv.js                             3.10 kB │ gzip:   1.09 kB
+@modrinth/app-frontend:build: dist/assets/jsp-Ce5hliFW.js                                   3.10 kB │ gzip:   1.00 kB
+@modrinth/app-frontend:build: dist/assets/mode-flix-DkbXOf3F.js                             3.15 kB │ gzip:   1.18 kB
+@modrinth/app-frontend:build: dist/assets/theme-clouds_midnight-D6lw3er2.js                 3.18 kB │ gzip:   1.00 kB
+@modrinth/app-frontend:build: dist/assets/theme-merbivore_soft-gX5OrpCW.js                  3.18 kB │ gzip:   1.00 kB
+@modrinth/app-frontend:build: dist/assets/theme-solarized_light-keKpPrSQ.js                 3.19 kB │ gzip:   1.08 kB
+@modrinth/app-frontend:build: dist/assets/theme-twilight-Bl1Q48np.js                        3.20 kB │ gzip:   1.07 kB
+@modrinth/app-frontend:build: dist/assets/CollapsibleAdmonition-DNtEKnfb.js                 3.22 kB │ gzip:   1.34 kB
+@modrinth/app-frontend:build: dist/assets/mode-cirru-Cx9FnbRS.js                            3.23 kB │ gzip:   1.06 kB
+@modrinth/app-frontend:build: dist/assets/mode-rst-DMVokeqm.js                              3.23 kB │ gzip:   1.11 kB
+@modrinth/app-frontend:build: dist/assets/logs-lL54TVOE.js                                  3.23 kB │ gzip:   1.59 kB
+@modrinth/app-frontend:build: dist/assets/actionscript-DYHryjvG.js                          3.24 kB │ gzip:   1.32 kB
+@modrinth/app-frontend:build: dist/assets/theme-github-D4EmFi6P.js                          3.25 kB │ gzip:   1.23 kB
+@modrinth/app-frontend:build: dist/assets/vala-P6u5fmT3.js                                  3.26 kB │ gzip:   1.08 kB
+@modrinth/app-frontend:build: dist/assets/theme-tomorrow-DV2KiGdF.js                        3.38 kB │ gzip:   1.14 kB
+@modrinth/app-frontend:build: dist/assets/theme-pastel_on_dark-AgfP_Bv4.js                  3.40 kB │ gzip:   1.08 kB
+@modrinth/app-frontend:build: dist/assets/UpdateAvailableDialog-BzdiR-i1.js                 3.48 kB │ gzip:   1.63 kB
+@modrinth/app-frontend:build: dist/assets/theme-github_dark-DmAWUcJL.js                     3.54 kB │ gzip:   1.08 kB
+@modrinth/app-frontend:build: dist/assets/theme-chaos-CHnGXnk8.js                           3.55 kB │ gzip:   1.12 kB
+@modrinth/app-frontend:build: dist/assets/theme-one_dark-BFA7c-tG.js                        3.55 kB │ gzip:   1.07 kB
+@modrinth/app-frontend:build: dist/assets/theme-mono_industrial-clK7u_Sd.js                 3.56 kB │ gzip:   1.07 kB
+@modrinth/app-frontend:build: dist/assets/theme-tomorrow_night-CouHIie8.js                  3.57 kB │ gzip:   1.06 kB
+@modrinth/app-frontend:build: dist/assets/theme-chrome-U9Td_HLO.js                          3.58 kB │ gzip:   1.25 kB
+@modrinth/app-frontend:build: dist/assets/mode-graphqlschema-cIx6P1Ld.js                    3.63 kB │ gzip:   1.41 kB
+@modrinth/app-frontend:build: dist/assets/theme-terminal-BwcDYsHN.js                        3.65 kB │ gzip:   1.08 kB
+@modrinth/app-frontend:build: dist/assets/server-backups-queue-BlgZLPxq.js                  3.66 kB │ gzip:   1.34 kB
+@modrinth/app-frontend:build: dist/assets/ext-split-r3RuyzGa.js                             3.70 kB │ gzip:   1.25 kB
+@modrinth/app-frontend:build: dist/assets/theme-crimson_editor-BY-W6Rck.js                  3.70 kB │ gzip:   1.19 kB
+@modrinth/app-frontend:build: dist/assets/theme-gruvbox_dark_hard-BBaU2WEH.js               3.76 kB │ gzip:   1.06 kB
+@modrinth/app-frontend:build: dist/assets/erlang-DboWARiD.js                                3.79 kB │ gzip:   1.37 kB
+@modrinth/app-frontend:build: dist/assets/theme-tomorrow_night_blue-D24IZs9y.js             3.80 kB │ gzip:   1.06 kB
+@modrinth/app-frontend:build: dist/assets/SurveyPopup-DWZRJhR4.js                           3.82 kB │ gzip:   1.87 kB
+@modrinth/app-frontend:build: dist/assets/ext-code_lens-CnFi136w.js                         3.83 kB │ gzip:   1.77 kB
+@modrinth/app-frontend:build: dist/assets/mode-scheme-CZ74lEoY.js                           3.83 kB │ gzip:   1.56 kB
+@modrinth/app-frontend:build: dist/assets/service-D5ze9sne.js                               3.84 kB │ gzip:   2.02 kB
+@modrinth/app-frontend:build: dist/assets/theme-cloud9_day-DpiIAESI.js                      3.87 kB │ gzip:   1.25 kB
+@modrinth/app-frontend:build: dist/assets/ext-elastic_tabstops_lite-CoWr_FWE.js             3.87 kB │ gzip:   1.51 kB
+@modrinth/app-frontend:build: dist/assets/tex-BpgRCVyR.js                                   3.88 kB │ gzip:   1.37 kB
+@modrinth/app-frontend:build: dist/assets/install-Dzn33AWt.js                               3.89 kB │ gzip:   1.15 kB
+@modrinth/app-frontend:build: dist/assets/theme-sqlserver-CvY7TQCe.js                       3.89 kB │ gzip:   1.27 kB
+@modrinth/app-frontend:build: dist/assets/python-ab8r89VJ.js                                3.92 kB │ gzip:   1.41 kB
+@modrinth/app-frontend:build: dist/assets/shared-instance-context-ChxiZYoz.js               3.92 kB │ gzip:   1.53 kB
+@modrinth/app-frontend:build: dist/assets/tooltip-DG-hgXwN.js                               3.92 kB │ gzip:   1.52 kB
+@modrinth/app-frontend:build: dist/assets/mode-snippets-B7qjKfhY.js                         3.96 kB │ gzip:   1.48 kB
+@modrinth/app-frontend:build: dist/assets/shared-instance-errors-CtEdK3Jk.js                3.98 kB │ gzip:   1.22 kB
+@modrinth/app-frontend:build: dist/assets/theme-cloud9_night-ChWpPe_B.js                    4.01 kB │ gzip:   1.19 kB
+@modrinth/app-frontend:build: dist/assets/theme-tomorrow_night_eighties-Cq3sE9nK.js         4.02 kB │ gzip:   1.05 kB
+@modrinth/app-frontend:build: dist/assets/FloatingActionBar-DEoW8YCp.js                     4.03 kB │ gzip:   1.89 kB
+@modrinth/app-frontend:build: dist/assets/theme-cloud9_night_low_color-D8ijeGQd.js          4.04 kB │ gzip:   1.15 kB
+@modrinth/app-frontend:build: dist/assets/Pagination-C8YKeUTC.js                            4.07 kB │ gzip:   1.55 kB
+@modrinth/app-frontend:build: dist/assets/theme-dreamweaver-DmpidB9E.js                     4.07 kB │ gzip:   1.25 kB
+@modrinth/app-frontend:build: dist/assets/javascript-ClrvhNuU.js                            4.09 kB │ gzip:   1.61 kB
+@modrinth/app-frontend:build: dist/assets/server-install-BTINMLF7.js                        4.11 kB │ gzip:   1.63 kB
+@modrinth/app-frontend:build: dist/assets/theme-gruvbox_light_hard-zzYUOszK.js              4.11 kB │ gzip:   1.19 kB
+@modrinth/app-frontend:build: dist/assets/ext-static_highlight-DB4a3Iaq.js                  4.17 kB │ gzip:   1.76 kB
+@modrinth/app-frontend:build: dist/assets/mode-aql-sRBSR8sh.js                              4.19 kB │ gzip:   1.92 kB
+@modrinth/app-frontend:build: dist/assets/mode-c9search-B851s2l_.js                         4.20 kB │ gzip:   1.62 kB
+@modrinth/app-frontend:build: dist/assets/mode-robot-C16D702H.js                            4.23 kB │ gzip:   1.52 kB
+@modrinth/app-frontend:build: dist/assets/server-console-D88cFC6I.js                        4.25 kB │ gzip:   1.85 kB
+@modrinth/app-frontend:build: dist/assets/ext-keybinding_menu-C_v63ebd.js                   4.27 kB │ gzip:   1.65 kB
+@modrinth/app-frontend:build: dist/assets/theme-katzenmilch-CAAwAGXW.js                     4.29 kB │ gzip:   1.43 kB
+@modrinth/app-frontend:build: dist/assets/ext-beautify-CC00KJne.js                          4.31 kB │ gzip:   1.94 kB
+@modrinth/app-frontend:build: dist/assets/theme-tomorrow_night_bright-BpEnTbit.js           4.31 kB │ gzip:   1.16 kB
+@modrinth/app-frontend:build: dist/assets/django-CKj5KrZE.js                                4.32 kB │ gzip:   1.44 kB
+@modrinth/app-frontend:build: dist/assets/theme-github_light_default-CvJOwYUt.js            4.33 kB │ gzip:   1.25 kB
+@modrinth/app-frontend:build: dist/assets/Slider-DLyhtYG9.js                                4.36 kB │ gzip:   1.87 kB
+@modrinth/app-frontend:build: dist/assets/mode-pascal-Ba7z97rn.js                           4.39 kB │ gzip:   1.65 kB
+@modrinth/app-frontend:build: dist/assets/TeleportOverflowMenu-CZbbNInZ.js                  4.40 kB │ gzip:   2.02 kB
+@modrinth/app-frontend:build: dist/assets/theme-dracula-B3F7fCiB.js                         4.50 kB │ gzip:   1.78 kB
+@modrinth/app-frontend:build: dist/assets/java-DGtsLniI.js                                  4.56 kB │ gzip:   1.66 kB
+@modrinth/app-frontend:build: dist/assets/mode-basic-B3n1G90T.js                            4.56 kB │ gzip:   1.95 kB
+@modrinth/app-frontend:build: dist/assets/edifact-DbX_7llI.js                               4.56 kB │ gzip:   1.67 kB
+@modrinth/app-frontend:build: dist/assets/Button-9KUWd8UF.js                                4.61 kB │ gzip:   1.59 kB
+@modrinth/app-frontend:build: dist/assets/mode-assembly_arm32-D6XMuW_K.js                   4.65 kB │ gzip:   1.76 kB
+@modrinth/app-frontend:build: dist/assets/ConfirmDeleteInstanceModal-DAV9e2JT.js            4.83 kB │ gzip:   1.86 kB
+@modrinth/app-frontend:build: dist/assets/mode-rdoc-9YlVQhFL.js                             4.83 kB │ gzip:   1.40 kB
+@modrinth/app-frontend:build: dist/assets/mode-fsl-qtcARI75.js                              4.85 kB │ gzip:   1.83 kB
+@modrinth/app-frontend:build: dist/assets/mode-abc-vjDXxzkc.js                              4.92 kB │ gzip:   1.74 kB
+@modrinth/app-frontend:build: dist/assets/mode-jexl-r2nxic-H.js                             4.92 kB │ gzip:   1.87 kB
+@modrinth/app-frontend:build: dist/assets/environments-DcXiUHUl.js                          5.00 kB │ gzip:   1.02 kB
+@modrinth/app-frontend:build: dist/assets/mode-batchfile-Dr_E_v3u.js                        5.00 kB │ gzip:   1.95 kB
+@modrinth/app-frontend:build: dist/assets/mode-bibtex-DUhN3yaL.js                           5.05 kB │ gzip:   1.59 kB
+@modrinth/app-frontend:build: dist/assets/mode-elm-C86S2wdI.js                              5.05 kB │ gzip:   1.97 kB
+@modrinth/app-frontend:build: dist/assets/mode-maze-D8AH5TL-.js                             5.06 kB │ gzip:   1.73 kB
+@modrinth/app-frontend:build: dist/assets/ext-modelist-CG1mjDAt.js                          5.07 kB │ gzip:   2.72 kB
+@modrinth/app-frontend:build: dist/assets/shared-instance-lock-notice-_ab-9lS_.js           5.08 kB │ gzip:   2.22 kB
+@modrinth/app-frontend:build: dist/assets/theme-cloud_editor-CQueVpCU.js                    5.12 kB │ gzip:   1.22 kB
+@modrinth/app-frontend:build: dist/assets/mode-sql-CY7aPuij.js                              5.15 kB │ gzip:   2.14 kB
+@modrinth/app-frontend:build: dist/assets/mode-latex-7Vbime8G.js                            5.16 kB │ gzip:   1.74 kB
+@modrinth/app-frontend:build: dist/assets/mode-turtle-Cren6VoC.js                           5.17 kB │ gzip:   1.76 kB
+@modrinth/app-frontend:build: dist/assets/mode-alda-DkIBTDa2.js                             5.21 kB │ gzip:   1.79 kB
+@modrinth/app-frontend:build: dist/assets/mode-livescript-BjLRQI8b.js                       5.24 kB │ gzip:   2.12 kB
+@modrinth/app-frontend:build: dist/assets/Input-C0uzR70U.js                                 5.28 kB │ gzip:   2.04 kB
+@modrinth/app-frontend:build: dist/assets/mode-r-DSzUajfK.js                                5.33 kB │ gzip:   1.75 kB
+@modrinth/app-frontend:build: dist/assets/mode-json-DvlVeHjc.js                             5.34 kB │ gzip:   1.93 kB
+@modrinth/app-frontend:build: dist/assets/mode-mips-iqwbr7OT.js                             5.44 kB │ gzip:   2.14 kB
+@modrinth/app-frontend:build: dist/assets/mode-io-C47Hnv7e.js                               5.48 kB │ gzip:   2.05 kB
+@modrinth/app-frontend:build: dist/assets/Admonition-BMFMAYaM.js                            5.49 kB │ gzip:   2.04 kB
+@modrinth/app-frontend:build: dist/assets/server-context-runtime-Dk4zC988.js                5.50 kB │ gzip:   1.73 kB
+@modrinth/app-frontend:build: dist/assets/mode-applescript-wzgm-Ava.js                      5.55 kB │ gzip:   2.36 kB
+@modrinth/app-frontend:build: dist/assets/mode-fsharp-B7sPfxPK.js                           5.58 kB │ gzip:   2.19 kB
+@modrinth/app-frontend:build: dist/assets/keybinding-vscode-w4HnfkFw.js                     5.59 kB │ gzip:   1.47 kB
+@modrinth/app-frontend:build: dist/assets/perl-kQb5SBFx.js                          [plugin builtin:vite-reporter] 
+@modrinth/app-frontend:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@modrinth/app-frontend:build: - Using dynamic import() to code-split the application
+@modrinth/app-frontend:build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+@modrinth/app-frontend:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/utils/user-restrictions.ts:133:67 [38;5;246m][0m
+@modrinth/app-frontend:build:      [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m133 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m![0m[38;5;249m![0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mb[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m&[0m[38;5;249m&[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mB[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249mI[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m([0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249md[0m[38;5;249mP[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m&[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mb[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m.[0m[38;5;249mb[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m![0m[38;5;249m=[0m[38;5;249m=[0m[38;5;249m [0m0n[38;5;249m;[0m
+@modrinth/app-frontend:build:  [38;5;240m    │[0m                                                                      ─┬  
+@modrinth/app-frontend:build:  [38;5;240m    │[0m                                                                       ╰── 
+@modrinth/app-frontend:build: [38;5;246m─────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build:         5.60 kB │ gzip:   2.21 kB
+@modrinth/app-frontend:build: dist/assets/files-BOit4BgL.js                                 5.62 kB │ gzip:   2.18 kB
+@modrinth/app-frontend:build: dist/assets/theme-cloud_editor_dark-Dg2Z-D6n.js               5.70 kB │ gzip:   1.28 kB
+@modrinth/app-frontend:build: dist/assets/header-BsdKbATP.js                                5.70 kB │ gzip:   2.36 kB
+@modrinth/app-frontend:build: dist/assets/mode-logiql-BVrOZd9S.js                           5.81 kB │ gzip:   2.09 kB
+@modrinth/app-frontend:build: dist/assets/ConfirmModpackUpdateModal-6vWZvdfO.js             5.82 kB │ gzip:   2.46 kB
+@modrinth/app-frontend:build: dist/assets/mode-jack-Bf4UGM0K.js                             5.83 kB │ gzip:   2.10 kB
+@modrinth/app-frontend:build: dist/assets/mode-prql-CbXiGy3w.js                             5.83 kB │ gzip:   2.19 kB
+@modrinth/app-frontend:build: dist/assets/BackupPreviewList-BNLE87rz.js                     5.94 kB │ gzip:   2.28 kB
+@modrinth/app-frontend:build: dist/assets/mode-json5-CJkDOeec.js                            5.99 kB │ gzip:   1.98 kB
+@modrinth/app-frontend:build: dist/assets/mode-abap-C5_fc6Gt.js                             6.00 kB │ gzip:   2.76 kB
+@modrinth/app-frontend:build: dist/assets/mode-plsql-aDcEv-ce.js                            6.02 kB │ gzip:   2.55 kB
+@modrinth/app-frontend:build: dist/assets/mode-jssm-Cw2N8mL0.js                             6.04 kB │ gzip:   1.76 kB
+@modrinth/app-frontend:build: dist/assets/Avatar-C7R2AehD.js                                6.09 kB │ gzip:   2.65 kB
+@modrinth/app-frontend:build: dist/assets/mode-hjson-D4g4HsXu.js                            6.10 kB │ gzip:   2.03 kB
+@modrinth/app-frontend:build: dist/assets/UnknownFileWarningModal-DN7fn0G-.js               6.15 kB │ gzip:   2.27 kB
+@modrinth/app-frontend:build: dist/assets/mode-tcl-DgdVXpPT.js                              6.30 kB │ gzip:   2.01 kB
+@modrinth/app-frontend:build: dist/assets/ext-textarea-CQvDteQO.js                          6.38 kB │ gzip:   2.80 kB
+@modrinth/app-frontend:build: dist/assets/curseforge-pvIIdzHu.js                            6.45 kB │ gzip:   2.24 kB
+@modrinth/app-frontend:build: dist/assets/mode-pig-CNN68gc8.js                              6.45 kB │ gzip:   2.62 kB
+@modrinth/app-frontend:build: dist/assets/mode-clue-B2OVonbA.js                             6.50 kB │ gzip:   2.22 kB
+@modrinth/app-frontend:build: dist/assets/mode-yaml-CFRzBG2_.js                             6.53 kB │ gzip:   2.11 kB
+@modrinth/app-frontend:build: dist/assets/shared-instance-modals-DdzoydKQ.js                6.57 kB │ gzip:   2.33 kB
+@modrinth/app-frontend:build: dist/assets/mode-haxe-3J8kLg00.js                             6.57 kB │ gzip:   2.44 kB
+@modrinth/app-frontend:build: dist/assets/mode-scad-B6KkBnOu.js                             6.58 kB │ gzip:   2.28 kB
+@modrinth/app-frontend:build: dist/assets/mode-sac-Dd_i2sRT.js                              6.71 kB │ gzip:   2.43 kB
+@modrinth/app-frontend:build: dist/assets/mode-nim-DzARYCF-.js                              6.75 kB │ gzip:   2.56 kB
+@modrinth/app-frontend:build: dist/assets/use-server-share-review-CvA5YZgR.js               6.75 kB │ gzip:   2.69 kB
+@modrinth/app-frontend:build: dist/assets/mode-mushcode-Ck0mVtPc.js                         6.76 kB │ gzip:   3.08 kB
+@modrinth/app-frontend:build: dist/assets/mode-makefile-o5ryDleo.js                         6.80 kB │ gzip:   2.39 kB
+@modrinth/app-frontend:build: dist/assets/InlineBackupCreator-BcRtWxHn.js                   6.90 kB │ gzip:   2.70 kB
+@modrinth/app-frontend:build: dist/assets/mode-terraform-CJ9Iz71V.js                        6.93 kB │ gzip:   2.43 kB
+@modrinth/app-frontend:build: dist/assets/mode-golang-B5GsJA4m.js                           6.98 kB │ gzip:   2.61 kB
+@modrinth/app-frontend:build: dist/assets/ContentDiffList-Dml5y4ae.js                       7.08 kB │ gzip:   2.60 kB
+@modrinth/app-frontend:build: dist/assets/mode-swift-Bd0oiwr8.js                            7.10 kB │ gzip:   2.71 kB
+@modrinth/app-frontend:build: dist/assets/useMutation-B3alanZj.js                           7.13 kB │ gzip:   2.33 kB
+@modrinth/app-frontend:build: dist/assets/mode-forth-191FGLUQ.js                            7.13 kB │ gzip:   2.53 kB
+@modrinth/app-frontend:build: dist/assets/php-7qZACFNP.js                                   7.14 kB │ gzip:   2.17 kB
+@modrinth/app-frontend:build: dist/assets/mode-puppet-BM0PSvB7.js                           7.18 kB │ gzip:   2.67 kB
+@modrinth/app-frontend:build: dist/assets/mode-sh-DIXPXXp0.js                               7.28 kB │ gzip:   2.79 kB
+@modrinth/app-frontend:build: dist/assets/mode-scrypt-CvK6SMvH.js                           7.30 kB │ gzip:   2.84 kB
+@modrinth/app-frontend:build: dist/assets/theme-iplastic-C6hEKS6V.js                        7.34 kB │ gzip:   4.11 kB
+@modrinth/app-frontend:build: dist/assets/mode-perl-CuA22ysG.js                             7.52 kB │ gzip:   3.00 kB
+@modrinth/app-frontend:build: dist/assets/QuickInstanceSwitcher-CApfnivj.js                 7.52 kB │ gzip:   3.30 kB
+@modrinth/app-frontend:build: dist/assets/retryer-BmmEsTnr.js                               7.55 kB │ gzip:   2.86 kB
+@modrinth/app-frontend:build: dist/assets/ContentDiffModal-CqHWZb8C.js                      7.62 kB │ gzip:   2.55 kB
+@modrinth/app-frontend:build: dist/assets/mode-coffee-BTwJDjN8.js                           7.65 kB │ gzip:   2.87 kB
+@modrinth/app-frontend:build: dist/assets/mode-dot-C9TMuFZO.js                              7.67 kB │ gzip:   2.80 kB
+@modrinth/app-frontend:build: dist/assets/mode-lua-C9ngk1JM.js                              7.68 kB │ gzip:   3.05 kB
+@modrinth/app-frontend:build: dist/assets/mode-julia-Cdhk6QK9.js                            7.68 kB │ gzip:   2.53 kB
+@modrinth/app-frontend:build: dist/assets/keybinding-sublime-CbRLsX03.js                    7.73 kB │ gzip:   1.93 kB
+@modrinth/app-frontend:build: dist/assets/mode-csound_score-BMwnBYvb.js                     7.80 kB │ gzip:   1.95 kB
+@modrinth/app-frontend:build: dist/assets/shared-instance-invite-handler-Br4CQ8w0.js        7.84 kB │ gzip:   3.03 kB
+@modrinth/app-frontend:build: dist/assets/mode-ion-DpGDdB0s.js                              7.85 kB │ gzip:   2.54 kB
+@modrinth/app-frontend:build: dist/assets/mode-sparql-CZ_hwinB.js                           8.00 kB │ gzip:   2.64 kB
+@modrinth/app-frontend:build: dist/assets/mode-python-CGMV1pk5.js                           8.05 kB │ gzip:   2.50 kB
+@modrinth/app-frontend:build: dist/assets/mode-odin-CYaJHbMo.js                             8.07 kB │ gzip:   3.08 kB
+@modrinth/app-frontend:build: dist/assets/mode-mysql-CSa8DpcY.js                            8.09 kB │ gzip:   3.51 kB
+@modrinth/app-frontend:build: dist/assets/SyncedContentModal-DrRQnw6_.js                    8.11 kB │ gzip:   2.53 kB
+@modrinth/app-frontend:build: dist/assets/mode-kotlin-DMVyPcz9.js                           8.20 kB │ gzip:   2.73 kB
+@modrinth/app-frontend:build: dist/assets/mode-redshift-DeloYFmI.js                         8.23 kB │ gzip:   2.91 kB
+@modrinth/app-frontend:build: dist/assets/mode-asciidoc-Dv0S0YF2.js                         8.24 kB │ gzip:   2.62 kB
+@modrinth/app-frontend:build: dist/assets/mode-dockerfile-DmsuuaUm.js                       8.30 kB │ gzip:   3.07 kB
+@modrinth/app-frontend:build: dist/assets/queries--8yN2fzU.js                               8.30 kB │ gzip:   2.83 kB
+@modrinth/app-frontend:build: dist/assets/mode-prisma-D_noKbXa.js                           8.39 kB │ gzip:   2.26 kB
+@modrinth/app-frontend:build: dist/assets/mode-apex-DLos0Jcp.js                             8.46 kB │ gzip:   3.36 kB
+@modrinth/app-frontend:build: dist/assets/mode-fortran-BSwdjnzV.js                          8.50 kB │ gzip:   3.74 kB
+@modrinth/app-frontend:build: dist/assets/mode-prolog-BW1-TzYX.js                           8.51 kB │ gzip:   2.59 kB
+@modrinth/app-frontend:build: dist/assets/overview-page-DtHJfWqT.js                         8.53 kB │ gzip:   3.71 kB
+@modrinth/app-frontend:build: dist/assets/mode-rust-DqaG9GhB.js                             8.66 kB │ gzip:   3.22 kB
+@modrinth/app-frontend:build: dist/assets/mode-smithy-BCn29fbG.js                           8.76 kB │ gzip:   2.57 kB
+@modrinth/app-frontend:build: dist/assets/mode-asl-Cavt3JJD.js                              8.77 kB │ gzip:   3.46 kB
+@modrinth/app-frontend:build: dist/assets/install-logic-CSwv576L.js                         8.80 kB │ gzip:   2.97 kB
+@modrinth/app-frontend:build: dist/assets/mode-csharp-DnkrERWJ.js                           8.87 kB │ gzip:   2.88 kB
+@modrinth/app-frontend:build: dist/assets/mode-clojure-PUyrDEIz.js                          8.87 kB │ gzip:   3.60 kB
+@modrinth/app-frontend:build: dist/assets/instance-D-wUQi7I.js                              8.93 kB │ gzip:   1.93 kB
+@modrinth/app-frontend:build: dist/assets/mode-d-4GRWvWSq.js                                9.07 kB │ gzip:   3.37 kB
+@modrinth/app-frontend:build: dist/assets/mode-assembly_x86-DLzwGhUV.js                     9.12 kB │ gzip:   3.58 kB
+@modrinth/app-frontend:build: dist/assets/mode-zeek-BBJRK9hS.js                             9.23 kB │ gzip:   2.64 kB
+@modrinth/app-frontend:build: dist/assets/icon-editor-modal-Bf_pcqNw.js                     9.52 kB │ gzip:   3.63 kB
+@modrinth/app-frontend:build: dist/assets/mode-mediawiki-nEz0fvKx.js                        9.54 kB │ gzip:   2.42 kB
+@modrinth/app-frontend:build: dist/assets/vue3-ace-editor-DTB7soW7.js                       9.74 kB │ gzip:   3.29 kB
+@modrinth/app-frontend:build: dist/assets/worlds-Bevf_QHv.js                               10.02 kB │ gzip:   3.59 kB
+@modrinth/app-frontend:build: dist/assets/use-shared-instance-menu-BYxWE12B.js             10.03 kB │ gzip:   3.74 kB
+@modrinth/app-frontend:build: dist/assets/mode-crystal-CnaU9SeC.js                         10.09 kB │ gzip:   3.10 kB
+@modrinth/app-frontend:build: dist/assets/mode-xml-CEvOkgeW.js                             10.14 kB │ gzip:   3.09 kB
+@modrinth/app-frontend:build: dist/assets/mode-praat-DI8u7htx.js                           10.44 kB │ gzip:   3.94 kB
+@modrinth/app-frontend:build: dist/assets/tag-messages-DDc2ow8J.js                         10.48 kB │ gzip:   2.55 kB
+@modrinth/app-frontend:build: dist/assets/mode-nsis-BeExgXCs.js                            10.59 kB │ gzip:   4.16 kB
+@modrinth/app-frontend:build: dist/assets/SimpleBadge-xmdVE39_.js                          10.63 kB │ gzip:   3.44 kB
+@modrinth/app-frontend:build: dist/assets/mode-nasal-COYzFGGb.js                           10.76 kB │ gzip:   3.33 kB
+@modrinth/app-frontend:build: dist/assets/page-header-metadata-item-BAJdTpIP.js            10.79 kB │ gzip:   4.15 kB
+@modrinth/app-frontend:build: dist/assets/mode-logtalk-BFR-cYks.js                         10.81 kB │ gzip:   3.32 kB
+@modrinth/app-frontend:build: dist/assets/mode-haskell-DAeTfZNs.js                         11.67 kB │ gzip:   3.89 kB
+@modrinth/app-frontend:build: dist/assets/mode-zig-Dj9cY48q.js                             11.75 kB │ gzip:   3.27 kB
+@modrinth/app-frontend:build: dist/assets/mode-c_cpp-9pI4RW0c.js                           11.86 kB │ gzip:   4.50 kB
+@modrinth/app-frontend:build: dist/assets/editor-catalog-BVZoMdKE.js                       12.01 kB │ gzip:   3.03 kB
+@modrinth/app-frontend:build: dist/assets/SharedFilesPublishModal-Mqy7X7Me.js              12.01 kB │ gzip:   4.46 kB
+@modrinth/app-frontend:build: dist/assets/ext-command_bar-B9MRoJbs.js                      12.11 kB │ gzip:   3.59 kB
+@modrinth/app-frontend:build: dist/assets/FileTreeSelect-mV4r-sZn.js                       12.57 kB │ gzip:   4.06 kB
+@modrinth/app-frontend:build: dist/assets/invited-players-table-B05RoDw8.js                12.66 kB │ gzip:   4.24 kB
+@modrinth/app-frontend:build: dist/assets/mode-red-CMG7QbQ-.js                             12.72 kB │ gzip:   4.80 kB
+@modrinth/app-frontend:build: dist/assets/mode-partiql-Ctobb1ML.js                         12.80 kB │ gzip:   4.17 kB
+@modrinth/app-frontend:build: dist/assets/mode-drools-DCOq1OX_.js                          13.34 kB │ gzip:   3.79 kB
+@modrinth/app-frontend:build: dist/assets/mode-protobuf-BpYUMbj1.js                        13.53 kB │ gzip:   4.80 kB
+@modrinth/app-frontend:build: dist/assets/ext-searchbox-B-k77gDu.js                        13.76 kB │ gzip:   4.00 kB
+@modrinth/app-frontend:build: dist/assets/mode-vbscript-BdDW3-mi.js                        13.81 kB │ gzip:   4.91 kB
+@modrinth/app-frontend:build: dist/assets/mode-glsl-CfW_gBDe.js                            13.92 kB │ gzip:   5.10 kB
+@modrinth/app-frontend:build: dist/assets/mode-apache_conf-yIZQ1Xbg.js                     14.06 kB │ gzip:   4.55 kB
+@modrinth/app-frontend:build: dist/assets/mode-nix-DfwaRNZB.js                             14.11 kB │ gzip:   4.91 kB
+@modrinth/app-frontend:build: dist/assets/files-page-BJ4xBiyN.js                           14.15 kB │ gzip:   5.13 kB
+@modrinth/app-frontend:build: dist/assets/server-install-content-g-vUgYYh.js               14.43 kB │ gzip:   5.29 kB
+@modrinth/app-frontend:build: dist/assets/ButtonMenuSubmenu-KfhfZ3Bw.js                    14.58 kB │ gzip:   5.45 kB
+@modrinth/app-frontend:build: dist/assets/mode-stylus-vlR3kEvz.js                          14.68 kB │ gzip:   5.17 kB
+@modrinth/app-frontend:build: dist/assets/mode-dart-s7nSmdGX.js                            15.33 kB │ gzip:   5.26 kB
+@modrinth/app-frontend:build: dist/assets/fuse.esm-s20Qz9Wz.js                             15.46 kB │ gzip:   5.26 kB
+@modrinth/app-frontend:build: dist/assets/WorldItem-rNYsC3b6.js                            15.57 kB │ gzip:   5.06 kB
+@modrinth/app-frontend:build: dist/assets/ProjectCardList-CNuTEp9B.js                      15.60 kB │ gzip:   4.69 kB
+@modrinth/app-frontend:build: dist/assets/mode-ocaml-DgwdOmEO.js                           15.70 kB │ gzip:   5.70 kB
+@modrinth/app-frontend:build: dist/assets/mode-sass-DZo40ZIZ.js                            15.91 kB │ gzip:   5.59 kB
+@modrinth/app-frontend:build: dist/assets/mode-elixir-D5bNpyE6.js                          15.95 kB │ gzip:   3.35 kB
+@modrinth/app-frontend:build: dist/assets/mode-nginx-BTW53VUh.js                           16.02 kB │ gzip:   4.83 kB
+@modrinth/app-frontend:build: dist/assets/mode-qml-BOyht_KO.js                             16.22 kB │ gzip:   6.28 kB
+@modrinth/app-frontend:build: dist/assets/NewModal-CBA6cJcT.js                             16.28 kB │ gzip:   6.13 kB
+@modrinth/app-frontend:build: dist/assets/mode-vala-BnWEpw1Z.js                            16.57 kB │ gzip:   4.47 kB
+@modrinth/app-frontend:build: dist/assets/mode-sqlserver-DOb4JzHK.js                       16.68 kB │ gzip:   6.81 kB
+@modrinth/app-frontend:build: dist/assets/ext-options-BiWY05sW.js                          16.73 kB │ gzip:   6.80 kB
+@modrinth/app-frontend:build: dist/assets/ext-settings_menu-FzGQXj1c.js                    16.74 kB │ gzip:   6.80 kB
+@modrinth/app-frontend:build: dist/assets/mode-raku-mM_D1Bbg.js                            17.63 kB │ gzip:   7.41 kB
+@modrinth/app-frontend:build: dist/assets/play-page-BUxoq4Ux.js                            17.69 kB │ gzip:   6.51 kB
+@modrinth/app-frontend:build: dist/assets/Combobox-C5PCnuT3.js                             17.70 kB │ gzip:   6.37 kB
+@modrinth/app-frontend:build: dist/assets/floating-ui.vue-VCF1Yy1V.js                      18.41 kB │ gzip:   7.33 kB
+@modrinth/app-frontend:build: dist/assets/html-C7mZmn9K.js                                 19.12 kB │ gzip:   4.55 kB
+@modrinth/app-frontend:build: dist/assets/css-DOtFkGKf.js                                  19.27 kB │ gzip:   4.23 kB
+@modrinth/app-frontend:build: dist/assets/liquid-CPpZEH_x.js                               19.48 kB │ gzip:   4.67 kB
+@modrinth/app-frontend:build: dist/assets/TabbedModal-BsEh0u9f.js                          19.64 kB │ gzip:   6.43 kB
+@modrinth/app-frontend:build: dist/assets/mode-ruby-DnmDz0l8.js                            19.69 kB │ gzip:   6.48 kB
+@modrinth/app-frontend:build: dist/assets/useQuery-DbZIWtue.js                             20.09 kB │ gzip:   6.72 kB
+@modrinth/app-frontend:build: dist/assets/mode-css-DleF6GhX.js                             20.68 kB │ gzip:   7.19 kB
+@modrinth/app-frontend:build: dist/assets/mode-matlab-CAGXuzl1.js                          20.73 kB │ gzip:   9.12 kB
+@modrinth/app-frontend:build: dist/assets/mode-actionscript-Da4YQ0fe.js                    20.74 kB │ gzip:   8.17 kB
+@modrinth/app-frontend:build: dist/assets/worker-base-x5BoXjhn.js                          20.97 kB │ gzip:   6.17 kB
+@modrinth/app-frontend:build: dist/assets/ruby-C3fRYXjZ.js                                 21.25 kB │ gzip:   6.07 kB
+@modrinth/app-frontend:build: dist/assets/format-date-time-WF6DQhI3.js                     21.89 kB │ gzip:   6.62 kB
+@modrinth/app-frontend:build: dist/assets/Version-n18rMcvT.js                              22.07 kB │ gzip:   6.89 kB
+@modrinth/app-frontend:build: dist/assets/mode-less-CuBuvkzD.js                            22.67 kB │ gzip:   7.56 kB
+@modrinth/app-frontend:build: dist/assets/layout-B7re8PQZ.js                               22.69 kB │ gzip:   8.34 kB
+@modrinth/app-frontend:build: dist/assets/worker-json-CPFkT10f.js                          23.32 kB │ gzip:   7.08 kB
+@modrinth/app-frontend:build: dist/assets/ShareModal-DKJ-1qt2.js                           23.70 kB │ gzip:   8.60 kB
+@modrinth/app-frontend:build: dist/assets/mode-scss-BoTQBi46.js                            23.85 kB │ gzip:   8.11 kB
+@modrinth/app-frontend:build: dist/assets/share-BTPVrNEX.js                                24.65 kB │ gzip:   8.28 kB
+@modrinth/app-frontend:build: dist/assets/keybinding-emacs-Dx8RKPls.js                     24.76 kB │ gzip:   7.17 kB
+@modrinth/app-frontend:build: dist/assets/mode-mel-woeNQuHT.js                             25.03 kB │ gzip:  10.73 kB
+@modrinth/app-frontend:build: dist/assets/vue-router-OBcJxg4S.js                           25.22 kB │ gzip:   9.73 kB
+@modrinth/app-frontend:build: dist/assets/ext-emmet-DYPfuGYa.js                            25.33 kB │ gzip:   8.52 kB
+@modrinth/app-frontend:build: dist/assets/mode-lsl-Bn25s1__.js                             26.66 kB │ gzip:   9.19 kB
+@modrinth/app-frontend:build: dist/assets/worlds-X1F9cTgR.js                               26.89 kB │ gzip:   7.92 kB
+@modrinth/app-frontend:build: dist/assets/DropdownFilterBar-DO9Jy76U.js                    27.03 kB │ gzip:   9.08 kB
+@modrinth/app-frontend:build: dist/assets/common-messages-BHKUZdNo.js                      27.09 kB │ gzip:   6.10 kB
+@modrinth/app-frontend:build: dist/assets/overlayscrollbars-BkBVhFv2.js                    27.41 kB │ gzip:  13.49 kB
+@modrinth/app-frontend:build: dist/assets/mode-javascript-IqJoAx-u.js                      27.72 kB │ gzip:   8.92 kB
+@modrinth/app-frontend:build: dist/assets/mode-jsx-DcDEw0uJ.js                             28.05 kB │ gzip:   8.99 kB
+@modrinth/app-frontend:build: dist/assets/Versions-DGuE1CZh.js                             28.18 kB │ gzip:   7.94 kB
+@modrinth/app-frontend:build: dist/assets/theme-ambiance-1c3BU9Ly.js                       28.34 kB │ gzip:  19.50 kB
+@modrinth/app-frontend:build: dist/assets/MultiSelect-a4W4_ese.js                          28.87 kB │ gzip:   9.32 kB
+@modrinth/app-frontend:build: dist/assets/mode-typescript-Bwgc4P6y.js                      29.41 kB │ gzip:   9.30 kB
+@modrinth/app-frontend:build: dist/assets/mode-erlang-DnoXEgYa.js                          29.67 kB │ gzip:   4.83 kB
+@modrinth/app-frontend:build: dist/assets/mode-tsx-DU-8Hhn9.js                             29.90 kB │ gzip:   9.40 kB
+@modrinth/app-frontend:build: dist/assets/mode-wollok-CHgGxbe4.js                          30.69 kB │ gzip:   9.54 kB
+@modrinth/app-frontend:build: dist/assets/mode-sjs-Aahkq3JR.js                             30.84 kB │ gzip:   9.53 kB
+@modrinth/app-frontend:build: dist/assets/ServerPing-yS4_BxZW.js                           32.00 kB │ gzip:   8.50 kB
+@modrinth/app-frontend:build: dist/assets/mode-groovy-C03Y6liN.js                          32.79 kB │ gzip:  10.27 kB
+@modrinth/app-frontend:build: dist/assets/mode-scala-BytdxMxO.js                           32.96 kB │ gzip:  10.42 kB
+@modrinth/app-frontend:build: dist/assets/ContentCardTable-DHweqQgB.js                     33.00 kB │ gzip:   9.22 kB
+@modrinth/app-frontend:build: dist/assets/content-page-Dzy5RKP0.js                         34.68 kB │ gzip:  10.99 kB
+@modrinth/app-frontend:build: dist/assets/mode-svg-DuZGAUNH.js                             34.72 kB │ gzip:  10.15 kB
+@modrinth/app-frontend:build: dist/assets/mode-java-DUElTkv0.js                            34.97 kB │ gzip:  10.71 kB
+@modrinth/app-frontend:build: dist/assets/content-DHxmmS_r.js                              35.17 kB │ gzip:  11.05 kB
+@modrinth/app-frontend:build: dist/assets/lsl-CIDqtNk_.js                                  35.22 kB │ gzip:   7.21 kB
+@modrinth/app-frontend:build: dist/assets/mode-ftl-WcK93gDy.js                             35.49 kB │ gzip:  11.35 kB
+@modrinth/app-frontend:build: dist/assets/mode-gobstones-DWfVU5Ph.js                       37.28 kB │ gzip:  11.46 kB
+@modrinth/app-frontend:build: dist/assets/addon-search-twCEPj4-.js                         37.74 kB │ gzip:  11.83 kB
+@modrinth/app-frontend:build: dist/assets/gobstones-DDnEuFae.js                         [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/utils/user-restrictions.ts:141:86 [38;5;246m][0m
+@modrinth/app-frontend:build:      [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m141 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249mR[0m[38;5;249mE[0m[38;5;249mM[0m[38;5;249mO[0m[38;5;249mV[0m[38;5;249mA[0m[38;5;249mB[0m[38;5;249mL[0m[38;5;249mE[0m[38;5;249m_[0m[38;5;249mS[0m[38;5;249mC[0m[38;5;249mO[0m[38;5;249mP[0m[38;5;249mE[0m[38;5;249mS[0m[38;5;249m.[0m[38;5;249mf[0m[38;5;249mi[0m[38;5;249ml[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m([0m[38;5;249m([0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mb[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mS[0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249me[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mp[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m [0m[38;5;249m&[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mb[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mS[0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249me[0m[38;5;249m.[0m[38;5;249mb[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m![0m[38;5;249m=[0m[38;5;249m=[0m[38;5;249m [0m0n[38;5;249m)[0m[38;5;249m;[0m
+@modrinth/app-frontend:build:  [38;5;240m    │[0m                                                                                         ─┬  
+@modrinth/app-frontend:build:  [38;5;240m    │[0m                                                                                          ╰── 
+@modrinth/app-frontend:build: [38;5;246m─────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/utils/user-restrictions.ts:145:146 [38;5;246m][0m
+@modrinth/app-frontend:build:      [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m145 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mp[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249mR[0m[38;5;249mE[0m[38;5;249mM[0m[38;5;249mO[0m[38;5;249mV[0m[38;5;249mA[0m[38;5;249mB[0m[38;5;249mL[0m[38;5;249mE[0m[38;5;249m_[0m[38;5;249mS[0m[38;5;249mC[0m[38;5;249mO[0m[38;5;249mP[0m[38;5;249mE[0m[38;5;249mS[0m[38;5;249m.[0m[38;5;249mf[0m[38;5;249mi[0m[38;5;249ml[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m([0m[38;5;249m([0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mb[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mS[0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249me[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249md[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249mh[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249m([0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mb[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mS[0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249me[0m[38;5;249m.[0m[38;5;249mi[0m[38;5;249md[0m[38;5;249m)[0m[38;5;249m)[0m[38;5;249m.[0m[38;5;249mr[0m[38;5;249me[0m[38;5;249md[0m[38;5;249mu[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m([0m[38;5;249m([0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mc[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mb[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mS[0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249me[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mc[0m[38;5;249m [0m[38;5;249m|[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mb[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mS[0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249me[0m[38;5;249m.[0m[38;5;249mb[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m,[0m[38;5;249m [0m0n[38;5;249m)[0m[38;5;249m;[0m
+@modrinth/app-frontend:build:  [38;5;240m    │[0m                                                                                                                                                     ─┬  
+@modrinth/app-frontend:build:  [38;5;240m    │[0m                                                                                                                                                      ╰── 
+@modrinth/app-frontend:build: [38;5;246m─────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build:    37.93 kB │ gzip:   5.68 kB
+@modrinth/app-frontend:build: dist/assets/mode-csound_orchestra-DUV3mxAq.js                38.36 kB │ gzip:  11.61 kB
+@modrinth/app-frontend:build: dist/assets/mode-jsp-4rg4rGoW.js                             42.02 kB │ gzip:  13.01 kB
+@modrinth/app-frontend:build: dist/assets/backups-page-BWWvddVJ.js                         44.42 kB │ gzip:  12.15 kB
+@modrinth/app-frontend:build: dist/assets/mode-mask-CAY9o-uh.js                            45.09 kB │ gzip:  14.40 kB
+@modrinth/app-frontend:build: dist/assets/worker-xml-BARi55cy.js                           45.69 kB │ gzip:  14.25 kB
+@modrinth/app-frontend:build: dist/assets/Friends-C28MlgyW.js                              45.85 kB │ gzip:  12.54 kB
+@modrinth/app-frontend:build: dist/assets/worker-lua-D5fOWQPn.js                           46.63 kB │ gzip:  14.31 kB
+@modrinth/app-frontend:build: dist/assets/mode-haml-CMulCkAK.js                            48.99 kB │ gzip:  14.88 kB
+@modrinth/app-frontend:build: dist/assets/i18n-IxHjRUZQ.js                                 49.14 kB │ gzip:  15.16 kB
+@modrinth/app-frontend:build: dist/assets/mode-jade-DfmdmlCl.js                            50.34 kB │ gzip:  14.67 kB
+@modrinth/app-frontend:build: dist/assets/screenshots-page-BXkBCXio.js                     51.24 kB │ gzip:  16.10 kB
+@modrinth/app-frontend:build: dist/assets/ext-language_tools-D5wLO1xK.js                   56.96 kB │ gzip:  17.08 kB
+@modrinth/app-frontend:build: dist/assets/image-viewer-editor-DsWvwact.js                  58.10 kB │ gzip:  19.50 kB
+@modrinth/app-frontend:build: dist/assets/Index-Di28J0AM.js                                61.72 kB │ gzip:  17.82 kB
+@modrinth/app-frontend:build: dist/assets/mode-html-DXWLJeNV.js                            62.46 kB │ gzip:  19.16 kB
+@modrinth/app-frontend:build: dist/assets/Skins-DL8JfdZE.js                                62.49 kB │ gzip:  18.51 kB
+@modrinth/app-frontend:build: dist/assets/mode-pgsql-CRs9VPLG.js                           62.92 kB │ gzip:  19.26 kB
+@modrinth/app-frontend:build: dist/assets/mode-curly-DSmhQZ77.js                           63.46 kB │ gzip:  19.30 kB
+@modrinth/app-frontend:build: dist/assets/mode-autohotkey-BCgnWyrE.js                      63.80 kB │ gzip:  16.98 kB
+@modrinth/app-frontend:build: dist/assets/mode-django-CPRs6BE8.js                          63.87 kB │ gzip:  19.44 kB
+@modrinth/app-frontend:build: dist/assets/mode-handlebars-XQHmCoyi.js                      64.32 kB │ gzip:  19.48 kB
+@modrinth/app-frontend:build: dist/assets/mode-coldfusion-CdpQemO7.js                      64.97 kB │ gzip:  19.77 kB
+@modrinth/app-frontend:build: dist/assets/mode-astro-C7d4ofAl.js                           64.97 kB │ gzip:  19.70 kB
+@modrinth/app-frontend:build: dist/assets/mode-visualforce-CnJwzAcB.js                     65.11 kB │ gzip:  20.13 kB
+@modrinth/app-frontend:build: dist/assets/mode-smarty-Bc1HFqaB.js                          65.91 kB │ gzip:  20.04 kB
+@modrinth/app-frontend:build: dist/assets/ext-prompt-DmkqYT5V.js                           66.03 kB │ gzip:  21.28 kB
+@modrinth/app-frontend:build: dist/assets/mode-twig-C60wzxrz.js                            66.05 kB │ gzip:  20.08 kB
+@modrinth/app-frontend:build: dist/assets/mode-latte-DUUmcAU1.js                           66.16 kB │ gzip:  19.98 kB
+@modrinth/app-frontend:build: dist/assets/layout-B8CoxG7Q.js                               67.05 kB │ gzip:  16.84 kB
+@modrinth/app-frontend:build: dist/assets/mode-velocity-BVtMDz5p.js                        67.20 kB │ gzip:  20.22 kB
+@modrinth/app-frontend:build: dist/assets/mode-rhtml-C7lpsHXv.js                           67.48 kB │ gzip:  20.33 kB
+@modrinth/app-frontend:build: dist/assets/mode-objectivec-CW2d2FVr.js                      68.11 kB │ gzip:  20.01 kB
+@modrinth/app-frontend:build: dist/assets/mode-nunjucks-Qt1aLHzV.js                        68.98 kB │ gzip:  20.65 kB
+@modrinth/app-frontend:build: dist/assets/mode-liquid-BJJgUW83.js                          69.74 kB │ gzip:  20.42 kB
+@modrinth/app-frontend:build: dist/assets/mode-razor-Vyc-Ysu7.js                           70.04 kB │ gzip:  21.21 kB
+@modrinth/app-frontend:build: dist/assets/mode-soy_template-C2mtCMzH.js                    70.94 kB │ gzip:  20.67 kB
+@modrinth/app-frontend:build: dist/assets/mode-luapage-Dmgx_cSF.js                         71.09 kB │ gzip:  21.67 kB
+@modrinth/app-frontend:build: dist/assets/mode-csound_document-D4Qg5ThF.js                 72.56 kB │ gzip:  21.73 kB
+@modrinth/app-frontend:build: dist/assets/layout-00N5T_kK.js                               73.30 kB │ gzip:  21.30 kB
+@modrinth/app-frontend:build: dist/assets/DatePicker-D4QcsXiL.js                           73.85 kB │ gzip:  21.12 kB
+@modrinth/app-frontend:build: dist/assets/worker-yaml-BjhkIkub.js                          73.95 kB │ gzip:  23.38 kB
+@modrinth/app-frontend:build: dist/assets/mode-markdown-Cex1xIQr.js                        74.00 kB │ gzip:  22.38 kB
+@modrinth/app-frontend:build: dist/assets/worker-php-BxPZgcvZ.js                           76.96 kB │ gzip:  21.65 kB
+@modrinth/app-frontend:build: dist/assets/ext-inline_autocomplete-DMXWuqag.js              77.15 kB │ gzip:  21.91 kB
+@modrinth/app-frontend:build: dist/assets/managed-content-Colml2pr.js                      77.67 kB │ gzip:  21.32 kB
+@modrinth/app-frontend:build: dist/assets/servers-page-hjBXvs3X.js                         79.41 kB │ gzip:  24.63 kB
+@modrinth/app-frontend:build: dist/assets/mode-html_elixir-DLoSTtJd.js                     79.65 kB │ gzip:  22.23 kB
+@modrinth/app-frontend:build: dist/assets/User-BYrwO51_.js                                 79.91 kB │ gzip:  20.83 kB
+@modrinth/app-frontend:build: dist/assets/mode-ejs-BE6gIKkV.js                             82.46 kB │ gzip:  25.15 kB
+@modrinth/app-frontend:build: dist/assets/mode-html_ruby-C5G4TAOI.js                       82.78 kB │ gzip:  24.65 kB
+@modrinth/app-frontend:build: dist/assets/mode-powershell-DYY5f7K0.js                      84.43 kB │ gzip:  19.38 kB
+@modrinth/app-frontend:build: dist/assets/ace-theme-gJIv8RKN.js                            86.39 kB │ gzip:  15.48 kB
+@modrinth/app-frontend:build: dist/assets/ext-diff-B529ZMyK.js                             91.55 kB │ gzip:  22.92 kB
+@modrinth/app-frontend:build: dist/assets/mode-vue-B5S55uy-.js                             93.34 kB │ gzip:  26.23 kB
+@modrinth/app-frontend:build: dist/assets/browse-page-C8U2d4hz.js                          94.00 kB │ gzip:  26.68 kB
+@modrinth/app-frontend:build: dist/assets/creation-flow-modal-D8aTcVmU.js                  95.58 kB │ gzip:  26.68 kB
+@modrinth/app-frontend:build: dist/assets/duration-6LTGMbZN.js                             95.70 kB │ gzip:  47.38 kB
+@modrinth/app-frontend:build: dist/assets/use-image-thumbnail-uvzhYLyQ.js                 101.38 kB │ gzip:  33.35 kB
+@modrinth/app-frontend:build: dist/assets/Index-DgnDlXuW.js                               101.46 kB │ gzip:  30.77 kB
+@modrinth/app-frontend:build: dist/assets/mode-slim-zwkFNqNZ.js                           113.74 kB │ gzip:  32.37 kB
+@modrinth/app-frontend:build: dist/assets/layout-DJXqKZJt.js                              116.47 kB │ gzip:  30.88 kB
+@modrinth/app-frontend:build: dist/assets/keybinding-vim-JLsFH_fZ.js                      117.47 kB │ gzip:  36.47 kB
+@modrinth/app-frontend:build: dist/assets/synced-packs-modal-D7yAm__T.js                  123.74 kB │ gzip:  34.94 kB
+@modrinth/app-frontend:build: dist/assets/vue.runtime.esm-bundler-D2r9ezZc.js             125.56 kB │ gzip:  49.19 kB
+@modrinth/app-frontend:build: dist/assets/access-page-BZQxtWaE.js                         128.54 kB │ gzip:  33.67 kB
+@modrinth/app-frontend:build: dist/assets/worker-css-BJ318-Hf.js                          148.28 kB │ gzip:  40.17 kB
+@modrinth/app-frontend:build: dist/assets/vuedraggable.umd-KWgNz-fr.js                    177.50 kB │ gzip:  61.19 kB
+@modrinth/app-frontend:build: dist/assets/utils-DIgCAmOJ.js                               187.79 kB │ gzip:  74.19 kB
+@modrinth/app-frontend:build: dist/assets/worker-html-N7W7ICG4.js                         198.80 kB │ gzip:  48.15 kB
+@modrinth/app-frontend:build: dist/assets/app-settings-modal-CQrB8Vg7.js                  211.64 kB │ gzip:  51.65 kB
+@modrinth/app-frontend:build: dist/assets/mode-xquery-Hq6fpvOJ.js                         230.18 kB │ gzip:  36.56 kB
+@modrinth/app-frontend:build: dist/assets/mode-jsoniq-D-b33Xft.js                         232.80 kB │ gzip:  36.91 kB
+@modrinth/app-frontend:build: dist/assets/index.min-C5Zj-HSA.js                           298.38 kB │ gzip:  92.83 kB
+@modrinth/app-frontend:build: dist/assets/layout-GxOMQErA.js                              307.16 kB │ gzip:  95.21 kB
+@modrinth/app-frontend:build: dist/assets/worker-coffee-B69BQC0p.js                       320.52 kB │ gzip:  68.21 kB
+@modrinth/app-frontend:build: dist/assets/xterm-COp3vr1f.js                               344.24 kB │ gzip:  87.51 kB
+@modrinth/app-frontend:build: dist/assets/ace-Ciq0AWnW.js                                 466.99 kB │ gzip: 127.07 kB
+@modrinth/app-frontend:build: dist/assets/MarkdownEditorImpl-DeB5A-6I.js                  496.63 kB │ gzip: 172.09 kB
+@modrinth/app-frontend:build: dist/assets/mode-php-CUVEysMP.js                            505.91 kB │ gzip: 127.22 kB
+@modrinth/app-frontend:build: dist/assets/mode-php_laravel_blade-L1y32lUm.js              510.44 kB │ gzip: 128.35 kB
+@modrinth/app-frontend:build: dist/assets/worker-javascript-DZ_xO2p_.js                   510.55 kB │ gzip: 178.14 kB
+@modrinth/app-frontend:build: dist/assets/vue3-apexcharts-CD75_Ju1.js                     571.29 kB │ gzip: 154.23 kB
+@modrinth/app-frontend:build: dist/assets/SkinPreviewRendererImpl-BaW7tP1_.js             606.11 kB │ gzip: 156.63 kB
+@modrinth/app-frontend:build: dist/assets/index-to6J-Tsp.js                             1,259.84 kB │ gzip: 323.10 kB
+@modrinth/app-frontend:build: dist/assets/worker-xquery-D9Pj2gmr.js                     1,594.51 kB │ gzip: 267.66 kB
+@modrinth/app-frontend:build: dist/assets/core-BEDU1vTT.js                              1,608.22 kB │ gzip: 995.81 kB
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:5:18 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m5 │[0m [38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mU[0m[38;5;249m6[0m[38;5;249m4[0m[38;5;249m_[0m[38;5;249mS[0m[38;5;249mI[0m[38;5;249mZ[0m[38;5;249mE[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m64n[38;5;249m;[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                  ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                   ╰─── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:6:21 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m6 │[0m [38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mU[0m[38;5;249m6[0m[38;5;249m4[0m[38;5;249m_[0m[38;5;249mM[0m[38;5;249mO[0m[38;5;249mD[0m[38;5;249mU[0m[38;5;249mL[0m[38;5;249mU[0m[38;5;249mS[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249mU[0m[38;5;249m6[0m[38;5;249m4[0m[38;5;249m_[0m[38;5;249mS[0m[38;5;249mI[0m[38;5;249mZ[0m[38;5;249mE[0m[38;5;249m;[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                     ─┬  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                      ╰── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:8:8 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m8 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mN[0m[38;5;249mO[0m[38;5;249mN[0m[38;5;249mE[0m[38;5;249m:[0m[38;5;249m [0m0n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m           ─┬  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m            ╰── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:9:13 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m9 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mB[0m[38;5;249mA[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249m_[0m[38;5;249mR[0m[38;5;249mE[0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m6[0m[38;5;249m3[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                ─┬  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                 ╰── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:9:19 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m9 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mB[0m[38;5;249mA[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249m_[0m[38;5;249mR[0m[38;5;249mE[0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m63n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                      ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                       ╰─── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:10:17 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m10 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mP[0m[38;5;249mO[0m[38;5;249mW[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m_[0m[38;5;249mA[0m[38;5;249mC[0m[38;5;249mT[0m[38;5;249mI[0m[38;5;249mO[0m[38;5;249mN[0m[38;5;249mS[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m6[0m[38;5;249m2[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                    ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                     ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:10:23 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m10 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mP[0m[38;5;249mO[0m[38;5;249mW[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m_[0m[38;5;249mA[0m[38;5;249mC[0m[38;5;249mT[0m[38;5;249mI[0m[38;5;249mO[0m[38;5;249mN[0m[38;5;249mS[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m62n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                          ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                           ╰─── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:11:17 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m11 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mE[0m[38;5;249mX[0m[38;5;249mE[0m[38;5;249mC[0m[38;5;249m_[0m[38;5;249mC[0m[38;5;249mO[0m[38;5;249mM[0m[38;5;249mM[0m[38;5;249mA[0m[38;5;249mN[0m[38;5;249mD[0m[38;5;249mS[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m6[0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                    ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                     ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:11:23 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m11 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mE[0m[38;5;249mX[0m[38;5;249mE[0m[38;5;249mC[0m[38;5;249m_[0m[38;5;249mC[0m[38;5;249mO[0m[38;5;249mM[0m[38;5;249mM[0m[38;5;249mA[0m[38;5;249mN[0m[38;5;249mD[0m[38;5;249mS[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m61n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                          ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                           ╰─── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:12:15 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m12 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mF[0m[38;5;249mI[0m[38;5;249mL[0m[38;5;249mE[0m[38;5;249mS[0m[38;5;249m_[0m[38;5;249mW[0m[38;5;249mR[0m[38;5;249mI[0m[38;5;249mT[0m[38;5;249mE[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m6[0m[38;5;249m0[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                  ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                   ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:12:21 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m12 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mF[0m[38;5;249mI[0m[38;5;249mL[0m[38;5;249mE[0m[38;5;249mS[0m[38;5;249m_[0m[38;5;249mW[0m[38;5;249mR[0m[38;5;249mI[0m[38;5;249mT[0m[38;5;249mE[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m60n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                        ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                         ╰─── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:13:9 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m13 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mT[0m[38;5;249mU[0m[38;5;249mP[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m5[0m[38;5;249m9[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m            ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m             ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:13:15 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m13 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mT[0m[38;5;249mU[0m[38;5;249mP[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m59n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                  ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                   ╰─── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:14:11 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m14 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mB[0m[38;5;249mA[0m[38;5;249mC[0m[38;5;249mK[0m[38;5;249mU[0m[38;5;249mP[0m[38;5;249mS[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m5[0m[38;5;249m8[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m              ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m               ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:14:17 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m14 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mB[0m[38;5;249mA[0m[38;5;249mC[0m[38;5;249mK[0m[38;5;249mU[0m[38;5;249mP[0m[38;5;249mS[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m58n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                    ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                     ╰─── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:15:12 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m15 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249mV[0m[38;5;249mA[0m[38;5;249mN[0m[38;5;249mC[0m[38;5;249mE[0m[38;5;249mD[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m5[0m[38;5;249m7[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m               ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:15:18 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m15 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249mV[0m[38;5;249mA[0m[38;5;249mN[0m[38;5;249mC[0m[38;5;249mE[0m[38;5;249mD[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m57n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                     ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                      ╰─── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:16:16 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m16 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mR[0m[38;5;249mE[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mT[0m[38;5;249m_[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mV[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m5[0m[38;5;249m6[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                   ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                    ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:16:22 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m16 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mR[0m[38;5;249mE[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mT[0m[38;5;249m_[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mV[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m56n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                         ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                          ╰─── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:17:16 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m17 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mM[0m[38;5;249mA[0m[38;5;249mN[0m[38;5;249mA[0m[38;5;249mG[0m[38;5;249mE[0m[38;5;249m_[0m[38;5;249mU[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mS[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m5[0m[38;5;249m5[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                   ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                    ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:17:22 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m17 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mM[0m[38;5;249mA[0m[38;5;249mN[0m[38;5;249mA[0m[38;5;249mG[0m[38;5;249mE[0m[38;5;249m_[0m[38;5;249mU[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mS[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m55n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                         ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                          ╰─── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:18:17 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m18 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mS[0m[38;5;249mU[0m[38;5;249mP[0m[38;5;249mP[0m[38;5;249mO[0m[38;5;249mR[0m[38;5;249mT[0m[38;5;249m_[0m[38;5;249mA[0m[38;5;249mG[0m[38;5;249mE[0m[38;5;249mN[0m[38;5;249mT[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                    ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                     ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:19:17 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m19 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249mF[0m[38;5;249mR[0m[38;5;249mA[0m[38;5;249m_[0m[38;5;249mM[0m[38;5;249mA[0m[38;5;249mN[0m[38;5;249mA[0m[38;5;249mG[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                    ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                     ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:19:23 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m19 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249mF[0m[38;5;249mR[0m[38;5;249mA[0m[38;5;249m_[0m[38;5;249mM[0m[38;5;249mA[0m[38;5;249mN[0m[38;5;249mA[0m[38;5;249mG[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m1n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                          ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                           ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:20:22 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m20 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249mF[0m[38;5;249mR[0m[38;5;249mA[0m[38;5;249m_[0m[38;5;249mM[0m[38;5;249mA[0m[38;5;249mN[0m[38;5;249mA[0m[38;5;249mG[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m_[0m[38;5;249mR[0m[38;5;249mE[0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m2[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                         ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                          ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:20:28 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m20 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249mF[0m[38;5;249mR[0m[38;5;249mA[0m[38;5;249m_[0m[38;5;249mM[0m[38;5;249mA[0m[38;5;249mN[0m[38;5;249mA[0m[38;5;249mG[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m_[0m[38;5;249mR[0m[38;5;249mE[0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m2n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                               ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:21:22 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m21 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249mF[0m[38;5;249mR[0m[38;5;249mA[0m[38;5;249m_[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mV[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mS[0m[38;5;249m_[0m[38;5;249mX[0m[38;5;249mF[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m3[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                         ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                          ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:21:28 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m21 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249mF[0m[38;5;249mR[0m[38;5;249mA[0m[38;5;249m_[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mV[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mS[0m[38;5;249m_[0m[38;5;249mX[0m[38;5;249mF[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m3n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                               ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:22:15 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m22 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249mF[0m[38;5;249mR[0m[38;5;249mA[0m[38;5;249m_[0m[38;5;249mU[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mS[0m[38;5;249m:[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m4[0m[38;5;249mn[0m[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                  ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                   ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:22:21 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m22 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249mF[0m[38;5;249mR[0m[38;5;249mA[0m[38;5;249m_[0m[38;5;249mU[0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mS[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m4n[38;5;249m,[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                        ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                         ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:23:17 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m23 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mV[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m_[0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249mM[0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m([0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m6[0m[38;5;249m4[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m^[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249m5[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                    ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                     ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:23:23 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m23 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mV[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m_[0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249mM[0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m64n[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m^[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249m5[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                          ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                           ╰─── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:23:30 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m23 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mV[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m_[0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249mM[0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m6[0m[38;5;249m4[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m1n[38;5;249m [0m[38;5;249m^[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249m5[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                 ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                  ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:23:36 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m23 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mV[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m_[0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249mM[0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m6[0m[38;5;249m4[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m^[0m[38;5;249m [0m[38;5;249m([0m1n[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249m5[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                       ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                        ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:23:42 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m23 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mV[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m_[0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249mM[0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m6[0m[38;5;249m4[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m^[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m15n[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                             ─┬─  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                              ╰─── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:23:49 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m23 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mS[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249mV[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m_[0m[38;5;249mA[0m[38;5;249mD[0m[38;5;249mM[0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m6[0m[38;5;249m4[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m^[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249m5[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m1n
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                                    ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                                     ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:27:23 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m27 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249mb[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249mV[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m [0m0n[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249mb[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249mV[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m+[0m[38;5;249m [0m[38;5;249mU[0m[38;5;249m6[0m[38;5;249m4[0m[38;5;249m_[0m[38;5;249mM[0m[38;5;249mO[0m[38;5;249mD[0m[38;5;249mU[0m[38;5;249mL[0m[38;5;249mU[0m[38;5;249mS[0m[38;5;249m [0m[38;5;249m:[0m[38;5;249m [0m[38;5;249mb[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249mV[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m;[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                          ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                           ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:35:39 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m35 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mp[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mm[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mg[0m[38;5;249mt[0m[38;5;249mh[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m=[0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m0[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mn[0m[38;5;249m [0m0n[38;5;249m;[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                          ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                           ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:36:91 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m36 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249mp[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mm[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249mr[0m[38;5;249me[0m[38;5;249md[0m[38;5;249mu[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m([0m[38;5;249m([0m[38;5;249mm[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249mk[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249mp[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mm[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249mm[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249mk[0m[38;5;249m [0m[38;5;249m|[0m[38;5;249m [0m[38;5;249ms[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mP[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mm[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249mB[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249ms[0m[38;5;249m[[0m[38;5;249mp[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mm[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m][0m[38;5;249m,[0m[38;5;249m [0m0n[38;5;249m)[0m[38;5;249m;[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                                                                              ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                                                                                               ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m ../../packages/ui/src/composables/server-permissions.ts:43:21 [38;5;246m][0m
+@modrinth/app-frontend:build:     [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m43 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mp[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mm[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m=[0m[38;5;249m=[0m[38;5;249m [0m0n[38;5;249m)[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m;[0m
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                        ─┬  
+@modrinth/app-frontend:build:  [38;5;240m   │[0m                         ╰── 
+@modrinth/app-frontend:build: [38;5;246m────╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: ✓ built in 6.11s
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/generated/app-events/postcard/index.js:3:40 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m3 │[0m [38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249md[0m[38;5;249me[0m[38;5;249m_[0m[38;5;249mz[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249m_[0m[38;5;249mz[0m[38;5;249ma[0m[38;5;249mg[0m[38;5;249m_[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249mn[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m>[0m[38;5;249m>[0m[38;5;249m [0m1n[38;5;249m)[0m[38;5;249m [0m[38;5;249m^[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m-[0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m&[0m[38;5;249m [0m[38;5;249m0[0m[38;5;249mb[0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m)[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                        ─┬  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                         ╰── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/generated/app-events/postcard/index.js:3:53 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m3 │[0m [38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249md[0m[38;5;249me[0m[38;5;249m_[0m[38;5;249mz[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249m_[0m[38;5;249mz[0m[38;5;249ma[0m[38;5;249mg[0m[38;5;249m_[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249mn[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m>[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m^[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m-[0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m&[0m[38;5;249m [0m0b1n[38;5;249m)[0m[38;5;249m)[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                                     ──┬─  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                                       ╰─── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/generated/app-events/postcard/index.js:4:39 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m4 │[0m [38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mz[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249m_[0m[38;5;249mz[0m[38;5;249ma[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m_[0m[38;5;249mb[0m[38;5;249my[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249ms[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m<[0m[38;5;249m [0m1n[38;5;249m)[0m[38;5;249m [0m[38;5;249m^[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m>[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249mB[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249mI[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m_[0m[38;5;249mb[0m[38;5;249my[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249ms[0m[38;5;249m [0m[38;5;249m*[0m[38;5;249m [0m[38;5;249mB[0m[38;5;249mI[0m[38;5;249mT[0m[38;5;249mS[0m[38;5;249m_[0m[38;5;249mP[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m_[0m[38;5;249mB[0m[38;5;249mY[0m[38;5;249mT[0m[38;5;249mE[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249m)[0m[38;5;249m)[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                       ─┬  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                        ╰── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/generated/app-events/postcard/index.js:7:66 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m7 │[0m [38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mo[0m[38;5;249m_[0m[38;5;249mn[0m[38;5;249mu[0m[38;5;249mm[0m[38;5;249mb[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m_[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249m_[0m[38;5;249ms[0m[38;5;249ma[0m[38;5;249mf[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249mN[0m[38;5;249mu[0m[38;5;249mm[0m[38;5;249mb[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m.[0m[38;5;249mM[0m[38;5;249mA[0m[38;5;249mX[0m[38;5;249m_[0m[38;5;249mS[0m[38;5;249mA[0m[38;5;249mF[0m[38;5;249mE[0m[38;5;249m_[0m[38;5;249mI[0m[38;5;249mN[0m[38;5;249mT[0m[38;5;249mE[0m[38;5;249mG[0m[38;5;249mE[0m[38;5;249mR[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m([0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m [0m0n[38;5;249m)[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m-[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m:[0m[38;5;249m [0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m:[0m[38;5;249m [0m[38;5;249mN[0m[38;5;249mu[0m[38;5;249mm[0m[38;5;249mb[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m)[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                                                  ─┬  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                                                   ╰── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/generated/app-events/postcard/index.js:8:139 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m8 │[0m [38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m_[0m[38;5;249mb[0m[38;5;249my[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249ms[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249m [0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249mB[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249mI[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m[[0m[38;5;249m][0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249mo[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249m([0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m0[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m_[0m[38;5;249mm[0m[38;5;249ma[0m[38;5;249mx[0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m_[0m[38;5;249mb[0m[38;5;249my[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249ms[0m[38;5;249m)[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249m+[0m[38;5;249m+[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m.[0m[38;5;249mp[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mh[0m[38;5;249m([0m[38;5;249mN[0m[38;5;249mu[0m[38;5;249mm[0m[38;5;249mb[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m([0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m&[0m[38;5;249m [0m0xFFn[38;5;249m)[0m[38;5;249m)[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m8[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m[[0m[38;5;249mi[0m[38;5;249m][0m[38;5;249m [0m[38;5;249m|[0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m0[0m[38;5;249mx[0m[38;5;249m8[0m[38;5;249m0[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m>[0m[38;5;249m>[0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m7[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m}[0m[38;5;249m [0m[38;5;249m}[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                                                                                                                           ──┬──  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                                                                                                                             ╰──── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/generated/app-events/postcard/index.js:8:160 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m8 │[0m [38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m_[0m[38;5;249mb[0m[38;5;249my[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249ms[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249m [0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249mB[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249mI[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m[[0m[38;5;249m][0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249mo[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249m([0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m0[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m_[0m[38;5;249mm[0m[38;5;249ma[0m[38;5;249mx[0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m_[0m[38;5;249mb[0m[38;5;249my[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249ms[0m[38;5;249m)[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249m+[0m[38;5;249m+[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m.[0m[38;5;249mp[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mh[0m[38;5;249m([0m[38;5;249mN[0m[38;5;249mu[0m[38;5;249mm[0m[38;5;249mb[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m([0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m&[0m[38;5;249m [0m[38;5;249m0[0m[38;5;249mx[0m[38;5;249mF[0m[38;5;249mF[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m)[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m [0m128n[38;5;249m)[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m[[0m[38;5;249mi[0m[38;5;249m][0m[38;5;249m [0m[38;5;249m|[0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m0[0m[38;5;249mx[0m[38;5;249m8[0m[38;5;249m0[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m>[0m[38;5;249m>[0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m7[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m}[0m[38;5;249m [0m[38;5;249m}[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                                                                                                                                                ──┬─  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                                                                                                                                                  ╰─── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/generated/app-events/postcard/index.js:8:207 [38;5;246m][0m
+@modrinth/app-frontend:build:    [38;5;246m│[0m
+@modrinth/app-frontend:build:  [38;5;246m8 │[0m [38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m_[0m[38;5;249mb[0m[38;5;249my[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249ms[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249m [0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249mB[0m[38;5;249mi[0m[38;5;249mg[0m[38;5;249mI[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m[[0m[38;5;249m][0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249mo[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249m([0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m0[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m_[0m[38;5;249mm[0m[38;5;249ma[0m[38;5;249mx[0m[38;5;249m([0m[38;5;249mn[0m[38;5;249m_[0m[38;5;249mb[0m[38;5;249my[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249ms[0m[38;5;249m)[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249m+[0m[38;5;249m+[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m.[0m[38;5;249mp[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mh[0m[38;5;249m([0m[38;5;249mN[0m[38;5;249mu[0m[38;5;249mm[0m[38;5;249mb[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m([0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m&[0m[38;5;249m [0m[38;5;249m0[0m[38;5;249mx[0m[38;5;249mF[0m[38;5;249mF[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m)[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m<[0m[38;5;249m [0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m8[0m[38;5;249mn[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249m[[0m[38;5;249mi[0m[38;5;249m][0m[38;5;249m [0m[38;5;249m|[0m[38;5;249m=[0m[38;5;249m [0m[38;5;249m0[0m[38;5;249mx[0m[38;5;249m8[0m[38;5;249m0[0m[38;5;249m;[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m>[0m[38;5;249m>[0m[38;5;249m=[0m[38;5;249m [0m7n[38;5;249m [0m[38;5;249m}[0m[38;5;249m [0m[38;5;249m}[0m
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                                                                                                                                                                                               ─┬  
+@modrinth/app-frontend:build:  [38;5;240m  │[0m                                                                                                                                                                                                                ╰── 
+@modrinth/app-frontend:build: [38;5;246m───╯[0m
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[TOLERATED_TRANSFORM] Warning:[0m Big integer literals are not available in the configured target environment.
+@modrinth/app-frontend:build:  -  in src/generated/app-events/postcard/index.js at 1244..1246
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[EVAL] Warning:[0m Use of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+@modrinth/app-frontend:build:  - Use of direct `eval` here. in ../../node_modules/.pnpm/ace-builds@1.43.6/node_modules/ace-builds/src-noconflict/worker-coffee.js at 347726..347730
+@modrinth/app-frontend:build:  [38;5;240m │[0m 
+@modrinth/app-frontend:build:  [38;5;240m │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+@modrinth/app-frontend:build: 
+@modrinth/app-frontend:build: [33m[PLUGIN_TIMINGS] Warning:[0m Your build spent significant time in plugins. Here is a breakdown:
+@modrinth/app-frontend:build:   - svg-loader (58%)
+@modrinth/app-frontend:build:   - vite:vue (23%)
+@modrinth/app-frontend:build: See https://rolldown.rs/options/checks#plugintimings for more details.
+@modrinth/app-frontend:build: 
+
+ Tasks:    3 successful, 3 total
+Cached:    0 cached, 3 total
+  Time:    14.235s 
+
+   Compiling theseus_gui v1.0.0-local (D:\code-main\apps\app)
+warning: struct `UpdateConfig` is never constructed
+  --> apps\app\src\api\update.rs:26:12
+   |
+26 | pub struct UpdateConfig {
+   |            ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `stop_all_tunnels` is never used
+    --> apps\app\src\api\friends_local.rs:1259:8
+     |
+1259 | pub fn stop_all_tunnels() {
+     |        ^^^^^^^^^^^^^^^^
+

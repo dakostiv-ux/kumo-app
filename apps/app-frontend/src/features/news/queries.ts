@@ -4,7 +4,17 @@ import { queryOptions } from '@tanstack/vue-query'
 const articles: NewsArticle[] = [
 	{
 		path: '/',
-		thumbnail: '',
+		thumbnail:
+			'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 675%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%230c493d%22/%3E%3Cstop offset=%221%22 stop-color=%22%231b2526%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%221200%22 height=%22675%22 fill=%22url(%23g)%22/%3E%3Ctext x=%22600%22 y=%22325%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%22104%22 font-weight=%22700%22 fill=%22%23f2f5f3%22%3EKumo app%3C/text%3E%3C/svg%3E',
+		title: 'Оновлення Kumo app: плавний інтерфейс і швидший запуск',
+		summary:
+			'Плавний інтерфейс 120+ FPS, прискорений запуск Minecraft і нативний рушій Minecraft Rust (Horizon).',
+		date: '2026-12-18',
+	},
+	{
+		path: '/',
+		thumbnail:
+			'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 675%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%230c493d%22/%3E%3Cstop offset=%221%22 stop-color=%22%231b2526%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%221200%22 height=%22675%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%22960%22 cy=%22140%22 r=%22280%22 fill=%22%232b7461%22 opacity=%22.24%22/%3E%3Ctext x=%22600%22 y=%22325%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%22104%22 font-weight=%22700%22 fill=%22%23f2f5f3%22%3EKumo app%3C/text%3E%3C/svg%3E',
 		title: 'Welcome to Kumo app',
 		summary: 'News and updates from Kumo app.',
 		date: '2026-12-18',

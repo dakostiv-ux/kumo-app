@@ -515,7 +515,7 @@ onUnmounted(() => {
 <template>
 	<Teleport to="body">
 		<div class="fixed inset-0 z-50 flex justify-end">
-			<div class="absolute inset-0 bg-black/50 backdrop-blur-[2px]" @click="emit('close')" />
+			<div class="absolute inset-0 bg-black/55" @click="emit('close')" />
 			<aside
 				class="relative flex h-full w-full max-w-[460px] flex-col overflow-hidden border-l border-solid border-surface-4 bg-surface-2 shadow-2xl"
 			>

@@ -852,7 +852,9 @@ defineOptions({
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
-	transition: all 0.2s ease-out;
+	transition: opacity 0.2s ease-out;
+	will-change: transform, opacity;
+	transform: translateZ(0);
 	//transform: translate(
 	//    calc((-50vw + var(--_mouse-x, 50vw) * 1px) / 2),
 	//    calc((-50vh + var(--_mouse-y, 50vh) * 1px) / 2)
@@ -882,7 +884,7 @@ defineOptions({
 		opacity: 1;
 		visibility: visible;
 		pointer-events: auto;
-		backdrop-filter: blur(5px);
+		backdrop-filter: none;
 	}
 
 	&.noblur {

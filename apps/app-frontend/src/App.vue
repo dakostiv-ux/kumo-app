@@ -2026,7 +2026,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 			<div
 				v-if="restarting"
 				data-tauri-drag-region
-				class="inset-0 fixed bg-black/80 backdrop-blur z-[200] flex items-center justify-center"
+				class="inset-0 fixed bg-black/80 z-[200] flex items-center justify-center"
 			>
 				<span
 					data-tauri-drag-region

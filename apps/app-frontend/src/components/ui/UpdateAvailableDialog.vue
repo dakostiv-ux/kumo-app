@@ -87,7 +87,7 @@ const messages = {
 	<Transition name="fade">
 		<div
 			v-if="visible"
-			class="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm"
+			class="fixed inset-0 z-[100] flex items-center justify-center bg-black/55"
 			@click.self="emit('close')"
 		>
 			<div

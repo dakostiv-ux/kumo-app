@@ -2,7 +2,7 @@
 	<Transition name="fade">
 		<div
 			v-if="show"
-			class="account-switch-overlay fixed inset-0 z-[10000] flex items-center justify-center backdrop-blur"
+			class="account-switch-overlay fixed inset-0 z-[10000] flex items-center justify-center"
 			role="status"
 		>
 			<span
