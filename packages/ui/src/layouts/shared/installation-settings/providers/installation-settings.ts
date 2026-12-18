@@ -79,6 +79,7 @@ export interface InstallationSettingsContext {
 	closeSettings?: () => void
 
 	lockPlatform?: boolean
+	platformDisabled?: boolean
 	hideLoaderVersion?: boolean
 
 	/** Bulk-disable all addons on the server (used before switching loaders). */

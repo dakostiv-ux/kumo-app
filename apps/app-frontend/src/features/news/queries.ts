@@ -14,7 +14,29 @@ const performanceBanner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
   <text x="600" y="395" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" fill="#a6dfca">Продуктивність</text>
 </svg>`
 
+const installationBanner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#0c493d"/>
+      <stop offset="1" stop-color="#1b2526"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#background)"/>
+  <circle cx="1050" cy="110" r="280" fill="#2b7461" opacity=".24"/>
+  <text x="600" y="275" text-anchor="middle" font-family="Arial,sans-serif" font-size="88" font-weight="700" fill="#f2f5f3">Kumo app</text>
+  <text x="600" y="370" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="700" fill="#a6dfca">Minecraft Rust</text>
+  <text x="600" y="435" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" fill="#f2f5f3">Налаштування інсталяції</text>
+</svg>`
+
 const articles: NewsArticle[] = [
+	{
+		path: '/',
+		thumbnail: `data:image/svg+xml,${encodeURIComponent(installationBanner)}`,
+		title: 'Оновлення Kumo app: інсталяція Minecraft Rust',
+		summary:
+			'Платформу Rust заблоковано в налаштуваннях інсталяції. Оновлено вибір підтримуваних версій Horizon.',
+		date: '2026-12-18',
+	},
 	{
 		path: '/',
 		thumbnail: `data:image/svg+xml,${encodeURIComponent(performanceBanner)}`,

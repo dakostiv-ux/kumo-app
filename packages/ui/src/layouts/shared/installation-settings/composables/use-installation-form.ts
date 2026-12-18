@@ -60,7 +60,7 @@ export function useInstallationForm(
 
 	const isValid = computed(() => {
 		if (!selectedGameVersion.value) return false
-		if (selectedPlatform.value !== 'vanilla') {
+		if (selectedPlatform.value !== 'vanilla' && !ctx.hideLoaderVersion) {
 			return selectedLoaderVersion.value >= 0 && loaderVersionEntries.value.length > 0
 		}
 		return true
@@ -71,7 +71,7 @@ export function useInstallationForm(
 		if (selectedPlatform.value !== ctx.currentPlatform.value) return true
 		if (selectedGameVersion.value !== ctx.currentGameVersion.value) return true
 		if (
-			selectedPlatform.value !== 'vanilla' &&
+			selectedPlatform.value !== 'vanilla' && !ctx.hideLoaderVersion &&
 			loaderVersionEntries.value[selectedLoaderVersion.value]?.id !== ctx.currentLoaderVersion.value
 		) {
 			return true

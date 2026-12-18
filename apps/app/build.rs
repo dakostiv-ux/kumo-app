@@ -600,6 +600,7 @@ fn main() {
                         "minecraft_rust_launch",
                         "minecraft_rust_prepare_instance",
                         "minecraft_rust_launch_instance",
+                        "minecraft_rust_supported_versions",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,

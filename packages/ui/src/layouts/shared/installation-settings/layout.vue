@@ -194,7 +194,7 @@ const disabledPlatforms = computed(() => {
 	return availablePlatforms.value.filter((p) => p !== ctx.currentPlatform.value)
 })
 const platformDisabledItems = computed(() =>
-	ctx.isBusy.value ? availablePlatforms.value : disabledPlatforms.value,
+	ctx.isBusy.value || ctx.platformDisabled ? availablePlatforms.value : disabledPlatforms.value,
 )
 const platformDisabledTooltip = computed(() =>
 	ctx.isBusy.value

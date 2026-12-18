@@ -1,5 +1,9 @@
 import { invoke } from '@tauri-apps/api/core'
 
+export function getMinecraftRustSupportedVersions(): Promise<string[]> {
+	return invoke('plugin:minecraft-rust|minecraft_rust_supported_versions')
+}
+
 export type LinkedModpackContentCounts = Partial<
 	Record<'mod' | 'datapack' | 'resourcepack' | 'shaderpack', number>
 >

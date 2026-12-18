@@ -34,6 +34,7 @@ import { get_loader_versions } from '@/helpers/metadata'
 import { get_game_versions, get_loaders } from '@/helpers/tags'
 import type { Manifest } from '@/helpers/types'
 import { instanceKeys } from '@/pages/instance/query-options'
+import { getMinecraftRustSupportedVersions } from '@/platform/app-lib/instances/commands'
 import { injectAppEvents } from '@/providers/app-events'
 import { provideInstanceBackup } from '@/providers/instance-backup'
 
@@ -93,6 +94,12 @@ const gameVersionsQuery = useQuery({
 	queryKey: ['instance-settings', 'game-versions'],
 	queryFn: () => get_game_versions() as Promise<GameVersionTag[]>,
 })
+const rustVersionsQuery = useQuery({
+	networkMode: 'always' as const,
+	queryKey: ['minecraft-rust', 'supported-versions'],
+	queryFn: getMinecraftRustSupportedVersions,
+	enabled: computed(() => !!instance.value.rust_client),
+})
 const loadersQuery = useQuery({
 	networkMode: 'always' as const,
 	queryKey: ['instance-settings', 'loaders', 'modpack'],
@@ -107,6 +114,7 @@ const metadataLoading = computed(() =>
 		neoforgeVersionsQuery,
 		gameVersionsQuery,
 		loadersQuery,
+		...(instance.value.rust_client ? [rustVersionsQuery] : []),
 	].some((query) => query.isLoading.value),
 )
 
@@ -217,14 +225,14 @@ provideInstallationSettings({
 		const rows = [
 			{
 				label: formatMessage(commonMessages.platformLabel),
-				value: formatLoaderLabel(instance.value.loader),
+				value: instance.value.rust_client ? 'Rust' : formatLoaderLabel(instance.value.loader),
 			},
 			{
 				label: formatMessage(commonMessages.gameVersionLabel),
 				value: instance.value.game_version,
 			},
 		]
-		if (instance.value.loader !== 'vanilla' && instance.value.loader_version) {
+		if (!instance.value.rust_client && instance.value.loader !== 'vanilla' && instance.value.loader_version) {
 			rows.push({
 				label: formatMessage(messages.loaderVersion, {
 					loader: formatLoaderLabel(instance.value.loader),
@@ -261,12 +269,22 @@ provideInstallationSettings({
 			versionNumber: modpackInfo.value.version?.version_number,
 		}
 	}),
-	currentPlatform: computed(() => instance.value.loader),
+	currentPlatform: computed(() => (instance.value.rust_client ? 'rust' : instance.value.loader)),
 	currentGameVersion: computed(() => instance.value.game_version),
 	currentLoaderVersion: computed(() => instance.value.loader_version ?? ''),
-	availablePlatforms: computed(() => loadersQuery.data.value?.map((x) => x.name) ?? []),
+	availablePlatforms: computed(() =>
+		instance.value.rust_client ? ['rust'] : (loadersQuery.data.value?.map((x) => x.name) ?? []),
+	),
+	platformDisabled: !!instance.value.rust_client,
+	hideLoaderVersion: !!instance.value.rust_client,
 
 	resolveGameVersions(loader, showSnapshots) {
+		if (instance.value.rust_client && loader === 'rust') {
+			return (rustVersionsQuery.data.value ?? []).map((version) => ({
+				value: version,
+				label: version,
+			}))
+		}
 		const versions = gameVersionsQuery.data.value ?? []
 		const filtered = versions.filter((item) => {
 			if (loader === 'vanilla') return true
@@ -326,6 +344,7 @@ provideInstallationSettings({
 	},
 
 	resolveHasSnapshots(loader) {
+		if (instance.value.rust_client && loader === 'rust') return false
 		const versions = gameVersionsQuery.data.value ?? []
 		if (loader === 'vanilla') {
 			const result = versions.some((x) => x.version_type !== 'release')
@@ -347,6 +366,9 @@ provideInstallationSettings({
 	},
 
 	async save(platform, gameVersion, loaderVersionId) {
+		if (instance.value.rust_client && !rustVersionsQuery.data.value?.includes(gameVersion)) {
+			throw new Error('Unsupported Horizon game version')
+		}
 		debug('save: called', {
 			instanceId: instance.value.id,
 			platform,
@@ -354,13 +376,13 @@ provideInstallationSettings({
 			loaderVersionId,
 		})
 		const editInstancePatch: Record<string, string | undefined> = {
-			loader: platform,
+			loader: instance.value.rust_client ? instance.value.loader : platform,
 			game_version: gameVersion,
 		}
-		if (platform !== 'vanilla' && loaderVersionId) {
+		if (!instance.value.rust_client && platform !== 'vanilla' && loaderVersionId) {
 			editInstancePatch.loader_version = loaderVersionId
 		}
-		await edit(instance.value.id, editInstancePatch).catch(handleError)
+		await edit(instance.value.id, editInstancePatch)
 		debug('save: edit complete', { editInstancePatch })
 	},
 
