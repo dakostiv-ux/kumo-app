@@ -3566,9 +3566,6 @@
   "app.settings.performance.keep-in-background.description": {
     "message": "Хрестик закриття вікна ховає лаунчер у системний трей, а не завершує процес. Повторний запуск ярлика або клік по іконці в треї повертає вікно менш ніж за секунду."
   },
-  "app.settings.performance.keep-in-background.recommended": {
-    "message": "Рекомендовано"
-  },
   "app.settings.performance.keep-in-background.title": {
     "message": "Тримати в фоні (Швидкий запуск за <1 сек)"
   },

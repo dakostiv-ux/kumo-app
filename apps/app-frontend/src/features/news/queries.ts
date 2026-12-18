@@ -1,7 +1,28 @@
 import type { NewsArticle } from '@modrinth/ui'
 import { queryOptions } from '@tanstack/vue-query'
 
+const performanceBanner = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#0c493d"/>
+      <stop offset="1" stop-color="#1b2526"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#background)"/>
+  <circle cx="1050" cy="110" r="280" fill="#2b7461" opacity=".24"/>
+  <text x="600" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-size="104" font-weight="700" fill="#f2f5f3">Kumo app</text>
+  <text x="600" y="395" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" fill="#a6dfca">Продуктивність</text>
+</svg>`
+
 const articles: NewsArticle[] = [
+	{
+		path: '/',
+		thumbnail: `data:image/svg+xml,${encodeURIComponent(performanceBanner)}`,
+		title: 'Оновлення Kumo app: вкладка «Продуктивність»',
+		summary:
+			'Оновлено налаштування продуктивності та прибрано зайву позначку «Рекомендовано» біля фонового режиму.',
+		date: '2026-12-18',
+	},
 	{
 		path: '/',
 		thumbnail:

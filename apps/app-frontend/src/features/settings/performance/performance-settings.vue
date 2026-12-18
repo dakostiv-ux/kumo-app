@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { TagCategoryZapIcon } from '@modrinth/assets'
 import {
 	Button,
 	defineMessages,
@@ -34,10 +33,6 @@ const messages = defineMessages({
 		id: 'app.settings.performance.keep-in-background.description',
 		defaultMessage:
 			'Хрестик закриття вікна ховає лаунчер у системний трей, а не завершує процес. Повторний запуск ярлика або клік по іконці в треї повертає вікно менш ніж за секунду.',
-	},
-	recommended: {
-		id: 'app.settings.performance.keep-in-background.recommended',
-		defaultMessage: 'Рекомендовано',
 	},
 	keepInBackgroundTrayHint: {
 		id: 'app.settings.performance.keep-in-background.tray-hint',
@@ -171,18 +166,10 @@ async function restartLauncher(): Promise<void> {
 	<div class="flex flex-col gap-4">
 		<SettingsToggleCard
 			:model-value="settings.keep_in_background"
-			:icon="TagCategoryZapIcon"
 			:title="formatMessage(messages.keepInBackgroundTitle)"
 			:description="formatMessage(messages.keepInBackgroundDescription)"
 			@update:model-value="updateSetting('keep_in_background', $event)"
 		>
-			<template #title-suffix>
-				<span
-					class="inline-flex items-center gap-1 rounded-full border border-solid border-green bg-highlight-green px-2 py-0.5 text-xs font-semibold text-green"
-				>
-					⚡ {{ formatMessage(messages.recommended) }}
-				</span>
-			</template>
 			<p class="text-sm text-secondary">
 				{{ formatMessage(messages.keepInBackgroundTrayHint) }}
 			</p>
