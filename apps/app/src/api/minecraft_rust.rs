@@ -1530,6 +1530,85 @@ fn find_prepare_executable(dir: &Path) -> Option<PathBuf> {
         })
 }
 
+async fn find_prepare_executable_for_version(
+    state: &theseus::State,
+    client_dir: &Path,
+    version: &str,
+    instance_id: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) -> Result<Option<PathBuf>> {
+    if let Some(prepare) = find_prepare_executable(client_dir) {
+        return Ok(Some(prepare));
+    }
+
+    let mut candidates = Vec::new();
+    for candidate in [
+        FALLBACK_HORIZON_MINECRAFT_VERSION,
+        "26.3",
+        "26.2",
+        "26.1.2",
+        "26.1.1",
+        "26.1",
+    ] {
+        if candidate != version && !candidates.iter().any(|v: &String| v == candidate) {
+            candidates.push(candidate.to_string());
+        }
+    }
+
+    // Prefer already-installed neighbor versions first.
+    for candidate in &candidates {
+        let candidate_dir = versioned_client_dir(state, candidate);
+        if let Some(prepare) = find_prepare_executable(&candidate_dir) {
+            record_launch_line(
+                instance_id,
+                &format!(
+                    "Using horizon-prepare from Minecraft {} client for {}: {}",
+                    candidate,
+                    version,
+                    prepare.display()
+                ),
+                log_file,
+                tail,
+            );
+            return Ok(Some(prepare));
+        }
+    }
+
+    // Fallback: ensure the latest known client (26.3) is installed, then use its prepare tool.
+    let fallback = FALLBACK_HORIZON_MINECRAFT_VERSION.to_string();
+    let fallback_dir = versioned_client_dir(state, &fallback);
+    let mut prepare = find_prepare_executable(&fallback_dir);
+    if prepare.is_none() {
+        record_launch_line(
+            instance_id,
+            &format!(
+                "horizon-prepare not found for Minecraft {version}; installing/fetching Horizon {fallback} to use its prepare tool"
+            ),
+            log_file,
+            tail,
+        );
+        tokio::fs::create_dir_all(&fallback_dir).await?;
+        // Download the fallback Horizon client (contains horizon-prepare.exe) into meta/horizon-client/26.3.
+        // Ignore the returned game executable; we only need prepare.
+        let _ = download_client_release(&fallback_dir, &fallback).await;
+        prepare = find_prepare_executable(&fallback_dir);
+        if let Some(found) = &prepare {
+            record_launch_line(
+                instance_id,
+                &format!(
+                    "Using fallback horizon-prepare from {}: {}",
+                    fallback,
+                    found.display()
+                ),
+                log_file,
+                tail,
+            );
+        }
+    }
+    Ok(prepare)
+}
+
 fn dir_has_any_file(dir: &Path) -> bool {
     let mut stack = vec![dir.to_path_buf()];
     while let Some(current) = stack.pop() {
@@ -2445,9 +2524,18 @@ async fn ensure_horizon_resources(
     if marker.is_file() {
         let _ = tokio::fs::remove_file(&marker).await;
     }
-    let Some(prepare) = find_prepare_executable(client_dir) else {
+    let Some(prepare) = find_prepare_executable_for_version(
+        state,
+        client_dir,
+        version,
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await?
+    else {
         return Err(anyhow::anyhow!(
-            "horizon-prepare executable not found in {} (cannot prepare Minecraft {version})",
+            "horizon-prepare executable not found in {} or fallback Horizon client dirs (cannot prepare Minecraft {version})",
             client_dir.display()
         )
         .into());
