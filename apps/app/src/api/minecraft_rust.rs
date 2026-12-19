@@ -312,56 +312,6 @@ fn lock_version_pin<'a>(
     None
 }
 
-fn launch_api_json(
-    executable: &Path,
-    root: Option<&Path>,
-) -> Option<serde_json::Value> {
-    let mut command = std::process::Command::new(executable);
-    command.arg("--launch-api");
-    if let Some(root) = root {
-        command.arg("--root").arg(root);
-    }
-    if let Some(parent) = root.or_else(|| executable.parent()) {
-        command.current_dir(parent);
-    }
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        command.creation_flags(CREATE_NO_WINDOW);
-    }
-    let output = command.output().ok()?;
-    if !output.status.success() {
-        return None;
-    }
-    serde_json::from_slice(&output.stdout).ok()
-}
-
-fn launch_api_supports_option(api: &serde_json::Value, name: &str) -> bool {
-    api.get("options")
-        .and_then(|options| options.as_array())
-        .is_some_and(|options| {
-            options.iter().any(|option| {
-                option.as_str() == Some(name)
-                    || option.get("name").and_then(|value| value.as_str())
-                        == Some(name)
-            })
-        })
-}
-
-fn launch_api_version_option(api: &serde_json::Value) -> Option<String> {
-    let options = api.get("options")?.as_array()?;
-    for name in ["--version", "--minecraft-version", "--game-version"] {
-        let supported = options.iter().any(|option| {
-            option.get("name").and_then(|value| value.as_str()) == Some(name)
-                && option.get("value").is_some_and(|value| !value.is_null())
-        });
-        if supported {
-            return Some(name.to_string());
-        }
-    }
-    None
-}
-
 fn skip_horizon_scan_dir(name: &str) -> bool {
     name.starts_with('.')
         || matches!(
@@ -3559,12 +3509,7 @@ pub async fn minecraft_rust_launch_instance(
     .await?;
 
     let mut command = std::process::Command::new(&executable);
-    command
-        .current_dir(&client_dir)
-        .arg("--game-dir")
-        .arg(&instance_dir)
-        .arg("--player-dir")
-        .arg(&instance_dir);
+    command.current_dir(&client_dir);
     if let Some(resources) = resources {
         let resources = ensure_horizon_resource_aliases(&client_dir, &version, &resources)
             .unwrap_or(resources);
@@ -3604,27 +3549,14 @@ pub async fn minecraft_rust_launch_instance(
             );
         }
     }
-    let client_api = launch_api_json(&executable, None);
-    if let Some(option) =
-        client_api.as_ref().and_then(launch_api_version_option)
-    {
-        record_launch_line(
-            &instance_id,
-            &format!("Passing {option} {version} to Horizon client"),
-            &log_file,
-            &tail,
-        );
-        command.arg(option).arg(&version);
-    } else {
-        record_launch_line(
-            &instance_id,
-            &format!(
-                "Horizon client uses its built-in Minecraft {version} pin (no version argument supported)"
-            ),
-            &log_file,
-            &tail,
-        );
-    }
+    record_launch_line(
+        &instance_id,
+        &format!(
+            "Horizon client uses its built-in Minecraft {version} pin (no version flag in --help)"
+        ),
+        &log_file,
+        &tail,
+    );
     let account_name = {
         let default_user = theseus::minecraft_auth::get_default_user()
             .await
@@ -3647,13 +3579,18 @@ pub async fn minecraft_rust_launch_instance(
     }
     command
         .arg("--render-distance")
-        .arg(settings.render_distance.clamp(2, 128).to_string());
+        .arg(settings.render_distance.clamp(2, 64).to_string());
     let server = server_address.or(settings.server_address);
     if let Some(server) = server.filter(|server| !server.trim().is_empty()) {
         command.arg("--server").arg(server);
     }
     if metadata.launch_overrides.force_fullscreen == Some(true) {
-        command.arg("--fullscreen");
+        record_launch_line(
+            &instance_id,
+            "Horizon client --help does not include --fullscreen; ignoring fullscreen override",
+            &log_file,
+            &tail,
+        );
     }
     if let Some(window) = metadata.launch_overrides.game_resolution {
         command
@@ -3672,6 +3609,11 @@ pub async fn minecraft_rust_launch_instance(
         theseus::data::RustGraphicsApi::Dx12 => {
             command.env("WGPU_BACKEND", "dx12");
         }
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        command.creation_flags(CREATE_NO_WINDOW);
     }
     command
         .stdin(std::process::Stdio::null())
