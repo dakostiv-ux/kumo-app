@@ -1786,6 +1786,43 @@ fn manifest_libraries(manifest: &serde_json::Value) -> Vec<&serde_json::Value> {
         .unwrap_or_default()
 }
 
+async fn fetch_mojang_piston_manifest(
+    version: &str,
+) -> Option<(Vec<u8>, serde_json::Value)> {
+    let index_url = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
+    let index_response = http_client().get(index_url).send().await.ok()?;
+    if !index_response.status().is_success() {
+        return None;
+    }
+    let index: serde_json::Value = index_response.json().await.ok()?;
+    let version_url = index
+        .get("versions")
+        .and_then(|v| v.as_array())?
+        .iter()
+        .find(|entry| entry.get("id").and_then(|v| v.as_str()) == Some(version))
+        .and_then(|entry| entry.get("url"))
+        .and_then(|v| v.as_str())?;
+
+    let response = http_client().get(version_url).send().await.ok()?;
+    if !response.status().is_success() {
+        return None;
+    }
+    let bytes = response.bytes().await.ok()?;
+    let value = serde_json::from_slice(&bytes).ok()?;
+    Some((bytes.to_vec(), value))
+}
+
+fn manifest_looks_usable_for_prepare(manifest: &serde_json::Value) -> bool {
+    manifest
+        .pointer("/downloads/client/url")
+        .and_then(|v| v.as_str())
+        .is_some()
+        && manifest
+            .get("libraries")
+            .and_then(|v| v.as_array())
+            .is_some_and(|libs| !libs.is_empty())
+}
+
 async fn choose_version_manifest(
     client_dir: &Path,
     pin: &serde_json::Value,
@@ -1842,6 +1879,23 @@ async fn choose_version_manifest(
             best = Some((present, raw, manifest));
         }
     }
+
+    // Fallback: resolve selected version directly from Mojang's official piston-meta.
+    // This is important for versions like 26.1.2/26.2 when the lock SHA list is stale/missing.
+    if best.is_none() {
+        if let Some((raw, manifest)) = fetch_mojang_piston_manifest(version).await {
+            if manifest_looks_usable_for_prepare(&manifest) {
+                record_launch_line(
+                    instance_id,
+                    &format!("Using Mojang piston-meta manifest for Minecraft {version}"),
+                    log_file,
+                    tail,
+                );
+                best = Some((0, raw, manifest));
+            }
+        }
+    }
+
     let Some((_, raw, manifest)) = best else {
         return Ok(None);
     };
@@ -1857,10 +1911,39 @@ async fn choose_version_manifest(
     Ok(Some((version.to_string(), manifest_path, manifest)))
 }
 
-async fn download_to_file(url: &str, target: &Path) -> Result<()> {
+fn sha1_hex(bytes: &[u8]) -> String {
+    use sha1::Digest;
+    let mut hasher = sha1::Sha1::new();
+    hasher.update(bytes);
+    let digest = hasher.finalize();
+    digest.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+fn file_sha1_hex(path: &Path) -> Option<String> {
+    let bytes = std::fs::read(path).ok()?;
+    Some(sha1_hex(&bytes))
+}
+
+async fn download_to_file_verified(
+    url: &str,
+    target: &Path,
+    expected_sha1: Option<&str>,
+) -> Result<()> {
     if let Some(parent) = target.parent() {
         tokio::fs::create_dir_all(parent).await?;
     }
+    if target.is_file() {
+        match expected_sha1 {
+            Some(expected) if !expected.trim().is_empty() => {
+                if file_sha1_hex(target).as_deref() == Some(expected) {
+                    return Ok(());
+                }
+                let _ = tokio::fs::remove_file(target).await;
+            }
+            _ => return Ok(()),
+        }
+    }
+
     let response = http_client().get(url).send().await?;
     if !response.status().is_success() {
         return Err(anyhow::anyhow!(
@@ -1870,8 +1953,21 @@ async fn download_to_file(url: &str, target: &Path) -> Result<()> {
         .into());
     }
     let bytes = response.bytes().await?;
+    if let Some(expected) = expected_sha1.filter(|s| !s.trim().is_empty()) {
+        let actual = sha1_hex(&bytes);
+        if actual != expected {
+            return Err(anyhow::anyhow!(
+                "sha1 mismatch for {url}: expected {expected}, got {actual}"
+            )
+            .into());
+        }
+    }
     tokio::fs::write(target, &bytes).await?;
     Ok(())
+}
+
+async fn download_to_file(url: &str, target: &Path) -> Result<()> {
+    download_to_file_verified(url, target, None).await
 }
 
 async fn ensure_horizon_libraries(
@@ -1911,32 +2007,56 @@ async fn ensure_horizon_client_jar(
     log_file: &LaunchLogFile,
     tail: &LaunchLogTail,
 ) -> Result<PathBuf> {
-    let version_jar = state
-        .directories
-        .version_dir(version)
-        .join(format!("{version}.jar"));
-    if version_jar.is_file() {
-        return Ok(version_jar);
-    }
+    let version_dir = state.directories.version_dir(version);
+    tokio::fs::create_dir_all(&version_dir).await?;
+    let version_jar = version_dir.join(format!("{version}.jar"));
     let local = client_dir
         .join(".local")
         .join(format!("client-{version}.jar"));
-    if local.is_file() {
-        return Ok(local);
-    }
+
     let url = manifest
         .pointer("/downloads/client/url")
         .and_then(|v| v.as_str())
         .ok_or_else(|| {
             anyhow::anyhow!("version manifest has no client jar url")
         })?;
+    let expected_sha1 = manifest
+        .pointer("/downloads/client/sha1")
+        .and_then(|v| v.as_str());
+
+    if version_jar.is_file() {
+        if let Some(expected) = expected_sha1.filter(|s| !s.trim().is_empty()) {
+            if file_sha1_hex(&version_jar).as_deref() == Some(expected) {
+                return Ok(version_jar);
+            }
+            let _ = tokio::fs::remove_file(&version_jar).await;
+        } else {
+            return Ok(version_jar);
+        }
+    }
+
+    if local.is_file() {
+        if let Some(expected) = expected_sha1.filter(|s| !s.trim().is_empty()) {
+            if file_sha1_hex(&local).as_deref() == Some(expected) {
+                // Keep a copy in the shared versions cache for reuse.
+                let _ = tokio::fs::copy(&local, &version_jar).await;
+                return Ok(local);
+            }
+            let _ = tokio::fs::remove_file(&local).await;
+        } else {
+            return Ok(local);
+        }
+    }
+
     record_launch_line(
         instance_id,
-        &format!("Downloading Minecraft {version} client jar"),
+        &format!("Downloading Minecraft {version} client jar (Mojang)"),
         log_file,
         tail,
     );
-    download_to_file(url, &local).await?;
+    download_to_file_verified(url, &local, expected_sha1).await?;
+    // Also place into the shared version cache path when possible.
+    let _ = tokio::fs::copy(&local, &version_jar).await;
     Ok(local)
 }
 
@@ -1951,22 +2071,32 @@ async fn ensure_horizon_server_jar(
     let local = client_dir
         .join(".local")
         .join(format!("server-{version}.jar"));
-    if local.is_file() {
-        return Ok(Some(local));
-    }
     let Some(url) = manifest
         .pointer("/downloads/server/url")
         .and_then(|v| v.as_str())
     else {
         return Ok(None);
     };
+    let expected_sha1 = manifest
+        .pointer("/downloads/server/sha1")
+        .and_then(|v| v.as_str());
+    if local.is_file() {
+        if let Some(expected) = expected_sha1.filter(|s| !s.trim().is_empty()) {
+            if file_sha1_hex(&local).as_deref() == Some(expected) {
+                return Ok(Some(local));
+            }
+            let _ = tokio::fs::remove_file(&local).await;
+        } else {
+            return Ok(Some(local));
+        }
+    }
     record_launch_line(
         instance_id,
-        &format!("Downloading Minecraft {version} server jar"),
+        &format!("Downloading Minecraft {version} server jar (Mojang)"),
         log_file,
         tail,
     );
-    download_to_file(url, &local).await?;
+    download_to_file_verified(url, &local, expected_sha1).await?;
     Ok(Some(local))
 }
 
@@ -2316,7 +2446,11 @@ async fn ensure_horizon_resources(
         let _ = tokio::fs::remove_file(&marker).await;
     }
     let Some(prepare) = find_prepare_executable(client_dir) else {
-        return Ok(None);
+        return Err(anyhow::anyhow!(
+            "horizon-prepare executable not found in {} (cannot prepare Minecraft {version})",
+            client_dir.display()
+        )
+        .into());
     };
 
     let resources_dir = horizon_resources_dir(client_dir, version);
@@ -2389,16 +2523,18 @@ async fn ensure_horizon_resources(
                 }
             }
             Err(error) => {
-                record_launch_line(
-                    instance_id,
-                    &format!(
-                        "Could not gather Minecraft files for prepare: {error:?}"
-                    ),
-                    log_file,
-                    tail,
-                );
+                return Err(anyhow::anyhow!(
+                    "Failed to prepare Mojang files for Minecraft {version} before horizon-prepare: {error:?}"
+                )
+                .into());
             }
         }
+    } else {
+        return Err(anyhow::anyhow!(
+            "Missing research-lock.json for Horizon client in {}; cannot auto-download/prepare Minecraft {version}",
+            client_dir.display()
+        )
+        .into());
     }
     let output = command.output().await?;
     for line in String::from_utf8_lossy(&output.stdout).lines() {
@@ -2408,23 +2544,48 @@ async fn ensure_horizon_resources(
         record_launch_line(instance_id, line, log_file, tail);
     }
     if !output.status.success() {
+        let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
+        let stdout = String::from_utf8_lossy(&output.stdout).trim().to_string();
+        let detail = if !stderr.is_empty() {
+            stderr
+        } else if !stdout.is_empty() {
+            stdout
+        } else {
+            format!("exit status {}", output.status)
+        };
         return Err(anyhow::anyhow!(
-            "horizon-prepare failed with {}",
-            output.status
+            "horizon-prepare failed for Minecraft {version}: {detail}"
         )
         .into());
     }
     let resources = prepared_resources_dir(client_dir, version)
         .or_else(|| prepared_resources_dir(client_dir, FALLBACK_HORIZON_MINECRAFT_VERSION))
-        .or_else(|| has_any_prepared_resources(client_dir).then(|| horizon_resources_dir(client_dir, version)));
+        .or_else(|| has_any_prepared_resources(client_dir).then(|| {
+            // Pick any real prepared folder, then alias it to both selected and 26.3.
+            std::fs::read_dir(horizon_resources_root(client_dir))
+                .ok()
+                .and_then(|entries| {
+                    entries.flatten().map(|e| e.path()).find(|p| p.is_dir() && dir_has_any_file(p))
+                })
+                .unwrap_or_else(|| horizon_resources_dir(client_dir, version))
+        }));
 
     if let Some(res) = &resources {
         let canonical = ensure_horizon_resource_aliases(client_dir, version, res)?;
+        if !dir_has_any_file(&canonical) {
+            let detail = String::from_utf8_lossy(&output.stderr).trim().to_string();
+            return Err(anyhow::anyhow!(
+                "horizon-prepare completed for Minecraft {version}, but prepared resources are empty in {}{}",
+                canonical.display(),
+                if detail.is_empty() { String::new() } else { format!("; stderr: {detail}") }
+            )
+            .into());
+        }
         write_prepared_marker(client_dir, version, &canonical);
         record_launch_line(
             instance_id,
             &format!(
-                "Prepared Horizon resources ready at {} (26.3 alias ensured)",
+                "Prepared Horizon resources ready at {} (selected+26.3 aliases ensured)",
                 canonical.display()
             ),
             log_file,
@@ -2433,7 +2594,11 @@ async fn ensure_horizon_resources(
         return Ok(Some(canonical));
     }
 
-    Ok(None)
+    Err(anyhow::anyhow!(
+        "horizon-prepare finished for Minecraft {version}, but no prepared resources were found in {}",
+        horizon_resources_root(client_dir).display()
+    )
+    .into())
 }
 
 #[tauri::command]
