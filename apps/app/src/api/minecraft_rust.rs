@@ -2440,6 +2440,37 @@ fn file_sha1_hex(path: &Path) -> Option<String> {
     Some(sha1_hex(&bytes))
 }
 
+async fn download_bytes_with_retry(url: &str) -> Result<Vec<u8>> {
+    let mut last_error: Option<anyhow::Error> = None;
+    for attempt in 1..=5 {
+        let result: Result<Vec<u8>> = async {
+            let response = http_client().get(url).send().await?;
+            if !response.status().is_success() {
+                return Err(anyhow::anyhow!(
+                    "download failed for {url}: {}",
+                    response.status()
+                )
+                .into());
+            }
+            let bytes = response.bytes().await?;
+            Ok(bytes.to_vec())
+        }
+        .await;
+
+        match result {
+            Ok(bytes) => return Ok(bytes),
+            Err(err) => {
+                last_error = Some(anyhow::anyhow!("{err:?}"));
+                if attempt < 5 {
+                    tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+                }
+            }
+        }
+    }
+
+    Err(last_error.unwrap_or_else(|| anyhow::anyhow!("download failed for {url}")).into())
+}
+
 async fn download_to_file_verified(
     url: &str,
     target: &Path,
@@ -2460,15 +2491,7 @@ async fn download_to_file_verified(
         }
     }
 
-    let response = http_client().get(url).send().await?;
-    if !response.status().is_success() {
-        return Err(anyhow::anyhow!(
-            "download failed for {url}: {}",
-            response.status()
-        )
-        .into());
-    }
-    let bytes = response.bytes().await?;
+    let bytes = download_bytes_with_retry(url).await?;
     if let Some(expected) = expected_sha1.filter(|s| !s.trim().is_empty()) {
         let actual = sha1_hex(&bytes);
         if actual != expected {
@@ -2971,6 +2994,81 @@ async fn ensure_horizon_resources(
     if marker.is_file() {
         let _ = tokio::fs::remove_file(&marker).await;
     }
+
+    // Copy Horizon 26.3 prepare runtime (exporter/tooling files) into selected version dir.
+    // This prevents 26.3's prepare binary from trying to compile missing local exporter sources
+    // when running with --root/cwd in the selected version directory.
+    if version != FALLBACK_HORIZON_MINECRAFT_VERSION {
+        if let Some(src_263) = client_dir
+            .parent()
+            .map(|p| p.join(FALLBACK_HORIZON_MINECRAFT_VERSION))
+            .filter(|p| p.is_dir())
+        {
+            fn should_skip(name: &str) -> bool {
+                matches!(name, "horizon-client.exe" | "research-lock.json")
+            }
+            fn copy_dir_recursive(src: &Path, dst: &Path) -> Result<()> {
+                std::fs::create_dir_all(dst)?;
+                for entry in std::fs::read_dir(src)? {
+                    let entry = entry?;
+                    let path = entry.path();
+                    let name = entry.file_name();
+                    let name = name.to_string_lossy();
+                    if should_skip(&name) {
+                        continue;
+                    }
+                    let target = dst.join(name.as_ref());
+                    let ft = entry.file_type()?;
+                    if ft.is_dir() {
+                        copy_dir_recursive(&path, &target)?;
+                    } else if ft.is_file() {
+                        if target.exists() {
+                            continue;
+                        }
+                        if let Some(parent) = target.parent() {
+                            std::fs::create_dir_all(parent)?;
+                        }
+                        std::fs::copy(&path, &target)?;
+                    }
+                }
+                Ok(())
+            }
+
+            let src = src_263.clone();
+            let dst = client_dir.to_path_buf();
+            match tokio::task::spawn_blocking(move || copy_dir_recursive(&src, &dst)).await {
+                Ok(Ok(())) => record_launch_line(
+                    instance_id,
+                    &format!(
+                        "Synced Horizon 26.3 prepare runtime into {} (kept selected client exe/lock)",
+                        client_dir.display()
+                    ),
+                    log_file,
+                    tail,
+                ),
+                Ok(Err(err)) => record_launch_line(
+                    instance_id,
+                    &format!(
+                        "Warning: failed to copy 26.3 prepare runtime into selected version dir: {err:?}"
+                    ),
+                    log_file,
+                    tail,
+                ),
+                Err(err) => record_launch_line(
+                    instance_id,
+                    &format!("Warning: failed to copy 26.3 prepare runtime task: {err:?}"),
+                    log_file,
+                    tail,
+                ),
+            }
+            // Pre-create parity test dir seen in os error 3 to avoid missing-path failures.
+            let _ = tokio::fs::create_dir_all(
+                client_dir.join("mods/horizon/src/test/java/dev/horizonlab/parity"),
+            )
+            .await;
+        }
+    }
+
     let Some(prepare) = find_prepare_executable_for_version(
         state,
         client_dir,
