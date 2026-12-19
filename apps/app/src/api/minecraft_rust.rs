@@ -2576,6 +2576,58 @@ async fn ensure_horizon_client_jar(
     Ok(local)
 }
 
+async fn ensure_horizon_vanilla_mc_layout(
+    state: &theseus::State,
+    client_dir: &Path,
+    version: &str,
+    manifest_path: &Path,
+    manifest: &serde_json::Value,
+    client_jar: &Path,
+    instance_id: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) -> Result<(PathBuf, Option<PathBuf>)> {
+    let minecraft_dir = client_dir.join(".vanilla-mc");
+    let versions_dir = minecraft_dir.join("versions").join(version);
+    tokio::fs::create_dir_all(&versions_dir).await?;
+
+    let target_json = versions_dir.join(format!("{version}.json"));
+    let target_jar = versions_dir.join(format!("{version}.jar"));
+    tokio::fs::copy(manifest_path, &target_json).await?;
+    tokio::fs::copy(client_jar, &target_jar).await?;
+
+    // Ensure assets are available where horizon-prepare expects them.
+    let launcher_assets = state.directories.assets_dir();
+    let local_assets = minecraft_dir.join("assets");
+    let _ = tokio::fs::create_dir_all(&launcher_assets).await;
+    if !path_present(&local_assets) {
+        // Prefer link/junction to shared assets dir to avoid duplicate downloads.
+        let _ = link_directory(&launcher_assets, &local_assets);
+    }
+    // Also ensure index/object data exists in shared assets (used by launcher and exporters).
+    let _ = ensure_horizon_assets(
+        state,
+        client_dir,
+        manifest,
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await?;
+
+    let server_jar = ensure_horizon_server_jar(
+        client_dir,
+        version,
+        manifest,
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await?;
+
+    Ok((minecraft_dir, server_jar))
+}
+
 async fn ensure_horizon_server_jar(
     client_dir: &Path,
     version: &str,
@@ -2585,7 +2637,7 @@ async fn ensure_horizon_server_jar(
     tail: &LaunchLogTail,
 ) -> Result<Option<PathBuf>> {
     let local = client_dir
-        .join(".local")
+        .join(".vanilla-mc")
         .join(format!("server-{version}.jar"));
     let Some(url) = manifest
         .pointer("/downloads/server/url")
@@ -2828,27 +2880,16 @@ async fn horizon_prepare_inputs(
         .into());
     };
 
-    let mut inputs = vec![
-        (
-            "--version-json".to_string(),
-            manifest_path.to_string_lossy().into_owned(),
-        ),
-        (
-            "--client-jar".to_string(),
-            ensure_horizon_client_jar(
-                state,
-                client_dir,
-                &version,
-                &manifest,
-                instance_id,
-                log_file,
-                tail,
-            )
-            .await?
-            .to_string_lossy()
-            .into_owned(),
-        ),
-    ];
+    let client_jar = ensure_horizon_client_jar(
+        state,
+        client_dir,
+        &version,
+        &manifest,
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await?;
 
     let libraries_dir = state.directories.libraries_dir();
     let downloaded = ensure_horizon_libraries(
@@ -2865,24 +2906,31 @@ async fn horizon_prepare_inputs(
         log_file,
         tail,
     );
-    inputs.push((
-        "--libraries-dir".to_string(),
-        libraries_dir.to_string_lossy().into_owned(),
-    ));
 
-    let assets_dir = ensure_horizon_assets(
+    let (minecraft_dir, server_jar) = ensure_horizon_vanilla_mc_layout(
         state,
         client_dir,
+        &version,
+        &manifest_path,
         &manifest,
+        &client_jar,
         instance_id,
         log_file,
         tail,
     )
     .await?;
-    inputs.push((
-        "--assets-dir".to_string(),
-        assets_dir.to_string_lossy().into_owned(),
-    ));
+
+    let mut inputs = vec![(
+        "--minecraft-dir".to_string(),
+        minecraft_dir.to_string_lossy().into_owned(),
+    )];
+
+    if let Some(server_jar) = server_jar {
+        inputs.push((
+            "--server-jar".to_string(),
+            server_jar.to_string_lossy().into_owned(),
+        ));
+    }
 
     let java_major =
         pin.get("java_major").and_then(|v| v.as_u64()).unwrap_or(25) as u32;
@@ -2896,21 +2944,6 @@ async fn horizon_prepare_inputs(
         ));
     }
 
-    if let Some(server_jar) = ensure_horizon_server_jar(
-        client_dir,
-        &version,
-        &manifest,
-        instance_id,
-        log_file,
-        tail,
-    )
-    .await?
-    {
-        inputs.push((
-            "--server-jar".to_string(),
-            server_jar.to_string_lossy().into_owned(),
-        ));
-    }
     Ok(inputs)
 }
 
@@ -2978,14 +3011,6 @@ async fn ensure_horizon_resources(
         .into());
     };
 
-    let resources_dir = horizon_resources_dir(client_dir, version);
-    let prepare_api = launch_api_json(&prepare, Some(client_dir));
-    let prepare_supports_output = prepare_api
-        .as_ref()
-        .is_some_and(|api| launch_api_supports_option(api, "--output"));
-    let prepare_version_option =
-        prepare_api.as_ref().and_then(launch_api_version_option);
-
     record_launch_line(
         instance_id,
         &format!(
@@ -2995,39 +3020,19 @@ async fn ensure_horizon_resources(
         log_file,
         tail,
     );
-    if let Some(option) = &prepare_version_option {
-        record_launch_line(
-            instance_id,
-            &format!("Passing {option} {version} to horizon-prepare"),
-            log_file,
-            tail,
-        );
-    } else {
-        record_launch_line(
-            instance_id,
-            &format!(
-                "horizon-prepare uses the Minecraft {version} pin in {} (no version argument supported)",
-                client_dir.join("research-lock.json").display()
-            ),
-            log_file,
-            tail,
-        );
-    }
+    record_launch_line(
+        instance_id,
+        "horizon-prepare args: --prepare --minecraft-dir <root>/.vanilla-mc [--server-jar <...>] --root <root>",
+        log_file,
+        tail,
+    );
 
     let mut command = tokio::process::Command::new(&prepare);
     command
         .arg("--prepare")
-        .arg("--progress")
-        .arg("json")
         .arg("--root")
         .arg(client_dir)
         .current_dir(client_dir);
-    if prepare_supports_output {
-        command.arg("--output").arg(&resources_dir);
-    }
-    if let Some(option) = &prepare_version_option {
-        command.arg(option).arg(version);
-    }
     #[cfg(windows)]
     command.creation_flags(CREATE_NO_WINDOW);
     let lock = if let Some(lock) = ensure_research_lock_for_version(
@@ -3051,6 +3056,7 @@ async fn ensure_horizon_resources(
         .into());
     };
 
+    let mut java_home_for_prepare: Option<PathBuf> = None;
     match horizon_prepare_inputs(
         state,
         client_dir,
@@ -3064,7 +3070,21 @@ async fn ensure_horizon_resources(
     {
         Ok(inputs) => {
             for (flag, value) in inputs {
-                command.arg(flag).arg(value);
+                if flag == "--java-home" {
+                    java_home_for_prepare = Some(PathBuf::from(value));
+                    continue;
+                }
+                // Pass only real horizon-prepare CLI args.
+                if matches!(flag.as_str(), "--minecraft-dir" | "--server-jar" | "--root") {
+                    command.arg(flag).arg(value);
+                } else {
+                    record_launch_line(
+                        instance_id,
+                        &format!("Skipping unsupported horizon-prepare arg: {} {}", flag, value),
+                        log_file,
+                        tail,
+                    );
+                }
             }
         }
         Err(error) => {
@@ -3074,6 +3094,46 @@ async fn ensure_horizon_resources(
             .into());
         }
     }
+
+    // horizon-prepare spawns exporters via java; provide Java 21+/25 from launcher or system.
+    let mut resolved_java_home = java_home_for_prepare.clone();
+    if resolved_java_home.is_none() {
+        let pin_major = horizon_lock(client_dir)
+            .as_ref()
+            .and_then(|l| lock_version_pin(l, version))
+            .and_then(|p| p.get("java_major"))
+            .and_then(|v| v.as_u64())
+            .unwrap_or(25) as u32;
+        resolved_java_home = find_horizon_java_home(&state.directories.java_versions_dir(), pin_major)
+            .or_else(|| find_horizon_java_home(&state.directories.java_versions_dir(), 21))
+            .or_else(|| find_horizon_java_home(&state.directories.java_versions_dir(), 17));
+    }
+    if let Some(java_home) = resolved_java_home {
+        let java_bin = java_home.join("bin");
+        let sep = if cfg!(windows) { ";" } else { ":" };
+        let old_path = std::env::var("PATH").unwrap_or_default();
+        let new_path = if old_path.is_empty() {
+            java_bin.to_string_lossy().into_owned()
+        } else {
+            format!("{}{}{}", java_bin.display(), sep, old_path)
+        };
+        command.env("JAVA_HOME", &java_home);
+        command.env("PATH", new_path);
+        record_launch_line(
+            instance_id,
+            &format!("Using Java for horizon-prepare: {}", java_home.display()),
+            log_file,
+            tail,
+        );
+    } else {
+        record_launch_line(
+            instance_id,
+            "No managed Java home found for horizon-prepare; relying on system PATH/java",
+            log_file,
+            tail,
+        );
+    }
+
     let output = command.output().await?;
     for line in String::from_utf8_lossy(&output.stdout).lines() {
         record_launch_line(instance_id, line, log_file, tail);
