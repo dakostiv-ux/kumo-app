@@ -2486,6 +2486,44 @@ async fn download_to_file(url: &str, target: &Path) -> Result<()> {
     download_to_file_verified(url, target, None).await
 }
 
+fn library_classifier_artifacts(lib: &serde_json::Value) -> Vec<(String, String, Option<String>)> {
+    let mut out = Vec::new();
+    let Some(classifiers) = lib.pointer("/downloads/classifiers").and_then(|v| v.as_object()) else {
+        return out;
+    };
+    // Windows natives/classifiers. Keep this permissive but Windows-focused.
+    let preferred = [
+        "natives-windows",
+        "natives-windows-x86_64",
+        "natives-windows-x64",
+        "natives-windows-arm64",
+    ];
+    for key in preferred {
+        if let Some(artifact) = classifiers.get(key) {
+            let (Some(path), Some(url)) = (artifact.get("path").and_then(|v| v.as_str()), artifact.get("url").and_then(|v| v.as_str())) else {
+                continue;
+            };
+            let sha1 = artifact.get("sha1").and_then(|v| v.as_str()).map(|s| s.to_string());
+            out.push((path.to_string(), url.to_string(), sha1));
+        }
+    }
+    // Also include any other windows classifier if present.
+    for (key, artifact) in classifiers {
+        if !key.to_ascii_lowercase().contains("windows") {
+            continue;
+        }
+        let (Some(path), Some(url)) = (artifact.get("path").and_then(|v| v.as_str()), artifact.get("url").and_then(|v| v.as_str())) else {
+            continue;
+        };
+        if out.iter().any(|(p, _, _)| p == path) {
+            continue;
+        }
+        let sha1 = artifact.get("sha1").and_then(|v| v.as_str()).map(|s| s.to_string());
+        out.push((path.to_string(), url.to_string(), sha1));
+    }
+    out
+}
+
 async fn ensure_horizon_libraries(
     manifest: &serde_json::Value,
     libraries_dir: &Path,
@@ -2495,21 +2533,50 @@ async fn ensure_horizon_libraries(
 ) -> Result<usize> {
     let mut downloaded = 0usize;
     for lib in manifest_libraries(manifest) {
-        let Some((rel, url)) = library_artifact(lib) else {
-            continue;
-        };
-        let target = libraries_dir.join(rel);
-        if target.is_file() {
-            continue;
+        if let Some((rel, url)) = library_artifact(lib) {
+            let target = libraries_dir.join(rel);
+            let sha1 = lib.pointer("/downloads/artifact/sha1").and_then(|v| v.as_str());
+            let needs = if target.is_file() {
+                match sha1.filter(|s| !s.trim().is_empty()) {
+                    Some(expected) => file_sha1_hex(&target).as_deref() != Some(expected),
+                    None => false,
+                }
+            } else {
+                true
+            };
+            if needs {
+                record_launch_line(
+                    instance_id,
+                    &format!("Downloading Minecraft library {rel}"),
+                    log_file,
+                    tail,
+                );
+                download_to_file_verified(url, &target, sha1).await?;
+                downloaded += 1;
+            }
         }
-        record_launch_line(
-            instance_id,
-            &format!("Downloading Minecraft library {rel}"),
-            log_file,
-            tail,
-        );
-        download_to_file(url, &target).await?;
-        downloaded += 1;
+
+        for (rel, url, sha1) in library_classifier_artifacts(lib) {
+            let target = libraries_dir.join(&rel);
+            let needs = if target.is_file() {
+                match sha1.as_deref().filter(|s| !s.trim().is_empty()) {
+                    Some(expected) => file_sha1_hex(&target).as_deref() != Some(expected),
+                    None => false,
+                }
+            } else {
+                true
+            };
+            if needs {
+                record_launch_line(
+                    instance_id,
+                    &format!("Downloading Minecraft library classifier {rel}"),
+                    log_file,
+                    tail,
+                );
+                download_to_file_verified(&url, &target, sha1.as_deref()).await?;
+                downloaded += 1;
+            }
+        }
     }
     Ok(downloaded)
 }
@@ -2596,13 +2663,15 @@ async fn ensure_horizon_vanilla_mc_layout(
     tokio::fs::copy(manifest_path, &target_json).await?;
     tokio::fs::copy(client_jar, &target_jar).await?;
 
-    // horizon-prepare needs a vanilla-style layout; sounds/assets objects are optional.
+    // horizon-prepare expects an official-launcher-like layout and does NOT download files.
     // Create real directories (no symlink/junction) to avoid Windows permission/link errors.
     let local_assets = minecraft_dir.join("assets");
     let indexes_dir = local_assets.join("indexes");
     let objects_dir = local_assets.join("objects");
+    let libraries_dir = minecraft_dir.join("libraries");
     tokio::fs::create_dir_all(&indexes_dir).await?;
     tokio::fs::create_dir_all(&objects_dir).await?;
+    tokio::fs::create_dir_all(&libraries_dir).await?;
 
     let index_id = manifest
         .pointer("/assetIndex/id")
@@ -2617,12 +2686,27 @@ async fn ensure_horizon_vanilla_mc_layout(
                 log_file,
                 tail,
             );
-            // Best-effort: horizon-prepare can work without full assets; do not fail launch on index fetch.
-            let _ = download_to_file(url, &index_path).await;
+            let expected_sha1 = manifest.pointer("/assetIndex/sha1").and_then(|v| v.as_str());
+            let _ = download_to_file_verified(url, &index_path, expected_sha1).await;
         }
     }
-    let _ = state; // assets are prepared locally in .vanilla-mc; shared launcher assets are not required.
 
+    let downloaded_libs = ensure_horizon_libraries(
+        manifest,
+        &libraries_dir,
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await?;
+    record_launch_line(
+        instance_id,
+        &format!("Minecraft libraries ready in .vanilla-mc/libraries ({downloaded_libs} downloaded)"),
+        log_file,
+        tail,
+    );
+
+    let _ = state; // keep local .vanilla-mc self-contained for horizon-prepare.
     let server_jar = ensure_horizon_server_jar(
         client_dir,
         version,
@@ -2800,22 +2884,6 @@ async fn horizon_prepare_inputs(
     )
     .await?;
 
-    let libraries_dir = state.directories.libraries_dir();
-    let downloaded = ensure_horizon_libraries(
-        &manifest,
-        &libraries_dir,
-        instance_id,
-        log_file,
-        tail,
-    )
-    .await?;
-    record_launch_line(
-        instance_id,
-        &format!("Minecraft libraries ready ({downloaded} downloaded)"),
-        log_file,
-        tail,
-    );
-
     let (minecraft_dir, server_jar) = ensure_horizon_vanilla_mc_layout(
         state,
         client_dir,
@@ -2963,49 +3031,34 @@ async fn ensure_horizon_resources(
         .or_else(|| find_horizon_java_home(&state.directories.java_versions_dir(), 21))
         .or_else(|| find_horizon_java_home(&state.directories.java_versions_dir(), 17));
 
-    // Prefer horizon-prepare's built-in downloader so it can fetch the exact Mojang libraries/assets it needs.
-    let help_text = {
-        let mut help_cmd = tokio::process::Command::new(&prepare);
-        help_cmd.arg("--help").current_dir(client_dir);
-        #[cfg(windows)]
-        help_cmd.creation_flags(CREATE_NO_WINDOW);
-        if let Some(java_home) = &resolved_java_home {
-            let java_bin = java_home.join("bin");
-            let sep = if cfg!(windows) { ";" } else { ":" };
-            let old_path = std::env::var("PATH").unwrap_or_default();
-            let new_path = if old_path.is_empty() {
-                java_bin.to_string_lossy().into_owned()
-            } else {
-                format!("{}{}{}", java_bin.display(), sep, old_path)
-            };
-            help_cmd.env("JAVA_HOME", java_home).env("PATH", new_path);
-        }
-        match help_cmd.output().await {
-            Ok(o) => {
-                let mut out = String::from_utf8_lossy(&o.stdout).to_string();
-                out.push_str(&String::from_utf8_lossy(&o.stderr));
-                out.to_ascii_lowercase()
-            }
-            Err(_) => String::new(),
+    // horizon-prepare does not download. Build an official-launcher-like .vanilla-mc layout first.
+    let prepare_inputs = match horizon_prepare_inputs(
+        state,
+        client_dir,
+        &_lock,
+        version,
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await
+    {
+        Ok(v) => v,
+        Err(error) => {
+            return Err(anyhow::anyhow!(
+                "Failed to prepare Mojang files for Minecraft {version} before horizon-prepare: {error:?}"
+            )
+            .into());
         }
     };
-    let supports_download = help_text.contains("--download");
-    let supports_prepare_subcommand = help_text.lines().any(|l| {
-        let t = l.trim();
-        t == "prepare" || t.starts_with("prepare ") || t.contains(" prepare ")
-    }) || help_text.contains("prepare --download");
 
     let mut command = tokio::process::Command::new(&prepare);
-    if supports_prepare_subcommand {
-        command.arg("prepare");
+    command.arg("--prepare").arg("--root").arg(client_dir).current_dir(client_dir);
+    for (flag, value) in &prepare_inputs {
+        if matches!(flag.as_str(), "--minecraft-dir" | "--server-jar") {
+            command.arg(flag).arg(value);
+        }
     }
-    if supports_download {
-        command.arg("--download");
-    } else {
-        // Fallback for older CLIs.
-        command.arg("--prepare");
-    }
-    command.arg("--root").arg(client_dir).current_dir(client_dir);
     #[cfg(windows)]
     command.creation_flags(CREATE_NO_WINDOW);
 
@@ -3036,11 +3089,7 @@ async fn ensure_horizon_resources(
     }
     record_launch_line(
         instance_id,
-        &format!(
-            "horizon-prepare args: {}{}--root <client_dir> (selected={version})",
-            if supports_prepare_subcommand { "prepare " } else { "" },
-            if supports_download { "--download " } else { "--prepare " }
-        ),
+        "horizon-prepare args: --prepare --minecraft-dir <root>/.vanilla-mc --server-jar <server-jar> --root <root>",
         log_file,
         tail,
     );
