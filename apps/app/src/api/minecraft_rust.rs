@@ -1571,6 +1571,90 @@ fn prepared_resources_dir(client_dir: &Path, version: &str) -> Option<PathBuf> {
     (resources.is_dir() && dir_has_any_file(&resources)).then_some(resources)
 }
 
+fn expected_horizon_resource_versions(version: &str) -> Vec<String> {
+    let mut versions = Vec::new();
+    for candidate in [
+        FALLBACK_HORIZON_MINECRAFT_VERSION,
+        "26.3",
+        "26.2",
+        "26.1.2",
+        "26.1.1",
+        "26.1",
+        version,
+    ] {
+        let candidate = candidate.trim();
+        if !candidate.is_empty() && !versions.iter().any(|known| known == candidate) {
+            versions.push(candidate.to_string());
+        }
+    }
+    versions
+}
+
+fn ensure_horizon_resource_alias(
+    resources_root: &Path,
+    alias: &str,
+    target: &Path,
+) -> Result<()> {
+    let alias = alias.trim();
+    if alias.is_empty() {
+        return Ok(());
+    }
+    let link = resources_root.join(alias);
+    if link == target {
+        return Ok(());
+    }
+    if path_present(&link) && link_points_to(&link, target) {
+        return Ok(());
+    }
+    if path_is_link(&link) {
+        remove_path_for_junction(&link)?;
+    } else if path_present(&link) {
+        // Preserve real prepared data; if it already contains files, don't replace it.
+        if dir_has_any_file(&link) {
+            return Ok(());
+        }
+        remove_path_for_junction(&link)?;
+    }
+    if let Some(parent) = link.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    link_directory(target, &link)
+}
+
+fn ensure_horizon_resource_aliases(
+    client_dir: &Path,
+    version: &str,
+    resources: &Path,
+) -> Result<PathBuf> {
+    let resources_root = horizon_resources_root(client_dir);
+    std::fs::create_dir_all(&resources_root)?;
+
+    let canonical = if dir_has_any_file(resources) {
+        resources.to_path_buf()
+    } else {
+        prepared_resources_dir(client_dir, version)
+            .or_else(|| prepared_resources_dir(client_dir, FALLBACK_HORIZON_MINECRAFT_VERSION))
+            .unwrap_or_else(|| resources.to_path_buf())
+    };
+
+    for alias in expected_horizon_resource_versions(version) {
+        ensure_horizon_resource_alias(&resources_root, &alias, &canonical)?;
+    }
+
+    // If the client hardcodes 26.3 but files were prepared under the selected version
+    // (or vice versa), make sure the 26.3 path exists as a real/junction path.
+    let expected_26_3 = resources_root.join(FALLBACK_HORIZON_MINECRAFT_VERSION);
+    if !path_present(&expected_26_3) {
+        ensure_horizon_resource_alias(
+            &resources_root,
+            FALLBACK_HORIZON_MINECRAFT_VERSION,
+            &canonical,
+        )?;
+    }
+
+    Ok(canonical)
+}
+
 fn prepared_marker(client_dir: &Path, version: &str) -> PathBuf {
     client_dir
         .join(".local")
@@ -2211,22 +2295,20 @@ async fn ensure_horizon_resources(
     }
 
     if let Some(res) = &resources {
-        let selected_dir = horizon_resources_dir(client_dir, version);
-        let fallback_dir = horizon_resources_dir(
-            client_dir,
-            FALLBACK_HORIZON_MINECRAFT_VERSION,
+        let canonical = ensure_horizon_resource_aliases(client_dir, version, res)?;
+        write_prepared_marker(client_dir, version, &canonical);
+        let expected = horizon_resources_dir(client_dir, FALLBACK_HORIZON_MINECRAFT_VERSION);
+        record_launch_line(
+            instance_id,
+            &format!(
+                "Using Horizon resources {} (alias ensured at {})",
+                canonical.display(),
+                expected.display()
+            ),
+            log_file,
+            tail,
         );
-        let versions_to_link = ["26.3", "26.2", "26.1.2", "26.1.1", "26.1", version, FALLBACK_HORIZON_MINECRAFT_VERSION];
-        for v in versions_to_link {
-            if !v.is_empty() {
-                let target_dir = horizon_resources_dir(client_dir, v);
-                if !path_present(&target_dir) {
-                    let _ = link_directory(res, &target_dir);
-                }
-            }
-        }
-        write_prepared_marker(client_dir, version, res);
-        return Ok(Some(res.clone()));
+        return Ok(Some(canonical));
     }
 
     let marker = prepared_marker(client_dir, version);
@@ -2332,22 +2414,26 @@ async fn ensure_horizon_resources(
         )
         .into());
     }
-    let resources = prepared_resources_dir(client_dir, version).or_else(|| {
-        prepared_resources_dir(client_dir, FALLBACK_HORIZON_MINECRAFT_VERSION)
-    });
+    let resources = prepared_resources_dir(client_dir, version)
+        .or_else(|| prepared_resources_dir(client_dir, FALLBACK_HORIZON_MINECRAFT_VERSION))
+        .or_else(|| has_any_prepared_resources(client_dir).then(|| horizon_resources_dir(client_dir, version)));
+
     if let Some(res) = &resources {
-        let versions_to_link = ["26.3", "26.2", "26.1.2", "26.1.1", "26.1", version, FALLBACK_HORIZON_MINECRAFT_VERSION];
-        for v in versions_to_link {
-            if !v.is_empty() {
-                let target_dir = horizon_resources_dir(client_dir, v);
-                if !path_present(&target_dir) {
-                    let _ = link_directory(res, &target_dir);
-                }
-            }
-        }
-        write_prepared_marker(client_dir, version, res);
+        let canonical = ensure_horizon_resource_aliases(client_dir, version, res)?;
+        write_prepared_marker(client_dir, version, &canonical);
+        record_launch_line(
+            instance_id,
+            &format!(
+                "Prepared Horizon resources ready at {} (26.3 alias ensured)",
+                canonical.display()
+            ),
+            log_file,
+            tail,
+        );
+        return Ok(Some(canonical));
     }
-    Ok(resources)
+
+    Ok(None)
 }
 
 #[tauri::command]
@@ -2426,7 +2512,26 @@ pub async fn minecraft_rust_launch_instance(
         .arg("--player-dir")
         .arg(&instance_dir);
     if let Some(resources) = resources {
-        command.arg("--resources").arg(resources);
+        let resources = ensure_horizon_resource_aliases(&client_dir, &version, &resources)
+            .unwrap_or(resources);
+        let expected_26_3 =
+            horizon_resources_dir(&client_dir, FALLBACK_HORIZON_MINECRAFT_VERSION);
+        let resources_for_client = if expected_26_3.is_dir() && dir_has_any_file(&expected_26_3) {
+            expected_26_3
+        } else {
+            resources
+        };
+        record_launch_line(
+            &instance_id,
+            &format!(
+                "Using Horizon resources path for client: {} (client cwd: {})",
+                resources_for_client.display(),
+                client_dir.display()
+            ),
+            &log_file,
+            &tail,
+        );
+        command.arg("--resources").arg(resources_for_client);
     }
     let client_api = launch_api_json(&executable, None);
     if let Some(option) =
