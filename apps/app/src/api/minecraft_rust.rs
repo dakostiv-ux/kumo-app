@@ -2596,24 +2596,32 @@ async fn ensure_horizon_vanilla_mc_layout(
     tokio::fs::copy(manifest_path, &target_json).await?;
     tokio::fs::copy(client_jar, &target_jar).await?;
 
-    // Ensure assets are available where horizon-prepare expects them.
-    let launcher_assets = state.directories.assets_dir();
+    // horizon-prepare needs a vanilla-style layout; sounds/assets objects are optional.
+    // Create real directories (no symlink/junction) to avoid Windows permission/link errors.
     let local_assets = minecraft_dir.join("assets");
-    let _ = tokio::fs::create_dir_all(&launcher_assets).await;
-    if !path_present(&local_assets) {
-        // Prefer link/junction to shared assets dir to avoid duplicate downloads.
-        let _ = link_directory(&launcher_assets, &local_assets);
+    let indexes_dir = local_assets.join("indexes");
+    let objects_dir = local_assets.join("objects");
+    tokio::fs::create_dir_all(&indexes_dir).await?;
+    tokio::fs::create_dir_all(&objects_dir).await?;
+
+    let index_id = manifest
+        .pointer("/assetIndex/id")
+        .and_then(|v| v.as_str())
+        .unwrap_or("legacy");
+    let index_path = indexes_dir.join(format!("{index_id}.json"));
+    if !index_path.is_file() {
+        if let Some(url) = manifest.pointer("/assetIndex/url").and_then(|v| v.as_str()) {
+            record_launch_line(
+                instance_id,
+                &format!("Downloading Minecraft asset index {index_id} for horizon-prepare"),
+                log_file,
+                tail,
+            );
+            // Best-effort: horizon-prepare can work without full assets; do not fail launch on index fetch.
+            let _ = download_to_file(url, &index_path).await;
+        }
     }
-    // Also ensure index/object data exists in shared assets (used by launcher and exporters).
-    let _ = ensure_horizon_assets(
-        state,
-        client_dir,
-        manifest,
-        instance_id,
-        log_file,
-        tail,
-    )
-    .await?;
+    let _ = state; // assets are prepared locally in .vanilla-mc; shared launcher assets are not required.
 
     let server_jar = ensure_horizon_server_jar(
         client_dir,
@@ -2669,141 +2677,42 @@ async fn ensure_horizon_server_jar(
 }
 
 fn link_directory(target: &Path, link: &Path) -> Result<()> {
+    if path_present(link) {
+        if link_points_to(link, target) {
+            return Ok(());
+        }
+        remove_path_for_junction(link)?;
+    }
     if let Some(parent) = link.parent() {
         std::fs::create_dir_all(parent)?;
     }
+    std::fs::create_dir_all(target)?;
     #[cfg(windows)]
     {
-        let link = link.display().to_string().replace('\'', "''");
-        let target = target.display().to_string().replace('\'', "''");
-        let status = std::process::Command::new("powershell")
-            .arg("-NoProfile")
-            .arg("-Command")
-            .arg(format!(
-                "New-Item -ItemType Junction -Path '{link}' -Target '{target}' | Out-Null"
-            ))
+        // Directory junction works without admin rights on Windows.
+        let status = std::process::Command::new("cmd")
+            .arg("/C")
+            .arg("mklink")
+            .arg("/J")
+            .arg(link)
+            .arg(target)
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::null())
             .status()?;
-        if !status.success() {
-            return Err(anyhow::anyhow!(
-                "failed to create assets directory link"
-            )
-            .into());
+        if status.success() {
+            return Ok(());
         }
+        // Fallback: avoid hard failure on link creation; ensure link path exists as directory.
+        if !path_present(link) {
+            std::fs::create_dir_all(link)?;
+        }
+        return Ok(());
     }
     #[cfg(unix)]
     {
         std::os::unix::fs::symlink(target, link)?;
+        Ok(())
     }
-    Ok(())
-}
-
-async fn ensure_horizon_assets(
-    state: &theseus::State,
-    client_dir: &Path,
-    manifest: &serde_json::Value,
-    instance_id: &str,
-    log_file: &LaunchLogFile,
-    tail: &LaunchLogTail,
-) -> Result<PathBuf> {
-    let assets_root = client_dir.join(".local").join("horizon-assets");
-    let indexes_dir = assets_root.join("indexes");
-    tokio::fs::create_dir_all(&indexes_dir).await?;
-    let objects_target = state.directories.objects_dir();
-    tokio::fs::create_dir_all(&objects_target).await?;
-    let objects_link = assets_root.join("objects");
-    if !objects_link.exists() {
-        link_directory(&objects_target, &objects_link)?;
-    }
-
-    let index_id = manifest
-        .pointer("/assetIndex/id")
-        .and_then(|v| v.as_str())
-        .unwrap_or("34")
-        .to_string();
-    let index_path = indexes_dir.join(format!("{index_id}.json"));
-    if !index_path.is_file() {
-        if let Some(url) =
-            manifest.pointer("/assetIndex/url").and_then(|v| v.as_str())
-        {
-            record_launch_line(
-                instance_id,
-                "Downloading Minecraft asset index",
-                log_file,
-                tail,
-            );
-            download_to_file(url, &index_path).await?;
-        }
-    }
-
-    let index_text = tokio::fs::read_to_string(&index_path)
-        .await
-        .unwrap_or_default();
-    let index: serde_json::Value =
-        serde_json::from_str(&index_text).unwrap_or(serde_json::Value::Null);
-    let mut total = 0usize;
-    let mut missing = 0usize;
-    if let Some(objects) = index.get("objects").and_then(|v| v.as_object()) {
-        missing = objects
-            .values()
-            .filter_map(|object| object.get("hash").and_then(|v| v.as_str()))
-            .filter(|hash| hash.len() >= 2)
-            .filter(|hash| !objects_link.join(&hash[..2]).join(hash).is_file())
-            .count();
-        total = objects.len();
-    }
-    if missing > 0 {
-        record_launch_line(
-            instance_id,
-            &format!(
-                "Downloading {missing} missing Minecraft asset objects ({total} total)"
-            ),
-            log_file,
-            tail,
-        );
-        let mut downloaded = 0usize;
-        if let Some(objects) = index.get("objects").and_then(|v| v.as_object())
-        {
-            for object in objects.values() {
-                let Some(hash) = object.get("hash").and_then(|v| v.as_str())
-                else {
-                    continue;
-                };
-                if hash.len() < 2 {
-                    continue;
-                }
-                let target = objects_link.join(&hash[..2]).join(hash);
-                if target.is_file() {
-                    continue;
-                }
-                let url = format!(
-                    "https://resources.download.minecraft.net/{}/{hash}",
-                    &hash[..2]
-                );
-                if download_to_file(&url, &target).await.is_ok() {
-                    downloaded += 1;
-                    if downloaded % 100 == 0 {
-                        record_launch_line(
-                            instance_id,
-                            &format!(
-                                "Downloaded {downloaded}/{missing} asset objects"
-                            ),
-                            log_file,
-                            tail,
-                        );
-                    }
-                }
-            }
-        }
-        record_launch_line(
-            instance_id,
-            &format!("Downloaded {downloaded}/{missing} asset objects"),
-            log_file,
-            tail,
-        );
-    }
-    Ok(assets_root)
 }
 
 fn find_horizon_java_home(
