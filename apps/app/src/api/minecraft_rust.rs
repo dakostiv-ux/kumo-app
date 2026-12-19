@@ -1843,6 +1843,270 @@ fn horizon_lock(client_dir: &Path) -> Option<serde_json::Value> {
     serde_json::from_str(&text).ok()
 }
 
+fn horizon_lock_path(client_dir: &Path) -> PathBuf {
+    client_dir.join("research-lock.json")
+}
+
+fn read_json_file(path: &Path) -> Option<serde_json::Value> {
+    let text = std::fs::read_to_string(path).ok()?;
+    serde_json::from_str(&text).ok()
+}
+
+fn json_object_set_string(obj: &mut serde_json::Map<String, serde_json::Value>, key: &str, value: String) {
+    obj.insert(key.to_string(), serde_json::Value::String(value));
+}
+
+fn patch_lock_download_entry(
+    lock: &mut serde_json::Value,
+    pointer: &str,
+    url: Option<&str>,
+    sha1: Option<&str>,
+    size: Option<u64>,
+) {
+    let Some(url) = url else { return };
+    let Some(target) = lock.pointer_mut(pointer) else { return };
+    if let Some(obj) = target.as_object_mut() {
+        json_object_set_string(obj, "url", url.to_string());
+        if let Some(sha1) = sha1 {
+            json_object_set_string(obj, "sha1", sha1.to_string());
+        }
+        if let Some(size) = size {
+            obj.insert("size".to_string(), serde_json::json!(size));
+        }
+    }
+}
+
+fn upsert_lock_version_pin(lock: &mut serde_json::Value, version: &str, pin: serde_json::Value) {
+    let Some(root) = lock.as_object_mut() else { return };
+    let Some(minecraft) = root.get_mut("minecraft").and_then(|v| v.as_object_mut()) else { return };
+
+    if let Some(versions) = minecraft.get_mut("versions") {
+        match versions {
+            serde_json::Value::Object(map) => {
+                map.insert(version.to_string(), pin.clone());
+                return;
+            }
+            serde_json::Value::Array(items) => {
+                let mut replaced = false;
+                for item in items.iter_mut() {
+                    let id = item.get("version").or_else(|| item.get("id")).and_then(|v| v.as_str());
+                    if id == Some(version) {
+                        *item = pin.clone();
+                        replaced = true;
+                        break;
+                    }
+                }
+                if !replaced {
+                    items.push(pin);
+                }
+                return;
+            }
+            _ => {}
+        }
+    }
+
+    // Fallback shape: store as minecraft.version + minecraft.manifest_sha1-like fields by merging pin.
+    if let Some(pin_obj) = pin.as_object() {
+        for (k, v) in pin_obj {
+            minecraft.insert(k.clone(), v.clone());
+        }
+    }
+}
+
+fn build_research_lock_for_version(
+    template: &serde_json::Value,
+    version: &str,
+    manifest_bytes: &[u8],
+    manifest: &serde_json::Value,
+    manifest_source_url: Option<&str>,
+) -> Option<serde_json::Value> {
+    let mut lock = template.clone();
+    let root = lock.as_object_mut()?;
+    let minecraft = root.get_mut("minecraft")?.as_object_mut()?;
+
+    minecraft.insert("version".to_string(), serde_json::Value::String(version.to_string()));
+    if minecraft.contains_key("id") {
+        minecraft.insert("id".to_string(), serde_json::Value::String(version.to_string()));
+    }
+
+    let manifest_sha1 = sha1_hex(manifest_bytes);
+    minecraft.insert(
+        "manifest_sha1".to_string(),
+        serde_json::Value::String(manifest_sha1.clone()),
+    );
+    minecraft.insert(
+        "accepted_manifest_sha1".to_string(),
+        serde_json::json!([manifest_sha1]),
+    );
+    if let Some(url) = manifest_source_url {
+        minecraft.insert("manifest_url".to_string(), serde_json::Value::String(url.to_string()));
+    }
+
+    // Common direct fields used by some Horizon builds.
+    if let Some(url) = manifest.pointer("/downloads/client/url").and_then(|v| v.as_str()) {
+        minecraft.insert("client_url".to_string(), serde_json::Value::String(url.to_string()));
+    }
+    if let Some(sha1) = manifest.pointer("/downloads/client/sha1").and_then(|v| v.as_str()) {
+        minecraft.insert("client_sha1".to_string(), serde_json::Value::String(sha1.to_string()));
+    }
+    if let Some(size) = manifest.pointer("/downloads/client/size").and_then(|v| v.as_u64()) {
+        minecraft.insert("client_size".to_string(), serde_json::json!(size));
+    }
+    if let Some(url) = manifest.pointer("/downloads/server/url").and_then(|v| v.as_str()) {
+        minecraft.insert("server_url".to_string(), serde_json::Value::String(url.to_string()));
+    }
+    if let Some(sha1) = manifest.pointer("/downloads/server/sha1").and_then(|v| v.as_str()) {
+        minecraft.insert("server_sha1".to_string(), serde_json::Value::String(sha1.to_string()));
+    }
+    if let Some(size) = manifest.pointer("/downloads/server/size").and_then(|v| v.as_u64()) {
+        minecraft.insert("server_size".to_string(), serde_json::json!(size));
+    }
+
+    // Nested download shapes.
+    patch_lock_download_entry(
+        &mut lock,
+        "/minecraft/downloads/client",
+        manifest.pointer("/downloads/client/url").and_then(|v| v.as_str()),
+        manifest.pointer("/downloads/client/sha1").and_then(|v| v.as_str()),
+        manifest.pointer("/downloads/client/size").and_then(|v| v.as_u64()),
+    );
+    patch_lock_download_entry(
+        &mut lock,
+        "/minecraft/downloads/server",
+        manifest.pointer("/downloads/server/url").and_then(|v| v.as_str()),
+        manifest.pointer("/downloads/server/sha1").and_then(|v| v.as_str()),
+        manifest.pointer("/downloads/server/size").and_then(|v| v.as_u64()),
+    );
+    patch_lock_download_entry(
+        &mut lock,
+        "/minecraft/client",
+        manifest.pointer("/downloads/client/url").and_then(|v| v.as_str()),
+        manifest.pointer("/downloads/client/sha1").and_then(|v| v.as_str()),
+        manifest.pointer("/downloads/client/size").and_then(|v| v.as_u64()),
+    );
+    patch_lock_download_entry(
+        &mut lock,
+        "/minecraft/server",
+        manifest.pointer("/downloads/server/url").and_then(|v| v.as_str()),
+        manifest.pointer("/downloads/server/sha1").and_then(|v| v.as_str()),
+        manifest.pointer("/downloads/server/size").and_then(|v| v.as_u64()),
+    );
+
+    // Also add/update version pin entry when templates use a versions map/list.
+    let mut pin = serde_json::json!({
+        "version": version,
+        "id": version,
+        "manifest_sha1": manifest_sha1,
+        "manifest_url": manifest_source_url,
+        "client": {
+            "url": manifest.pointer("/downloads/client/url").and_then(|v| v.as_str()),
+            "sha1": manifest.pointer("/downloads/client/sha1").and_then(|v| v.as_str()),
+            "size": manifest.pointer("/downloads/client/size").and_then(|v| v.as_u64()),
+        },
+        "server": {
+            "url": manifest.pointer("/downloads/server/url").and_then(|v| v.as_str()),
+            "sha1": manifest.pointer("/downloads/server/sha1").and_then(|v| v.as_str()),
+            "size": manifest.pointer("/downloads/server/size").and_then(|v| v.as_u64()),
+        }
+    });
+    if let Some(obj) = pin.as_object_mut() {
+        if manifest_source_url.is_none() {
+            obj.remove("manifest_url");
+        }
+    }
+    upsert_lock_version_pin(&mut lock, version, pin);
+
+    Some(lock)
+}
+
+async fn ensure_research_lock_for_version(
+    state: &theseus::State,
+    client_dir: &Path,
+    version: &str,
+    instance_id: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) -> Result<Option<serde_json::Value>> {
+    let lock_path = horizon_lock_path(client_dir);
+    if let Some(lock) = read_json_file(&lock_path) {
+        if lock_version_pin(&lock, version).is_some() || lock_version(&lock).as_deref() == Some(version) {
+            return Ok(Some(lock));
+        }
+        // Existing lock but wrong version: fall through and regenerate from template/manifest.
+    }
+
+    // Find template lock: prefer 26.3, then any installed sibling.
+    let mut template: Option<(String, serde_json::Value)> = None;
+    let mut candidates = vec![FALLBACK_HORIZON_MINECRAFT_VERSION.to_string(), "26.3".to_string()];
+    for c in ["26.2", "26.1.2", "26.1.1", "26.1"] {
+        if c != version {
+            candidates.push(c.to_string());
+        }
+    }
+    for candidate in &candidates {
+        let p = versioned_client_dir(state, candidate).join("research-lock.json");
+        if let Some(lock) = read_json_file(&p) {
+            template = Some((candidate.clone(), lock));
+            break;
+        }
+    }
+    if template.is_none() {
+        // Try downloading/ensuring 26.3 bundle (contains research-lock.json) then read it.
+        let fallback = FALLBACK_HORIZON_MINECRAFT_VERSION.to_string();
+        let fallback_dir = versioned_client_dir(state, &fallback);
+        let fallback_lock = fallback_dir.join("research-lock.json");
+        if !fallback_lock.is_file() {
+            record_launch_line(
+                instance_id,
+                &format!("research-lock.json missing for {version}; fetching Horizon {fallback} bundle for template lock"),
+                log_file,
+                tail,
+            );
+            let _ = tokio::fs::create_dir_all(&fallback_dir).await;
+            let _ = download_client_release(&fallback_dir, &fallback).await;
+        }
+        if let Some(lock) = read_json_file(&fallback_lock) {
+            template = Some((fallback, lock));
+        }
+    }
+
+    let Some((template_version, template_lock)) = template else {
+        return Ok(None);
+    };
+
+    let Some((manifest_bytes, manifest, manifest_url)) = fetch_mojang_piston_manifest_with_url(version).await else {
+        return Ok(None);
+    };
+    let Some(mut generated) = build_research_lock_for_version(
+        &template_lock,
+        version,
+        &manifest_bytes,
+        &manifest,
+        Some(&manifest_url),
+    ) else {
+        return Ok(None);
+    };
+
+    // Preserve template metadata keys outside minecraft when possible (already cloned), but make sure minecraft exists.
+    if generated.get("minecraft").is_none() {
+        generated = template_lock;
+    }
+
+    if let Some(parent) = lock_path.parent() {
+        tokio::fs::create_dir_all(parent).await?;
+    }
+    tokio::fs::write(&lock_path, serde_json::to_vec_pretty(&generated)?).await?;
+    record_launch_line(
+        instance_id,
+        &format!(
+            "Generated research-lock.json for Minecraft {version} from Horizon {template_version} template ({manifest_url})"
+        ),
+        log_file,
+        tail,
+    );
+    Ok(Some(generated))
+}
+
 fn lock_string<'a>(
     lock: &'a serde_json::Value,
     pointer: &str,
@@ -1918,9 +2182,9 @@ fn manifest_libraries(manifest: &serde_json::Value) -> Vec<&serde_json::Value> {
         .unwrap_or_default()
 }
 
-async fn fetch_mojang_piston_manifest(
+async fn fetch_mojang_piston_manifest_with_url(
     version: &str,
-) -> Option<(Vec<u8>, serde_json::Value)> {
+) -> Option<(Vec<u8>, serde_json::Value, String)> {
     let index_url = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
     let index_response = http_client().get(index_url).send().await.ok()?;
     if !index_response.status().is_success() {
@@ -1933,15 +2197,23 @@ async fn fetch_mojang_piston_manifest(
         .iter()
         .find(|entry| entry.get("id").and_then(|v| v.as_str()) == Some(version))
         .and_then(|entry| entry.get("url"))
-        .and_then(|v| v.as_str())?;
+        .and_then(|v| v.as_str())?
+        .to_string();
 
-    let response = http_client().get(version_url).send().await.ok()?;
+    let response = http_client().get(&version_url).send().await.ok()?;
     if !response.status().is_success() {
         return None;
     }
     let bytes = response.bytes().await.ok()?;
     let value = serde_json::from_slice(&bytes).ok()?;
-    Some((bytes.to_vec(), value))
+    Some((bytes.to_vec(), value, version_url))
+}
+
+async fn fetch_mojang_piston_manifest(
+    version: &str,
+) -> Option<(Vec<u8>, serde_json::Value)> {
+    let (bytes, value, _url) = fetch_mojang_piston_manifest_with_url(version).await?;
+    Some((bytes, value))
 }
 
 fn manifest_looks_usable_for_prepare(manifest: &serde_json::Value) -> bool {
@@ -2646,36 +2918,49 @@ async fn ensure_horizon_resources(
     }
     #[cfg(windows)]
     command.creation_flags(CREATE_NO_WINDOW);
-    if let Some(lock) = horizon_lock(client_dir) {
-        match horizon_prepare_inputs(
-            state,
-            client_dir,
-            &lock,
-            version,
-            instance_id,
-            log_file,
-            tail,
-        )
-        .await
-        {
-            Ok(inputs) => {
-                for (flag, value) in inputs {
-                    command.arg(flag).arg(value);
-                }
-            }
-            Err(error) => {
-                return Err(anyhow::anyhow!(
-                    "Failed to prepare Mojang files for Minecraft {version} before horizon-prepare: {error:?}"
-                )
-                .into());
-            }
-        }
+    let lock = if let Some(lock) = ensure_research_lock_for_version(
+        state,
+        client_dir,
+        version,
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await?
+    {
+        lock
+    } else if let Some(lock) = horizon_lock(client_dir) {
+        lock
     } else {
         return Err(anyhow::anyhow!(
-            "Missing research-lock.json for Horizon client in {}; cannot auto-download/prepare Minecraft {version}",
+            "Missing research-lock.json for Horizon client in {} (and failed to generate one from 26.3 template + Mojang manifest); cannot auto-download/prepare Minecraft {version}",
             client_dir.display()
         )
         .into());
+    };
+
+    match horizon_prepare_inputs(
+        state,
+        client_dir,
+        &lock,
+        version,
+        instance_id,
+        log_file,
+        tail,
+    )
+    .await
+    {
+        Ok(inputs) => {
+            for (flag, value) in inputs {
+                command.arg(flag).arg(value);
+            }
+        }
+        Err(error) => {
+            return Err(anyhow::anyhow!(
+                "Failed to prepare Mojang files for Minecraft {version} before horizon-prepare: {error:?}"
+            )
+            .into());
+        }
     }
     let output = command.output().await?;
     for line in String::from_utf8_lossy(&output.stdout).lines() {
