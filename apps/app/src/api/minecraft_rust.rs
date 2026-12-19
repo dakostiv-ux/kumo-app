@@ -20,6 +20,28 @@ const FALLBACK_HORIZON_MINECRAFT_VERSIONS: &[&str] =
     &["26.3", "26.2", "26.1.2", "26.1.1", "26.1"];
 const RELEASES_MEMORY_TTL: Duration = Duration::from_secs(10 * 60);
 const RELEASES_DISK_TTL_SECS: u64 = 6 * 60 * 60;
+const HORIZON_RESEARCH_LOCK_URLS: &[&str] = &[
+    "https://raw.githubusercontent.com/horizon-rust/horizon/main/research-lock.json",
+    "https://raw.githubusercontent.com/horizon-rust/horizon/master/research-lock.json",
+    "https://raw.githubusercontent.com/horizon-rust/horizon/refs/heads/main/research-lock.json",
+    "https://raw.githubusercontent.com/horizon-rust/horizon/refs/heads/master/research-lock.json",
+];
+// Embedded fallback template (used only when no local/remote lock exists). It is patched for the selected
+// Minecraft version using Mojang piston-meta manifest data before horizon-prepare is invoked.
+const EMBEDDED_RESEARCH_LOCK_TEMPLATE: &str = r#"{
+  "minecraft": {
+    "version": "26.3",
+    "id": "26.3",
+    "manifest_sha1": "",
+    "accepted_manifest_sha1": [],
+    "client": {},
+    "server": {},
+    "downloads": {
+      "client": {},
+      "server": {}
+    }
+  }
+}"#;
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x08000000;
 
@@ -1215,6 +1237,7 @@ async fn download_client_release(
             continue;
         };
         let archive_path = client_dir.join(&asset.name);
+        let _ = tokio::fs::create_dir_all(client_dir).await;
         tokio::fs::write(&archive_path, &bytes).await?;
 
         let name = asset.name.to_ascii_lowercase();
@@ -1244,10 +1267,10 @@ async fn download_client_release(
         if !extracted {
             continue;
         }
-        if let Some(executable) = find_executable_recursive(client_dir)
-            && executable_verifies_windows_x64(&executable)
-        {
-            return Ok(Some(executable));
+        if let Some(executable) = find_executable_recursive(client_dir) {
+            if executable_verifies_windows_x64(&executable) {
+                return Ok(Some(executable));
+            }
         }
     }
     Ok(None)
@@ -1787,6 +1810,21 @@ fn ensure_horizon_resource_aliases(
     Ok(canonical)
 }
 
+fn ensure_horizon_resource_aliases_in_roots(
+    roots: &[PathBuf],
+    version: &str,
+    canonical_resources: &Path,
+) -> Result<()> {
+    for root in roots {
+        let resources_root = horizon_resources_root(root);
+        std::fs::create_dir_all(&resources_root)?;
+        for alias in expected_horizon_resource_versions(version) {
+            ensure_horizon_resource_alias(&resources_root, &alias, canonical_resources)?;
+        }
+    }
+    Ok(())
+}
+
 fn prepared_marker(client_dir: &Path, version: &str) -> PathBuf {
     client_dir
         .join(".local")
@@ -1850,6 +1888,35 @@ fn horizon_lock_path(client_dir: &Path) -> PathBuf {
 fn read_json_file(path: &Path) -> Option<serde_json::Value> {
     let text = std::fs::read_to_string(path).ok()?;
     serde_json::from_str(&text).ok()
+}
+
+fn embedded_research_lock_template() -> Option<serde_json::Value> {
+    serde_json::from_str(EMBEDDED_RESEARCH_LOCK_TEMPLATE).ok()
+}
+
+fn is_plausible_research_lock_template(lock: &serde_json::Value) -> bool {
+    lock.get("minecraft").is_some()
+}
+
+async fn fetch_remote_research_lock_template() -> Option<(String, serde_json::Value)> {
+    for url in HORIZON_RESEARCH_LOCK_URLS {
+        let Ok(response) = http_client().get(*url).send().await else {
+            continue;
+        };
+        if !response.status().is_success() {
+            continue;
+        }
+        let Ok(bytes) = response.bytes().await else {
+            continue;
+        };
+        let Ok(lock) = serde_json::from_slice::<serde_json::Value>(&bytes) else {
+            continue;
+        };
+        if is_plausible_research_lock_template(&lock) {
+            return Some(((*url).to_string(), lock));
+        }
+    }
+    None
 }
 
 fn json_object_set_string(obj: &mut serde_json::Map<String, serde_json::Value>, key: &str, value: String) {
@@ -2029,15 +2096,18 @@ async fn ensure_research_lock_for_version(
 ) -> Result<Option<serde_json::Value>> {
     let lock_path = horizon_lock_path(client_dir);
     if let Some(lock) = read_json_file(&lock_path) {
-        if lock_version_pin(&lock, version).is_some() || lock_version(&lock).as_deref() == Some(version) {
+        if lock_version_pin(&lock, version).is_some()
+            || lock_version(&lock).as_deref() == Some(version)
+        {
             return Ok(Some(lock));
         }
         // Existing lock but wrong version: fall through and regenerate from template/manifest.
     }
 
-    // Find template lock: prefer 26.3, then any installed sibling.
+    // Find template lock: prefer 26.3 local, then any installed sibling, then remote GitHub raw, then embedded.
     let mut template: Option<(String, serde_json::Value)> = None;
-    let mut candidates = vec![FALLBACK_HORIZON_MINECRAFT_VERSION.to_string(), "26.3".to_string()];
+    let mut candidates =
+        vec![FALLBACK_HORIZON_MINECRAFT_VERSION.to_string(), "26.3".to_string()];
     for c in ["26.2", "26.1.2", "26.1.1", "26.1"] {
         if c != version {
             candidates.push(c.to_string());
@@ -2046,19 +2116,23 @@ async fn ensure_research_lock_for_version(
     for candidate in &candidates {
         let p = versioned_client_dir(state, candidate).join("research-lock.json");
         if let Some(lock) = read_json_file(&p) {
-            template = Some((candidate.clone(), lock));
-            break;
+            if is_plausible_research_lock_template(&lock) {
+                template = Some((format!("local {candidate}"), lock));
+                break;
+            }
         }
     }
     if template.is_none() {
-        // Try downloading/ensuring 26.3 bundle (contains research-lock.json) then read it.
+        // Try downloading/ensuring 26.3 bundle (contains research-lock.json in some distributions) then read it.
         let fallback = FALLBACK_HORIZON_MINECRAFT_VERSION.to_string();
         let fallback_dir = versioned_client_dir(state, &fallback);
         let fallback_lock = fallback_dir.join("research-lock.json");
         if !fallback_lock.is_file() {
             record_launch_line(
                 instance_id,
-                &format!("research-lock.json missing for {version}; fetching Horizon {fallback} bundle for template lock"),
+                &format!(
+                    "research-lock.json missing for {version}; fetching Horizon {fallback} bundle/template for lock"
+                ),
                 log_file,
                 tail,
             );
@@ -2066,15 +2140,50 @@ async fn ensure_research_lock_for_version(
             let _ = download_client_release(&fallback_dir, &fallback).await;
         }
         if let Some(lock) = read_json_file(&fallback_lock) {
-            template = Some((fallback, lock));
+            if is_plausible_research_lock_template(&lock) {
+                template = Some((format!("local {fallback} bundle"), lock));
+            }
+        }
+    }
+    if template.is_none() {
+        record_launch_line(
+            instance_id,
+            &format!("Downloading research-lock.json template from GitHub for Minecraft {version}"),
+            log_file,
+            tail,
+        );
+        if let Some((url, lock)) = fetch_remote_research_lock_template().await {
+            // Cache remote template under 26.3 for offline/future use.
+            let fallback_dir =
+                versioned_client_dir(state, FALLBACK_HORIZON_MINECRAFT_VERSION);
+            let _ = tokio::fs::create_dir_all(&fallback_dir).await;
+            let _ = tokio::fs::write(
+                fallback_dir.join("research-lock.json"),
+                serde_json::to_vec_pretty(&lock).unwrap_or_default(),
+            )
+            .await;
+            template = Some((format!("GitHub {url}"), lock));
+        }
+    }
+    if template.is_none() {
+        if let Some(lock) = embedded_research_lock_template() {
+            record_launch_line(
+                instance_id,
+                &format!("Using embedded research-lock.json template for Minecraft {version}"),
+                log_file,
+                tail,
+            );
+            template = Some(("embedded template".to_string(), lock));
         }
     }
 
-    let Some((template_version, template_lock)) = template else {
+    let Some((template_source, template_lock)) = template else {
         return Ok(None);
     };
 
-    let Some((manifest_bytes, manifest, manifest_url)) = fetch_mojang_piston_manifest_with_url(version).await else {
+    let Some((manifest_bytes, manifest, manifest_url)) =
+        fetch_mojang_piston_manifest_with_url(version).await
+    else {
         return Ok(None);
     };
     let Some(mut generated) = build_research_lock_for_version(
@@ -2091,6 +2200,9 @@ async fn ensure_research_lock_for_version(
     if generated.get("minecraft").is_none() {
         generated = template_lock;
     }
+    if !is_plausible_research_lock_template(&generated) {
+        return Ok(None);
+    }
 
     if let Some(parent) = lock_path.parent() {
         tokio::fs::create_dir_all(parent).await?;
@@ -2099,7 +2211,7 @@ async fn ensure_research_lock_for_version(
     record_launch_line(
         instance_id,
         &format!(
-            "Generated research-lock.json for Minecraft {version} from Horizon {template_version} template ({manifest_url})"
+            "Generated research-lock.json for Minecraft {version} from {template_source} (Mojang manifest: {manifest_url})"
         ),
         log_file,
         tail,
@@ -3105,19 +3217,27 @@ pub async fn minecraft_rust_launch_instance(
     if let Some(resources) = resources {
         let resources = ensure_horizon_resource_aliases(&client_dir, &version, &resources)
             .unwrap_or(resources);
+        // Some Horizon builds resolve .local/horizon-client/<ver> relative to game/profile cwd.
+        // Mirror aliases into instance dir too so both layouts work.
+        let _ = ensure_horizon_resource_aliases_in_roots(
+            &[client_dir.clone(), instance_dir.clone()],
+            &version,
+            &resources,
+        );
         let expected_26_3 =
             horizon_resources_dir(&client_dir, FALLBACK_HORIZON_MINECRAFT_VERSION);
         let resources_for_client = if expected_26_3.is_dir() && dir_has_any_file(&expected_26_3) {
             expected_26_3
         } else {
-            resources
+            resources.clone()
         };
         record_launch_line(
             &instance_id,
             &format!(
-                "Using Horizon resources path for client: {} (client cwd: {})",
+                "Using Horizon resources path for client: {} (client cwd: {}, profile dir: {})",
                 resources_for_client.display(),
-                client_dir.display()
+                client_dir.display(),
+                instance_dir.display()
             ),
             &log_file,
             &tail,
