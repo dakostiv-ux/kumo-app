@@ -1671,9 +1671,49 @@ fn has_any_prepared_resources(client_dir: &Path) -> bool {
     })
 }
 
+fn dir_is_fully_prepared(dir: &Path) -> bool {
+    if !dir.is_dir() {
+        return false;
+    }
+    // Check if the directory has substantial content (more than 1 entry or total size > 1MB)
+    // or contains typical Horizon/Minecraft resource subdirectories like assets/data/manifest.json.
+    let mut count = 0usize;
+    let mut total_size = 0u64;
+    let mut has_asset_or_data = false;
+    let mut stack = vec![dir.to_path_buf()];
+    while let Some(current) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&current) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            count += 1;
+            let path = entry.path();
+            if let Ok(meta) = entry.metadata() {
+                if meta.is_file() {
+                    total_size += meta.len();
+                } else if meta.is_dir() {
+                    let name = entry.file_name().to_string_lossy().to_ascii_lowercase();
+                    if matches!(name.as_str(), "assets" | "data" | "libraries") {
+                        has_asset_or_data = true;
+                    }
+                    stack.push(path);
+                }
+            }
+        }
+    }
+    has_asset_or_data || count > 5 || total_size > 1024 * 1024
+}
+
 fn prepared_resources_dir(client_dir: &Path, version: &str) -> Option<PathBuf> {
     let resources = horizon_resources_dir(client_dir, version);
-    (resources.is_dir() && dir_has_any_file(&resources)).then_some(resources)
+    if resources.is_dir() && dir_is_fully_prepared(&resources) {
+        return Some(resources);
+    }
+    // If incomplete or empty (e.g. interrupted prepare), clean it up.
+    if resources.is_dir() {
+        let _ = std::fs::remove_dir_all(&resources);
+    }
+    None
 }
 
 fn expected_horizon_resource_versions(version: &str) -> Vec<String> {
@@ -1708,22 +1748,15 @@ fn ensure_horizon_resource_alias(
     if link == target {
         return Ok(());
     }
-    if path_present(&link) && link_points_to(&link, target) {
-        return Ok(());
-    }
-    if path_is_link(&link) {
-        remove_path_for_junction(&link)?;
-    } else if path_present(&link) {
-        // Preserve real prepared data; if it already contains files, don't replace it.
-        if dir_has_any_file(&link) {
-            return Ok(());
-        }
+    if path_present(&link) {
         remove_path_for_junction(&link)?;
     }
     if let Some(parent) = link.parent() {
         std::fs::create_dir_all(parent)?;
     }
-    link_directory(target, &link)
+    std::fs::create_dir_all(target)?;
+    copy_dir_contents_recursive(target, &link)?;
+    Ok(())
 }
 
 fn ensure_horizon_resource_aliases(
@@ -2895,49 +2928,22 @@ fn copy_dir_contents_recursive(src: &Path, dst: &Path) -> Result<()> {
     Ok(())
 }
 
-fn force_link_prepared_resources(
+fn force_copy_prepared_resources(
     resources_root: &Path,
     alias: &str,
     target: &Path,
 ) -> Result<PathBuf> {
     let link = resources_root.join(alias);
-    if link == target || link_points_to(&link, target) {
+    if link == target {
         return Ok(link);
     }
     if path_present(&link) {
-        if !path_is_link(&link) && dir_has_any_file(&link) {
-            copy_dir_contents_recursive(&link, target)?;
-        }
         remove_path_for_junction(&link)?;
     }
     if let Some(parent) = link.parent() {
         std::fs::create_dir_all(parent)?;
     }
     std::fs::create_dir_all(target)?;
-
-    #[cfg(windows)]
-    {
-        let status = std::process::Command::new("cmd")
-            .arg("/C")
-            .arg("mklink")
-            .arg("/J")
-            .arg(&link)
-            .arg(target)
-            .stdout(std::process::Stdio::null())
-            .stderr(std::process::Stdio::null())
-            .status();
-        if status.map(|s| s.success()).unwrap_or(false) {
-            return Ok(link);
-        }
-    }
-    #[cfg(unix)]
-    {
-        if std::os::unix::fs::symlink(target, &link).is_ok() {
-            return Ok(link);
-        }
-    }
-
-    // Fallback: copy recursively so the client still finds resources at the expected alias.
     copy_dir_contents_recursive(target, &link)?;
     Ok(link)
 }
@@ -2955,7 +2961,7 @@ fn ensure_fallback_26_3_horizon_resources(
         .flatten()
         .flatten()
         .map(|e| e.path())
-        .filter(|p| p.is_dir() && dir_has_any_file(p))
+        .filter(|p| p.is_dir() && dir_is_fully_prepared(p))
         .collect();
     folders.sort_by_key(|p| {
         let name = p
@@ -2976,14 +2982,14 @@ fn ensure_fallback_26_3_horizon_resources(
         return Ok(None);
     };
 
-    let selected = force_link_prepared_resources(&resources_root, version, &prepared)?;
-    let fallback_26_3 = force_link_prepared_resources(
+    let selected = force_copy_prepared_resources(&resources_root, version, &prepared)?;
+    let fallback_26_3 = force_copy_prepared_resources(
         &resources_root,
         FALLBACK_HORIZON_MINECRAFT_VERSION,
         &prepared,
     )?;
 
-    Ok(Some(if dir_has_any_file(&fallback_26_3) {
+    Ok(Some(if dir_is_fully_prepared(&fallback_26_3) {
         fallback_26_3
     } else {
         selected
@@ -3029,13 +3035,13 @@ fn force_horizon_resource_aliases(client_dir: &Path, version: &str) -> Result<Pa
         )
     })?;
 
-    let selected = force_link_prepared_resources(&resources_root, version, &prepared)?;
-    let fallback = force_link_prepared_resources(
+    let selected = force_copy_prepared_resources(&resources_root, version, &prepared)?;
+    let fallback = force_copy_prepared_resources(
         &resources_root,
         FALLBACK_HORIZON_MINECRAFT_VERSION,
         &prepared,
     )?;
-    Ok(if fallback.is_dir() && dir_has_any_file(&fallback) { fallback } else { selected })
+    Ok(if fallback.is_dir() && dir_is_fully_prepared(&fallback) { fallback } else { selected })
 }
 
 fn find_horizon_java_home(
