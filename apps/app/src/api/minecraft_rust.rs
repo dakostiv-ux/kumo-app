@@ -2471,6 +2471,114 @@ async fn download_bytes_with_retry(url: &str) -> Result<Vec<u8>> {
     Err(last_error.unwrap_or_else(|| anyhow::anyhow!("download failed for {url}")).into())
 }
 
+async fn ensure_horizon_parity_test_sources(
+    client_dir: &Path,
+    instance_id: &str,
+    log_file: &LaunchLogFile,
+    tail: &LaunchLogTail,
+) -> Result<()> {
+    // horizon-prepare (release 26.3) compiles exporter parity tests from local sources.
+    // On clean installs mods/horizon/src/test can be missing, causing os error 3.
+    const TREE_PREFIX: &str = "mods/horizon/src/test/";
+    const REQUIRED_DIR: &str = "mods/horizon/src/test/java/dev/horizonlab/parity";
+
+    let tree_url =
+        "https://api.github.com/repos/horizon-rust/horizon/git/trees/main?recursive=1";
+    let tree_bytes = match download_bytes_with_retry(tree_url).await {
+        Ok(bytes) => bytes,
+        Err(err) => {
+            record_launch_line(
+                instance_id,
+                &format!("Warning: failed to fetch Horizon source tree: {err:?}"),
+                log_file,
+                tail,
+            );
+            let _ = tokio::fs::create_dir_all(client_dir.join(REQUIRED_DIR)).await;
+            return Ok(());
+        }
+    };
+
+    let tree: serde_json::Value = match serde_json::from_slice(&tree_bytes) {
+        Ok(tree) => tree,
+        Err(err) => {
+            record_launch_line(
+                instance_id,
+                &format!("Warning: invalid Horizon source tree response: {err}"),
+                log_file,
+                tail,
+            );
+            let _ = tokio::fs::create_dir_all(client_dir.join(REQUIRED_DIR)).await;
+            return Ok(());
+        }
+    };
+
+    if tree
+        .get("truncated")
+        .and_then(|value| value.as_bool())
+        .unwrap_or(false)
+    {
+        record_launch_line(
+            instance_id,
+            "Warning: Horizon source tree response was truncated",
+            log_file,
+            tail,
+        );
+    }
+
+    let Some(items) = tree.get("tree").and_then(|value| value.as_array()) else {
+        let _ = tokio::fs::create_dir_all(client_dir.join(REQUIRED_DIR)).await;
+        return Ok(());
+    };
+
+    let mut downloaded = 0usize;
+    let mut missing = 0usize;
+    for item in items {
+        let Some(path) = item.get("path").and_then(|value| value.as_str()) else {
+            continue;
+        };
+        if !path.starts_with(TREE_PREFIX)
+            || item.get("type").and_then(|value| value.as_str()) != Some("blob")
+        {
+            continue;
+        }
+
+        let destination = client_dir.join(path.replace('/', std::path::MAIN_SEPARATOR_STR));
+        if destination.is_file() {
+            continue;
+        }
+        missing += 1;
+        if let Some(parent) = destination.parent() {
+            let _ = tokio::fs::create_dir_all(parent).await;
+        }
+
+        let raw_url = format!("https://raw.githubusercontent.com/horizon-rust/horizon/main/{path}");
+        match download_bytes_with_retry(&raw_url).await {
+            Ok(bytes) => {
+                if tokio::fs::write(&destination, &bytes).await.is_ok() {
+                    downloaded += 1;
+                }
+            }
+            Err(err) => {
+                record_launch_line(
+                    instance_id,
+                    &format!("Warning: failed to download Horizon test source {path}: {err:?}"),
+                    log_file,
+                    tail,
+                );
+            }
+        }
+    }
+
+    let _ = tokio::fs::create_dir_all(client_dir.join(REQUIRED_DIR)).await;
+    record_launch_line(
+        instance_id,
+        &format!("Horizon parity test sources ready ({downloaded}/{missing} missing files downloaded)"),
+        log_file,
+        tail,
+    );
+    Ok(())
+}
+
 async fn download_to_file_verified(
     url: &str,
     target: &Path,
@@ -2822,6 +2930,116 @@ fn link_directory(target: &Path, link: &Path) -> Result<()> {
     }
 }
 
+fn copy_dir_contents_recursive(src: &Path, dst: &Path) -> Result<()> {
+    std::fs::create_dir_all(dst)?;
+    for entry in std::fs::read_dir(src)? {
+        let entry = entry?;
+        let path = entry.path();
+        let target = dst.join(entry.file_name());
+        if path.is_dir() {
+            copy_dir_contents_recursive(&path, &target)?;
+        } else if path.is_file() && !target.is_file() {
+            std::fs::copy(&path, &target)?;
+        }
+    }
+    Ok(())
+}
+
+fn force_link_prepared_resources(
+    resources_root: &Path,
+    alias: &str,
+    target: &Path,
+) -> Result<PathBuf> {
+    let link = resources_root.join(alias);
+    if link == target || link_points_to(&link, target) {
+        return Ok(link);
+    }
+    if path_present(&link) {
+        if !path_is_link(&link) && dir_has_any_file(&link) {
+            copy_dir_contents_recursive(&link, target)?;
+        }
+        remove_path_for_junction(&link)?;
+    }
+    if let Some(parent) = link.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    std::fs::create_dir_all(target)?;
+
+    #[cfg(windows)]
+    {
+        let status = std::process::Command::new("cmd")
+            .arg("/C")
+            .arg("mklink")
+            .arg("/J")
+            .arg(&link)
+            .arg(target)
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .status();
+        if status.map(|s| s.success()).unwrap_or(false) {
+            return Ok(link);
+        }
+    }
+    #[cfg(unix)]
+    {
+        if std::os::unix::fs::symlink(target, &link).is_ok() {
+            return Ok(link);
+        }
+    }
+
+    // Fallback: copy recursively so the client still finds resources at the expected alias.
+    copy_dir_contents_recursive(target, &link)?;
+    Ok(link)
+}
+
+fn horizon_client_supports_resources(executable: &Path) -> bool {
+    let mut command = std::process::Command::new(executable);
+    command.arg("--help").stdout(std::process::Stdio::piped()).stderr(std::process::Stdio::piped());
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        command.creation_flags(CREATE_NO_WINDOW);
+    }
+    let Ok(output) = command.output() else {
+        return true;
+    };
+    let mut help = String::from_utf8_lossy(&output.stdout).to_string();
+    help.push_str(&String::from_utf8_lossy(&output.stderr));
+    help.trim().is_empty() || help.to_ascii_lowercase().contains("--resources")
+}
+
+fn force_horizon_resource_aliases(client_dir: &Path, version: &str) -> Result<PathBuf> {
+    let resources_root = horizon_resources_root(client_dir);
+    std::fs::create_dir_all(&resources_root)?;
+
+    let mut folders: Vec<PathBuf> = std::fs::read_dir(&resources_root)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_dir() && dir_has_any_file(p))
+        .collect();
+    folders.sort_by_key(|p| {
+        let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("").to_string();
+        let priority = if name == version { 0 } else if name == FALLBACK_HORIZON_MINECRAFT_VERSION { 1 } else { 2 };
+        (priority, name)
+    });
+    let prepared = folders.into_iter().next().ok_or_else(|| {
+        anyhow::anyhow!(
+            "horizon-prepare completed but no prepared resource folder found in {}",
+            resources_root.display()
+        )
+    })?;
+
+    let selected = force_link_prepared_resources(&resources_root, version, &prepared)?;
+    let fallback = force_link_prepared_resources(
+        &resources_root,
+        FALLBACK_HORIZON_MINECRAFT_VERSION,
+        &prepared,
+    )?;
+    Ok(if fallback.is_dir() && dir_has_any_file(&fallback) { fallback } else { selected })
+}
+
 fn find_horizon_java_home(
     java_versions_dir: &Path,
     min_major: u32,
@@ -2994,6 +3212,9 @@ async fn ensure_horizon_resources(
     if marker.is_file() {
         let _ = tokio::fs::remove_file(&marker).await;
     }
+
+    // Ensure local Horizon parity test sources exist before horizon-prepare.exe runs.
+    let _ = ensure_horizon_parity_test_sources(client_dir, instance_id, log_file, tail).await;
 
     // Copy Horizon 26.3 prepare runtime (exporter/tooling files) into selected version dir.
     // This prevents 26.3's prepare binary from trying to compile missing local exporter sources
@@ -3214,17 +3435,29 @@ async fn ensure_horizon_resources(
         )
         .into());
     }
-    let resources = prepared_resources_dir(client_dir, version)
-        .or_else(|| prepared_resources_dir(client_dir, FALLBACK_HORIZON_MINECRAFT_VERSION))
-        .or_else(|| has_any_prepared_resources(client_dir).then(|| {
-            // Pick any real prepared folder, then alias it to both selected and 26.3.
-            std::fs::read_dir(horizon_resources_root(client_dir))
-                .ok()
-                .and_then(|entries| {
-                    entries.flatten().map(|e| e.path()).find(|p| p.is_dir() && dir_has_any_file(p))
-                })
-                .unwrap_or_else(|| horizon_resources_dir(client_dir, version))
-        }));
+    // Immediately after prepare succeeds, force both selected-version and 26.3 aliases to
+    // the actual prepared resources folder (junction on Windows, copy fallback otherwise).
+    let resources = match force_horizon_resource_aliases(client_dir, version) {
+        Ok(path) => Some(path),
+        Err(err) => {
+            record_launch_line(
+                instance_id,
+                &format!("Warning: failed to force Horizon resource aliases: {err:?}"),
+                log_file,
+                tail,
+            );
+            prepared_resources_dir(client_dir, version)
+                .or_else(|| prepared_resources_dir(client_dir, FALLBACK_HORIZON_MINECRAFT_VERSION))
+                .or_else(|| has_any_prepared_resources(client_dir).then(|| {
+                    std::fs::read_dir(horizon_resources_root(client_dir))
+                        .ok()
+                        .and_then(|entries| {
+                            entries.flatten().map(|e| e.path()).find(|p| p.is_dir() && dir_has_any_file(p))
+                        })
+                        .unwrap_or_else(|| horizon_resources_dir(client_dir, version))
+                }))
+        }
+    };
 
     if let Some(res) = &resources {
         let canonical = ensure_horizon_resource_aliases(client_dir, version, res)?;
@@ -3360,7 +3593,16 @@ pub async fn minecraft_rust_launch_instance(
             &log_file,
             &tail,
         );
-        command.arg("--resources").arg(resources_for_client);
+        if horizon_client_supports_resources(&executable) {
+            command.arg("--resources").arg(resources_for_client);
+        } else {
+            record_launch_line(
+                &instance_id,
+                "Horizon client does not support --resources; relying on cwd and .local/horizon-client/26.3 junction",
+                &log_file,
+                &tail,
+            );
+        }
     }
     let client_api = launch_api_json(&executable, None);
     if let Some(option) =
