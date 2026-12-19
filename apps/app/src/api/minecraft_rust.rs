@@ -2942,6 +2942,54 @@ fn force_link_prepared_resources(
     Ok(link)
 }
 
+fn ensure_fallback_26_3_horizon_resources(
+    client_dir: &Path,
+    version: &str,
+) -> Result<Option<PathBuf>> {
+    let resources_root = horizon_resources_root(client_dir);
+    if !resources_root.is_dir() {
+        return Ok(None);
+    }
+    let mut folders: Vec<PathBuf> = std::fs::read_dir(&resources_root)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_dir() && dir_has_any_file(p))
+        .collect();
+    folders.sort_by_key(|p| {
+        let name = p
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("")
+            .to_string();
+        let priority = if name == version {
+            0
+        } else if name == FALLBACK_HORIZON_MINECRAFT_VERSION {
+            1
+        } else {
+            2
+        };
+        (priority, name)
+    });
+    let Some(prepared) = folders.into_iter().next() else {
+        return Ok(None);
+    };
+
+    let selected = force_link_prepared_resources(&resources_root, version, &prepared)?;
+    let fallback_26_3 = force_link_prepared_resources(
+        &resources_root,
+        FALLBACK_HORIZON_MINECRAFT_VERSION,
+        &prepared,
+    )?;
+
+    Ok(Some(if dir_has_any_file(&fallback_26_3) {
+        fallback_26_3
+    } else {
+        selected
+    }))
+}
+
 fn horizon_client_supports_resources(executable: &Path) -> bool {
     let mut command = std::process::Command::new(executable);
     command.arg("--help").stdout(std::process::Stdio::piped()).stderr(std::process::Stdio::piped());
@@ -3507,6 +3555,9 @@ pub async fn minecraft_rust_launch_instance(
         &tail,
     )
     .await?;
+
+    // Ensure .local/horizon-client/26.3 always exists as a junction/alias pointing to the prepared resources.
+    let _ = ensure_fallback_26_3_horizon_resources(&client_dir, &version);
 
     let mut command = std::process::Command::new(&executable);
     command.current_dir(&client_dir);
