@@ -2929,22 +2929,9 @@ async fn ensure_horizon_resources(
         log_file,
         tail,
     );
-    record_launch_line(
-        instance_id,
-        "horizon-prepare args: --prepare --minecraft-dir <root>/.vanilla-mc [--server-jar <...>] --root <root>",
-        log_file,
-        tail,
-    );
 
-    let mut command = tokio::process::Command::new(&prepare);
-    command
-        .arg("--prepare")
-        .arg("--root")
-        .arg(client_dir)
-        .current_dir(client_dir);
-    #[cfg(windows)]
-    command.creation_flags(CREATE_NO_WINDOW);
-    let lock = if let Some(lock) = ensure_research_lock_for_version(
+    // Ensure research-lock.json exists and is pinned to the selected Minecraft version.
+    let _lock = if let Some(lock) = ensure_research_lock_for_version(
         state,
         client_dir,
         version,
@@ -2965,59 +2952,64 @@ async fn ensure_horizon_resources(
         .into());
     };
 
-    let mut java_home_for_prepare: Option<PathBuf> = None;
-    match horizon_prepare_inputs(
-        state,
-        client_dir,
-        &lock,
-        version,
-        instance_id,
-        log_file,
-        tail,
-    )
-    .await
-    {
-        Ok(inputs) => {
-            for (flag, value) in inputs {
-                if flag == "--java-home" {
-                    java_home_for_prepare = Some(PathBuf::from(value));
-                    continue;
-                }
-                // Pass only real horizon-prepare CLI args.
-                if matches!(flag.as_str(), "--minecraft-dir" | "--server-jar" | "--root") {
-                    command.arg(flag).arg(value);
-                } else {
-                    record_launch_line(
-                        instance_id,
-                        &format!("Skipping unsupported horizon-prepare arg: {} {}", flag, value),
-                        log_file,
-                        tail,
-                    );
-                }
-            }
-        }
-        Err(error) => {
-            return Err(anyhow::anyhow!(
-                "Failed to prepare Mojang files for Minecraft {version} before horizon-prepare: {error:?}"
-            )
-            .into());
-        }
-    }
+    let java_major = horizon_lock(client_dir)
+        .as_ref()
+        .and_then(|l| lock_version_pin(l, version))
+        .and_then(|p| p.get("java_major"))
+        .and_then(|v| v.as_u64())
+        .unwrap_or(25) as u32;
+    let resolved_java_home = find_horizon_java_home(&state.directories.java_versions_dir(), java_major)
+        .or_else(|| find_horizon_java_home(&state.directories.java_versions_dir(), 25))
+        .or_else(|| find_horizon_java_home(&state.directories.java_versions_dir(), 21))
+        .or_else(|| find_horizon_java_home(&state.directories.java_versions_dir(), 17));
 
-    // horizon-prepare spawns exporters via java; provide Java 21+/25 from launcher or system.
-    let mut resolved_java_home = java_home_for_prepare.clone();
-    if resolved_java_home.is_none() {
-        let pin_major = horizon_lock(client_dir)
-            .as_ref()
-            .and_then(|l| lock_version_pin(l, version))
-            .and_then(|p| p.get("java_major"))
-            .and_then(|v| v.as_u64())
-            .unwrap_or(25) as u32;
-        resolved_java_home = find_horizon_java_home(&state.directories.java_versions_dir(), pin_major)
-            .or_else(|| find_horizon_java_home(&state.directories.java_versions_dir(), 21))
-            .or_else(|| find_horizon_java_home(&state.directories.java_versions_dir(), 17));
+    // Prefer horizon-prepare's built-in downloader so it can fetch the exact Mojang libraries/assets it needs.
+    let help_text = {
+        let mut help_cmd = tokio::process::Command::new(&prepare);
+        help_cmd.arg("--help").current_dir(client_dir);
+        #[cfg(windows)]
+        help_cmd.creation_flags(CREATE_NO_WINDOW);
+        if let Some(java_home) = &resolved_java_home {
+            let java_bin = java_home.join("bin");
+            let sep = if cfg!(windows) { ";" } else { ":" };
+            let old_path = std::env::var("PATH").unwrap_or_default();
+            let new_path = if old_path.is_empty() {
+                java_bin.to_string_lossy().into_owned()
+            } else {
+                format!("{}{}{}", java_bin.display(), sep, old_path)
+            };
+            help_cmd.env("JAVA_HOME", java_home).env("PATH", new_path);
+        }
+        match help_cmd.output().await {
+            Ok(o) => {
+                let mut out = String::from_utf8_lossy(&o.stdout).to_string();
+                out.push_str(&String::from_utf8_lossy(&o.stderr));
+                out.to_ascii_lowercase()
+            }
+            Err(_) => String::new(),
+        }
+    };
+    let supports_download = help_text.contains("--download");
+    let supports_prepare_subcommand = help_text.lines().any(|l| {
+        let t = l.trim();
+        t == "prepare" || t.starts_with("prepare ") || t.contains(" prepare ")
+    }) || help_text.contains("prepare --download");
+
+    let mut command = tokio::process::Command::new(&prepare);
+    if supports_prepare_subcommand {
+        command.arg("prepare");
     }
-    if let Some(java_home) = resolved_java_home {
+    if supports_download {
+        command.arg("--download");
+    } else {
+        // Fallback for older CLIs.
+        command.arg("--prepare");
+    }
+    command.arg("--root").arg(client_dir).current_dir(client_dir);
+    #[cfg(windows)]
+    command.creation_flags(CREATE_NO_WINDOW);
+
+    if let Some(java_home) = &resolved_java_home {
         let java_bin = java_home.join("bin");
         let sep = if cfg!(windows) { ";" } else { ":" };
         let old_path = std::env::var("PATH").unwrap_or_default();
@@ -3026,7 +3018,7 @@ async fn ensure_horizon_resources(
         } else {
             format!("{}{}{}", java_bin.display(), sep, old_path)
         };
-        command.env("JAVA_HOME", &java_home);
+        command.env("JAVA_HOME", java_home);
         command.env("PATH", new_path);
         record_launch_line(
             instance_id,
@@ -3042,6 +3034,16 @@ async fn ensure_horizon_resources(
             tail,
         );
     }
+    record_launch_line(
+        instance_id,
+        &format!(
+            "horizon-prepare args: {}{}--root <client_dir> (selected={version})",
+            if supports_prepare_subcommand { "prepare " } else { "" },
+            if supports_download { "--download " } else { "--prepare " }
+        ),
+        log_file,
+        tail,
+    );
 
     let output = command.output().await?;
     for line in String::from_utf8_lossy(&output.stdout).lines() {
