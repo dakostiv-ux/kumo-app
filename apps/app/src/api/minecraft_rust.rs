@@ -1510,24 +1510,60 @@ fn sanitize_horizon_player_name(name: &str) -> Option<String> {
     }
 }
 
+fn is_prepare_executable_name(path: &Path) -> bool {
+    let Some(name) = path.file_name().map(|name| name.to_string_lossy().to_lowercase()) else {
+        return false;
+    };
+    name.starts_with("horizon-prepare")
+        && if cfg!(windows) {
+            name.ends_with(".exe")
+        } else {
+            !name.contains('.')
+        }
+}
+
 fn find_prepare_executable(dir: &Path) -> Option<PathBuf> {
-    std::fs::read_dir(dir)
-        .ok()?
-        .flatten()
-        .map(|entry| entry.path())
-        .filter(|path| path.is_file())
-        .find(|path| {
-            let name = path
-                .file_name()
-                .map(|name| name.to_string_lossy().to_lowercase())
-                .unwrap_or_default();
-            name.starts_with("horizon-prepare")
-                && if cfg!(windows) {
-                    name.ends_with(".exe")
-                } else {
-                    !name.contains('.')
+    find_prepare_executable_recursive(dir, 3)
+}
+
+fn find_prepare_executable_recursive(dir: &Path, max_depth: usize) -> Option<PathBuf> {
+    let mut stack = vec![(dir.to_path_buf(), 0usize)];
+    let mut candidates = Vec::new();
+    while let Some((current, depth)) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&current) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_file() {
+                if is_prepare_executable_name(&path) {
+                    candidates.push(path);
                 }
-        })
+                continue;
+            }
+            if path.is_dir() && depth < max_depth {
+                let skip = path
+                    .file_name()
+                    .and_then(|name| name.to_str())
+                    .is_some_and(|name| {
+                        matches!(name, ".local" | "logs" | "saves" | "screenshots" | "crash-reports")
+                    });
+                if !skip {
+                    stack.push((path, depth + 1));
+                }
+            }
+        }
+    }
+    candidates.sort_by_key(|path| {
+        let name = path
+            .file_name()
+            .map(|name| name.to_string_lossy().to_lowercase())
+            .unwrap_or_default();
+        let depth = path.components().count();
+        let exact = if name == "horizon-prepare.exe" || name == "horizon-prepare" { 0 } else { 1 };
+        (exact, depth)
+    });
+    candidates.into_iter().next()
 }
 
 async fn find_prepare_executable_for_version(
@@ -1556,7 +1592,7 @@ async fn find_prepare_executable_for_version(
         }
     }
 
-    // Prefer already-installed neighbor versions first.
+    // Prefer already-installed neighbor versions first (recursive search inside each version dir).
     for candidate in &candidates {
         let candidate_dir = versioned_client_dir(state, candidate);
         if let Some(prepare) = find_prepare_executable(&candidate_dir) {
@@ -1575,6 +1611,22 @@ async fn find_prepare_executable_for_version(
         }
     }
 
+    // Also scan the whole horizon-client root (covers nested layouts / unknown version folders).
+    let root = horizon_client_root(state);
+    if let Some(prepare) = find_prepare_executable(&root) {
+        record_launch_line(
+            instance_id,
+            &format!(
+                "Using horizon-prepare found under Horizon root for Minecraft {}: {}",
+                version,
+                prepare.display()
+            ),
+            log_file,
+            tail,
+        );
+        return Ok(Some(prepare));
+    }
+
     // Fallback: ensure the latest known client (26.3) is installed, then use its prepare tool.
     let fallback = FALLBACK_HORIZON_MINECRAFT_VERSION.to_string();
     let fallback_dir = versioned_client_dir(state, &fallback);
@@ -1583,7 +1635,7 @@ async fn find_prepare_executable_for_version(
         record_launch_line(
             instance_id,
             &format!(
-                "horizon-prepare not found for Minecraft {version}; installing/fetching Horizon {fallback} to use its prepare tool"
+                "horizon-prepare not found for Minecraft {version}; downloading Horizon {fallback} bundle to obtain horizon-prepare.exe"
             ),
             log_file,
             tail,
@@ -1592,7 +1644,8 @@ async fn find_prepare_executable_for_version(
         // Download the fallback Horizon client (contains horizon-prepare.exe) into meta/horizon-client/26.3.
         // Ignore the returned game executable; we only need prepare.
         let _ = download_client_release(&fallback_dir, &fallback).await;
-        prepare = find_prepare_executable(&fallback_dir);
+        prepare = find_prepare_executable(&fallback_dir)
+            .or_else(|| find_prepare_executable(&root));
         if let Some(found) = &prepare {
             record_launch_line(
                 instance_id,
