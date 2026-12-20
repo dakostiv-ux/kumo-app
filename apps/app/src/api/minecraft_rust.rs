@@ -17,7 +17,7 @@ const HORIZON_RELEASES_CACHE_FILE: &str = "releases-cache.json";
 const WINDOWS_X64_CLIENT_ASSET: &str = "horizon-windows-x64.zip";
 const FALLBACK_HORIZON_MINECRAFT_VERSION: &str = "26.3";
 const FALLBACK_HORIZON_MINECRAFT_VERSIONS: &[&str] =
-    &["26.3", "26.2", "26.1.2", "26.1.1", "26.1"];
+    &["26.3"];
 const RELEASES_MEMORY_TTL: Duration = Duration::from_secs(10 * 60);
 const RELEASES_DISK_TTL_SECS: u64 = 6 * 60 * 60;
 const HORIZON_RESEARCH_LOCK_URLS: &[&str] = &[
