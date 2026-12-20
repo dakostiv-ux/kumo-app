@@ -3251,7 +3251,7 @@ async fn ensure_horizon_resources(
         record_launch_line(
             instance_id,
             &format!(
-                "Using Horizon resources {} (alias ensured at {})",
+                "Fast-path launch: using fully prepared Horizon resources {} (alias ensured at {})",
                 canonical.display(),
                 expected.display()
             ),
