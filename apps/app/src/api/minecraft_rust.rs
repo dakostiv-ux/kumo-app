@@ -120,6 +120,8 @@ async fn root_dir() -> Result<PathBuf> {
 fn http_client() -> reqwest::Client {
     reqwest::Client::builder()
         .user_agent("Kumo app minecraft-rust")
+        .connect_timeout(Duration::from_secs(15))
+        .timeout(Duration::from_secs(60))
         .build()
         .unwrap_or_else(|_| reqwest::Client::new())
 }
@@ -182,8 +184,22 @@ fn remove_path_for_junction(path: &Path) -> Result<()> {
     if !path_present(path) {
         return Ok(());
     }
-    if std::fs::remove_dir(path).is_err() {
-        std::fs::remove_dir_all(path)?;
+    #[cfg(windows)]
+    {
+        // Remove read-only attributes on Windows if any file/dir has it.
+        let _ = std::process::Command::new("attrib")
+            .arg("-r")
+            .arg(path.join("*"))
+            .arg("/s")
+            .arg("/d")
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .status();
+    }
+    if let Err(err) = std::fs::remove_dir_all(path) {
+        if path.exists() {
+            return Err(err.into());
+        }
     }
     Ok(())
 }
@@ -1231,20 +1247,53 @@ async fn ensure_instance_client(
     instance_dir: &Path,
     version: &str,
 ) -> Result<(PathBuf, PathBuf)> {
+    // Auto-clean old/outdated version folders in horizon-client/ using remove_dir_all recursively.
+    let root = horizon_client_root(state);
+    if root.is_dir() {
+        if let Ok(entries) = std::fs::read_dir(&root) {
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    if let Some(name) = path.file_name().and_then(|n| n.to_str()) {
+                        let name = name.trim();
+                        if !name.is_empty() && name != version && name != FALLBACK_HORIZON_MINECRAFT_VERSION {
+                            #[cfg(windows)]
+                            {
+                                let _ = std::process::Command::new("attrib")
+                                    .arg("-r")
+                                    .arg(path.join("*"))
+                                    .arg("/s")
+                                    .arg("/d")
+                                    .stdout(std::process::Stdio::null())
+                                    .stderr(std::process::Stdio::null())
+                                    .status();
+                            }
+                            let _ = std::fs::remove_dir_all(&path);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     let client_dir = versioned_client_dir(state, version);
     let legacy = instance_dir.join("rust-client");
 
     if let Some(executable) = cached_executable(&client_dir)
         && link_points_to(&legacy, &client_dir)
     {
-        return Ok((client_dir, executable));
+        if prepared_resources_dir(&client_dir, version).is_some() {
+            return Ok((client_dir, executable));
+        }
     }
 
     let _guard = HORIZON_CACHE_LOCK.lock().await;
     if let Some(executable) = cached_executable(&client_dir)
         && link_points_to(&legacy, &client_dir)
     {
-        return Ok((client_dir, executable));
+        if prepared_resources_dir(&client_dir, version).is_some() {
+            return Ok((client_dir, executable));
+        }
     }
 
     let mut executable = cached_executable(&client_dir)
