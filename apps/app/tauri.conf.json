@@ -12,11 +12,24 @@
 		"copyright": "",
 		"targets": "all",
 		"externalBin": [],
-		"icon": ["icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+		"icon": [
+			"icons/32x32.png",
+			"icons/64x64.png",
+			"icons/128x128.png",
+			"icons/128x128@2x.png",
+			"icons/256x256.png",
+			"icons/icon.icns",
+			"icons/icon.ico"
+		],
 		"windows": {
 			"nsis": {
 				"installMode": "currentUser",
-				"installerHooks": "./nsis/hooks.nsi"
+				"installerHooks": "./nsis/hooks.nsi",
+				"installerIcon": "./icons/nsis/installerIcon.ico",
+				"uninstallerIcon": "./icons/nsis/uninstallerIcon.ico",
+				"headerImage": "./icons/nsis/headerImage.bmp",
+				"uninstallerHeaderImage": "./icons/nsis/uninstallerHeaderImage.bmp",
+				"sidebarImage": "./icons/nsis/sidebarImage.bmp"
 			}
 		},
 		"longDescription": "",

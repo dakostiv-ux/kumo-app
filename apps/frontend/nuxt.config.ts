@@ -40,6 +40,10 @@ export default defineNuxtConfig({
 				lang: 'en',
 			},
 			title: 'Kumo app',
+			meta: [
+				{ name: 'msapplication-config', content: '/browserconfig.xml' },
+				{ name: 'msapplication-TileColor', content: '#131A2A' },
+			],
 			link: [
 				// The type is necessary because the linter can't always compare this very nested/complex type on itself
 				...preloadedFonts.map((font): object => {
@@ -56,6 +60,38 @@ export default defineNuxtConfig({
 					type: 'application/opensearchdescription+xml',
 					href: '/opensearch.xml',
 					title: 'Kumo app mods',
+				},
+				{
+					rel: 'icon',
+					type: 'image/x-icon',
+					href: '/favicon.ico',
+				},
+				{
+					rel: 'icon',
+					type: 'image/svg+xml',
+					href: '/favicon.svg',
+				},
+				{
+					rel: 'icon',
+					type: 'image/png',
+					sizes: '32x32',
+					href: '/favicon-32x32.png',
+				},
+				{
+					rel: 'apple-touch-icon',
+					type: 'image/png',
+					sizes: '180x180',
+					href: '/apple-touch-icon.png',
+				},
+				{
+					rel: 'mask-icon',
+					type: 'image/svg+xml',
+					href: '/safari-pinned-tab.svg',
+					color: '#131A2A',
+				},
+				{
+					rel: 'manifest',
+					href: '/site.webmanifest',
 				},
 			],
 		},

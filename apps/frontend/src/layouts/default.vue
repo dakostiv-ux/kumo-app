@@ -1305,7 +1305,7 @@ useSeoMeta({
 				'Discover and publish projects on Kumo app with a modern, easy to use interface and API.',
 		}),
 	publisher: 'Kumo app',
-	themeColor: '#2563eb',
+	themeColor: '#131A2A',
 	colorScheme: 'dark light',
 
 	// OpenGraph
@@ -1317,11 +1317,13 @@ useSeoMeta({
 			defaultMessage: 'Discover and publish Minecraft content!',
 		}),
 	ogType: 'website',
-	ogImage: 'https://cdn.modrinth.com/modrinth-new.png',
+	ogImage: () => `${config.public.siteUrl}/og-image.png`,
+	ogImageWidth: '1200',
+	ogImageHeight: '630',
 	ogUrl: canonicalUrl,
 
 	// Twitter
-	twitterCard: 'summary',
+	twitterCard: 'summary_large_image',
 	twitterSite: '@modrinth',
 })
 

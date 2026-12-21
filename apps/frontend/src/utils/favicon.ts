@@ -62,34 +62,18 @@ export function getFaviconHeadLinks(
 	environment: FaviconEnvironment | null = null,
 ) {
 	const icons = getFaviconHrefs(variant, environment)
-	const appleTouchIcons = getFaviconHrefs(variant, null)
 	const hrefByMedia = {
 		'(prefers-color-scheme:no-preference)': icons.light,
 		'(prefers-color-scheme:light)': icons.light,
 		'(prefers-color-scheme:dark)': icons.dark,
 	}
-	const appleHrefByMedia = {
-		'(prefers-color-scheme:no-preference)': appleTouchIcons.light,
-		'(prefers-color-scheme:light)': appleTouchIcons.light,
-		'(prefers-color-scheme:dark)': appleTouchIcons.dark,
-	}
 
-	return FAVICON_MEDIA.flatMap((media) => [
-		{
-			rel: 'icon',
-			type: icons.type,
-			sizes: icons.sizes,
-			href: hrefByMedia[media],
-			media,
-			key: `favicon-${media}`,
-		},
-		{
-			rel: 'apple-touch-icon',
-			type: appleTouchIcons.type,
-			href: appleHrefByMedia[media],
-			media,
-			sizes: appleTouchIcons.sizes,
-			key: `apple-touch-icon-${media}`,
-		},
-	])
+	return FAVICON_MEDIA.map((media) => ({
+		rel: 'icon',
+		type: icons.type,
+		sizes: icons.sizes,
+		href: hrefByMedia[media],
+		media,
+		key: `favicon-${media}`,
+	}))
 }

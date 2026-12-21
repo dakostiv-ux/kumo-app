@@ -1,0 +1,55 @@
+# Kumo app ? Open Source Notices
+
+Last updated: December 21, 2026
+
+Kumo app is a Minecraft launcher built on top of **Modrinth App / Theseus** and incorporates code and ideas from several open-source projects. This file is the attribution summary. Complete project notices, including every verbatim license text and reproduced upstream notice, are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Kumo app is distributed under the **GNU General Public License, version 3 only (GPL-3.0-only)**. See [LICENSE](LICENSE) for the full terms and [COPYING.md](COPYING.md) for Modrinth branding exceptions.
+
+## 1. Kumo app, Modrinth App, and Theseus
+
+- **Projects:** Kumo app; Modrinth App and its `theseus` core (`apps/app`, `apps/app-frontend`, `packages/app-lib`, and shared `packages/`)
+- **Source:** <https://github.com/modrinth/code>
+- **License:** GNU General Public License v3.0 only (**GPL-3.0-only**)
+- **Copyright:** Modrinth App ? Copyright Modrinth and contributors. Kumo app modifications ? copyright their respective authors and contributors.
+- **Relationship:** Kumo app is a modified derivative work of Modrinth App / Theseus and is distributed under the same GPL-3.0-only terms.
+- **Modrinth branding:** The Modrinth name, wrench-in-labyrinth logo, and other branding elements are excluded from the code license and remain subject to [COPYING.md](COPYING.md) and [apps/app/COPYING.md](apps/app/COPYING.md). All rights reserved ? 2020?2026 Rinth, Inc.
+- **Full license text:** Reproduced verbatim in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## 2. Horizon
+
+- **Project:** Horizon
+- **Source:** <https://github.com/horizon-rust/horizon>
+- **Use in Kumo app:** Ideas and support/import code for Horizon modpacks.
+- **License:** Original Horizon work is licensed under the **GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later)**. Code merged before Horizon moved from the MIT License to the LGPL remains available under the **MIT License**.
+- **Copyright and authorship:** Copyright (c) 2026 Ludovic Marie and the Horizon contributors; Horizon Copyright (C) 2026 Horizon Team. Horizon was founded by Ludovic Marie and is built by the Horizon Team and its contributors.
+- **Upstream notices:** Horizon's `LICENSE`, legacy `LICENSES/MIT.txt`, and complete upstream `THIRD_PARTY_NOTICES.md` are reproduced verbatim in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## 3. Millida Launcher (??????? ???????)
+
+- **Project:** Millida Launcher
+- **Source:** <https://github.com/millida/launcher>
+- **Use in Kumo app:** Authored modules for friend chat, co-op invites, and related user features were ported from Millida Launcher.
+- **License:** **GPL-3.0-only** (GNU General Public License, version 3 only).
+- **Copyright and authorship:** Copyright (C) 2024?2026 Millida. Authored and maintained by Millida.
+- **Upstream notice and trademark terms:** Millida Launcher's `NOTICE` and `TRADEMARK.md` are reproduced verbatim in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The Millida name, logos, app icons, and other brand assets listed in `TRADEMARK.md` are not covered by the GPL. Kumo app is not affiliated with, endorsed by, or sponsored by Millida.
+- **Full license text:** Reproduced verbatim in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## 4. bore (`bore-cli`)
+
+- **Source:** <https://github.com/ekzhang/bore>
+- **Use in Kumo app:** Built-in network tunneling that exposes local worlds to the internet via the public `bore.pub` relay.
+- **License:** MIT License ? Copyright (c) 2022 Eric Zhang.
+- **Full license text:** Reproduced verbatim in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## License summary
+
+| Component | License |
+| --- | --- |
+| Kumo app | GPL-3.0-only |
+| Modrinth App / Theseus | GPL-3.0-only |
+| Horizon | LGPL-3.0-or-later; pre-move MIT |
+| Millida Launcher | GPL-3.0-only |
+| bore | MIT |
+
+The same notices are available in the Kumo app settings under **About ? Licenses** and on the website at `/legal/licenses`.

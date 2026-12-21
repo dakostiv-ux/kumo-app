@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" fill="none">
+	<defs>
+		<linearGradient id="kumo-emblem" x1="188" y1="286" x2="836" y2="814" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#2684FF" />
+			<stop offset="1" stop-color="#38A8FF" />
+		</linearGradient>
+	</defs>
+	<path d="M280 32H744C896 32 992 128 992 280V744C992 896 896 992 744 992H280C128 992 32 896 32 744V280C32 128 128 32 280 32Z" fill="#0B172A" stroke="#1E3A5F" stroke-width="12" />
+	<path d="M512 286H800C830 286 848 316 836 344C800 420 742 466 686 506C660 524 644 550 644 580V618C644 648 658 674 682 696L738 746C752 758 760 772 760 786C760 802 748 814 732 814H292C276 814 264 802 264 786C264 772 272 758 286 746L342 696C366 674 380 648 380 618V580C380 550 364 524 338 506C282 466 224 420 188 344C176 316 194 286 224 286H512Z" fill="url(#kumo-emblem)" />
+</svg>

@@ -1,0 +1,1292 @@
+{
+  "kumo-icon.png": {
+    "bytes": 145493,
+    "format": "PNG",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA"
+  },
+  "kumo-logo.png": {
+    "bytes": 145493,
+    "format": "PNG",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA"
+  },
+  "packages/assets/branding/kumo-logo.png": {
+    "bytes": 145493,
+    "format": "PNG",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA"
+  },
+  "apps/installer/ui/kumo-icon.png": {
+    "bytes": 145493,
+    "format": "PNG",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app-frontend/src/assets/kumo-icon-dark.png": {
+    "bytes": 145493,
+    "format": "PNG",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app-frontend/src/assets/kumo-icon-light.png": {
+    "bytes": 145493,
+    "format": "PNG",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA"
+  },
+  "apps/frontend/src/assets/images/kumo-icon-dark.png": {
+    "bytes": 145493,
+    "format": "PNG",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA"
+  },
+  "apps/frontend/src/assets/images/kumo-icon-light.png": {
+    "bytes": 145493,
+    "format": "PNG",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app-frontend/src/assets/welcome/modrinth-social-icon.png": {
+    "bytes": 83476,
+    "format": "PNG",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/icon.png": {
+    "bytes": 83476,
+    "format": "PNG",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/32x32.png": {
+    "bytes": 2714,
+    "format": "PNG",
+    "size": [
+      32,
+      32
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/64x64.png": {
+    "bytes": 7441,
+    "format": "PNG",
+    "size": [
+      64,
+      64
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/128x128.png": {
+    "bytes": 17488,
+    "format": "PNG",
+    "size": [
+      128,
+      128
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/128x128@2x.png": {
+    "bytes": 36562,
+    "format": "PNG",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/256x256.png": {
+    "bytes": 36562,
+    "format": "PNG",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/StoreLogo.png": {
+    "bytes": 5228,
+    "format": "PNG",
+    "size": [
+      50,
+      50
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/Square30x30Logo.png": {
+    "bytes": 2451,
+    "format": "PNG",
+    "size": [
+      30,
+      30
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/Square44x44Logo.png": {
+    "bytes": 4305,
+    "format": "PNG",
+    "size": [
+      44,
+      44
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/Square71x71Logo.png": {
+    "bytes": 8579,
+    "format": "PNG",
+    "size": [
+      71,
+      71
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/Square89x89Logo.png": {
+    "bytes": 11572,
+    "format": "PNG",
+    "size": [
+      89,
+      89
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/Square107x107Logo.png": {
+    "bytes": 14280,
+    "format": "PNG",
+    "size": [
+      107,
+      107
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/Square142x142Logo.png": {
+    "bytes": 19477,
+    "format": "PNG",
+    "size": [
+      142,
+      142
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/Square150x150Logo.png": {
+    "bytes": 20601,
+    "format": "PNG",
+    "size": [
+      150,
+      150
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/Square284x284Logo.png": {
+    "bytes": 40887,
+    "format": "PNG",
+    "size": [
+      284,
+      284
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/Square310x310Logo.png": {
+    "bytes": 45099,
+    "format": "PNG",
+    "size": [
+      310,
+      310
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/icon.ico": {
+    "bytes": 138712,
+    "format": "ICO",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "ico_sizes": [
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "apps/app/icons/favicon.ico": {
+    "bytes": 138712,
+    "format": "ICO",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "ico_sizes": [
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "apps/app/icons/icon.icns": {
+    "bytes": 424213,
+    "format": "ICNS",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-mdpi/ic_launcher.png": {
+    "bytes": 4821,
+    "format": "PNG",
+    "size": [
+      48,
+      48
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-mdpi/ic_launcher_round.png": {
+    "bytes": 5192,
+    "format": "PNG",
+    "size": [
+      48,
+      48
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-mdpi/ic_launcher_foreground.png": {
+    "bytes": 14483,
+    "format": "PNG",
+    "size": [
+      108,
+      108
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-hdpi/ic_launcher.png": {
+    "bytes": 8781,
+    "format": "PNG",
+    "size": [
+      72,
+      72
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-hdpi/ic_launcher_round.png": {
+    "bytes": 9421,
+    "format": "PNG",
+    "size": [
+      72,
+      72
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-hdpi/ic_launcher_foreground.png": {
+    "bytes": 22255,
+    "format": "PNG",
+    "size": [
+      162,
+      162
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-xhdpi/ic_launcher.png": {
+    "bytes": 12735,
+    "format": "PNG",
+    "size": [
+      96,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-xhdpi/ic_launcher_round.png": {
+    "bytes": 13765,
+    "format": "PNG",
+    "size": [
+      96,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-xhdpi/ic_launcher_foreground.png": {
+    "bytes": 30152,
+    "format": "PNG",
+    "size": [
+      216,
+      216
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-xxhdpi/ic_launcher.png": {
+    "bytes": 19658,
+    "format": "PNG",
+    "size": [
+      144,
+      144
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-xxhdpi/ic_launcher_round.png": {
+    "bytes": 21498,
+    "format": "PNG",
+    "size": [
+      144,
+      144
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-xxhdpi/ic_launcher_foreground.png": {
+    "bytes": 47840,
+    "format": "PNG",
+    "size": [
+      324,
+      324
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-xxxhdpi/ic_launcher.png": {
+    "bytes": 26693,
+    "format": "PNG",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-xxxhdpi/ic_launcher_round.png": {
+    "bytes": 28894,
+    "format": "PNG",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+    "bytes": 67302,
+    "format": "PNG",
+    "size": [
+      432,
+      432
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/icons/ios/AppIcon-20x20@1x.png": {
+    "bytes": 1132,
+    "format": "PNG",
+    "size": [
+      20,
+      20
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-20x20@2x-1.png": {
+    "bytes": 3128,
+    "format": "PNG",
+    "size": [
+      40,
+      40
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-20x20@2x.png": {
+    "bytes": 3128,
+    "format": "PNG",
+    "size": [
+      40,
+      40
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-20x20@3x.png": {
+    "bytes": 5698,
+    "format": "PNG",
+    "size": [
+      60,
+      60
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-29x29@1x.png": {
+    "bytes": 1994,
+    "format": "PNG",
+    "size": [
+      29,
+      29
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-29x29@2x-1.png": {
+    "bytes": 5424,
+    "format": "PNG",
+    "size": [
+      58,
+      58
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-29x29@2x.png": {
+    "bytes": 5424,
+    "format": "PNG",
+    "size": [
+      58,
+      58
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-29x29@3x.png": {
+    "bytes": 9306,
+    "format": "PNG",
+    "size": [
+      87,
+      87
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-40x40@1x.png": {
+    "bytes": 3128,
+    "format": "PNG",
+    "size": [
+      40,
+      40
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-40x40@2x-1.png": {
+    "bytes": 8425,
+    "format": "PNG",
+    "size": [
+      80,
+      80
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-40x40@2x.png": {
+    "bytes": 8425,
+    "format": "PNG",
+    "size": [
+      80,
+      80
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-40x40@3x.png": {
+    "bytes": 13373,
+    "format": "PNG",
+    "size": [
+      120,
+      120
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-512@2x.png": {
+    "bytes": 122106,
+    "format": "PNG",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-60x60@2x.png": {
+    "bytes": 13373,
+    "format": "PNG",
+    "size": [
+      120,
+      120
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-60x60@3x.png": {
+    "bytes": 20431,
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-76x76@1x.png": {
+    "bytes": 7877,
+    "format": "PNG",
+    "size": [
+      76,
+      76
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-76x76@2x.png": {
+    "bytes": 17155,
+    "format": "PNG",
+    "size": [
+      152,
+      152
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/ios/AppIcon-83.5x83.5@2x.png": {
+    "bytes": 18949,
+    "format": "PNG",
+    "size": [
+      167,
+      167
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/nsis/installerIcon.ico": {
+    "bytes": 138712,
+    "format": "ICO",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "ico_sizes": [
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "apps/app/icons/nsis/uninstallerIcon.ico": {
+    "bytes": 138712,
+    "format": "ICO",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "ico_sizes": [
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "apps/app/icons/nsis/headerImage.bmp": {
+    "bytes": 25818,
+    "format": "BMP",
+    "size": [
+      150,
+      57
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/nsis/uninstallerHeaderImage.bmp": {
+    "bytes": 25818,
+    "format": "BMP",
+    "size": [
+      150,
+      57
+    ],
+    "mode": "RGB"
+  },
+  "apps/app/icons/nsis/sidebarImage.bmp": {
+    "bytes": 154542,
+    "format": "BMP",
+    "size": [
+      164,
+      314
+    ],
+    "mode": "RGB"
+  },
+  "apps/frontend/src/assets/images/games/rinth.png": {
+    "bytes": 262094,
+    "format": "PNG",
+    "size": [
+      2022,
+      2014
+    ],
+    "mode": "RGBA"
+  },
+  "apps/app/dmg/dmg-background.png": {
+    "bytes": 262519,
+    "format": "PNG",
+    "size": [
+      802,
+      488
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/api_client_cover.png": {
+    "bytes": 179233,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/api_client_cover_light.png": {
+    "bytes": 150775,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/api_cover.png": {
+    "bytes": 176098,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/api_cover_light.png": {
+    "bytes": 148414,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/app_cover.png": {
+    "bytes": 176714,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/app_cover_light.png": {
+    "bytes": 149399,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/docs_cover.png": {
+    "bytes": 179292,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/docs_cover_light.png": {
+    "bytes": 151336,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/meta_cover.png": {
+    "bytes": 177351,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/meta_cover_light.png": {
+    "bytes": 149468,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/monorepo_cover.png": {
+    "bytes": 175966,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/monorepo_cover_light.png": {
+    "bytes": 148578,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/social_preview.png": {
+    "bytes": 169781,
+    "format": "PNG",
+    "size": [
+      1280,
+      640
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/ui_cover.png": {
+    "bytes": 174157,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/ui_cover_light.png": {
+    "bytes": 146162,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/web_cover.png": {
+    "bytes": 180745,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  ".github/assets/web_cover_light.png": {
+    "bytes": 153209,
+    "format": "PNG",
+    "size": [
+      1980,
+      400
+    ],
+    "mode": "RGBA"
+  },
+  "apps/frontend/src/public/favicon-32x32.png": {
+    "bytes": 2714,
+    "format": "PNG",
+    "size": [
+      32,
+      32
+    ],
+    "mode": "RGBA"
+  },
+  "apps/frontend/src/public/favicon-light-32x32.png": {
+    "bytes": 2714,
+    "format": "PNG",
+    "size": [
+      32,
+      32
+    ],
+    "mode": "RGBA"
+  },
+  "apps/frontend/src/public/favicon-settings-32x32.png": {
+    "bytes": 2714,
+    "format": "PNG",
+    "size": [
+      32,
+      32
+    ],
+    "mode": "RGBA"
+  },
+  "apps/frontend/src/public/favicon-light-settings-32x32.png": {
+    "bytes": 2714,
+    "format": "PNG",
+    "size": [
+      32,
+      32
+    ],
+    "mode": "RGBA"
+  },
+  "apps/frontend/src/public/favicon.ico": {
+    "bytes": 138712,
+    "format": "ICO",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "ico_sizes": [
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "apps/frontend/src/public/favicon-light.ico": {
+    "bytes": 138712,
+    "format": "ICO",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "ico_sizes": [
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "apps/frontend/src/public/favicon-settings.ico": {
+    "bytes": 138712,
+    "format": "ICO",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "ico_sizes": [
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "apps/frontend/src/public/favicon-light-settings.ico": {
+    "bytes": 138712,
+    "format": "ICO",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "ico_sizes": [
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "apps/docs/public/favicon.ico": {
+    "bytes": 138712,
+    "format": "ICO",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "ico_sizes": [
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "apps/labrinth/assets/favicon.ico": {
+    "bytes": 138712,
+    "format": "ICO",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "ico_sizes": [
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "apps/frontend/src/public/apple-touch-icon.png": {
+    "bytes": 20431,
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "mode": "RGB"
+  },
+  "apps/frontend/src/public/android-chrome-192x192.png": {
+    "bytes": 21835,
+    "format": "PNG",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGB"
+  },
+  "apps/frontend/src/public/android-chrome-512x512.png": {
+    "bytes": 66831,
+    "format": "PNG",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB"
+  },
+  "apps/frontend/src/public/mstile-70x70.png": {
+    "bytes": 7032,
+    "format": "PNG",
+    "size": [
+      70,
+      70
+    ],
+    "mode": "RGB"
+  },
+  "apps/frontend/src/public/mstile-150x150.png": {
+    "bytes": 17017,
+    "format": "PNG",
+    "size": [
+      150,
+      150
+    ],
+    "mode": "RGB"
+  },
+  "apps/frontend/src/public/mstile-310x310.png": {
+    "bytes": 36641,
+    "format": "PNG",
+    "size": [
+      310,
+      310
+    ],
+    "mode": "RGB"
+  },
+  "apps/frontend/src/public/mstile-310x150.png": {
+    "bytes": 27835,
+    "format": "PNG",
+    "size": [
+      310,
+      150
+    ],
+    "mode": "RGB"
+  },
+  "apps/frontend/src/public/og-image.png": {
+    "bytes": 108726,
+    "format": "PNG",
+    "size": [
+      1200,
+      630
+    ],
+    "mode": "RGB"
+  },
+  "apps/frontend/src/public/site.webmanifest": {
+    "bytes": 480
+  },
+  "apps/frontend/src/public/browserconfig.xml": {
+    "bytes": 429
+  },
+  "kumo-icon.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/assets/images/logo.svg": {
+    "bytes": 20880
+  },
+  "packages/assets/branding/logo.svg": {
+    "bytes": 20880
+  },
+  "apps/app/icons/apple.icon/Assets/Kumo logo.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/favicon.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/favicon-review.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/favicon-light-review.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-local-light-settings.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-local-review.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-local-settings.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-local.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-preview-light-settings.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-preview-review.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-preview-settings.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-preview.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-staging-light-settings.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-staging-review.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-staging-settings.svg": {
+    "bytes": 20880
+  },
+  "apps/frontend/src/public/dev-favicons/favicon-staging.svg": {
+    "bytes": 20880
+  }
+}
