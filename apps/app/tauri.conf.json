@@ -24,8 +24,9 @@
 		"windows": {
 			"nsis": {
 				"installMode": "currentUser",
+				"displayLanguageSelector": false,
 				"installerHooks": "./nsis/hooks.nsi",
-				"installerIcon": "./icons/nsis/installerIcon.ico",
+				"installerIcon": "./icons/icon.ico",
 				"uninstallerIcon": "./icons/nsis/uninstallerIcon.ico",
 				"headerImage": "./icons/nsis/headerImage.bmp",
 				"uninstallerHeaderImage": "./icons/nsis/uninstallerHeaderImage.bmp",
@@ -79,7 +80,7 @@
 	},
 	"productName": "Kumo app",
 	"version": "../app-frontend/package.json",
-	"mainBinaryName": "Kumo app",
+	"mainBinaryName": "KumoApp",
 	"identifier": "com.kumo.launcher",
 	"plugins": {
 		"deep-link": {
