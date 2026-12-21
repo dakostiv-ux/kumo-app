@@ -80,11 +80,11 @@
 	"productName": "Kumo app",
 	"version": "../app-frontend/package.json",
 	"mainBinaryName": "Kumo app",
-	"identifier": "ModrinthApp",
+	"identifier": "com.kumo.launcher",
 	"plugins": {
 		"deep-link": {
 			"desktop": {
-				"schemes": ["modrinth"]
+				"schemes": ["kumo", "modrinth"]
 			},
 			"mobile": []
 		}
