@@ -51,6 +51,9 @@ import PerformanceSettings from '@/features/settings/performance/performance-set
 import SyncingSettings from '@/features/settings/syncing/syncing-settings.vue'
 import ResourceManagementSettings from '@/features/settings/system/resource-management-settings/index.vue'
 import TroubleshootingSettings from '@/features/settings/system/troubleshooting-settings.vue'
+import kumoIconDark from '@/assets/kumo-icon-dark.png'
+import kumoIconLight from '@/assets/kumo-icon-light.png'
+import { isDarkTheme, useTheme } from '@/composables/use-theme.ts'
 import { appSettingsKeys, appSettingsQueryOptions, set } from '@/helpers/settings.ts'
 import { injectAppUpdateDownloadProgress } from '@/providers/download-progress.ts'
 
@@ -62,6 +65,8 @@ const appSettings = useAppSettings()
 const { formatMessage } = useVIntl()
 const { handleError } = injectNotificationManager()
 const queryClient = useQueryClient()
+const theme = useTheme()
+const kumoLogo = computed(() => (isDarkTheme(theme.active) ? kumoIconDark : kumoIconLight))
 
 const devModeCounter = ref(0)
 
@@ -367,14 +372,10 @@ const messages = defineMessages({
 					<button
 						:aria-label="formatMessage(messages.developerModeButtonLabel)"
 						:disabled="developerModeMutation.isPending.value"
-						class="p-0 m-0 bg-transparent border-none cursor-pointer button-animation"
-						:class="{
-							'text-brand': appSettings.devMode,
-							'text-secondary': !appSettings.devMode,
-						}"
+						class="p-0 m-0 bg-transparent border-none cursor-pointer button-animation flex items-center justify-center size-9 rounded-lg bg-surface-4 overflow-hidden"
 						@click="devModeCount"
 					>
-						<ModrinthIcon aria-hidden="true" class="w-6 h-6 text-brand" />
+						<img :src="kumoLogo" alt="" class="size-full object-cover pointer-events-none select-none" draggable="false" />
 					</button>
 					<div v-if="appInfo" class="max-w-[200px]">
 						<p class="m-0">
