@@ -166,13 +166,29 @@ impl State {
             .startup_complete
             .store(true, std::sync::atomic::Ordering::Release);
         tokio::spawn(async move {
+            const INITIAL_RETRY_DELAY: std::time::Duration =
+                std::time::Duration::from_secs(15);
+            const MAX_RETRY_DELAY: std::time::Duration =
+                std::time::Duration::from_secs(15 * 60);
+            let mut retry_delay = INITIAL_RETRY_DELAY;
             loop {
-                if let Err(error) =
-                    content_store::migrate_instance_copies(state).await
+                let pending = match content_store::migrate_instance_copies(state)
+                    .await
                 {
-                    tracing::warn!("Content copy migration deferred: {error}");
+                    Ok(pending) => pending,
+                    Err(error) => {
+                        tracing::warn!(
+                            retry_in_secs = retry_delay.as_secs(),
+                            "Content copy migration deferred: {error}"
+                        );
+                        true
+                    }
+                };
+                if !pending {
+                    break;
                 }
-                tokio::time::sleep(std::time::Duration::from_secs(10)).await;
+                tokio::time::sleep(retry_delay).await;
+                retry_delay = (retry_delay * 2).min(MAX_RETRY_DELAY);
             }
         });
         tokio::spawn(async move {

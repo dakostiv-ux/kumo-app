@@ -25,6 +25,8 @@ const APP_TITLE_BAR_HEIGHT: f32 = 48.0;
 const ADS_DEBUG_STATE_TIMEOUT: Duration = Duration::from_secs(3);
 #[cfg(any(windows, target_os = "macos"))]
 pub(super) const OCCLUDED_AREA_THRESHOLD: f64 = 0.5;
+#[cfg(any(windows, target_os = "macos"))]
+const ADS_OCCLUSION_CHECK_INTERVAL: Duration = Duration::from_millis(1500);
 
 fn should_show_ads_webview(state: &AdsState) -> bool {
     state.shown && (state.visibility_holds == 0 || state.consent_overlay_shown)
@@ -181,6 +183,22 @@ fn compute_ads_webview_occlusion<R: Runtime>(
 
 #[cfg(any(windows, target_os = "macos"))]
 async fn sync_ads_occlusion<R: Runtime>(app: &tauri::AppHandle<R>) {
+    let Some(main_window) = app.get_window("main") else {
+        return;
+    };
+    if main_window.is_minimized().unwrap_or(true)
+        || !main_window.is_visible().unwrap_or(false)
+    {
+        return;
+    }
+    let ads_visible = app
+        .state::<RwLock<AdsState>>()
+        .try_read()
+        .map(|state| should_show_ads_webview(&state))
+        .unwrap_or(false);
+    if !ads_visible {
+        return;
+    }
     let Some(occluded) = compute_ads_webview_occlusion(app) else {
         return;
     };
@@ -350,7 +368,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
                     loop {
                         sync_ads_occlusion(&app_handle).await;
 
-                        tokio::time::sleep(Duration::from_millis(200)).await;
+                        tokio::time::sleep(ADS_OCCLUSION_CHECK_INTERVAL).await;
                     }
                 });
             }

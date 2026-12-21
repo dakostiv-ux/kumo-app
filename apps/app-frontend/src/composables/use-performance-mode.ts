@@ -1,3 +1,4 @@
+import { getCurrentWindow } from '@tauri-apps/api/window'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
@@ -32,13 +33,30 @@ export function usePerformanceMode(
 	const settings = computed(() => settingsQuery.data.value ?? DEFAULT_PERFORMANCE_SETTINGS)
 
 	const gameRunning = ref(false)
+	let isWindowMinimized = false
+	let unlistenWindowResize: (() => void) | null = null
+	let unmounted = false
 
 	function applyEcoMode(): void {
 		const shouldPause =
-			settings.value.eco_mode && (gameRunning.value || document.visibilityState === 'hidden')
+			document.hidden ||
+			isWindowMinimized ||
+			(settings.value.eco_mode && gameRunning.value)
 
 		ecoModeActive.value = shouldPause
 		document.documentElement.classList.toggle('eco-mode', shouldPause)
+	}
+
+	async function refreshWindowMinimized(): Promise<void> {
+		let minimized = false
+		try {
+			minimized = await getCurrentWindow().isMinimized()
+		} catch {
+			minimized = false
+		}
+		if (unmounted) return
+		isWindowMinimized = minimized
+		applyEcoMode()
 	}
 
 	async function releaseBackgroundCaches(): Promise<void> {
@@ -73,9 +91,22 @@ export function usePerformanceMode(
 
 	watch(settings, applyEcoMode)
 
-	onMounted(() => document.addEventListener('visibilitychange', applyEcoMode))
+	onMounted(() => {
+		document.addEventListener('visibilitychange', applyEcoMode)
+		void getCurrentWindow()
+			.onResized(() => void refreshWindowMinimized())
+			.then((unlisten) => {
+				if (unmounted) unlisten()
+				else unlistenWindowResize = unlisten
+			})
+			.catch(() => {})
+		void refreshWindowMinimized()
+	})
 	onUnmounted(() => {
+		unmounted = true
 		document.removeEventListener('visibilitychange', applyEcoMode)
+		unlistenWindowResize?.()
+		unlistenWindowResize = null
 		document.documentElement.classList.remove('eco-mode')
 		ecoModeActive.value = false
 	})

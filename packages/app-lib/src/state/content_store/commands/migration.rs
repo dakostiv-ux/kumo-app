@@ -127,7 +127,10 @@ pub(crate) async fn migrate(state: &State) -> crate::Result<()> {
 
 pub(crate) async fn migrate_instance_copies(
     state: &State,
-) -> crate::Result<()> {
+) -> crate::Result<bool> {
+    if !catalog::has_non_copy_instance_files(&state.pool).await? {
+        return Ok(false);
+    }
     let store = &state.content_store;
     for instance in
         crate::state::instances::load_instance_rows(&state.pool).await?
@@ -187,7 +190,7 @@ pub(crate) async fn migrate_instance_copies(
         tracing::info!(instance_id = %instance.id, completed, deferred, total,
 			elapsed_ms = started.elapsed().as_millis() as u64, "Content copy migration pass finished");
     }
-    Ok(())
+    Ok(catalog::has_non_copy_instance_files(&state.pool).await?)
 }
 
 async fn migrate_file_copy(

@@ -34,6 +34,22 @@ pub(crate) async fn set_file_storage(
     Ok(())
 }
 
+pub(crate) async fn has_non_copy_instance_files(
+    pool: &SqlitePool,
+) -> crate::Result<bool> {
+    let pending: i64 = sqlx::query_scalar(
+        r#"SELECT EXISTS(
+            SELECT 1
+            FROM store_instance_files binding
+            INNER JOIN instance_files file ON file.id = binding.file_id
+            WHERE binding.materialization_kind != 'copy'
+        )"#,
+    )
+    .fetch_one(pool)
+    .await?;
+    Ok(pending != 0)
+}
+
 pub(crate) async fn remove_file_storage(
     tx: &mut Transaction<'_, Sqlite>,
     file_id: &str,

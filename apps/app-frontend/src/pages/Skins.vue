@@ -362,6 +362,7 @@ const hasPendingSkinChange = computed(
 )
 
 let userCheckInterval: number | null = null
+let userCheckInFlight = false
 let pendingSkinRefreshTimeout: number | null = null
 let unlistenAddSkinDragDrop: UnlistenFn | null = null
 let isUnmounted = false
@@ -1027,7 +1028,7 @@ watch(isSkinManagementReadOnly, (readOnly) => {
 onMounted(() => {
 	window.addEventListener('offline', onOffline)
 	window.addEventListener('online', onOnline)
-	userCheckInterval = window.setInterval(checkUserChanges, 250)
+	userCheckInterval = window.setInterval(checkUserChanges, 2500)
 	void setupAddSkinDragDropListener()
 	deleteLegacySkinPreviewStorage()
 })
@@ -1062,6 +1063,8 @@ function onOnline() {
 }
 
 async function checkUserChanges() {
+	if (userCheckInFlight || isUnmounted) return
+	userCheckInFlight = true
 	try {
 		const defaultId = await get_default_user()
 		if (defaultId !== currentUserId.value) {
@@ -1074,6 +1077,8 @@ async function checkUserChanges() {
 		if (currentUser.value && error instanceof Error) {
 			handleError(error)
 		}
+	} finally {
+		userCheckInFlight = false
 	}
 }
 
