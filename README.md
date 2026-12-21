@@ -51,6 +51,7 @@ If you plan to fork this repository for your own purposes, please review our [co
 ## Sponsors
 
 [![CI powered by Namespace](https://namespace.so/oss/badge.svg)](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fdakostiv-ux%2Fkumo-app.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fdakostiv-ux%2Fkumo-app?ref=badge_shield)
 
 Thanks to [Namespace](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth) for sponsoring Modrinth's CI.
 
@@ -65,3 +66,6 @@ If you need help with the Modrinth web interface or app, please visit our [suppo
 ## License
 
 Kumo app is licensed under the GNU GPL-3.0 (see [LICENSE](LICENSE)). All packages in this repository are licensed under their respective licenses — see the [copying guidelines](COPYING.md) and the full attribution list in [NOTICE.md](NOTICE.md), including the Modrinth App (GPL-3.0), Millida Launcher, Horizon, and bore (MIT) components.
+
+
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fdakostiv-ux%2Fkumo-app.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fdakostiv-ux%2Fkumo-app?ref=badge_large)
