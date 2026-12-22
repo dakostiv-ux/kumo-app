@@ -1,69 +1,59 @@
 <template>
 	<AuthCard>
-		<div class="flex flex-col items-center gap-3 text-center">
-			<KumoIcon style="font-size: 3rem" aria-hidden="true" />
-			<div class="flex flex-col gap-1">
-				<h1 class="m-0 text-2xl font-semibold text-contrast">
-					{{ formatMessage(mode === 'sign-up' ? messages.signUpTitle : messages.title) }}
-				</h1>
-				<p class="m-0 text-sm text-secondary">{{ formatMessage(messages.subtitle) }}</p>
-			</div>
+		<div class="flex flex-col items-center gap-1 text-center">
+			<h1 class="m-0 text-2xl font-semibold text-contrast">
+				{{ formatMessage(mode === 'sign-up' ? messages.signUpTitle : messages.title) }}
+			</h1>
 		</div>
 
 		<div v-if="!configured" class="rounded-xl bg-surface-4 p-3 text-sm text-secondary" role="alert">
 			{{ formatMessage(messages.notConfigured) }}
 		</div>
 
+		<!-- 2x3 Grid of OAuth providers -->
 		<div class="flex flex-col gap-2">
+			<div class="grid grid-cols-2 gap-2">
+				<Button
+					v-for="provider in mainProviders"
+					:key="provider.id"
+					class="!w-full !justify-start gap-2.5 px-3"
+					:disabled="!configured || loading"
+					@click="oauth(provider.id)"
+				>
+					<component :is="provider.icon" class="h-5 w-5 shrink-0" />
+					<span class="truncate">{{ provider.name }}</span>
+				</Button>
+			</div>
+
+			<!-- Show More Button / Expanded Providers -->
+			<div v-if="showMore" class="grid grid-cols-2 gap-2 pt-1">
+				<Button
+					v-for="provider in extendedProviders"
+					:key="provider.id"
+					class="!w-full !justify-start gap-2.5 px-3"
+					:disabled="!configured || loading"
+					@click="oauth(provider.id)"
+				>
+					<component :is="provider.icon" class="h-5 w-5 shrink-0" />
+					<span class="truncate">{{ provider.name }}</span>
+				</Button>
+			</div>
+
 			<Button
-				class="!w-full !justify-center"
+				v-if="!showMore"
+				class="!w-full !justify-center text-sm"
 				:disabled="!configured || loading"
-				@click="oauth('google')"
+				@click="showMore = true"
 			>
-				<svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
-					<path
-						fill="#4285F4"
-						d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.57 5.57 0 0 1-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"
-					/>
-					<path
-						fill="#34A853"
-						d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24Z"
-					/>
-					<path
-						fill="#FBBC05"
-						d="M5.27 14.29a7.2 7.2 0 0 1 0-4.58V6.62H1.29a11.99 11.99 0 0 0 0 10.76l3.98-3.09Z"
-					/>
-					<path
-						fill="#EA4335"
-						d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75Z"
-					/>
-				</svg>
-				{{ formatMessage(messages.oauthGoogle) }}
-			</Button>
-			<Button
-				class="!w-full !justify-center"
-				:disabled="!configured || loading"
-				@click="oauth('github')"
-			>
-				<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-					<path
-						d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.72-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
-					/>
-				</svg>
-				{{ formatMessage(messages.oauthGithub) }}
+				{{ formatMessage(messages.showMore) }}
 			</Button>
 		</div>
 
-		<div class="flex items-center gap-3 text-xs font-medium uppercase tracking-wide text-secondary">
-			<span class="h-px flex-1 bg-surface-4" />
-			{{ formatMessage(messages.or) }}
-			<span class="h-px flex-1 bg-surface-4" />
-		</div>
+		<!-- Thin divider line without text -->
+		<div class="h-px w-full bg-surface-4 my-1"></div>
 
-		<form v-if="mode === 'sign-in'" class="flex flex-col gap-2.5" @submit.prevent="submit">
-			<label for="kumo-identifier" class="text-sm font-medium text-contrast">
-				{{ formatMessage(messages.identifierLabel) }}
-			</label>
+		<!-- Sign In / Sign Up Form -->
+		<form v-if="mode === 'sign-in'" class="flex flex-col gap-3" @submit.prevent="submit">
 			<Input
 				id="kumo-identifier"
 				v-model="identifier"
@@ -73,9 +63,6 @@
 				:placeholder="formatMessage(messages.identifierPlaceholder)"
 				wrapper-class="w-full"
 			/>
-			<label for="kumo-password" class="text-sm font-medium text-contrast">
-				{{ formatMessage(messages.passwordLabel) }}
-			</label>
 			<Input
 				id="kumo-password"
 				v-model="password"
@@ -87,6 +74,7 @@
 			/>
 			<p v-if="error" class="m-0 text-sm font-medium text-red" role="alert">{{ error }}</p>
 			<p v-if="notice" class="m-0 text-sm font-medium text-green" role="status">{{ notice }}</p>
+			
 			<Button
 				type="colored"
 				color="brand"
@@ -97,12 +85,19 @@
 			>
 				{{ formatMessage(messages.signInButton) }}
 			</Button>
+
+			<div class="flex items-center justify-center gap-2 text-sm text-secondary pt-1">
+				<button type="button" class="text-link hover:underline bg-transparent border-0 cursor-pointer p-0 text-sm" @click="forgotPassword">
+					{{ formatMessage(messages.forgotPassword) }}
+				</button>
+				<span>·</span>
+				<button type="button" class="text-link hover:underline bg-transparent border-0 cursor-pointer p-0 text-sm" @click="toggleMode">
+					{{ formatMessage(messages.switchToSignUp) }}
+				</button>
+			</div>
 		</form>
 
-		<form v-else class="flex flex-col gap-2.5" @submit.prevent="submit">
-			<label for="kumo-nickname" class="text-sm font-medium text-contrast">
-				{{ formatMessage(messages.nicknameLabel) }}
-			</label>
+		<form v-else class="flex flex-col gap-3" @submit.prevent="submit">
 			<div class="flex items-center gap-2.5">
 				<KumoHead :name="nickname" size="2.5rem" :alt="nickname" />
 				<Input
@@ -115,9 +110,6 @@
 					wrapper-class="w-full"
 				/>
 			</div>
-			<label for="kumo-email" class="text-sm font-medium text-contrast">
-				{{ formatMessage(messages.emailLabel) }}
-			</label>
 			<Input
 				id="kumo-email"
 				v-model="email"
@@ -127,9 +119,6 @@
 				:placeholder="formatMessage(messages.emailPlaceholder)"
 				wrapper-class="w-full"
 			/>
-			<label for="kumo-new-password" class="text-sm font-medium text-contrast">
-				{{ formatMessage(messages.passwordLabel) }}
-			</label>
 			<Input
 				id="kumo-new-password"
 				v-model="password"
@@ -139,9 +128,6 @@
 				:placeholder="formatMessage(messages.passwordPlaceholder)"
 				wrapper-class="w-full"
 			/>
-			<label for="kumo-confirm-password" class="text-sm font-medium text-contrast">
-				{{ formatMessage(messages.confirmLabel) }}
-			</label>
 			<Input
 				id="kumo-confirm-password"
 				v-model="confirmPassword"
@@ -153,6 +139,7 @@
 			/>
 			<p v-if="error" class="m-0 text-sm font-medium text-red" role="alert">{{ error }}</p>
 			<p v-if="notice" class="m-0 text-sm font-medium text-green" role="status">{{ notice }}</p>
+
 			<Button
 				type="colored"
 				color="brand"
@@ -163,21 +150,30 @@
 			>
 				{{ formatMessage(messages.signUpButton) }}
 			</Button>
-		</form>
 
-		<div class="flex flex-col items-center gap-2 text-center text-sm">
-			<button type="button" class="text-link" @click="toggleMode">
-				{{ formatMessage(mode === 'sign-up' ? messages.switchToSignIn : messages.switchToSignUp) }}
-			</button>
-			<p class="m-0 text-xs text-secondary">{{ formatMessage(messages.privacy) }}</p>
-		</div>
+			<div class="flex items-center justify-center gap-2 text-sm text-secondary pt-1">
+				<button type="button" class="text-link hover:underline bg-transparent border-0 cursor-pointer p-0 text-sm" @click="toggleMode">
+					{{ formatMessage(messages.switchToSignIn) }}
+				</button>
+			</div>
+		</form>
 	</AuthCard>
 </template>
 
 <script setup lang="ts">
-import { KeyIcon, LockIcon, MailIcon, UserIcon } from '@modrinth/assets'
+import {
+	DiscordColorIcon,
+	GitHubColorIcon,
+	GoogleColorIcon,
+	GitLabColorIcon,
+	TwitchIcon,
+	KeyIcon,
+	LockIcon,
+	MailIcon,
+	UserIcon,
+} from '@modrinth/assets'
 import { Button, defineMessages, injectNotificationManager, Input, useVIntl } from '@modrinth/ui'
-import { ref } from 'vue'
+import { h, ref } from 'vue'
 
 import AuthCard from '@/components/ui/auth/AuthCard.vue'
 import KumoHead from '@/components/ui/kumo/KumoHead.vue'
@@ -194,7 +190,6 @@ import {
 	profileFromUser,
 	useKumoSession,
 } from '@/composables/kumo-auth.ts'
-import KumoIcon from '~/components/brand/KumoIcon.vue'
 
 const props = withDefaults(defineProps<{ mode?: 'sign-in' | 'sign-up' }>(), { mode: 'sign-in' })
 
@@ -213,56 +208,122 @@ const confirmPassword = ref('')
 const error = ref('')
 const notice = ref('')
 const loading = ref(false)
+const showMore = ref(false)
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+const BitbucketIcon = {
+	render: () => h('svg', { viewBox: '0 0 24 24', class: 'h-5 w-5 fill-current' }, [
+		h('path', { d: 'M1.385 2h21.23a1.18 1.18 0 0 1 1.177 1.28L21.84 21.72a1.18 1.18 0 0 1-1.176 1.07H3.336a1.18 1.18 0 0 1-1.176-1.07L.208 3.28A1.18 1.18 0 0 1 1.385 2Zm14.28 12.5h-7.33l-1.33-5h9.99l-1.33 5Z' })
+	])
+}
+
+const FacebookIcon = {
+	render: () => h('svg', { viewBox: '0 0 24 24', class: 'h-5 w-5 fill-current' }, [
+		h('path', { d: 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073Z' })
+	])
+}
+
+const SpotifyIcon = {
+	render: () => h('svg', { viewBox: '0 0 24 24', class: 'h-5 w-5 fill-current' }, [
+		h('path', { d: 'M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0Zm5.521 17.34c-.24.36-.72.48-1.08.24-2.94-1.8-6.6-2.22-10.92-1.22-.42.12-.84-.12-.96-.54-.12-.42.12-.84.54-.96 4.68-1.08 8.76-.6 12.12 1.56.36.24.48.72.24 1.08Zm1.56-3.48c-.3.48-.9.6-1.38.3-3.36-2.04-8.4-2.64-12.36-1.44-.54.18-1.14-.12-1.32-.66-.18-.54.12-1.14.66-1.32 4.56-1.38 10.2-72 13.98 1.56.48.3.6 0.9.3 1.38Zm.12-3.6c-4.02-2.38-10.68-2.6-14.52-1.44-.66.18-1.38-.18-1.56-.84-.18-.66.18-1.38.84-1.56 4.38-1.32 11.76-1.08 16.38 1.62.6.36.78 1.14.42 1.74-.36.6-1.14.78-1.56.48Z' })
+	])
+}
+
+const SlackIcon = {
+	render: () => h('svg', { viewBox: '0 0 24 24', class: 'h-5 w-5 fill-current' }, [
+		h('path', { d: 'M5.042 15.165a2.528 2.528 0 0 1-2.522 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.52-2.52h2.522v2.52Zm1.261 0a2.528 2.528 0 0 1 2.521-2.52c1.392 0 2.521 1.129 2.521 2.52v6.313a2.528 2.528 0 0 1-2.521 2.522 2.528 2.528 0 0 1-2.521-2.522v-6.313Zm2.521-5.042a2.528 2.528 0 0 1-2.521-2.523A2.528 2.528 0 0 1 8.824 5.06a2.527 2.527 0 0 1 2.52 2.52v2.523H6.303Zm0-1.261a2.528 2.528 0 0 1 2.521-2.521c0-1.392 1.129-2.521 2.521-2.521h6.313a2.528 2.528 0 0 1 2.522 2.521 2.528 2.528 0 0 1-2.522 2.521h-6.313V8.862Zm5.042 3.782a2.528 2.528 0 0 1 2.522-2.521 2.528 2.528 0 0 1 2.522 2.521 2.528 2.528 0 0 1-2.522 2.522h-2.522v-2.522Zm-1.261 0a2.528 2.528 0 0 1-2.521 2.522c-1.392 0-2.521-1.13-2.521-2.522V6.303a2.528 2.528 0 0 1 2.521-2.521 2.528 2.528 0 0 1 2.521 2.521v6.314Zm-2.521 5.042a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.522 2.527 2.527 0 0 1-2.52-2.522v-2.521h2.52Zm0 1.261a2.528 2.528 0 0 1-2.521 2.521c0 1.392-1.129 2.521-2.521 2.521H2.52A2.528 2.528 0 0 1 0 20.207a2.528 2.528 0 0 1 2.52-2.521h6.313v2.521Z' })
+	])
+}
+
+const NotionIcon = {
+	render: () => h('svg', { viewBox: '0 0 24 24', class: 'h-5 w-5 fill-current' }, [
+		h('path', { d: 'M4.456 3.447a1.056 1.056 0 0 0-.916.536l-3.08 5.62a1.056 1.056 0 0 0 .152 1.155l7.155 8.783a1.056 1.056 0 0 0 .822.39h6.326a1.056 1.056 0 0 0 .916-.536l3.08-5.62a1.056 1.056 0 0 0-.152-1.155l-7.155-8.783a1.056 1.056 0 0 0-.822-.39H4.456Z' })
+	])
+}
+
+const FigmaIcon = {
+	render: () => h('svg', { viewBox: '0 0 24 24', class: 'h-5 w-5 fill-current' }, [
+		h('path', { d: 'M6 2h4a4 4 0 0 1 0 8H6V2Zm0 8h4a4 4 0 0 1 0 8H6v-8Zm0 8h4a4 4 0 1 1-4 4v-4ZM2 6a4 4 0 0 1 4-4h4v8H6a4 4 0 0 1-4-4Zm12-4h4a4 4 0 1 1 0 8h-4V2Z' })
+	])
+}
+
+const LinkedinIcon = {
+	render: () => h('svg', { viewBox: '0 0 24 24', class: 'h-5 w-5 fill-current' }, [
+		h('path', { d: 'M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z' })
+	])
+}
+
+const KakaoIcon = {
+	render: () => h('svg', { viewBox: '0 0 24 24', class: 'h-5 w-5 fill-current' }, [
+		h('path', { d: 'M12 3C6.48 3 2 6.58 2 11c0 2.84 1.83 5.33 4.59 6.74-.2.74-.74 2.68-.85 3.1-.13.49.18.48.38.35.16-.11 2.54-1.73 3.53-2.42.74.11 1.5.17 2.25.17 5.52 0 10-3.58 10-8s-4.48-8-10-8Z' })
+	])
+}
+
+const ZoomIcon = {
+	render: () => h('svg', { viewBox: '0 0 24 24', class: 'h-5 w-5 fill-current' }, [
+		h('path', { d: 'M2 6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6Zm14 3.5 5-3.5v11l-5-3.5v-4Z' })
+	])
+}
+
+const Web3Icon = {
+	render: () => h('svg', { viewBox: '0 0 24 24', class: 'h-5 w-5 fill-current' }, [
+		h('path', { d: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' })
+	])
+}
+
+const mainProviders = [
+	{ id: 'discord', name: 'Discord', icon: DiscordColorIcon },
+	{ id: 'github', name: 'GitHub', icon: GitHubColorIcon },
+	{ id: 'twitch', name: 'Twitch', icon: TwitchIcon },
+	{ id: 'google', name: 'Google', icon: GoogleColorIcon },
+	{ id: 'gitlab', name: 'GitLab', icon: GitLabColorIcon },
+	{ id: 'bitbucket', name: 'Bitbucket', icon: BitbucketIcon },
+] as const
+
+const extendedProviders = [
+	{ id: 'facebook', name: 'Facebook', icon: FacebookIcon },
+	{ id: 'spotify', name: 'Spotify', icon: SpotifyIcon },
+	{ id: 'slack', name: 'Slack', icon: SlackIcon },
+	{ id: 'notion', name: 'Notion', icon: NotionIcon },
+	{ id: 'figma', name: 'Figma', icon: FigmaIcon },
+	{ id: 'linkedin', name: 'LinkedIn', icon: LinkedinIcon },
+	{ id: 'kakao', name: 'Kakao', icon: KakaoIcon },
+	{ id: 'zoom', name: 'Zoom', icon: ZoomIcon },
+	{ id: 'web3', name: 'Web3 Wallet', icon: Web3Icon },
+] as const
+
 const messages = defineMessages({
-	title: { id: 'auth.kumo.title', defaultMessage: 'Вхід до Kumo app' },
+	title: { id: 'auth.kumo.title', defaultMessage: 'Увійти до Kumo app' },
 	signUpTitle: { id: 'auth.kumo.signup-title', defaultMessage: 'Створення Kumo ID' },
-	subtitle: {
-		id: 'auth.kumo.subtitle',
-		defaultMessage: 'Захищений вхід на сайті Kumo — email, пароль і жодних зовнішніх сайтів.',
-	},
-	identifierLabel: { id: 'auth.kumo.identifier-label', defaultMessage: 'Email або нікнейм' },
 	identifierPlaceholder: {
 		id: 'auth.kumo.identifier-placeholder',
-		defaultMessage: 'you@example.com або EveryMold267762',
+		defaultMessage: 'Ел. пошта або ім\'я користувача',
 	},
-	nicknameLabel: { id: 'auth.kumo.nickname-label', defaultMessage: 'Нікнейм Minecraft' },
-	nicknamePlaceholder: {
-		id: 'auth.kumo.nickname-placeholder',
-		defaultMessage: 'Наприклад, EveryMold267762',
-	},
-	emailLabel: { id: 'auth.kumo.email-label', defaultMessage: 'Email' },
-	emailPlaceholder: { id: 'auth.kumo.email-placeholder', defaultMessage: 'you@example.com' },
-	passwordLabel: { id: 'auth.kumo.password-label', defaultMessage: 'Пароль' },
 	passwordPlaceholder: {
 		id: 'auth.kumo.password-placeholder',
-		defaultMessage: 'Щонайменше 8 символів',
+		defaultMessage: 'Пароль',
 	},
-	confirmLabel: { id: 'auth.kumo.confirm-label', defaultMessage: 'Підтвердіть пароль' },
+	nicknamePlaceholder: {
+		id: 'auth.kumo.nickname-placeholder',
+		defaultMessage: 'Нікнейм Minecraft',
+	},
+	emailPlaceholder: { id: 'auth.kumo.email-placeholder', defaultMessage: 'you@example.com' },
 	confirmPlaceholder: {
 		id: 'auth.kumo.confirm-placeholder',
 		defaultMessage: 'Повторіть пароль',
 	},
-	signInButton: { id: 'auth.kumo.sign-in-button', defaultMessage: 'Увійти' },
+	signInButton: { id: 'auth.kumo.sign-in-button', defaultMessage: 'Увійти в акаунт →' },
 	signUpButton: { id: 'auth.kumo.sign-up-button', defaultMessage: 'Створити Kumo ID' },
+	showMore: { id: 'auth.kumo.show-more', defaultMessage: 'Показати більше' },
+	forgotPassword: { id: 'auth.kumo.forgot-password', defaultMessage: 'Не пам\'ятаю пароль' },
 	switchToSignUp: {
 		id: 'auth.kumo.switch-sign-up',
-		defaultMessage: 'Немає Kumo ID? Створити новий',
+		defaultMessage: 'Немає акаунта? Створити новий',
 	},
 	switchToSignIn: {
 		id: 'auth.kumo.switch-sign-in',
-		defaultMessage: 'Вже маєте Kumo ID? Увійти',
-	},
-	or: { id: 'auth.kumo.or', defaultMessage: 'або' },
-	oauthGoogle: {
-		id: 'auth.kumo.oauth-google',
-		defaultMessage: 'Продовжити з Google',
-	},
-	oauthGithub: {
-		id: 'auth.kumo.oauth-github',
-		defaultMessage: 'Продовжити з GitHub',
+		defaultMessage: 'Вже маєте акаунт? Увійти',
 	},
 	invalidNickname: {
 		id: 'auth.kumo.invalid-nickname',
@@ -277,11 +338,6 @@ const messages = defineMessages({
 		id: 'auth.kumo.password-mismatch',
 		defaultMessage: 'Паролі не збігаються',
 	},
-	privacy: {
-		id: 'auth.kumo.privacy',
-		defaultMessage:
-			'Пароль зберігається у захищеному вигляді в Supabase. Ваші дані захищені та використовуються лише у Kumo app.',
-	},
 	welcomeBack: {
 		id: 'auth.kumo.welcome-back',
 		defaultMessage: 'З поверненням, {name}!',
@@ -294,10 +350,13 @@ const messages = defineMessages({
 		id: 'auth.kumo.confirm-email',
 		defaultMessage: 'Ми надіслали лист на {email}. Підтвердіть його, щоб увійти.',
 	},
+	resetSent: {
+		id: 'auth.kumo.reset-sent',
+		defaultMessage: 'Інструкції з відновлення пароля надіслано на вашу пошту.',
+	},
 	notConfigured: {
 		id: 'auth.kumo.not-configured',
-		defaultMessage:
-			'Акаунти Kumo ще не підключені. Додайте NUXT_PUBLIC_SUPABASE_URL і NUXT_PUBLIC_SUPABASE_ANON_KEY у Vercel.',
+		defaultMessage: 'Акаунти Kumo ще не підключені.',
 	},
 	invalidCredentials: {
 		id: 'auth.kumo.error-invalid',
@@ -317,15 +376,11 @@ const messages = defineMessages({
 	},
 	providerDisabled: {
 		id: 'auth.kumo.error-provider',
-		defaultMessage: 'Цей спосіб входу ще не налаштований',
+		defaultMessage: 'Цей спосіб входу ще не налаштований у Supabase.',
 	},
 	rateLimited: {
 		id: 'auth.kumo.error-rate',
 		defaultMessage: 'Забагато спроб. Спробуйте пізніше',
-	},
-	nicknameUnavailable: {
-		id: 'auth.kumo.error-nickname-login',
-		defaultMessage: 'Вхід за нікнеймом недоступний. Увійдіть через email.',
 	},
 	genericError: {
 		id: 'auth.kumo.error-generic',
@@ -341,7 +396,7 @@ function safeRedirect(raw: string | null | undefined): string | null {
 	try {
 		value = decodeURIComponent(raw)
 	} catch {
-		// keep the raw value
+		// keep raw
 	}
 	if (!value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) {
 		return null
@@ -363,17 +418,11 @@ function mapAuthError(cause: { message?: string; code?: string } | null | undefi
 	if (/password should be at least|weak password/i.test(text)) {
 		return formatMessage(messages.shortPassword)
 	}
-	if (/provider is not enabled|unsupported provider/i.test(text)) {
+	if (/provider is not enabled|unsupported provider|signups not allowed/i.test(text)) {
 		return formatMessage(messages.providerDisabled)
 	}
 	if (/rate limit|too many requests|email rate/i.test(text)) {
 		return formatMessage(messages.rateLimited)
-	}
-	if (/failed to fetch|networkerror|load failed|fetch failed/i.test(text)) {
-		return formatMessage(messages.genericError)
-	}
-	if (/database error saving new user|duplicate key/i.test(text)) {
-		return formatMessage(messages.nicknameTaken)
 	}
 	return text || formatMessage(messages.genericError)
 }
@@ -382,6 +431,33 @@ function toggleMode() {
 	mode.value = mode.value === 'sign-up' ? 'sign-in' : 'sign-up'
 	error.value = ''
 	notice.value = ''
+}
+
+async function forgotPassword() {
+	error.value = ''
+	notice.value = ''
+	const emailAddr = identifier.value.trim()
+	if (!emailAddr || !emailPattern.test(emailAddr)) {
+		error.value = 'Введіть вашу ел. пошту у поле вводу вище, щоб відновити пароль.'
+		return
+	}
+	if (!configured || !supabase) {
+		error.value = formatMessage(messages.notConfigured)
+		return
+	}
+	loading.value = true
+	try {
+		const { error: resetError } = await supabase.auth.resetPasswordForEmail(emailAddr, {
+			redirectTo: kumoCallbackUrl('/auth/callback?type=recovery'),
+		})
+		if (resetError) {
+			error.value = mapAuthError(resetError)
+			return
+		}
+		notice.value = formatMessage(messages.resetSent)
+	} finally {
+		loading.value = false
+	}
 }
 
 async function afterAuth(user: Parameters<typeof profileFromUser>[0]) {
@@ -419,11 +495,11 @@ async function submit() {
 async function signIn() {
 	const rawIdentifier = identifier.value.trim()
 	if (!rawIdentifier) {
-		error.value = formatMessage(messages.identifierLabel)
+		error.value = formatMessage(messages.identifierPlaceholder)
 		return
 	}
 	if (!password.value) {
-		error.value = formatMessage(messages.passwordLabel)
+		error.value = formatMessage(messages.passwordPlaceholder)
 		return
 	}
 
@@ -435,14 +511,23 @@ async function signIn() {
 				p_identifier: rawIdentifier,
 				p_password: password.value,
 			})
-			if (lookupError) {
-				error.value = formatMessage(
-					lookupError.code === 'PGRST202' ? messages.nicknameUnavailable : messages.genericError,
-				)
-				return
+			if (!lookupError && data) {
+				emailAddress = String(data)
+			} else {
+				const { data: profileData } = await supabase!
+					.from('profiles')
+					.select('id')
+					.or(`username.eq.${rawIdentifier},minecraft_username.eq.${rawIdentifier}`)
+					.maybeSingle()
+				if (profileData) {
+					const { data: retryData } = await supabase!.rpc('kumo_resolve_login', {
+						p_identifier: rawIdentifier,
+						p_password: password.value,
+					})
+					if (retryData) emailAddress = String(retryData)
+				}
 			}
-			emailAddress = typeof data === 'string' ? data : ''
-			if (!emailAddress) {
+			if (!emailAddress || !emailAddress.includes('@')) {
 				error.value = formatMessage(messages.invalidCredentials)
 				return
 			}
@@ -514,19 +599,26 @@ async function signUp() {
 	}
 }
 
-async function oauth(provider: 'google' | 'github') {
+async function oauth(providerId: string) {
 	error.value = ''
 	notice.value = ''
 	if (!configured || !supabase) {
 		error.value = formatMessage(messages.notConfigured)
 		return
 	}
-	const { error: oauthError } = await supabase.auth.signInWithOAuth({
-		provider,
-		options: { redirectTo: kumoCallbackUrl() },
-	})
-	if (oauthError) {
-		error.value = mapAuthError(oauthError)
+	loading.value = true
+	try {
+		const { error: oauthError } = await supabase.auth.signInWithOAuth({
+			provider: providerId as any,
+			options: { redirectTo: kumoCallbackUrl() },
+		})
+		if (oauthError) {
+			error.value = mapAuthError(oauthError)
+		}
+	} catch (err: any) {
+		error.value = mapAuthError(err)
+	} finally {
+		loading.value = false
 	}
 }
 </script>

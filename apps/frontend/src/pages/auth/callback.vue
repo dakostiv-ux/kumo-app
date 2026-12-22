@@ -209,7 +209,7 @@ onMounted(async () => {
 		if (!recovery.value) {
 			error.value = formatMessage(messages.failed)
 		}
-	}, 4000)
+	}, 2500)
 })
 
 onUnmounted(() => {
