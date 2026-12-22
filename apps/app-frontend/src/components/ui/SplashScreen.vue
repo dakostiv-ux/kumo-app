@@ -20,8 +20,7 @@
 import { defineMessages, injectLoadingState, useVIntl } from '@modrinth/ui'
 import { computed, onMounted, ref, watch } from 'vue'
 
-import kumoIconDark from '@/assets/kumo-icon-dark.png'
-import kumoIconLight from '@/assets/kumo-icon-light.png'
+import kumoLogo from '@/assets/kumo-logo.png'
 import ProgressBar from '@/components/ui/ProgressBar.vue'
 import { useAppEvent } from '@/composables/use-app-event'
 import { useTheme } from '@/composables/use-theme.ts'
@@ -29,7 +28,6 @@ import { debugStartup } from '@/helpers/startup-debug'
 
 const theme = useTheme()
 const { formatMessage } = useVIntl()
-const kumoLogo = computed(() => (theme.active === 'light' ? kumoIconLight : kumoIconDark))
 
 const messages = defineMessages({
 	movingAppDirectory: {
@@ -157,8 +155,7 @@ useAppEvent('loading', (e) => {
 .app-logo-icon {
 	width: 3rem;
 	height: 3rem;
-	border-radius: 0.75rem;
-	object-fit: cover;
+	object-fit: contain;
 	user-select: none;
 	pointer-events: none;
 }

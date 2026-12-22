@@ -3,9 +3,7 @@ import { CircleSlashIcon, ImportIcon, PlusIcon } from '@modrinth/assets'
 import { Button, defineMessages, IntlFormatted, SplitButton, useVIntl } from '@modrinth/ui'
 import { computed, inject, onMounted, onUnmounted, ref } from 'vue'
 
-import kumoIconDark from '@/assets/kumo-icon-dark.png'
-import kumoIconLight from '@/assets/kumo-icon-light.png'
-import { useTheme } from '@/composables/use-theme.ts'
+import kumoLogo from '@/assets/kumo-logo.png'
 
 const showCreationModal = inject<() => void>('showCreationModal')
 const showImportModal = inject<() => void>('showImportModal')
@@ -15,8 +13,6 @@ const emit = defineEmits<{
 }>()
 
 const { formatMessage } = useVIntl()
-const theme = useTheme()
-const kumoLogo = computed(() => (theme.active === 'light' ? kumoIconLight : kumoIconDark))
 
 const messages = defineMessages({
 	welcomeTitle: {
@@ -114,7 +110,7 @@ onUnmounted(() => {
 					aria-hidden="true"
 				/>
 				<div class="size-[6.25rem]">
-					<img :src="kumoLogo" alt="" class="pointer-events-none size-full rounded-2xl" />
+					<img :src="kumoLogo" alt="" class="pointer-events-none size-full object-contain" />
 				</div>
 				<div class="flex flex-col items-center gap-2">
 					<h1 class="m-0 flex items-center gap-2 text-2xl font-semibold leading-8 text-contrast">

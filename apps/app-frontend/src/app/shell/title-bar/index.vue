@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { ChevronLeftIcon, ChevronRightIcon, RightArrowIcon } from '@modrinth/assets'
 import { defineMessages, IconButton, useVIntl } from '@modrinth/ui'
-import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 
-import kumoIconDark from '@/assets/kumo-icon-dark.png'
-import kumoIconLight from '@/assets/kumo-icon-light.png'
-import { isDarkTheme, useTheme } from '@/composables/use-theme.ts'
+import kumoLogo from '@/assets/kumo-logo.png'
 
 import AppActionBar from './action-bar.vue'
 import Breadcrumbs from './breadcrumbs.vue'
@@ -25,8 +22,6 @@ const emit = defineEmits<{
 
 const router = useRouter()
 const { formatMessage } = useVIntl()
-const theme = useTheme()
-const kumoLogo = computed(() => (isDarkTheme(theme.active) ? kumoIconDark : kumoIconLight))
 const messages = defineMessages({
 	goBack: { id: 'app.navigation.go-back', defaultMessage: 'Go back' },
 	goForward: { id: 'app.navigation.go-forward', defaultMessage: 'Go forward' },
@@ -43,7 +38,7 @@ const messages = defineMessages({
 			<img
 				:src="kumoLogo"
 				alt=""
-				class="mr-2 size-7 shrink-0 select-none rounded-lg object-cover pointer-events-none"
+				class="mr-2 size-7 shrink-0 select-none object-contain pointer-events-none"
 				draggable="false"
 			/>
 			<span class="shrink-0 text-lg font-bold leading-7 text-contrast pointer-events-none"
