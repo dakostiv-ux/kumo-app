@@ -17,11 +17,27 @@ const CONFIG_FILE_NAME: &str = "performance.json";
 const DISABLE_GPU_ARGS: &str = "--disable-gpu --disable-gpu-compositing";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CpuPriority {
+    Normal,
+    AboveNormal,
+    High,
+    BelowNormal,
+}
+
+impl Default for CpuPriority {
+    fn default() -> Self {
+        Self::AboveNormal
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "snake_case")]
 pub struct PerformanceSettings {
     pub keep_in_background: bool,
-    pub aggressive_ram_cleanup: bool,
+    pub cpu_priority: CpuPriority,
     pub eco_mode: bool,
+    pub smooth_java_memory: bool,
     pub gpu_acceleration: bool,
     pub close_after_game_start: bool,
 }
@@ -29,9 +45,10 @@ pub struct PerformanceSettings {
 impl Default for PerformanceSettings {
     fn default() -> Self {
         Self {
-            keep_in_background: true,
-            aggressive_ram_cleanup: false,
-            eco_mode: false,
+            keep_in_background: false,
+            cpu_priority: CpuPriority::AboveNormal,
+            eco_mode: true,
+            smooth_java_memory: true,
             gpu_acceleration: true,
             close_after_game_start: false,
         }
@@ -154,6 +171,48 @@ pub fn trim_memory() {
             }
         }
     }
+}
+
+pub fn apply_minecraft_priority(pid: u32) {
+    #[cfg(target_os = "windows")]
+    {
+        use windows::Win32::System::Threading::{
+            OpenProcess, SetPriorityClass, PROCESS_SET_INFORMATION,
+            NORMAL_PRIORITY_CLASS, ABOVE_NORMAL_PRIORITY_CLASS, HIGH_PRIORITY_CLASS, BELOW_NORMAL_PRIORITY_CLASS,
+        };
+        let settings = get();
+        let class = match settings.cpu_priority {
+            CpuPriority::Normal => NORMAL_PRIORITY_CLASS,
+            CpuPriority::AboveNormal => ABOVE_NORMAL_PRIORITY_CLASS,
+            CpuPriority::High => HIGH_PRIORITY_CLASS,
+            CpuPriority::BelowNormal => BELOW_NORMAL_PRIORITY_CLASS,
+        };
+        unsafe {
+            if let Ok(handle) = OpenProcess(PROCESS_SET_INFORMATION, false, pid) {
+                let _ = SetPriorityClass(handle, class);
+                let _ = windows::Win32::Foundation::CloseHandle(handle);
+            }
+        }
+    }
+    #[cfg(not(target_os = "windows"))]
+    let _ = pid;
+}
+
+pub fn clean_cache_and_logs() -> std::io::Result<()> {
+    let base = dirs::data_dir()
+        .unwrap_or_else(std::env::temp_dir)
+        .join(crate::APP_DATA_DIR_NAME);
+    let logs_dir = base.join("logs");
+    let crashes_dir = base.join("crashes");
+    let caches_dir = base.join("caches");
+
+    for dir in [logs_dir, crashes_dir, caches_dir] {
+        if dir.exists() {
+            let _ = fs::remove_dir_all(&dir);
+            let _ = fs::create_dir_all(&dir);
+        }
+    }
+    Ok(())
 }
 
 pub fn set_game_running(running: bool) {

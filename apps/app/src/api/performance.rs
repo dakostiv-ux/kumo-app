@@ -9,6 +9,7 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             performance_settings_get,
             performance_settings_set,
             performance_trim_memory,
+            performance_clean_cache_and_logs,
             performance_game_launched,
             performance_game_finished
         ])
@@ -35,13 +36,19 @@ pub fn performance_trim_memory() -> Result<()> {
 }
 
 #[tauri::command]
+pub fn performance_clean_cache_and_logs() -> Result<()> {
+    performance::clean_cache_and_logs()?;
+    Ok(())
+}
+
+#[tauri::command]
 pub fn performance_game_launched<R: tauri::Runtime>(
     app: tauri::AppHandle<R>,
 ) -> Result<()> {
     let settings = performance::get();
     performance::set_game_running(true);
 
-    if settings.aggressive_ram_cleanup {
+    if settings.smooth_java_memory {
         performance::trim_memory();
     }
 

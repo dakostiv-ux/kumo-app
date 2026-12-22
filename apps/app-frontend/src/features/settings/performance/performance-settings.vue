@@ -7,89 +7,86 @@ import {
 	useVIntl,
 } from '@modrinth/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
-import { invoke } from '@tauri-apps/api/core'
 import { computed, ref } from 'vue'
 
 import {
+	cleanCacheAndLogs,
+	CpuPriority,
 	DEFAULT_PERFORMANCE_SETTINGS,
 	getPerformanceSettings,
 	type PerformanceSettings,
 	performanceSettingsKeys,
 	performanceSettingsQueryOptions,
 	setPerformanceSettings,
-	trimProcessMemory,
 } from '@/helpers/performance.ts'
 
 const { formatMessage } = useVIntl()
-const { handleError } = injectNotificationManager()
+const { handleError, addNotification } = injectNotificationManager()
 const queryClient = useQueryClient()
 
 const messages = defineMessages({
 	keepInBackgroundTitle: {
-		id: 'app.settings.performance.keep-in-background.title',
-		defaultMessage: 'Тримати в фоні (Швидкий запуск за <1 сек)',
+		id: 'app.settings.optimization.keep-in-background.title',
+		defaultMessage: 'Миттєвий старт із фону (Бета)',
 	},
 	keepInBackgroundDescription: {
-		id: 'app.settings.performance.keep-in-background.description',
+		id: 'app.settings.optimization.keep-in-background.description',
 		defaultMessage:
-			'Хрестик закриття вікна ховає лаунчер у системний трей, а не завершує процес. Повторний запуск ярлика або клік по іконці в треї повертає вікно менш ніж за секунду.',
+			'Якщо закрити вікно, лаунчер не вимикається повністю, а ховається в трей і скидає зайве з оперативної пам’яті. Коли знову натиснеш на іконку, одразу відкриється Головне меню без довгого завантаження.',
 	},
-	keepInBackgroundTrayHint: {
-		id: 'app.settings.performance.keep-in-background.tray-hint',
+	cpuPriorityTitle: {
+		id: 'app.settings.optimization.cpu-priority.title',
+		defaultMessage: 'Пріоритет процесора для Minecraft (Бета)',
+	},
+	cpuPriorityDescription: {
+		id: 'app.settings.optimization.cpu-priority.description',
 		defaultMessage:
-			'У меню іконки в треї доступні «Відкрити Kumo app» та «Вийти повністю».',
-	},
-	ramCleanupTitle: {
-		id: 'app.settings.performance.ram-cleanup.title',
-		defaultMessage: 'Агресивне очищення оперативної пам’яті (RAM)',
-	},
-	ramCleanupDescription: {
-		id: 'app.settings.performance.ram-cleanup.description',
-		defaultMessage:
-			'Під час запуску Minecraft лаунчер вивільняє невикористаний кеш інтерфейсу та фонових вкладок, щоб віддати максимум ОЗП самій грі.',
-	},
-	ramCleanupNow: {
-		id: 'app.settings.performance.ram-cleanup.now',
-		defaultMessage: 'Очистити пам’ять зараз',
-	},
-	ramCleanupRunning: {
-		id: 'app.settings.performance.ram-cleanup.running',
-		defaultMessage: 'Очищення…',
+			'Тут можна вказати, скільки потужності процесора віддавати грі. Став Високий, якщо хочеш менше лагів при генерації нових чанків, або лишай Звичайний, коли паралельно відкритий браузер чи Discord.',
 	},
 	ecoModeTitle: {
-		id: 'app.settings.performance.eco-mode.title',
-		defaultMessage: 'Режим низького споживання у фоні (Eco-режим)',
+		id: 'app.settings.optimization.eco-mode.title',
+		defaultMessage: 'Тихий режим під час гри',
 	},
 	ecoModeDescription: {
-		id: 'app.settings.performance.eco-mode.description',
+		id: 'app.settings.optimization.eco-mode.description',
 		defaultMessage:
-			'Коли лаунчер згорнуто в трей або запущено гру, анімації інтерфейсу призупиняються, а фонові перевірки оновлень не виконуються, щоб знизити навантаження на процесор.',
+			'Щойно запускається сам Minecraft, лаунчер ставить на паузу всі свої анімації та фонові перевірки. Він просто чекає, поки ти дограєш, і не краде FPS.',
 	},
-	gpuAccelerationTitle: {
-		id: 'app.settings.performance.gpu-acceleration.title',
-		defaultMessage: 'Апаратне прискорення інтерфейсу (GPU)',
+	smoothJavaMemoryTitle: {
+		id: 'app.settings.optimization.smooth-java-memory.title',
+		defaultMessage: 'Плавна робота пам’яті Java',
 	},
-	gpuAccelerationDescription: {
-		id: 'app.settings.performance.gpu-acceleration.description',
+	smoothJavaMemoryDescription: {
+		id: 'app.settings.optimization.smooth-java-memory.description',
 		defaultMessage:
-			'Рендеринг вікна лаунчера через відеокарту. Вимкніть, якщо гра забирає всю відеопам’ять на слабких ПК. Зміна застосується після перезапуску лаунчера.',
+			'Автоматично додає перевірені налаштування очищення пам’яті, щоб гра не смикалася кожні кілька секунд. Якщо ти вже прописав свої аргументи запуску вручну, лаунчер їх не чіпатиме.',
 	},
-	restartRequired: {
-		id: 'app.settings.performance.gpu-acceleration.restart-required',
-		defaultMessage: 'Потрібен перезапуск лаунчера, щоб застосувати зміну.',
+	cleanCacheTitle: {
+		id: 'app.settings.optimization.clean-cache.title',
+		defaultMessage: 'Очищення старого сміття',
 	},
-	restartApp: {
-		id: 'app.settings.performance.gpu-acceleration.restart',
-		defaultMessage: 'Перезапустити лаунчер',
-	},
-	closeAfterGameStartTitle: {
-		id: 'app.settings.performance.close-after-game-start.title',
-		defaultMessage: 'Закривати лаунчер після запуску гри',
-	},
-	closeAfterGameStartDescription: {
-		id: 'app.settings.performance.close-after-game-start.description',
+	cleanCacheDescription: {
+		id: 'app.settings.optimization.clean-cache.description',
 		defaultMessage:
-			'Через 5 секунд після старту Minecraft процес лаунчера повністю вивантажується з пам’яті. Це має пріоритет над фоновим режимом під час гри.',
+			'Кнопка Очистити кеш і логи прибирає старі звіти про вильоти, текстові логи та недокачані тимчасові файли, щоб звільнити місце на диску. Усі твої світи, моди, шейдери й налаштування залишаться на місці.',
+	},
+	cleanCacheButton: {
+		id: 'app.settings.optimization.clean-cache.button',
+		defaultMessage: 'Очистити кеш і логи',
+	},
+	cleanCacheSuccess: {
+		id: 'app.settings.optimization.clean-cache.success',
+		defaultMessage: 'Кеш і логи успішно очищено',
+	},
+	priorityNormal: { id: 'app.settings.optimization.priority.normal', defaultMessage: 'Звичайний' },
+	priorityAboveNormal: {
+		id: 'app.settings.optimization.priority.above-normal',
+		defaultMessage: 'Вище середнього',
+	},
+	priorityHigh: { id: 'app.settings.optimization.priority.high', defaultMessage: 'Високий' },
+	priorityBelowNormal: {
+		id: 'app.settings.optimization.priority.below-normal',
+		defaultMessage: 'Нижче середнього',
 	},
 })
 
@@ -135,29 +132,20 @@ function updateSetting<K extends keyof PerformanceSettings>(
 	settingsMutation.mutate({ [key]: value })
 }
 
-const cleaningMemory = ref(false)
+const cleaning = ref(false)
 
-async function cleanMemoryNow(): Promise<void> {
-	cleaningMemory.value = true
+async function cleanNow(): Promise<void> {
+	cleaning.value = true
 	try {
-		queryClient.removeQueries({ predicate: (query) => query.getObserversCount() === 0 })
-		await trimProcessMemory()
+		await cleanCacheAndLogs()
+		addNotification({
+			type: 'success',
+			title: formatMessage(messages.cleanCacheSuccess),
+		})
 	} catch (error) {
 		handleError(error)
 	} finally {
-		cleaningMemory.value = false
-	}
-}
-
-const restarting = ref(false)
-
-async function restartLauncher(): Promise<void> {
-	restarting.value = true
-	try {
-		await invoke('restart_app')
-	} catch (error) {
-		restarting.value = false
-		handleError(error)
+		cleaning.value = false
 	}
 }
 </script>
@@ -169,26 +157,26 @@ async function restartLauncher(): Promise<void> {
 			:title="formatMessage(messages.keepInBackgroundTitle)"
 			:description="formatMessage(messages.keepInBackgroundDescription)"
 			@update:model-value="updateSetting('keep_in_background', $event)"
-		>
-			<p class="text-sm text-secondary">
-				{{ formatMessage(messages.keepInBackgroundTrayHint) }}
-			</p>
-		</SettingsToggleCard>
+		/>
 
 		<SettingsToggleCard
-			:model-value="settings.aggressive_ram_cleanup"
-			:title="formatMessage(messages.ramCleanupTitle)"
-			:description="formatMessage(messages.ramCleanupDescription)"
-			@update:model-value="updateSetting('aggressive_ram_cleanup', $event)"
+			:model-value="false"
+			:title="formatMessage(messages.cpuPriorityTitle)"
+			:description="formatMessage(messages.cpuPriorityDescription)"
 		>
 			<template #footer>
-				<Button :disabled="cleaningMemory" @click="cleanMemoryNow">
-					{{
-						cleaningMemory
-							? formatMessage(messages.ramCleanupRunning)
-							: formatMessage(messages.ramCleanupNow)
-					}}
-				</Button>
+				<div class="flex items-center gap-2">
+					<select
+						:value="settings.cpu_priority"
+						class="rounded-xl border border-surface-4 bg-surface-2 px-3 py-2 text-sm text-contrast focus:outline-none focus:ring-2 focus:ring-brand"
+						@change="updateSetting('cpu_priority', ($event.target as HTMLSelectElement).value as CpuPriority)"
+					>
+						<option value="normal">{{ formatMessage(messages.priorityNormal) }}</option>
+						<option value="above_normal">{{ formatMessage(messages.priorityAboveNormal) }}</option>
+						<option value="high">{{ formatMessage(messages.priorityHigh) }}</option>
+						<option value="below_normal">{{ formatMessage(messages.priorityBelowNormal) }}</option>
+					</select>
+				</div>
 			</template>
 		</SettingsToggleCard>
 
@@ -200,28 +188,22 @@ async function restartLauncher(): Promise<void> {
 		/>
 
 		<SettingsToggleCard
-			:model-value="settings.gpu_acceleration"
-			:title="formatMessage(messages.gpuAccelerationTitle)"
-			:description="formatMessage(messages.gpuAccelerationDescription)"
-			@update:model-value="updateSetting('gpu_acceleration', $event)"
-		>
-			<template #footer>
-				<div class="flex flex-wrap items-center justify-between gap-3">
-					<p class="m-0 text-sm text-secondary">
-						{{ formatMessage(messages.restartRequired) }}
-					</p>
-					<Button :disabled="restarting" @click="restartLauncher">
-						{{ formatMessage(messages.restartApp) }}
-					</Button>
-				</div>
-			</template>
-		</SettingsToggleCard>
+			:model-value="settings.smooth_java_memory"
+			:title="formatMessage(messages.smoothJavaMemoryTitle)"
+			:description="formatMessage(messages.smoothJavaMemoryDescription)"
+			@update:model-value="updateSetting('smooth_java_memory', $event)"
+		/>
 
 		<SettingsToggleCard
-			:model-value="settings.close_after_game_start"
-			:title="formatMessage(messages.closeAfterGameStartTitle)"
-			:description="formatMessage(messages.closeAfterGameStartDescription)"
-			@update:model-value="updateSetting('close_after_game_start', $event)"
-		/>
+			:model-value="false"
+			:title="formatMessage(messages.cleanCacheTitle)"
+			:description="formatMessage(messages.cleanCacheDescription)"
+		>
+			<template #footer>
+				<Button :disabled="cleaning" @click="cleanNow">
+					{{ formatMessage(messages.cleanCacheButton) }}
+				</Button>
+			</template>
+		</SettingsToggleCard>
 	</div>
 </template>
