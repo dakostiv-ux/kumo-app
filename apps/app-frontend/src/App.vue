@@ -25,11 +25,8 @@ import {
 	Avatar,
 	commonMessages,
 	commonSettingsMessages,
-	ContentInstallModal,
-	ContentUpdaterModal,
 	createServerInviteHandoff,
 	createServerOnboardingFlow,
-	CreationFlowModal,
 	defineMessages,
 	I18nDebugPanel,
 	IconButton,
@@ -47,7 +44,6 @@ import {
 	provideServerInviteHandoff,
 	provideServerOnboardingFlow,
 	provideServerPlay,
-	ServerOnboardingModal,
 	TeleportOverflowMenu,
 	TooltipDirective,
 	useDebugLogger,
@@ -77,18 +73,15 @@ import {
 } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 
+import { scheduleAfterFirstRender } from '@/app/runtime/deferred-startup'
 import { useRouteLoading } from '@/app/runtime/use-route-loading'
 import { useSharedInstanceLockSync } from '@/app/runtime/use-shared-instance-lock-sync'
 import AppSidebar from '@/app/shell/sidebar/index.vue'
 import AppTitleBar from '@/app/shell/title-bar/index.vue'
 import { trackExternalFileDownload } from '@/components/ui/download-manager/external-file-downloads'
 import ErrorModal from '@/components/ui/ErrorModal.vue'
-import AddServerToInstanceModal from '@/components/ui/install_flow/AddServerToInstanceModal.vue'
 import MinecraftAuthErrorModal from '@/components/ui/minecraft-auth-error-modal/MinecraftAuthErrorModal.vue'
 import MinecraftRequiredModal from '@/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue'
-import InstallToPlayModal from '@/components/ui/modal/InstallToPlayModal.vue'
-import ModpackAlreadyInstalledModal from '@/components/ui/modal/ModpackAlreadyInstalledModal.vue'
-import UpdateToPlayModal from '@/components/ui/modal/UpdateToPlayModal.vue'
 import NavButton from '@/components/ui/NavButton.vue'
 import SplashScreen from '@/components/ui/SplashScreen.vue'
 import { useCheckDisableMouseover } from '@/composables/macCssFix.js'
@@ -437,6 +430,7 @@ const os = ref('')
 const isDevEnvironment = ref(false)
 
 const stateInitialized = ref(false)
+const deferredStartupReady = ref(false)
 const globalSyncedOptionsQuery = useQuery({
 	...globalSyncedOptionsQueryOptions(),
 	enabled: computed(() => stateInitialized.value),
@@ -477,6 +471,7 @@ const authServerQuery = useQuery({
 		authUnreachableDebug('Auth servers are reachable')
 		return true
 	},
+	enabled: () => stateInitialized.value && deferredStartupReady.value,
 	refetchInterval: 5 * 60 * 1000, // 5 minutes
 	retry: false,
 	refetchOnWindowFocus: false,
@@ -497,6 +492,8 @@ function handleEditMenuAction(action) {
 	if (document.dispatchEvent(event)) document.execCommand(action)
 }
 
+let cancelDeferredStartup
+
 onMounted(async () => {
 	try {
 		const listeners = await Promise.all([
@@ -508,17 +505,20 @@ onMounted(async () => {
 		handleError(error)
 	}
 
-	await useCheckDisableMouseover()
-
 	document.querySelector('body').addEventListener('click', handleClick)
 	document.querySelector('body').addEventListener('auxclick', handleAuxClick)
 	document.querySelector('body').addEventListener('contextmenu', handleContextMenu)
 	document.addEventListener('fullscreenchange', handleFullscreenChange)
 
-	checkUpdates()
+	cancelDeferredStartup = scheduleAfterFirstRender(() => {
+		deferredStartupReady.value = true
+		void useCheckDisableMouseover()
+		void checkUpdates()
+	})
 })
 
 onUnmounted(async () => {
+	cancelDeferredStartup?.()
 	document.querySelector('body').removeEventListener('click', handleClick)
 	document.querySelector('body').removeEventListener('auxclick', handleAuxClick)
 	document.querySelector('body').removeEventListener('contextmenu', handleContextMenu)
@@ -726,6 +726,36 @@ const QuickInstanceSwitcher = defineAsyncComponent(
 	() => import('@/components/ui/QuickInstanceSwitcher.vue'),
 )
 const SurveyPopup = defineAsyncComponent(() => import('@/components/ui/SurveyPopup.vue'))
+const ContentInstallModal = defineAsyncComponent(
+	() =>
+		import(
+			'@modrinth/ui/src/layouts/shared/content-tab/components/modals/ContentInstallModal.vue'
+		),
+)
+const ContentUpdaterModal = defineAsyncComponent(
+	() =>
+		import(
+			'@modrinth/ui/src/layouts/shared/content-tab/components/modals/content-updater-modal/index.vue'
+		),
+)
+const CreationFlowModal = defineAsyncComponent(
+	() => import('@modrinth/ui/src/components/flows/creation-flow-modal/index.vue'),
+)
+const ServerOnboardingModal = defineAsyncComponent(
+	() => import('@modrinth/ui/src/components/servers/onboarding/index.vue'),
+)
+const AddServerToInstanceModal = defineAsyncComponent(
+	() => import('@/components/ui/install_flow/AddServerToInstanceModal.vue'),
+)
+const InstallToPlayModal = defineAsyncComponent(
+	() => import('@/components/ui/modal/InstallToPlayModal.vue'),
+)
+const ModpackAlreadyInstalledModal = defineAsyncComponent(
+	() => import('@/components/ui/modal/ModpackAlreadyInstalledModal.vue'),
+)
+const UpdateToPlayModal = defineAsyncComponent(
+	() => import('@/components/ui/modal/UpdateToPlayModal.vue'),
+)
 
 async function setupApp() {
 	tags.initialize()
@@ -858,7 +888,7 @@ const {
 	onSuspensePending,
 	onSuspenseResolve,
 } = useRouteLoading({ stateInitialized, stateFailed })
-useSharedInstanceLockSync()
+useSharedInstanceLockSync(() => stateInitialized.value && deferredStartupReady.value)
 provideLoadingState(loading)
 
 traceStartupStep('Initialize backend state', () => initialize_state(appEventChannel))
@@ -889,7 +919,10 @@ queryClient.getQueryCache().subscribe((event) => {
 })
 
 watch(
-	() => stateInitialized.value && credentials.value?.session,
+	() =>
+		stateInitialized.value && deferredStartupReady.value
+			? credentials.value?.session
+			: undefined,
 	(session) => {
 		if (!session) return
 
@@ -1013,9 +1046,45 @@ const settingsActions = provideSettingsActions({
 	openInstanceDefaults: (tab) => appSettingsModal.value?.showInstanceDefaults(tab),
 })
 
+watch(modInstallModal, (modal) => {
+	if (modal) {
+		setContentInstallModal(modal)
+	}
+})
+
+watch(contentInstallModpackAlreadyInstalledModal, (modal) => {
+	if (modal) {
+		setContentInstallModpackAlreadyInstalledModal(modal)
+	}
+})
+
+watch(modpackAlreadyInstalledModal, (modal) => {
+	if (modal) {
+		setModpackAlreadyInstalledModal(modal)
+	}
+})
+
+watch(addServerToInstanceModal, (modal) => {
+	if (modal) {
+		setServerAddServerToInstanceModal(modal)
+	}
+})
+
 watch(incompatibilityWarningModal, (modal) => {
 	if (modal) {
 		setContentIncompatibilityWarningModal(modal)
+	}
+})
+
+watch(installToPlayModal, (modal) => {
+	if (modal) {
+		setServerInstallToPlayModal(modal)
+	}
+})
+
+watch(updateToPlayModal, (modal) => {
+	if (modal) {
+		setServerUpdateToPlayModal(modal)
 	}
 })
 
@@ -1422,9 +1491,9 @@ async function fetchIntercomToken() {
 }
 
 watch(
-	[stateInitialized, showAd, adConsentAvailable],
-	async ([ready, showAds, canManageConsent]) => {
-		if (!ready) return
+	[stateInitialized, deferredStartupReady, showAd, adConsentAvailable],
+	async ([ready, deferredReady, showAds, canManageConsent]) => {
+		if (!ready || !deferredReady) return
 
 		if (showAds) {
 			await init_ads_window(true)
@@ -1445,14 +1514,6 @@ onMounted(() => {
 	error.setErrorModal(errorModal.value)
 	error.setMinecraftAuthErrorModal(minecraftAuthErrorModal.value)
 	error.setMinecraftRequiredModal(minecraftRequiredModal.value)
-
-	setContentIncompatibilityWarningModal(incompatibilityWarningModal.value)
-	setContentInstallModal(modInstallModal.value)
-	setContentInstallModpackAlreadyInstalledModal(contentInstallModpackAlreadyInstalledModal.value)
-	setModpackAlreadyInstalledModal(modpackAlreadyInstalledModal.value)
-	setServerAddServerToInstanceModal(addServerToInstanceModal.value)
-	setServerInstallToPlayModal(installToPlayModal.value)
-	setServerUpdateToPlayModal(updateToPlayModal.value)
 })
 
 const sidebar = ref(null)

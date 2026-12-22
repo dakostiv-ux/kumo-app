@@ -44,6 +44,7 @@ async fn main() -> theseus::Result<()> {
 
     // Initialize state
     State::init("ModrinthApp".to_owned()).await?;
+    State::spawn_background_startup_tasks(State::get().await?);
 
     let worlds = get_recent_worlds(4, EnumSet::all()).await?;
     for world in worlds {

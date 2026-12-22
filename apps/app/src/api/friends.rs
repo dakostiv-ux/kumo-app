@@ -35,11 +35,16 @@ pub fn init<R: tauri::Runtime>() -> TauriPlugin<R> {
             friends_cloud::friends_cloud_sync_servers
         ])
         .setup(|app, _| {
-            let handle = app.clone();
+            let monitor_app = app.clone();
             tauri::async_runtime::spawn(async move {
-                friends_local::start_monitor_if_enabled(handle).await;
+                crate::wait_for_deferred_startup().await;
+                friends_local::start_monitor_if_enabled(monitor_app).await;
             });
-            friends_cloud::start(app.clone());
+            let cloud_app = app.clone();
+            tauri::async_runtime::spawn(async move {
+                crate::wait_for_deferred_startup().await;
+                friends_cloud::start(cloud_app);
+            });
             Ok(())
         })
         .build()

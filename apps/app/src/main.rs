@@ -7,12 +7,41 @@
 use native_dialog::{DialogBuilder, MessageLevel};
 use std::env;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::OnceLock;
 use tauri::{Listener, Manager};
 use tauri_plugin_fs::FsExt;
 use theseus::prelude::*;
 
 mod api;
 mod performance;
+
+/// Delay before background startup work begins after the main window appears.
+const DEFERRED_STARTUP_DELAY: std::time::Duration =
+    std::time::Duration::from_millis(500);
+
+static WINDOW_SHOWN_TX: OnceLock<tokio::sync::watch::Sender<bool>> =
+    OnceLock::new();
+
+fn window_shown_tx() -> &'static tokio::sync::watch::Sender<bool> {
+    WINDOW_SHOWN_TX.get_or_init(|| tokio::sync::watch::channel(false).0)
+}
+
+/// Waits until the frontend has shown the main window.
+pub(crate) async fn wait_for_window_shown() {
+    let mut receiver = window_shown_tx().subscribe();
+    while !*receiver.borrow() {
+        if receiver.changed().await.is_err() {
+            break;
+        }
+    }
+}
+
+/// Waits for the main window to become visible, then gives the webview a
+/// short grace period to paint before background work starts competing for I/O.
+pub(crate) async fn wait_for_deferred_startup() {
+    wait_for_window_shown().await;
+    tokio::time::sleep(DEFERRED_STARTUP_DELAY).await;
+}
 
 /// Folder under the OS data directory (e.g. %APPDATA% on Windows).
 const APP_DATA_DIR_NAME: &str = "KumoApp";
@@ -56,6 +85,7 @@ async fn initialize_state(
         .allow_directory(state.directories.instances_dir(), true)?;
 
     tauri::async_runtime::spawn(async {
+        wait_for_window_shown().await;
         tokio::time::sleep(std::time::Duration::from_secs(5)).await;
         if let Err(error) =
             theseus::minecraft_skins::prewarm_skin_previews().await
@@ -92,6 +122,7 @@ fn show_window(app: tauri::AppHandle) {
         }
     } else {
         let _ = win.set_focus();
+        window_shown_tx().send_replace(true);
     }
 }
 
@@ -343,6 +374,21 @@ fn main() {
                 .build(),
         )
         .setup(|app| {
+            // Heavy recovery, migrations, instance scanning, credential
+            // refresh, and background services run after the main window is
+            // shown so WebView2 rendering and the first paint stay fast.
+            tauri::async_runtime::spawn(async move {
+                wait_for_deferred_startup().await;
+                match State::get().await {
+                    Ok(state) => State::spawn_background_startup_tasks(state),
+                    Err(error) => {
+                        tracing::warn!(
+                            "Failed to start deferred background tasks: {error}"
+                        );
+                    }
+                }
+            });
+
             #[cfg(target_os = "macos")]
             {
                 let payload = macos::deep_link::get_or_init_payload(app);

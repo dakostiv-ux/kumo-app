@@ -1,7 +1,8 @@
-import { ref, watch, onMounted, type Ref, computed } from 'vue'
+import { computed, onMounted, onScopeDispose, ref, type Ref } from 'vue'
 import { invoke } from '@tauri-apps/api/core'
 import { openUrl } from '@tauri-apps/plugin-opener'
 
+import { scheduleAfterFirstRender } from '@/app/runtime/deferred-startup'
 import { isEcoModeActive } from '@/composables/use-performance-mode'
 
 export type UpdateChannel = 'stable' | 'beta'
@@ -104,10 +105,14 @@ export function useUpdateCheck() {
 		saveSettings(settings.value)
 	}
 
+	let cancelUpdateCheck: (() => void) | undefined
+
 	onMounted(() => {
-		// Check for updates on startup after a short delay
-		setTimeout(() => void checkForUpdates(), 3000)
+		// Defer the update check until the first render has settled.
+		cancelUpdateCheck = scheduleAfterFirstRender(() => void checkForUpdates())
 	})
+
+	onScopeDispose(() => cancelUpdateCheck?.())
 
 	return {
 		settings,

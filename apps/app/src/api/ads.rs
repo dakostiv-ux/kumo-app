@@ -307,6 +307,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
             // not reset the visibility state.
             let refresh_app = app.clone();
             tauri::async_runtime::spawn(async move {
+                crate::wait_for_deferred_startup().await;
                 loop {
                     let should_refresh = refresh_app
                         .state::<RwLock<AdsState>>()
@@ -365,6 +366,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
                 let app_handle = app.clone();
 
                 tauri::async_runtime::spawn(async move {
+                    crate::wait_for_deferred_startup().await;
                     loop {
                         sync_ads_occlusion(&app_handle).await;
 

@@ -165,6 +165,16 @@ impl State {
         state
             .startup_complete
             .store(true, std::sync::atomic::Ordering::Release);
+
+        Ok(())
+    }
+
+    /// Starts the heavy startup recovery, migrations, and background services.
+    ///
+    /// The desktop shell calls this after the main window has been shown so
+    /// disk, cache, and network initialization never delays the first paint.
+    pub fn spawn_background_startup_tasks(state: Arc<Self>) {
+        let copy_state = Arc::clone(&state);
         tokio::spawn(async move {
             const INITIAL_RETRY_DELAY: std::time::Duration =
                 std::time::Duration::from_secs(15);
@@ -172,8 +182,10 @@ impl State {
                 std::time::Duration::from_secs(15 * 60);
             let mut retry_delay = INITIAL_RETRY_DELAY;
             loop {
-                let pending = match content_store::migrate_instance_copies(state)
-                    .await
+                let pending = match content_store::migrate_instance_copies(
+                    &copy_state,
+                )
+                .await
                 {
                     Ok(pending) => pending,
                     Err(error) => {
@@ -191,6 +203,7 @@ impl State {
                 retry_delay = (retry_delay * 2).min(MAX_RETRY_DELAY);
             }
         });
+        let cleanup_state = Arc::clone(&state);
         tokio::spawn(async move {
             let mut interval =
                 tokio::time::interval(std::time::Duration::from_secs(600));
@@ -200,18 +213,23 @@ impl State {
             loop {
                 interval.tick().await;
                 if let Err(error) =
-                    crate::api::instance::synced_packs::migrate_store(state)
-                        .await
+                    crate::api::instance::synced_packs::migrate_store(
+                        &cleanup_state,
+                    )
+                    .await
                 {
                     tracing::warn!("Synced-pack migration deferred: {error}");
                 }
                 if let Err(error) =
-                    CachedEntry::purge_long_expired(&state.pool).await
+                    CachedEntry::purge_long_expired(&cleanup_state.pool)
+                        .await
                 {
                     tracing::warn!("Expired cache cleanup deferred: {error}");
                 }
-                if let Err(error) =
-                    state.content_store.cleanup(state, false).await
+                if let Err(error) = cleanup_state
+                    .content_store
+                    .cleanup(&cleanup_state, false)
+                    .await
                 {
                     tracing::debug!(
                         "Shared content cache cleanup deferred: {error}"
@@ -221,23 +239,22 @@ impl State {
         });
 
         tokio::task::spawn(async move {
-            // Heavy startup recovery and migrations run in the background so
-            // they never block the UI from becoming interactive.
             if let Err(error) = state.content_store.recover(None).await {
                 tracing::warn!("Content store recovery deferred: {error}");
             }
             if let Err(error) =
-                crate::install::recovery::recover_interrupted_jobs(state).await
+                crate::install::recovery::recover_interrupted_jobs(&state)
+                    .await
             {
                 tracing::warn!(
                     "Interrupted install job recovery deferred: {error}"
                 );
             }
-            if let Err(error) = content_store::migrate(state).await {
+            if let Err(error) = content_store::migrate(&state).await {
                 tracing::warn!("Content store migration deferred: {error}");
             }
 
-            crate::api::instance::start_game_locale_indexer(Arc::clone(state));
+            crate::api::instance::start_game_locale_indexer(Arc::clone(&state));
             instances::watcher::watch_instances_init(
                 &state.file_watcher,
                 &state.directories,
@@ -265,9 +282,13 @@ impl State {
                 tracing::error!("Error migrating legacy instance icons: {e}");
             }
 
+            let refresh_state = Arc::clone(&state);
             tokio::spawn(async move {
                 if let Err(error) =
-                    crate::launcher::refresh_installed_version_info(state).await
+                    crate::launcher::refresh_installed_version_info(
+                        &refresh_state,
+                    )
+                    .await
                 {
                     tracing::error!("Failed to refresh version info: {error}");
                 }
@@ -279,7 +300,7 @@ impl State {
                     &state.pool,
                     &state.process_manager,
                 ),
-                refresh_all_instances(state),
+                refresh_all_instances(&state),
                 Settings::migrate(&state.pool),
                 ModrinthCredentials::refresh_all(
                     &state.pool,
@@ -300,10 +321,8 @@ impl State {
                     &state.process_manager,
                 )
                 .await;
-            let _ = FriendsSocket::socket_loop(Arc::clone(state)).await;
+            let _ = FriendsSocket::socket_loop(Arc::clone(&state)).await;
         });
-
-        Ok(())
     }
 
     /// Get the current launcher state, waiting for initialization.

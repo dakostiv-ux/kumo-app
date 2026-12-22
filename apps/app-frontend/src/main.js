@@ -7,6 +7,7 @@ import { createApp } from 'vue'
 
 import '@/composables/use-accent-color'
 import App from '@/App.vue'
+import { scheduleAfterFirstRender } from '@/app/runtime/deferred-startup'
 import { overlayScrollbarsDirective } from '@/directives/overlayScrollbars'
 import { debugStartup, traceStartupStep } from '@/helpers/startup-debug'
 import i18nPlugin from '@/plugins/i18n'
@@ -15,11 +16,6 @@ import router from '@/routes'
 
 debugStartup('Frontend entry module evaluated')
 const app = createApp(App)
-
-focusManager.setEventListener((setFocused) => {
-	const unlisten = getCurrentWindow().onFocusChanged(({ payload }) => setFocused(payload))
-	return () => void unlisten.then((stop) => stop())
-})
 
 app.use(VueQueryPlugin)
 app.use(router)
@@ -42,6 +38,12 @@ async function mount() {
 	debugStartup('Vue mount started')
 	app.mount('#app')
 	debugStartup('Vue mount completed')
+	scheduleAfterFirstRender(() => {
+		focusManager.setEventListener((setFocused) => {
+			const unlisten = getCurrentWindow().onFocusChanged(({ payload }) => setFocused(payload))
+			return () => void unlisten.then((stop) => stop())
+		})
+	})
 }
 
 void mount()

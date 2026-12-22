@@ -393,10 +393,11 @@ opt-level = 3
 [profile.dev.package.sqlx-macros]
 opt-level = 3
 
-# Optimize for speed and reduce size on release builds
+# Optimize for startup performance and reduce binary size on release builds
 [profile.release]
-opt-level = "s"  # Optimize for binary size
-strip = true  # Remove debug symbols
+opt-level = 3  # Optimize for speed
+codegen-units = 16  # Parallel codegen keeps release builds fast
+strip = "symbols"  # Remove debug symbols
 lto = true  # Enables link to optimizations
 panic = "abort"  # Strip expensive panic clean-up logic
 
