@@ -341,8 +341,10 @@ fn reqwest_client_builder_with_timeout() -> reqwest::ClientBuilder {
 
 fn reqwest_client_builder() -> reqwest::ClientBuilder {
     reqwest::Client::builder()
-        .connect_timeout(Duration::from_secs(15))
+        .connect_timeout(Duration::from_secs(30))
+        .timeout(Duration::from_secs(30))
         .tcp_keepalive(Some(Duration::from_secs(10)))
+        .pool_idle_timeout(Some(Duration::from_secs(90)))
         .user_agent(crate::launcher_user_agent())
 }
 

@@ -69,7 +69,13 @@ export default defineNuxtConfig({
 				{
 					rel: 'icon',
 					type: 'image/svg+xml',
-					href: '/favicon.svg',
+					href: '/favicon.svg?v=5',
+				},
+				{
+					rel: 'icon',
+					type: 'image/png',
+					sizes: '2048x2048',
+					href: '/icon-2k.png?v=5',
 				},
 				{
 					rel: 'icon',

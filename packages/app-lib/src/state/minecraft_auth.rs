@@ -1179,8 +1179,9 @@ async fn oauth_token(
     query.insert("redirect_uri", AUTH_REPLY_URL);
     query.insert("scope", REQUESTED_SCOPE);
 
-    let res = auth_retry(|| {
-        INSECURE_REQWEST_CLIENT
+    let res = auth_retry(|client_override| {
+        let client = client_override.unwrap_or(&INSECURE_REQWEST_CLIENT);
+        client
             .post("https://login.live.com/oauth20_token.srf")
             .header("Accept", "application/json")
             .form(&query)
@@ -1227,8 +1228,9 @@ async fn oauth_refresh(
     query.insert("redirect_uri", AUTH_REPLY_URL);
     query.insert("scope", REQUESTED_SCOPE);
 
-    let res = auth_retry(|| {
-        INSECURE_REQWEST_CLIENT
+    let res = auth_retry(|client_override| {
+        let client = client_override.unwrap_or(&INSECURE_REQWEST_CLIENT);
+        client
             .post("https://login.live.com/oauth20_token.srf")
             .header("Accept", "application/json")
             .form(&query)
@@ -1372,8 +1374,9 @@ async fn minecraft_token(
 
     let token = token.token;
 
-    let res = auth_retry(|| {
-        INSECURE_REQWEST_CLIENT
+    let res = auth_retry(|client_override| {
+        let client = client_override.unwrap_or(&INSECURE_REQWEST_CLIENT);
+        client
             .post("https://api.minecraftservices.com/launcher/login")
             .header("Accept", "application/json")
             .header("User-Agent", MINECRAFT_SERVICES_USER_AGENT)
@@ -1598,15 +1601,16 @@ impl Deref for MaybeOnlineMinecraftProfile<'_> {
 async fn minecraft_profile(
     token: &str,
 ) -> Result<MinecraftProfile, MinecraftAuthenticationError> {
-    let res = auth_retry(|| {
-        INSECURE_REQWEST_CLIENT
+    let res = auth_retry(|client_override| {
+        let client = client_override.unwrap_or(&INSECURE_REQWEST_CLIENT);
+        client
             .get("https://api.minecraftservices.com/minecraft/profile")
             .header("Accept", "application/json")
             .header("User-Agent", MINECRAFT_SERVICES_USER_AGENT)
             .bearer_auth(token)
             // Profiles may be refreshed periodically in response to user actions,
             // so we want each refresh to be fast
-            .timeout(std::time::Duration::from_secs(10))
+            .timeout(std::time::Duration::from_secs(30))
             .send()
     })
     .await
@@ -1650,8 +1654,9 @@ struct MinecraftEntitlements {}
 async fn minecraft_entitlements(
     token: &str,
 ) -> Result<MinecraftEntitlements, MinecraftAuthenticationError> {
-    let res = auth_retry(|| {
-		INSECURE_REQWEST_CLIENT
+    let res = auth_retry(|client_override| {
+		let client = client_override.unwrap_or(&INSECURE_REQWEST_CLIENT);
+		client
 			.get(format!("https://api.minecraftservices.com/entitlements/license?requestId={}", Uuid::new_v4()))
 			.header("Accept", "application/json")
 			.header("User-Agent", MINECRAFT_SERVICES_USER_AGENT)
@@ -1680,17 +1685,20 @@ async fn minecraft_entitlements(
 
 // auth utils
 #[tracing::instrument(skip(reqwest_request))]
-async fn auth_retry<F>(
-    reqwest_request: impl Fn() -> F,
+async fn auth_retry<F, Fut>(
+    mut reqwest_request: F,
 ) -> Result<reqwest::Response, reqwest::Error>
 where
-    F: Future<Output = Result<Response, reqwest::Error>>,
+    F: FnMut(Option<&reqwest::Client>) -> Fut,
+    Fut: Future<Output = Result<Response, reqwest::Error>>,
 {
-    const RETRY_COUNT: usize = 5; // Does command 9 times
+    const RETRY_COUNT: usize = 3;
     const RETRY_WAIT: std::time::Duration =
-        std::time::Duration::from_millis(250);
+        std::time::Duration::from_secs(1);
 
-    let mut resp = reqwest_request().await;
+    let mut client_override: Option<reqwest::Client> = None;
+    let mut resp = reqwest_request(client_override.as_ref()).await;
+
     for i in 0..RETRY_COUNT {
         match &resp {
             Ok(_) => {
@@ -1699,14 +1707,42 @@ where
             Err(err) => {
                 if err.is_connect() || err.is_timeout() {
                     if i < RETRY_COUNT - 1 {
-                        tracing::debug!(
-                            "Request failed with connect error, retrying...",
+                        tracing::warn!(
+                            "Request failed with connect error/timeout ({err}), retrying (attempt {}/{}) after 1s...",
+                            i + 1,
+                            RETRY_COUNT
                         );
+
+                        if let Some(url) = err.url() {
+                            if let Some(domain) = url.domain() {
+                                let port = url.port_or_known_default().unwrap_or(443);
+                                let host_port = format!("{}:{}", domain, port);
+                                if let Ok(mut addrs) = std::net::ToSocketAddrs::to_socket_addrs(&host_port) {
+                                    if let Some(v4_addr) = addrs.find(|addr| addr.is_ipv4()) {
+                                        tracing::info!("IPv4 fallback: resolving {} to IP {} for retry", domain, v4_addr);
+                                        if let Ok(client) = reqwest::Client::builder()
+                                            .connect_timeout(std::time::Duration::from_secs(30))
+                                            .timeout(std::time::Duration::from_secs(30))
+                                            .tcp_keepalive(Some(std::time::Duration::from_secs(10)))
+                                            .pool_idle_timeout(Some(std::time::Duration::from_secs(90)))
+                                            .user_agent(crate::launcher_user_agent())
+                                            .resolve(domain, v4_addr)
+                                            .build()
+                                        {
+                                            client_override = Some(client);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         tokio::time::sleep(RETRY_WAIT).await;
-                        resp = reqwest_request().await;
+                        resp = reqwest_request(client_override.as_ref()).await;
                     } else {
                         break;
                     }
+                } else {
+                    break;
                 }
             }
         }
@@ -1794,8 +1830,9 @@ async fn send_signed_request<T: DeserializeOwned>(
 
     let signature = BASE64_STANDARD.encode(&sig_buffer);
 
-    let res = auth_retry(|| {
-        let mut request = INSECURE_REQWEST_CLIENT
+    let res = auth_retry(|client_override| {
+        let client = client_override.unwrap_or(&INSECURE_REQWEST_CLIENT);
+        let mut request = client
             .post(url)
             .header("Content-Type", "application/json; charset=utf-8")
             .header("Accept", "application/json")

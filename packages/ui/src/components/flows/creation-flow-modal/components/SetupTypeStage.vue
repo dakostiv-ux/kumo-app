@@ -119,7 +119,7 @@
 					v-if="ctx.flowType === 'server-onboarding' || ctx.flowType === 'reset-server'"
 					v-tooltip="ctx.finishDisabled.value ? ctx.finishDisabledTooltip.value : undefined"
 					:disabled="ctx.navigating.value || ctx.finishDisabled.value"
-					:icon="AnvilIcon"
+					:icon="BoxImportIcon"
 					:title="formatMessage(curseforgeMessages.title)"
 					:description="formatMessage(curseforgeMessages.description)"
 					@click="ctx.setSetupType('curseforge')"
@@ -138,7 +138,6 @@
 
 <script setup lang="ts">
 import {
-	AnvilIcon,
 	BoxesIcon,
 	BoxIcon,
 	BoxImportIcon,
