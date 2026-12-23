@@ -345,6 +345,7 @@ fn reqwest_client_builder() -> reqwest::ClientBuilder {
         .timeout(Duration::from_secs(30))
         .tcp_keepalive(Some(Duration::from_secs(10)))
         .pool_idle_timeout(Some(Duration::from_secs(90)))
+        .local_address(std::net::IpAddr::V4(std::net::Ipv4Addr::UNSPECIFIED))
         .user_agent(crate::launcher_user_agent())
 }
 

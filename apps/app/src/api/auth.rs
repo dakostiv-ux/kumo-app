@@ -100,7 +100,12 @@ async fn sign_in<R: Runtime>(
     let start = Utc::now();
 
     if let Some(window) = app.get_webview_window("signin") {
-        window.close()?;
+        let _ = window.close();
+        tokio::time::sleep(std::time::Duration::from_millis(150)).await;
+        if let Some(existing) = app.get_webview_window("signin") {
+            let _ = existing.destroy();
+            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+        }
     }
 
     let window = tauri::WebviewWindowBuilder::new(
