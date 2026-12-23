@@ -213,11 +213,11 @@ impl ModrinthCredentials {
 }
 
 pub const fn get_login_url() -> &'static str {
-    concat!(env!("MODRINTH_URL"), "auth/sign-in")
+    "https://kumo-omega.vercel.app/auth/sign-in"
 }
 
 pub const fn get_signup_url() -> &'static str {
-    concat!(env!("MODRINTH_URL"), "auth/sign-up")
+    "https://kumo-omega.vercel.app/auth/sign-up"
 }
 
 pub async fn finish_login_flow(

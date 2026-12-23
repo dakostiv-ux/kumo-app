@@ -64,18 +64,18 @@ export default defineNuxtConfig({
 				{
 					rel: 'icon',
 					type: 'image/x-icon',
-					href: '/favicon.ico?v=13',
+					href: '/favicon.ico?v=14',
 				},
 				{
 					rel: 'icon',
 					type: 'image/svg+xml',
-					href: '/favicon.svg?v=13',
+					href: '/favicon.svg?v=14',
 				},
 				{
 					rel: 'icon',
 					type: 'image/png',
 					sizes: '32x32',
-					href: '/favicon.png?v=13',
+					href: '/favicon.png?v=14',
 				},
 				{
 					rel: 'apple-touch-icon',
