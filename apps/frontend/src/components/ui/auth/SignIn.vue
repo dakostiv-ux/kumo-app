@@ -273,6 +273,7 @@ import LauncherOpening from '@/components/ui/auth/LauncherOpening.vue'
 import OpeningAuthProvider from '@/components/ui/auth/OpeningAuthProvider.vue'
 import PasswordSignInForm from '@/components/ui/auth/PasswordSignInForm.vue'
 import TwoFactorAuthCodeInput from '@/components/ui/auth/TwoFactorAuthCodeInput.vue'
+import { useKumoSession } from '@/composables/kumo-auth.ts'
 import { useLastSignInAuthMethod } from '@/composables/accounts.ts'
 import { getAuthUrl } from '@/composables/auth.ts'
 import { isAuthEmbedded, useAuthNavigation } from '@/composables/auth-modal.ts'
@@ -373,22 +374,23 @@ function providerAuthUrl(provider: string, includeAppSession = false) {
 	return getAuthUrl(provider, redirectTarget, includeAppSession, challenge)
 }
 
-const onOAuthProviderClick = (provider: OAuthProviderId, event: MouseEvent) => {
-	const url = providerAuthUrl(provider, requestsAppSession.value)
-	if (!url) {
-		event.preventDefault()
-		return
+const onOAuthProviderClick = async (provider: OAuthProviderId, event: MouseEvent) => {
+	event.preventDefault()
+	const { supabase } = useKumoSession()
+	if (!supabase) return
+	const port = routeQuery.value.port || route.query.port
+	if (port) {
+		localStorage.setItem('kumo-launcher-port', String(port))
 	}
-	beginProviderHandoff(provider, event, url, {
-		skip: Boolean(routeQuery.value.launcher || requestsAppSession.value),
-		prepare() {
-			const account = reauthAccount.value
-			if (!account || !import.meta.client) {
-				return
-			}
-			window.sessionStorage.setItem(LAUNCHER_REAUTH_ACCOUNT_STORAGE_KEY, account.id)
+	const { error: oauthError } = await supabase.auth.signInWithOAuth({
+		provider: provider as any,
+		options: {
+			redirectTo: window.location.origin + '/auth/callback',
 		},
 	})
+	if (oauthError) {
+		console.error('OAuth error:', oauthError)
+	}
 }
 
 const { formatMessage } = useVIntl()

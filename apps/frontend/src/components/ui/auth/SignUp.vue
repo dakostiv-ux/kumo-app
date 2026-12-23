@@ -168,6 +168,7 @@ import type { LocationQuery } from 'vue-router'
 
 import AuthCard from '@/components/ui/auth/AuthCard.vue'
 import OpeningAuthProvider from '@/components/ui/auth/OpeningAuthProvider.vue'
+import { useKumoSession } from '@/composables/kumo-auth.ts'
 import { getAuthUrl } from '@/composables/auth.ts'
 import { isAuthEmbedded, useAuthNavigation } from '@/composables/auth-modal.ts'
 import { useProviderOpening } from '@/composables/external-auth.ts'
@@ -216,15 +217,23 @@ function providerAuthUrl(provider: string) {
 	return getAuthUrl(provider, redirectTarget, requestsAppSession.value, challenge)
 }
 
-const onOAuthProviderClick = (provider: OAuthProviderId, event: MouseEvent) => {
-	const url = providerAuthUrl(provider)
-	if (!url) {
-		event.preventDefault()
-		return
+const onOAuthProviderClick = async (provider: OAuthProviderId, event: MouseEvent) => {
+	event.preventDefault()
+	const { supabase } = useKumoSession()
+	if (!supabase) return
+	const port = routeQuery.port || route.query.port
+	if (port) {
+		localStorage.setItem('kumo-launcher-port', String(port))
 	}
-	beginProviderHandoff(provider, event, url, {
-		skip: Boolean(routeQuery.launcher || requestsAppSession.value),
+	const { error: oauthError } = await supabase.auth.signInWithOAuth({
+		provider: provider as any,
+		options: {
+			redirectTo: window.location.origin + '/auth/callback',
+		},
 	})
+	if (oauthError) {
+		console.error('OAuth error:', oauthError)
+	}
 }
 
 const { formatMessage } = useVIntl()

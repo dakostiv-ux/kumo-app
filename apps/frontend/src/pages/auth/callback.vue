@@ -139,9 +139,25 @@ function hashParams(): URLSearchParams {
 	return new URLSearchParams(window.location.hash.replace(/^#/, ''))
 }
 
-function finish() {
+async function finish() {
+	if (!supabase) {
+		addNotification({ type: 'info', title: formatMessage(messages.done) })
+		await navigateTo('/')
+		return
+	}
+	const { data: sessionData } = await supabase.auth.getSession()
+	const token = sessionData.session?.access_token ?? ''
+	const portStr = localStorage.getItem('kumo-launcher-port') || route.query.port
+	if (portStr) {
+		localStorage.removeItem('kumo-launcher-port')
+		const port = Number(portStr)
+		if (port > 0 && port < 65536) {
+			window.location.href = `http://127.0.0.1:${port}/callback?code=${encodeURIComponent(token)}`
+			return
+		}
+	}
 	addNotification({ type: 'info', title: formatMessage(messages.done) })
-	void navigateTo('/')
+	await navigateTo('/')
 }
 
 async function savePassword() {

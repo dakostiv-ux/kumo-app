@@ -606,11 +606,15 @@ async function oauth(providerId: string) {
 		error.value = formatMessage(messages.notConfigured)
 		return
 	}
+	const port = authRoute.query.port || route.query.port
+	if (port) {
+		localStorage.setItem('kumo-launcher-port', String(port))
+	}
 	loading.value = true
 	try {
 		const { error: oauthError } = await supabase.auth.signInWithOAuth({
 			provider: providerId as any,
-			options: { redirectTo: kumoCallbackUrl() },
+			options: { redirectTo: window.location.origin + '/auth/callback' },
 		})
 		if (oauthError) {
 			error.value = mapAuthError(oauthError)
