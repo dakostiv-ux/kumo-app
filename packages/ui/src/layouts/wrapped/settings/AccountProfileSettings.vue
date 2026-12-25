@@ -52,7 +52,15 @@
 					{{ formatMessage(messages.profilePicture) }}
 				</h2>
 				<div class="flex items-center gap-4">
-					<Avatar :src="displayedAvatarUrl" size="md" circle :alt="auth.user.value.username" />
+					<slot name="avatar" :src="displayedAvatarUrl" :alt="auth.user.value.username">
+						<Avatar
+							:src="displayedAvatarUrl"
+							size="md"
+							circle
+							:alt="auth.user.value.username"
+							referrerpolicy="no-referrer"
+						/>
+					</slot>
 					<div class="flex flex-col gap-2">
 						<FileButton
 							:disabled="!globals?.max_user_icon_size || avatarSaving"

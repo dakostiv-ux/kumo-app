@@ -5,7 +5,7 @@ import { config } from '@/config'
 import type { ModrinthCredentials } from '@/helpers/mr_auth'
 import { get as getStoredCredentials } from '@/helpers/mr_auth'
 
-import { isSupabaseJwt, resolveKumoAvatar, userFromCredentials } from './kumo-credentials'
+import { isSupabaseJwt, userFromCredentials } from './kumo-credentials'
 
 const PROFILE_COLUMNS = 'id,username,minecraft_username,avatar_url,created_at'
 const FRIENDSHIP_COLUMNS = 'id,user_id,friend_id,status,created_at'
@@ -308,11 +308,19 @@ export async function ensureKumoProfile(
 	const supabase = await ensureSessionWithCredentials(credentials)
 	const existing = await fetchKumoProfile(credentials.user_id, credentials.session)
 	const fallback = userFromCredentials(credentials)
+	const authUser = await supabase.auth.getUser(credentials.session).then(
+		({ data }) => data.user,
+		() => null,
+	)
+	const metadata = authUser?.user_metadata
+	const metadataAvatar = [metadata?.avatar_url, metadata?.picture].find(
+		(value): value is string => typeof value === 'string' && value.trim().length > 0,
+	)
 	const username = existing?.username?.trim() || fallback.username
 	const body = {
 		id: credentials.user_id,
 		username,
-		avatar_url: existing?.avatar_url ?? credentials.avatar_url ?? null,
+		avatar_url: metadataAvatar?.trim() || fallback.avatar_url?.trim() || existing?.avatar_url || null,
 	}
 	const { data, error } = await supabase
 		.from('profiles')
@@ -334,12 +342,12 @@ export async function hydrateKumoUser(
 	try {
 		const profile = await ensureKumoProfile(credentials)
 		const user = profile ? kumoUserFromProfile(profile, fallback) : fallback
-		return { ...user, avatar_url: await resolveKumoAvatar(user.avatar_url) }
+		return user
 	} catch (error) {
 		if ((error as JwtExpiredError)?.isJwtExpired || (error as Error).message.includes('JWT expired')) {
 			throw error
 		}
-		return { ...fallback, avatar_url: await resolveKumoAvatar(fallback.avatar_url) }
+		return fallback
 	}
 }
 

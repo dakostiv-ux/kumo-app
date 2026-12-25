@@ -154,7 +154,7 @@ export async function saveKumoProfile(
 			.eq('id', profileUser.id)
 			.maybeSingle()
 		const row = existing as KumoProfileRow | null
-		const avatarUrl = row ? row.avatar_url : base.avatarUrl || null
+		const avatarUrl = base.avatarUrl || row?.avatar_url || null
 
 		const runUpsert = (payload: {
 			id: string

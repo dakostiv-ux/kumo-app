@@ -18,6 +18,7 @@ const source = computed(() => (!failed.value && props.src?.trim()) || STEVE_HEAD
 <template>
 	<img
 		:src="source"
+		referrerpolicy="no-referrer"
 		:alt="alt"
 		:style="{ width: size, height: size }"
 		class="shrink-0 bg-surface-4 object-cover"

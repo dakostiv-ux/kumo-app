@@ -6,13 +6,18 @@
 		:get-authenticated-user="getAuthenticatedUser"
 		:change-username="openUsernameSettings"
 		@profile-link-click="handleProfileLinkClick"
-	/>
+	>
+		<template #avatar="{ src, alt }">
+			<KumoAvatar :src="src" :alt="alt" size="6rem" circle />
+		</template>
+	</AccountProfileSettings>
 </template>
 
 <script setup lang="ts">
 import type { Labrinth } from '@modrinth/api-client'
 import { AccountProfileSettings, injectAuth, injectPageContext } from '@modrinth/ui'
 
+import KumoAvatar from '@/components/ui/KumoAvatar.vue'
 import { config } from '@/config'
 import { injectAppSettingsModal } from '@/features/settings/app-settings-modal/context'
 import {

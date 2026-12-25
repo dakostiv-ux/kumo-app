@@ -5,31 +5,6 @@ import type { ModrinthCredentials } from '@/helpers/mr_auth'
 const SUPABASE_JWT_PREFIX = 'eyJ'
 export const STEVE_HEAD = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAwElEQVR4nGM0VhH8z8DAwMDDxgKi4ODLrz8MP379YWD6+OU7XABZEqSBg42FgYWdjZUhw96CQUJMlIGFi5fhz7fPDN9//mb4+PEDw8xDJxkYZyd7/ufnF2DgZGcF6wZJwgBIERNIMrR3GcP8I9pwnStOG4DFQHJwE0DgwLnrYNrBSBNhwtdv3xievnnKMH/zdgZeJlYwnrF6I1js2YcPDCws7P8Z3n7+zfDzxy+GS49vg2l2DjaGT19/M/BxszIAAPg3V9LYwx5AAAAAElFTkSuQmCC'
 
-const avatarChecks = new Map<string, Promise<string>>()
-
-export function resolveKumoAvatar(url?: string | null): Promise<string> {
-	const source = url?.trim()
-	if (!source) return Promise.resolve(STEVE_HEAD)
-	let check = avatarChecks.get(source)
-	if (!check) {
-		check = new Promise<string>((resolve) => {
-			const image = new Image()
-			const finish = (result: string) => {
-				window.clearTimeout(timer)
-				image.onload = null
-				image.onerror = null
-				resolve(result)
-			}
-			const timer = window.setTimeout(() => finish(STEVE_HEAD), 3000)
-			image.onload = () => finish(source)
-			image.onerror = () => finish(STEVE_HEAD)
-			image.src = source
-		})
-		avatarChecks.set(source, check)
-	}
-	return check
-}
-
 export function isSupabaseJwt(token: string | null | undefined): boolean {
 	return typeof token === 'string' && token.startsWith(SUPABASE_JWT_PREFIX)
 }

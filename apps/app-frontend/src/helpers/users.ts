@@ -1,7 +1,7 @@
 import type { Labrinth } from '@modrinth/api-client'
 import { invoke } from '@tauri-apps/api/core'
 
-import { isSupabaseJwt, resolveKumoAvatar, userFromCredentials } from '@/app/runtime/kumo-credentials'
+import { isSupabaseJwt, userFromCredentials } from '@/app/runtime/kumo-credentials'
 import {
 	asV3User,
 	fetchKumoProfile,
@@ -95,7 +95,7 @@ export async function get_user_profile(userId: string): Promise<Labrinth.Users.v
 				profile,
 				ownAccount ? userFromCredentials(credentials) : undefined,
 			)
-			return { ...user, avatar_url: await resolveKumoAvatar(user.avatar_url) }
+			return user
 		}
 		if (ownAccount) {
 			const hydrated = await hydrateKumoUser(credentials)
@@ -111,7 +111,7 @@ export async function get_user_profile(userId: string): Promise<Labrinth.Users.v
 	const profile = await fetchKumoProfile(userId, null)
 	if (profile) {
 		const user = kumoProfileToUser(profile)
-		return { ...user, avatar_url: await resolveKumoAvatar(user.avatar_url) }
+		return user
 	}
 	throw new Error(`Kumo user "${userId}" was not found`)
 }
