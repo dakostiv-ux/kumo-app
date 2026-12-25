@@ -159,6 +159,25 @@ export async function getKumoCredentials(): Promise<ModrinthCredentials | null> 
 	}
 }
 
+export async function findKumoProfileByExactUsername(
+	username: string,
+	token?: string | null,
+): Promise<KumoProfileRow | null> {
+	const value = username.trim()
+	if (!value) return null
+	const supabase = await ensureSupabaseSession(token)
+	const pattern = value.replace(/[\\%_]/g, '\\$&')
+	const { data, error } = await supabase
+		.from('profiles')
+		.select(PROFILE_COLUMNS)
+		.ilike('username', pattern)
+		.limit(20)
+	if (error) throw new Error(error.message)
+	return ((data as KumoProfileRow[] | null) ?? []).find(
+		(profile) => profile.username.toLowerCase() === value.toLowerCase(),
+	) ?? null
+}
+
 export async function fetchKumoProfile(
 	identifier: string,
 	token?: string | null,

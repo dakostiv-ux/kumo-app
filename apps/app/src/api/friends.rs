@@ -12,6 +12,8 @@ pub fn init<R: tauri::Runtime>() -> TauriPlugin<R> {
             remove_friend,
             friends_local::local_friends_list,
             friends_local::local_friend_add,
+            friends_local::lookup_minecraft_player,
+            friends_local::local_friend_upsert_kumo,
             friends_local::local_friend_remove,
             friends_local::local_friend_update,
             friends_local::local_server_add,

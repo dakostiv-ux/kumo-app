@@ -759,7 +759,7 @@
     "message": "Запускаємо гру…"
   },
   "app.friends-page.empty-text": {
-    "message": "Додайте нікнейм — радар просканує ваші збірки та популярні сервери й одразу знайде друга."
+    "message": "Додайте нікнейм — радар перевірить сервери, збережені у ваших інстансах."
   },
   "app.friends-page.empty-title": {
     "message": "Тут з’являться ваші друзі"
@@ -821,11 +821,14 @@
   "app.friends-page.pin": {
     "message": "Закріпити вгорі"
   },
+  "app.friends-page.player-not-found": {
+    "message": "Гравця з таким нікнеймом не існує"
+  },
   "app.friends-page.playing-via-kumo": {
     "message": "Грає через Kumo app"
   },
   "app.friends-page.radar-label": {
-    "message": "Авторадар: {count} серверів"
+    "message": "Авторадар: проскановано {count}, відповіли {responded}"
   },
   "app.friends-page.radar-updated": {
     "message": "оновлено {time}"
@@ -835,6 +838,9 @@
   },
   "app.friends-page.remove": {
     "message": "Видалити друга"
+  },
+  "app.friends-page.search-failed": {
+    "message": "Не вдалося перевірити гравця. Спробуйте ще раз."
   },
   "app.friends-page.search-empty": {
     "message": "Гравців не знайдено"

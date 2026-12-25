@@ -833,6 +833,35 @@ pub async fn desync_server(
     Ok(())
 }
 
+pub async fn list_instance_server_addresses()
+-> crate::Result<Vec<(String, String)>> {
+    let state = State::get().await?;
+    let instances = crate::api::instance::list().await?;
+    let mut servers = Vec::new();
+    for instance in instances {
+        let path = instance_dir(&instance, &state).join(SERVERS_FILE);
+        match read_servers(&path).await {
+            Ok(entries) => {
+                for entry in entries {
+                    let address = server_address(&entry);
+                    let name = entry
+                        .get::<_, &str>("name")
+                        .unwrap_or_default()
+                        .to_string();
+                    if !address.trim().is_empty() {
+                        servers.push((name, address));
+                    }
+                }
+            }
+            Err(error) => tracing::warn!(
+                "Could not read server list {}: {error}",
+                path.display()
+            ),
+        }
+    }
+    Ok(servers)
+}
+
 pub async fn list_synced_servers() -> crate::Result<Vec<SyncedServer>> {
     let state = State::get().await?;
     let _guard = state.synced_options.lock().await;

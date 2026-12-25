@@ -1,7 +1,4 @@
-//! Local friends with a premium radar: scans servers from every instance
-//! (synced servers.dat list), the saved list and a built-in catalogue of
-//! popular Java/Bedrock servers in parallel, resolves skins, joins servers
-//! and raises Windows notifications when a friend comes online.
+//! Local friends and live server status scanning for each game profile.
 
 use std::collections::{HashMap, HashSet};
 use std::process::Stdio;
@@ -43,16 +40,6 @@ fn active_tunnels()
     ACTIVE_TUNNELS.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
-const POPULAR_SERVERS: &[(&str, &str, &str)] = &[
-    ("Hypixel", "mc.hypixel.net", "java"),
-    ("The Hive", "play.hivemc.com", "java"),
-    ("CubeCraft", "play.cubecraft.net", "java"),
-    ("Wynncraft", "play.wynncraft.com", "java"),
-    ("Purple Prison", "play.purpleprison.net", "java"),
-    ("2b2t", "2b2t.org", "java"),
-    ("Minehut", "minehut.com", "java"),
-];
-
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LocalFriend {
@@ -64,6 +51,14 @@ pub struct LocalFriend {
     pub note: String,
     #[serde(default)]
     pub pinned: bool,
+    #[serde(default)]
+    pub source: Option<String>,
+    #[serde(default)]
+    pub avatar_url: Option<String>,
+    #[serde(default)]
+    pub minecraft_name: Option<String>,
+    #[serde(default)]
+    pub kumo_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -126,6 +121,7 @@ pub struct RadarFriend {
 pub struct RadarResult {
     pub friends: Vec<RadarFriend>,
     pub server_count: usize,
+    pub responded_count: usize,
     pub scanned_at: i64,
 }
 
@@ -388,15 +384,23 @@ async fn scan_target(target: Target) -> Option<ScanHit> {
 }
 
 async fn collect_targets(file: &FriendsFile) -> Vec<Target> {
-    let mut targets: Vec<Target> =
-        Vec::with_capacity(POPULAR_SERVERS.len() + file.servers.len());
-    let mut seen: HashSet<String> = HashSet::with_capacity(targets.capacity());
-
+    let mut targets = Vec::new();
+    let mut seen = HashSet::new();
     let mut push = |name: String, address: String, platform: String| {
-        let key = format!("{}|{}", address.to_lowercase(), platform);
+        let address = address.trim().to_string();
+        if address.is_empty() {
+            return;
+        }
+        let (host, port) = split_address(&address, 25565);
+        let key = format!("{}:{port}", host.to_ascii_lowercase());
         if !seen.insert(key) {
             return;
         }
+        let name = if name.trim().is_empty() {
+            address.clone()
+        } else {
+            name
+        };
         targets.push(Target {
             name,
             address,
@@ -404,13 +408,14 @@ async fn collect_targets(file: &FriendsFile) -> Vec<Target> {
         });
     };
 
-    for (name, address, platform) in POPULAR_SERVERS {
-        push(name.to_string(), address.to_string(), platform.to_string());
-    }
-
-    if let Ok(servers) = theseus::instance::list_synced_servers().await {
-        for server in servers {
-            push(server.name, server.address, "auto".to_string());
+    match theseus::instance::list_instance_server_addresses().await {
+        Ok(servers) => {
+            for (name, address) in servers {
+                push(name, address, "java".to_string());
+            }
+        }
+        Err(error) => {
+            tracing::warn!("Could not collect instance servers: {error}")
         }
     }
 
@@ -440,7 +445,8 @@ async fn radar_scan() -> RadarResult {
     let friend_snapshot = file.friends;
 
     let mut set: JoinSet<Option<ScanHit>> = JoinSet::new();
-    for target in targets {
+    let mut targets = targets.into_iter();
+    for target in targets.by_ref().take(32) {
         set.spawn(async move { scan_target(target).await });
     }
 
@@ -448,6 +454,9 @@ async fn radar_scan() -> RadarResult {
     while let Some(result) = set.join_next().await {
         if let Ok(Some(hit)) = result {
             hits.push(hit);
+        }
+        if let Some(target) = targets.next() {
+            set.spawn(async move { scan_target(target).await });
         }
     }
 
@@ -459,6 +468,8 @@ async fn radar_scan() -> RadarResult {
 
     for friend in friend_snapshot {
         let key = friend.name.to_lowercase();
+        let minecraft_name =
+            friend.minecraft_name.as_deref().unwrap_or(&friend.name);
         let presence = cloud.get(&key);
 
         let mut matches: Vec<RadarMatch> = Vec::new();
@@ -466,7 +477,7 @@ async fn radar_scan() -> RadarResult {
             let name_match = hit
                 .sample_names
                 .iter()
-                .any(|name| name.eq_ignore_ascii_case(&friend.name));
+                .any(|name| name.eq_ignore_ascii_case(minecraft_name));
             if name_match {
                 matches.push(RadarMatch {
                     name: hit.target.name.clone(),
@@ -524,6 +535,7 @@ async fn radar_scan() -> RadarResult {
     RadarResult {
         friends,
         server_count: target_count,
+        responded_count: hits.len(),
         scanned_at: now_ms(),
     }
 }
@@ -789,6 +801,89 @@ pub async fn local_friends_list() -> Result<FriendsFile> {
     Ok(load_file().await?)
 }
 
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MinecraftPlayer {
+    pub username: String,
+    pub id: String,
+    pub avatar_url: String,
+}
+
+#[derive(Deserialize)]
+struct PlayerDbResponse {
+    code: String,
+    success: bool,
+    data: Option<PlayerDbData>,
+}
+
+#[derive(Deserialize)]
+struct PlayerDbData {
+    player: Option<PlayerDbPlayer>,
+}
+
+#[derive(Deserialize)]
+struct PlayerDbPlayer {
+    username: String,
+    id: String,
+}
+
+#[tauri::command]
+pub async fn lookup_minecraft_player(
+    nickname: String,
+) -> Result<Option<MinecraftPlayer>> {
+    let nickname = nickname.trim();
+    if !(3..=16).contains(&nickname.len())
+        || !nickname
+            .bytes()
+            .all(|c| c.is_ascii_alphanumeric() || c == b'_')
+    {
+        return Ok(None);
+    }
+
+    let client = reqwest::Client::builder()
+        .user_agent("KumoApp/1.0")
+        .timeout(Duration::from_secs(8))
+        .build()
+        .context("Could not create Minecraft profile client")?;
+    let response = client
+        .get(format!(
+            "https://playerdb.co/api/player/minecraft/{nickname}"
+        ))
+        .send()
+        .await
+        .context("Could not reach Minecraft profile service")?;
+    let status = response.status();
+    let body: PlayerDbResponse = response
+        .json()
+        .await
+        .context("Invalid Minecraft profile response")?;
+    if !body.success && body.code == "minecraft.invalid_username" {
+        return Ok(None);
+    }
+    if !status.is_success() || !body.success {
+        return fail(format!(
+            "Minecraft profile service returned {status} ({})",
+            body.code
+        ));
+    }
+    let player = body
+        .data
+        .and_then(|data| data.player)
+        .context("Missing Minecraft profile")?;
+    if !player.username.eq_ignore_ascii_case(nickname)
+        || Uuid::parse_str(&player.id).is_err()
+    {
+        return fail("Invalid Minecraft profile");
+    }
+    let id = player.id;
+    let avatar_url = format!("https://mc-heads.net/avatar/{id}/64");
+    Ok(Some(MinecraftPlayer {
+        username: player.username,
+        id,
+        avatar_url,
+    }))
+}
+
 #[tauri::command]
 pub async fn local_friend_add(nickname: String) -> Result<FriendsFile> {
     let nickname = nickname.trim().to_string();
@@ -803,13 +898,61 @@ pub async fn local_friend_add(nickname: String) -> Result<FriendsFile> {
     {
         return fail("friend already added");
     }
+    let player = lookup_minecraft_player(nickname)
+        .await?
+        .context("Minecraft player not found")?;
+    let nickname = player.username;
+    let source = Some("java".to_string());
+    let avatar_url = Some(player.avatar_url);
     file.friends.push(LocalFriend {
         id: Uuid::new_v4().to_string(),
         name: nickname,
-        platform: "auto".to_string(),
+        platform: "java".to_string(),
         note: String::new(),
         pinned: false,
+        source,
+        avatar_url,
+        minecraft_name: None,
+        kumo_id: None,
     });
+    save_file(&file).await?;
+    Ok(file)
+}
+
+#[tauri::command]
+pub async fn local_friend_upsert_kumo(
+    kumo_id: String,
+    username: String,
+    minecraft_username: Option<String>,
+    avatar_url: Option<String>,
+) -> Result<FriendsFile> {
+    let mut file = load_file().await?;
+    let existing = file.friends.iter_mut().find(|friend| {
+        friend.kumo_id.as_deref() == Some(&kumo_id)
+            || (friend.source.as_deref() != Some("java")
+                && friend.name.eq_ignore_ascii_case(&username))
+    });
+    if let Some(friend) = existing {
+        friend.name = username;
+        friend.source = Some("kumo".to_string());
+        friend.avatar_url = avatar_url;
+        friend.minecraft_name =
+            minecraft_username.filter(|name| !name.trim().is_empty());
+        friend.kumo_id = Some(kumo_id);
+    } else {
+        file.friends.push(LocalFriend {
+            id: Uuid::new_v4().to_string(),
+            name: username,
+            platform: "auto".to_string(),
+            note: String::new(),
+            pinned: false,
+            source: Some("kumo".to_string()),
+            avatar_url,
+            minecraft_name: minecraft_username
+                .filter(|name| !name.trim().is_empty()),
+            kumo_id: Some(kumo_id),
+        });
+    }
     save_file(&file).await?;
     Ok(file)
 }

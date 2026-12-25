@@ -11,6 +11,10 @@ export type LocalFriend = {
 	platform: LocalPlatform
 	note: string
 	pinned: boolean
+	source?: 'kumo' | 'java' | null
+	avatarUrl?: string | null
+	minecraftName?: string | null
+	kumoId?: string | null
 }
 
 export type LocalServer = {
@@ -58,6 +62,7 @@ export type RadarFriend = {
 export type RadarResult = {
 	friends: RadarFriend[]
 	serverCount: number
+	respondedCount: number
 	scannedAt: number
 }
 
@@ -389,4 +394,25 @@ export function friendHeadUrl(name: string): Promise<string | null> {
 
 	headCache.set(key, pending)
 	return pending
+}
+
+export type MinecraftPlayer = {
+	username: string
+	id: string
+	avatarUrl: string
+}
+
+export async function lookup_minecraft_player(nickname: string): Promise<MinecraftPlayer | null> {
+	return await invoke('plugin:friends|lookup_minecraft_player', { nickname })
+}
+
+export async function local_friend_upsert_kumo(
+	kumoId: string,
+	username: string,
+	minecraftUsername: string | null,
+	avatarUrl: string | null,
+): Promise<LocalFriendsFile> {
+	return await invoke('plugin:friends|local_friend_upsert_kumo', {
+		kumoId, username, minecraftUsername, avatarUrl,
+	})
 }

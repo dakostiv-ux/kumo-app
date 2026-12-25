@@ -16,8 +16,8 @@ pub(crate) use self::operations::{
     remove_managed_servers, remove_server_by_index, update_server_by_index,
 };
 pub use self::operations::{
-    desync_server, list_synced_servers, remove_synced_server,
-    update_synced_server,
+    desync_server, list_instance_server_addresses, list_synced_servers,
+    remove_synced_server, update_synced_server,
 };
 pub(super) use self::operations::{
     detach_servers, ensure_servers, merge_servers_from_instance,

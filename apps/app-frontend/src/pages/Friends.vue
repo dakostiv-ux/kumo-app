@@ -27,12 +27,10 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import {
 	acceptKumoFriendship,
 	deleteKumoFriendship,
-	fetchKumoProfile,
+	findKumoProfileByExactUsername,
 	getKumoCredentials,
 	type KumoFriendEntry,
-	type KumoProfileRow,
 	loadKumoFriendEntries,
-	searchKumoProfiles,
 	sendKumoFriendRequest,
 } from '@/app/runtime/kumo-supabase'
 import FriendChatPanel from '@/components/ui/friends/FriendChatPanel.vue'
@@ -49,6 +47,8 @@ import {
 	local_friend_add,
 	local_friend_remove,
 	local_friend_update,
+	local_friend_upsert_kumo,
+	lookup_minecraft_player,
 	local_friends_list,
 	type LocalFriendsFile,
 	type RadarFriend,
@@ -103,7 +103,7 @@ const messages = defineMessages({
 	},
 	radarLabel: {
 		id: 'app.friends-page.radar-label',
-		defaultMessage: 'Auto radar: {count} servers',
+		defaultMessage: 'Auto radar: scanned {count}, responded {responded}',
 	},
 	radarUpdated: {
 		id: 'app.friends-page.radar-updated',
@@ -117,7 +117,7 @@ const messages = defineMessages({
 	emptyText: {
 		id: 'app.friends-page.empty-text',
 		defaultMessage:
-			'Add a nickname — the radar scans your builds and popular servers to find your friend instantly.',
+			'Add a nickname — the radar checks servers saved in your game instances.',
 	},
 	online: { id: 'app.friends-page.online', defaultMessage: 'Online' },
 	offline: { id: 'app.friends-page.offline', defaultMessage: 'Offline' },
@@ -212,6 +212,7 @@ const messages = defineMessages({
 		defaultMessage: 'Request removed',
 	},
 	searchEmpty: { id: 'app.friends-page.search-empty', defaultMessage: 'No players found' },
+	searchFailed: { id: 'app.friends-page.search-failed', defaultMessage: 'Could not verify the player. Please try again.' },
 	alreadyFriends: {
 		id: 'app.friends-page.already-friends',
 		defaultMessage: 'Already friends',
@@ -222,7 +223,7 @@ const messages = defineMessages({
 	},
 	playerNotFound: {
 		id: 'app.friends-page.player-not-found',
-		defaultMessage: 'Player with this nickname was not found',
+		defaultMessage: 'No player exists with this nickname',
 	},
 	kumoFriendsUnavailable: {
 		id: 'app.friends-page.kumo-unavailable',
@@ -263,7 +264,16 @@ const kumoCredentials = ref<ModrinthCredentials | null>(null)
 const kumoJwtExpired = ref(false)
 const kumoEntries = ref<KumoFriendEntry[]>([])
 const kumoFriendshipsAvailable = ref(true)
-const searchResults = ref<KumoProfileRow[]>([])
+type PlayerSearchResult = {
+	id: string
+	username: string
+	avatarUrl: string | null
+	kind: 'kumo' | 'java'
+	minecraftUsername: string | null
+}
+const searchResults = ref<PlayerSearchResult[]>([])
+const searchFailed = ref(false)
+const playerNotFound = ref(false)
 const searchLoading = ref(false)
 const addingProfileId = ref<string | null>(null)
 const requestBusyId = ref<string | null>(null)
@@ -357,12 +367,20 @@ const friends = computed<RadarFriend[]>(() => {
 				avatarUrl: entry.avatarUrl,
 			}
 		})
+		const kumoNames = new Set(base.map((friend) => friend.name.toLowerCase()))
+		base.push(...data.value.friends
+			.filter((friend) => friend.source === 'java' && !kumoNames.has(friend.name.toLowerCase()))
+			.map((friend) => ({
+				id: friend.id, name: friend.name, note: friend.note,
+				pinned: friend.pinned, avatarUrl: friend.avatarUrl,
+			})))
 	} else {
 		base = data.value.friends.map((friend) => ({
 			id: friend.id,
 			name: friend.name,
 			note: friend.note,
 			pinned: friend.pinned,
+			avatarUrl: friend.avatarUrl,
 		}))
 	}
 
@@ -573,9 +591,9 @@ function playingLabel(friend: RadarFriend): string | null {
 	const server = friend.servers[0]
 	if (!server) return null
 	if (server.playersOnline != null && server.playersMax != null) {
-		return `${server.name} · ${server.playersOnline}/${server.playersMax}`
+		return `${server.name} · ${server.address} · ${server.playersOnline}/${server.playersMax}`
 	}
-	return server.name
+	return server.name === server.address ? server.address : `${server.name} · ${server.address}`
 }
 
 function applyRadar(result: RadarResult) {
@@ -604,16 +622,17 @@ async function load() {
 }
 
 async function syncAcceptedFriendsToLocal(entries: KumoFriendEntry[]) {
-	const known = new Set(data.value.friends.map((friend) => friend.name.trim().toLowerCase()))
+	const generation = profileGeneration
 	for (const entry of entries) {
+		if (generation !== profileGeneration) return
 		if (entry.status !== 'accepted') continue
-		const key = entry.username.trim().toLowerCase()
-		if (known.has(key)) continue
 		try {
-			data.value = await local_friend_add(entry.username)
-			known.add(key)
+			const file = await local_friend_upsert_kumo(
+				entry.userId, entry.username, entry.minecraftUsername, entry.avatarUrl || null,
+			)
+			if (generation === profileGeneration) data.value = file
 		} catch {
-			// Local friend cache is optional; keep showing the Supabase friend.
+			// Keep displaying the Supabase entry if the local cache is unavailable.
 		}
 	}
 }
@@ -693,19 +712,46 @@ async function scan() {
 	}
 }
 
+async function resolvePlayer(nickname: string): Promise<PlayerSearchResult | null> {
+	const profile = await findKumoProfileByExactUsername(nickname, kumoCredentials.value?.session)
+	if (profile) {
+		return {
+			id: profile.id, username: profile.username, avatarUrl: profile.avatar_url || null,
+			kind: 'kumo', minecraftUsername: profile.minecraft_username || null,
+		}
+	}
+	const player = await lookup_minecraft_player(nickname)
+	return player ? {
+		id: player.id, username: player.username, avatarUrl: player.avatarUrl,
+		kind: 'java', minecraftUsername: player.username,
+	} : null
+}
+
 async function runSearch(query: string) {
-	const credentials = kumoCredentials.value
-	if (!credentials) return
 	searchLoading.value = true
 	try {
-		const results = await searchKumoProfiles(query, credentials.session, 6)
+		const player = await resolvePlayer(query)
 		if (friendName.value.trim() !== query) return
-		searchResults.value = results.filter((profile) => profile.id !== credentials.user_id)
+		searchResults.value = player && player.id !== kumoCredentials.value?.user_id ? [player] : []
+		searchFailed.value = false
 	} catch {
-		if (friendName.value.trim() === query) searchResults.value = []
+		if (friendName.value.trim() === query) {
+			searchResults.value = []
+			searchFailed.value = true
+		}
 	} finally {
 		if (friendName.value.trim() === query) searchLoading.value = false
 	}
+}
+
+function searchRelation(player: PlayerSearchResult): 'friend' | 'pending' | null {
+	if (player.kind === 'kumo') {
+		const relation = relationFor(player.id)
+		if (relation) return relation
+	}
+	return data.value.friends.some((friend) =>
+		friend.name.toLowerCase() === player.username.toLowerCase() && friend.source === player.kind,
+	) ? 'friend' : null
 }
 
 async function addFriend() {
@@ -716,26 +762,30 @@ async function addFriend() {
 		return
 	}
 	nicknameError.value = false
+	playerNotFound.value = false
 	addingFriend.value = true
 	try {
-		const credentials = kumoCredentials.value
-		if (credentials) {
-			const target = await fetchKumoProfile(nickname, credentials.session)
-			if (!target) {
-				searchResults.value = []
-				return
-			}
-			await sendKumoFriendRequest(credentials, target.id)
-			friendName.value = ''
+		const player = await resolvePlayer(nickname)
+		if (!player || player.id === kumoCredentials.value?.user_id) {
+			playerNotFound.value = true
 			searchResults.value = []
-			showBlueToast(formatMessage(messages.requestSent), target.username)
+			return
+		}
+		if (searchRelation(player)) return
+		const credentials = kumoCredentials.value
+		if (player.kind === 'kumo' && credentials) {
+			await sendKumoFriendRequest(credentials, player.id)
+			showBlueToast(formatMessage(messages.requestSent), player.username)
 			await loadKumoFriends()
 		} else {
-			data.value = await local_friend_add(nickname)
-			friendName.value = ''
-			showBlueToast(formatMessage(messages.friendAdded), nickname)
+			data.value = player.kind === 'kumo'
+				? await local_friend_upsert_kumo(player.id, player.username, player.minecraftUsername, player.avatarUrl)
+				: await local_friend_add(player.username)
+			showBlueToast(formatMessage(messages.friendAdded), player.username)
 			void scan()
 		}
+		friendName.value = ''
+		searchResults.value = []
 	} catch (error) {
 		notifyError(formatMessage(messages.actionFailed), error)
 	} finally {
@@ -743,18 +793,11 @@ async function addFriend() {
 	}
 }
 
-async function addFriendProfile(profile: KumoProfileRow) {
-	const credentials = kumoCredentials.value
-	if (!credentials || addingProfileId.value) return
+async function addFriendProfile(profile: PlayerSearchResult) {
+	if (addingProfileId.value) return
 	addingProfileId.value = profile.id
 	try {
-		await sendKumoFriendRequest(credentials, profile.id)
-		friendName.value = ''
-		searchResults.value = []
-		showBlueToast(formatMessage(messages.requestSent), profile.username)
-		await loadKumoFriends()
-	} catch (error) {
-		notifyError(formatMessage(messages.actionFailed), error)
+		await addFriend()
 	} finally {
 		addingProfileId.value = null
 	}
@@ -915,9 +958,12 @@ function handleCloudEvent(event: { payload: CloudEvent }) {
 
 watch(friendName, (value) => {
 	nicknameError.value = false
+	playerNotFound.value = false
+	searchFailed.value = false
+	searchResults.value = []
 	window.clearTimeout(searchTimer)
 	const query = value.trim()
-	if (!kumoActive.value || query.length < 3) {
+	if (query.length < 3) {
 		searchResults.value = []
 		searchLoading.value = false
 		return
@@ -1102,12 +1148,15 @@ onUnmounted(() => {
 						{{ formatMessage(messages.addFriend) }}
 					</Button>
 				</div>
+				<p v-if="playerNotFound" class="m-0 -mt-3 pl-4 text-xs text-secondary">
+					{{ formatMessage(messages.playerNotFound) }}
+				</p>
 				<p v-if="nicknameInvalid" class="m-0 -mt-3 pl-4 text-xs font-medium text-red">
 					{{ formatMessage(messages.nicknameInvalid) }}
 				</p>
 
 				<div
-					v-if="kumoActive && friendName.trim().length >= 3"
+					v-if="friendName.trim().length >= 3"
 					class="overflow-hidden rounded-2xl border border-solid border-surface-4 bg-surface-2"
 				>
 					<div
@@ -1115,6 +1164,9 @@ onUnmounted(() => {
 						class="flex items-center gap-2 px-4 py-3 text-sm text-secondary"
 					>
 						<SpinnerIcon class="size-4 animate-spin" />
+					</div>
+					<div v-else-if="searchFailed" class="px-4 py-3 text-sm text-secondary">
+						{{ formatMessage(messages.searchFailed) }}
 					</div>
 					<div v-else-if="searchResults.length === 0" class="px-4 py-3 text-sm text-secondary">
 						{{ formatMessage(messages.searchEmpty) }}
@@ -1127,31 +1179,25 @@ onUnmounted(() => {
 						>
 							<FriendHead
 								:name="profile.username"
-								:avatar-url="profile.avatar_url"
+								:avatar-url="profile.avatarUrl"
 								size="sm"
 							/>
 							<div class="min-w-0 flex-1">
 								<div class="truncate text-sm font-semibold text-contrast">
 									{{ profile.username }}
 								</div>
-								<div
-									v-if="
-										profile.minecraft_username &&
-										profile.minecraft_username !== profile.username
-									"
-									class="truncate text-xs text-secondary"
-								>
-									{{ profile.minecraft_username }}
-								</div>
+								<div class="truncate text-xs text-secondary">
+								{{ profile.kind === 'kumo' ? 'Kumo' : 'Minecraft Java' }}
 							</div>
-							<span
-								v-if="relationFor(profile.id) === 'friend'"
+						</div>
+						<span
+								v-if="searchRelation(profile) === 'friend'"
 								class="shrink-0 text-xs font-medium text-secondary"
 							>
 								{{ formatMessage(messages.alreadyFriends) }}
 							</span>
 							<span
-								v-else-if="relationFor(profile.id) === 'pending'"
+								v-else-if="searchRelation(profile) === 'pending'"
 								class="shrink-0 text-xs font-medium text-secondary"
 							>
 								{{ formatMessage(messages.requestPending) }}
@@ -1274,7 +1320,7 @@ onUnmounted(() => {
 						<span class="relative inline-flex size-2 rounded-full bg-brand" />
 					</span>
 					<span v-if="radar">
-						{{ formatMessage(messages.radarLabel, { count: radar.serverCount }) }}
+						{{ formatMessage(messages.radarLabel, { count: radar.serverCount, responded: radar.respondedCount }) }}
 						<span v-if="scannedLabel"> · {{ scannedLabel }}</span>
 					</span>
 					<SpinnerIcon v-if="scanning" class="size-3.5 animate-spin" />

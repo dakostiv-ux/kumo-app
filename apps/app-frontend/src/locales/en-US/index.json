@@ -786,7 +786,7 @@
     "message": "Decline"
   },
   "app.friends-page.empty-text": {
-    "message": "Add a nickname — the radar scans your builds and popular servers to find your friend instantly."
+    "message": "Add a nickname — the radar checks servers saved in your game instances."
   },
   "app.friends-page.empty-title": {
     "message": "Your friends will appear here"
@@ -879,7 +879,7 @@
     "message": "Pin to top"
   },
   "app.friends-page.player-not-found": {
-    "message": "Player with this nickname was not found"
+    "message": "No player exists with this nickname"
   },
   "app.friends-page.playing-via-kumo": {
     "message": "Playing via Kumo app"
@@ -891,7 +891,7 @@
     "message": "Server list offer"
   },
   "app.friends-page.radar-label": {
-    "message": "Auto radar: {count} servers"
+    "message": "Auto radar: scanned {count}, responded {responded}"
   },
   "app.friends-page.radar-updated": {
     "message": "updated {time}"
@@ -916,6 +916,9 @@
   },
   "app.friends-page.search-empty": {
     "message": "No players found"
+  },
+  "app.friends-page.search-failed": {
+    "message": "Could not verify the player. Please try again."
   },
   "app.friends-page.session-hours": {
     "message": "{hours} h in game"
