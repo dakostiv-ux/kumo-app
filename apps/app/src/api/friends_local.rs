@@ -218,7 +218,7 @@ fn now_secs() -> u64 {
 
 async fn friends_file_path() -> Result<std::path::PathBuf> {
     let dir = settings_dir().await?;
-    let profile = theseus::api::minecraft_auth::get_default_user().await?;
+    let profile = theseus::minecraft_auth::get_default_user().await?;
     Ok(dir.join(match profile {
         Some(id) => format!("kumo_friends_{id}.json"),
         None => "friends.json".to_string(),
