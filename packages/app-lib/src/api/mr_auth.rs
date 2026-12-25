@@ -35,14 +35,16 @@ pub async fn authenticate_begin_flow(
     })
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip(code, refresh_token))]
 pub async fn authenticate_finish_flow(
     code: &str,
+    refresh_token: Option<&str>,
 ) -> crate::Result<ModrinthCredentials> {
     let state = crate::State::get().await?;
 
     let creds = crate::state::finish_login_flow(
         code,
+        refresh_token,
         &state.api_semaphore,
         &state.pool,
     )
@@ -58,7 +60,9 @@ pub async fn authenticate_finish_flow(
         );
     }
 
-    reconnect_friends(&state).await?;
+    if !creds.is_supabase_jwt() {
+        reconnect_friends(&state).await?;
+    }
 
     Ok(creds)
 }
@@ -103,7 +107,9 @@ pub async fn set_active(user_id: &str) -> crate::Result<()> {
 
     creds.active = true;
     creds.upsert(&state.pool).await?;
-    reconnect_friends(&state).await?;
+    if !creds.is_supabase_jwt() {
+        reconnect_friends(&state).await?;
+    }
 
     Ok(())
 }

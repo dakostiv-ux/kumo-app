@@ -2,7 +2,12 @@
 	<div class="flex flex-col gap-4">
 		<section v-if="profile" class="universal-card flex flex-col gap-5 !p-6">
 			<div class="flex flex-wrap items-center gap-4">
-				<KumoHead :name="profile.nickname" size="5rem" :alt="profile.nickname" />
+				<KumoHead
+					:name="profile.nickname"
+					:src="profile.avatarUrl"
+					size="5rem"
+					:alt="profile.nickname"
+				/>
 				<div class="flex min-w-0 flex-col gap-1">
 					<h1 class="m-0 truncate text-2xl font-semibold text-contrast">
 						{{ profile.nickname }}

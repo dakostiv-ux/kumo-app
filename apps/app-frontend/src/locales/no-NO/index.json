@@ -557,9 +557,6 @@
   "app.plugins-page.install-failed": {
     "message": "Kunne ikke installere plugin: {message}"
   },
-  "app.plugins-page.installed": {
-    "message": "Plugin «{name}» er installert."
-  },
   "app.plugins-page.manage": {
     "message": "Administrer plugins"
   },
@@ -575,72 +572,6 @@
   "app.settings.downloading": {
     "message": "Laster ned v{version}"
   },
-  "app.settings.plugins.author": {
-    "message": "Forfatter"
-  },
-  "app.settings.plugins.delete": {
-    "message": "Slett"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "Slette plugin «{name}»? Dette kan ikke angres."
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "Slett plugin"
-  },
-  "app.settings.plugins.description": {
-    "message": "Installer .plugin-pakker for å legge til egne faner, widgets og knapper i Kumo app."
-  },
-  "app.settings.plugins.disabled": {
-    "message": "Deaktivert"
-  },
-  "app.settings.plugins.empty": {
-    "message": "Ingen plugins installert ennå."
-  },
-  "app.settings.plugins.enabled": {
-    "message": "Aktivert"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "Inngangspunkt"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "Skjul info"
-  },
-  "app.settings.plugins.info": {
-    "message": "Info"
-  },
-  "app.settings.plugins.install": {
-    "message": "Installer plugin"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "Kunne ikke installere plugin: {message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "Plugin «{name}» er installert."
-  },
-  "app.settings.plugins.installing": {
-    "message": "Installerer…"
-  },
-  "app.settings.plugins.location": {
-    "message": "Plassering"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "Denne pluginen ber ikke om spesielle tillatelser."
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "Åpne pluginsiden"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "Tillatelser"
-  },
-  "app.settings.plugins.title": {
-    "message": "Plugins"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "Plugin «{name}» er fjernet."
-  },
-  "app.settings.plugins.version": {
-    "message": "Versjon"
-  },
   "app.settings.tabs.appearance": {
     "message": "Utseende"
   },
@@ -649,9 +580,6 @@
   },
   "app.settings.tabs.language": {
     "message": "Språk"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "Plugins"
   },
   "app.settings.tabs.privacy": {
     "message": "Personvern"

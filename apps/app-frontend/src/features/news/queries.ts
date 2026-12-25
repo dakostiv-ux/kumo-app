@@ -6,8 +6,8 @@ import news02 from '../../assets/news/news-02.png'
 import news03 from '../../assets/news/news-03.png'
 import news04 from '../../assets/news/news-04.png'
 import releaseUpdate from '../../assets/news/release-update.png'
-import voxelCube from '../../assets/news/voxel-cube.png'
 import voxelBackdrop from '../../assets/news/voxel-backdrop.png'
+import voxelCube from '../../assets/news/voxel-cube.png'
 
 const futureUpdatesBanner = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
   <image href="${voxelBackdrop}" width="1200" height="675" preserveAspectRatio="none"/>

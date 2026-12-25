@@ -6,7 +6,6 @@ import { onMounted, onScopeDispose, ref } from 'vue'
 
 import kumoIconDark from '@/assets/kumo-icon-dark.png?url'
 import kumoIconLight from '@/assets/kumo-icon-light.png?url'
-
 import { init_ads_window } from '@/helpers/ads.js'
 
 const { formatMessage } = useVIntl()

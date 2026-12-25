@@ -1388,9 +1388,6 @@
   "app.news.title": {
     "message": "Tin tức"
   },
-  "app.news.view-all": {
-    "message": "Xem tất cả tin tức"
-  },
   "app.notification.warning": {
     "message": "Cảnh báo"
   },
@@ -2735,72 +2732,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.plugins.author": {
-    "message": "Tác giả"
-  },
-  "app.settings.plugins.delete": {
-    "message": "Xóa"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "Xóa plugin '{name}'? Thao tác này không thể hoàn tác."
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "Xóa plugin"
-  },
-  "app.settings.plugins.description": {
-    "message": "Cài đặt gói .plugin để thêm tab, widget và nút tùy chỉnh cho Kumo app."
-  },
-  "app.settings.plugins.disabled": {
-    "message": "Đã tắt"
-  },
-  "app.settings.plugins.empty": {
-    "message": "Chưa có plugin nào được cài đặt."
-  },
-  "app.settings.plugins.enabled": {
-    "message": "Đã bật"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "Điểm vào"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "Ẩn thông tin"
-  },
-  "app.settings.plugins.info": {
-    "message": "Thông tin"
-  },
-  "app.settings.plugins.install": {
-    "message": "Cài đặt plugin"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "Không thể cài đặt plugin: {message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "Đã cài đặt plugin '{name}'."
-  },
-  "app.settings.plugins.installing": {
-    "message": "Đang cài đặt…"
-  },
-  "app.settings.plugins.location": {
-    "message": "Vị trí"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "Plugin này không yêu cầu quyền đặc biệt."
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "Mở trang plugin"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "Quyền"
-  },
-  "app.settings.plugins.title": {
-    "message": "Plugin"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "Đã xóa plugin '{name}'."
-  },
-  "app.settings.plugins.version": {
-    "message": "Phiên bản"
-  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Quảng cáo giúp Kumo duy trì hoạt động và chi trả cho nhà sáng tạo. Các đối tác của chúng tôi có thể lưu trữ hoặc truy cập cookie trong ứng dụng để cá nhân hóa quảng cáo và đo lường hiệu quả. Bạn có thể từ chối hoặc quản lý tùy chọn bên dưới."
   },
@@ -3130,9 +3061,6 @@
   },
   "app.settings.tabs.language": {
     "message": "Ngôn ngữ"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "Plugin"
   },
   "app.settings.tabs.privacy": {
     "message": "Quyền riêng tư"

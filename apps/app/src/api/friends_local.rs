@@ -216,8 +216,13 @@ fn now_secs() -> u64 {
         .as_secs()
 }
 
-fn friends_file_path(settings_dir: std::path::PathBuf) -> std::path::PathBuf {
-    settings_dir.join("friends.json")
+async fn friends_file_path() -> Result<std::path::PathBuf> {
+    let dir = settings_dir().await?;
+    let profile = theseus::api::minecraft_auth::get_default_user().await?;
+    Ok(dir.join(match profile {
+        Some(id) => format!("kumo_friends_{id}.json"),
+        None => "friends.json".to_string(),
+    }))
 }
 
 async fn settings_dir() -> Result<std::path::PathBuf> {
@@ -226,7 +231,7 @@ async fn settings_dir() -> Result<std::path::PathBuf> {
 }
 
 pub(crate) async fn load_file() -> Result<FriendsFile> {
-    let path = friends_file_path(settings_dir().await?);
+    let path = friends_file_path().await?;
     let bytes = match tokio::fs::read(&path).await {
         Ok(bytes) => bytes,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
@@ -242,7 +247,7 @@ async fn save_file(file: &FriendsFile) -> Result<()> {
     let dir = settings_dir().await?;
     tokio::fs::create_dir_all(&dir).await?;
     let bytes = serde_json::to_vec_pretty(file)?;
-    tokio::fs::write(friends_file_path(dir), bytes).await?;
+    tokio::fs::write(friends_file_path().await?, bytes).await?;
     Ok(())
 }
 

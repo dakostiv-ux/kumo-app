@@ -1604,9 +1604,6 @@
   "app.news.title": {
     "message": "新闻"
   },
-  "app.news.view-all": {
-    "message": "查看所有新闻"
-  },
   "app.notification.warning": {
     "message": "警告"
   },
@@ -1618,9 +1615,6 @@
   },
   "app.plugins-page.install-failed": {
     "message": "安装插件失败：{message}"
-  },
-  "app.plugins-page.installed": {
-    "message": "已安装插件“{name}”。"
   },
   "app.plugins-page.manage": {
     "message": "管理插件"
@@ -2975,72 +2969,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.plugins.author": {
-    "message": "作者"
-  },
-  "app.settings.plugins.delete": {
-    "message": "删除"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "删除插件“{name}”？此操作无法撤消。"
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "删除插件"
-  },
-  "app.settings.plugins.description": {
-    "message": "安装 .plugin 包以使用自定义选项卡、小部件和按钮扩展 Kumo 应用程序。"
-  },
-  "app.settings.plugins.disabled": {
-    "message": "已停用"
-  },
-  "app.settings.plugins.empty": {
-    "message": "尚未安装任何插件。"
-  },
-  "app.settings.plugins.enabled": {
-    "message": "已开启"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "入口点"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "隐藏信息"
-  },
-  "app.settings.plugins.info": {
-    "message": "信息"
-  },
-  "app.settings.plugins.install": {
-    "message": "安装插件"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "安装插件失败：{message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "已安装插件“{name}”。"
-  },
-  "app.settings.plugins.installing": {
-    "message": "正在安装..."
-  },
-  "app.settings.plugins.location": {
-    "message": "文件位置"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "该插件不需要特殊权限。"
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "打开插件页面"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "权限"
-  },
-  "app.settings.plugins.title": {
-    "message": "插件"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "插件“{name}”已删除。"
-  },
-  "app.settings.plugins.version": {
-    "message": "版本"
-  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "广告使 Kumo 得以运营，并为创作者报酬提供资金支持。我们的合作伙伴可能会在应用中存储或访问 Cookie，以便实现广告个性化和效果衡量。您可以在下方选择退出或管理您的偏好设置。"
   },
@@ -3484,9 +3412,6 @@
   },
   "app.settings.tabs.launch-hooks": {
     "message": "启动 hook"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "插件"
   },
   "app.settings.tabs.privacy": {
     "message": "隐私"

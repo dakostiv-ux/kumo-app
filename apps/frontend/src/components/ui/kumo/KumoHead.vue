@@ -3,43 +3,21 @@
 		:src="source"
 		:alt="alt"
 		class="rounded-full bg-surface-4 object-cover"
-		:style="{ width: size, height: size }"
-		@error="step"
+		:style="{ width: size, height: size, imageRendering: source === STEVE_HEAD ? 'pixelated' : undefined }"
+		@error="failed = true"
 	/>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-const props = withDefaults(defineProps<{ name: string; size?: string; alt?: string }>(), {
-	name: '',
-	size: '2rem',
-	alt: '',
-})
-
-const FALLBACK =
-	"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%238b8b8b'/><rect x='12' y='22' width='10' height='10' fill='%23f2f2f2'/><rect x='42' y='22' width='10' height='10' fill='%23f2f2f2'/><rect x='26' y='42' width='12' height='4' fill='%233b2a1d'/></svg>"
-
-const stage = ref(0)
-
-watch(
-	() => props.name,
-	() => {
-		stage.value = 0
-	},
+const props = withDefaults(
+	defineProps<{ name?: string; size?: string; alt?: string; src?: string | null }>(),
+	{ name: '', size: '2rem', alt: '', src: null },
 )
 
-const source = computed(() => {
-	const name = encodeURIComponent(props.name.trim())
-	if (!name || stage.value > 1) {
-		return FALLBACK
-	}
-	return stage.value === 0
-		? `https://mc-heads.net/avatar/${name}/64`
-		: `https://minotar.net/helm/${name}/64`
-})
-
-function step() {
-	stage.value += 1
-}
+const STEVE_HEAD = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAwElEQVR4nGM0VhH8z8DAwMDDxgKi4ODLrz8MP379YWD6+OU7XABZEqSBg42FgYWdjZUhw96CQUJMlIGFi5fhz7fPDN9//mb4+PEDw8xDJxkYZyd7/ufnF2DgZGcF6wZJwgBIERNIMrR3GcP8I9pwnStOG4DFQHJwE0DgwLnrYNrBSBNhwtdv3xievnnKMH/zdgZeJlYwnrF6I1js2YcPDCws7P8Z3n7+zfDzxy+GS49vg2l2DjaGT19/M/BxszIAAPg3V9LYwx5AAAAAAElFTkSuQmCC'
+const failed = ref(false)
+watch(() => props.src, () => { failed.value = false })
+const source = computed(() => (!failed.value && props.src?.trim()) || STEVE_HEAD)
 </script>

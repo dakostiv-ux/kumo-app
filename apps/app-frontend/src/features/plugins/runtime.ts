@@ -1,7 +1,7 @@
-import { convertFileSrc } from '@tauri-apps/api/core'
 import { getVersion } from '@tauri-apps/api/app'
-import { platform as getOsPlatform } from '@tauri-apps/plugin-os'
+import { convertFileSrc } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
+import { platform as getOsPlatform } from '@tauri-apps/plugin-os'
 import { reactive } from 'vue'
 
 import { setAccentColor } from '@/composables/use-accent-color.ts'

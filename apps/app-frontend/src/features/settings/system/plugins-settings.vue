@@ -7,24 +7,24 @@ import {
 	Toggle,
 	useVIntl,
 } from '@modrinth/ui'
-import { confirm } from '@tauri-apps/plugin-dialog'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { convertFileSrc } from '@tauri-apps/api/core'
+import { confirm } from '@tauri-apps/plugin-dialog'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { pickFile } from '@/platform/dialogs'
+import {
+	clearAllPluginRuntime,
+	refreshPluginRuntimeState,
+} from '@/features/plugins/runtime'
 import {
 	installPlugin,
 	pluginKeys,
 	setPluginEnabled,
 	uninstallPlugin,
 } from '@/features/plugins/service'
-import {
-	clearAllPluginRuntime,
-	refreshPluginRuntimeState,
-} from '@/features/plugins/runtime'
 import type { KumoPluginInfo } from '@/features/plugins/types'
+import { pickFile } from '@/platform/dialogs'
 
 const { formatMessage } = useVIntl()
 const { addNotification, handleError } = injectNotificationManager()

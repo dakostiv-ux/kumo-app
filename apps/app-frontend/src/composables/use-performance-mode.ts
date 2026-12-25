@@ -1,5 +1,5 @@
-import { getCurrentWindow } from '@tauri-apps/api/window'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
+import { getCurrentWindow } from '@tauri-apps/api/window'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import { useAppEvent } from '@/composables/use-app-event'

@@ -70,7 +70,14 @@ import { Button, defineMessages, injectNotificationManager, Input, useVIntl } fr
 import { onMounted, onUnmounted, ref } from 'vue'
 
 import AuthCard from '@/components/ui/auth/AuthCard.vue'
-import { useKumoSession } from '@/composables/kumo-auth.ts'
+import {
+	kumoLauncherPortFromQuery,
+	rememberKumoLauncherPort,
+	redirectToKumoLauncher,
+	saveKumoProfile,
+	storedKumoLauncherPort,
+	useKumoSession,
+} from '@/composables/kumo-auth.ts'
 import KumoIcon from '~/components/brand/KumoIcon.vue'
 
 const { formatMessage } = useVIntl()
@@ -146,15 +153,16 @@ async function finish() {
 		return
 	}
 	const { data: sessionData } = await supabase.auth.getSession()
-	const token = sessionData.session?.access_token ?? ''
-	const portStr = localStorage.getItem('kumo-launcher-port') || route.query.port
-	if (portStr) {
-		localStorage.removeItem('kumo-launcher-port')
-		const port = Number(portStr)
-		if (port > 0 && port < 65536) {
-			window.location.href = `http://127.0.0.1:${port}/callback?code=${encodeURIComponent(token)}`
-			return
-		}
+	const session = sessionData.session
+	if (!session) {
+		addNotification({ type: 'info', title: formatMessage(messages.done) })
+		await navigateTo('/')
+		return
+	}
+	await saveKumoProfile(supabase, session.user)
+	const port = kumoLauncherPortFromQuery(route.query) ?? storedKumoLauncherPort()
+	if (port !== null && (await redirectToKumoLauncher(supabase, port))) {
+		return
 	}
 	addNotification({ type: 'info', title: formatMessage(messages.done) })
 	await navigateTo('/')
@@ -193,6 +201,7 @@ onMounted(async () => {
 		error.value = formatMessage(messages.notConfigured)
 		return
 	}
+	rememberKumoLauncherPort(route.query)
 	const params = hashParams()
 	const description = params.get('error_description')
 	if (description) {

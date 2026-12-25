@@ -1,6 +1,6 @@
-import { computed, onMounted, onScopeDispose, ref, type Ref } from 'vue'
 import { invoke } from '@tauri-apps/api/core'
 import { openUrl } from '@tauri-apps/plugin-opener'
+import { computed, onMounted, onScopeDispose, type Ref,ref } from 'vue'
 
 import { scheduleAfterFirstRender } from '@/app/runtime/deferred-startup'
 import { isEcoModeActive } from '@/composables/use-performance-mode'

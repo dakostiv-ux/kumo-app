@@ -216,18 +216,31 @@ async function saveNickname() {
 	}
 	savingNickname.value = true
 	try {
-		const { error } = await supabase.rpc('kumo_update_nickname', { p_nickname: next })
+		const { error } = await supabase.from('profiles').upsert(
+			{
+				id: profile.value?.id,
+				username: next,
+				minecraft_username: next,
+				avatar_url: profile.value?.avatarUrl ?? null,
+			},
+			{ onConflict: 'id' },
+		)
 		if (error) {
 			if (error.code === '23505' || /duplicate key/i.test(error.message)) {
 				nicknameError.value = formatMessage(messages.nicknameTaken)
-			} else if (error.code === 'PGRST202') {
+			} else if (
+				error.code === 'PGRST205' ||
+				error.code === '42P01' ||
+				error.code === 'PGRST202' ||
+				error.status === 404
+			) {
 				nicknameError.value = formatMessage(messages.nicknameUnavailable)
 			} else {
 				nicknameError.value = error.message
 			}
 			return
 		}
-		await supabase.auth.updateUser({ data: { nickname: next } })
+		await supabase.auth.updateUser({ data: { nickname: next, minecraft_name: next } })
 		nicknameNotice.value = formatMessage(messages.nicknameSaved)
 	} finally {
 		savingNickname.value = false

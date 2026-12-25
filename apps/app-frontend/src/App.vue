@@ -22,7 +22,6 @@ import {
 import {
 	AccountSwitchOverlay,
 	Admonition,
-	Avatar,
 	commonMessages,
 	commonSettingsMessages,
 	createServerInviteHandoff,
@@ -48,7 +47,6 @@ import {
 	TooltipDirective,
 	useDebugLogger,
 	useFormatBytes,
-	useHostingIntercom,
 	UserRoleIcon,
 	useVIntl,
 } from '@modrinth/ui'
@@ -74,12 +72,15 @@ import {
 import { RouterView, useRoute, useRouter } from 'vue-router'
 
 import { scheduleAfterFirstRender } from '@/app/runtime/deferred-startup'
+import { isSupabaseJwt, userFromCredentials } from '@/app/runtime/kumo-credentials'
+import { hydrateKumoUser } from '@/app/runtime/kumo-supabase'
 import { useRouteLoading } from '@/app/runtime/use-route-loading'
 import { useSharedInstanceLockSync } from '@/app/runtime/use-shared-instance-lock-sync'
 import AppSidebar from '@/app/shell/sidebar/index.vue'
 import AppTitleBar from '@/app/shell/title-bar/index.vue'
 import { trackExternalFileDownload } from '@/components/ui/download-manager/external-file-downloads'
 import ErrorModal from '@/components/ui/ErrorModal.vue'
+import KumoAvatar from '@/components/ui/KumoAvatar.vue'
 import MinecraftAuthErrorModal from '@/components/ui/minecraft-auth-error-modal/MinecraftAuthErrorModal.vue'
 import MinecraftRequiredModal from '@/components/ui/minecraft-required-modal/MinecraftRequiredModal.vue'
 import NavButton from '@/components/ui/NavButton.vue'
@@ -87,12 +88,12 @@ import SplashScreen from '@/components/ui/SplashScreen.vue'
 import { useCheckDisableMouseover } from '@/composables/macCssFix.js'
 import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
-import { useUpdateCheck } from '@/composables/use-update-check'
 import { useError } from '@/composables/use-error.js'
 import { useInstanceMetadataRefresh } from '@/composables/use-instance-metadata-refresh'
 import { usePerformanceMode } from '@/composables/use-performance-mode'
 import { useQuickInstanceLimit } from '@/composables/use-quick-instance-limit.ts'
 import { isDarkTheme, useTheme } from '@/composables/use-theme.ts'
+import { useUpdateCheck } from '@/composables/use-update-check'
 import { config } from '@/config'
 import ServerPlayHandler from '@/features/hosting/play-handler.vue'
 import { prefetchHostingData } from '@/features/hosting/prefetch'
@@ -230,7 +231,6 @@ async function handleFullscreenChange() {
 
 const APP_LEFT_NAV_WIDTH = '4rem'
 const APP_SIDEBAR_WIDTH = 300
-const INTERCOM_BUBBLE_DEFAULT_PADDING = 20
 const credentials = ref()
 const storedModrinthAccounts = ref([])
 let credentialsRefreshId = 0
@@ -255,25 +255,6 @@ const hostingUpdateRequired = computed(
 		!!appUpdateState.availableUpdate.value &&
 		appUpdateState.updatesEnabled.value,
 )
-const hostingIntercomIdentityKey = computed(() => {
-	const rawServerId = route.params.id
-	const serverId = Array.isArray(rawServerId) ? rawServerId[0] : rawServerId
-	const userId = credentials.value?.user_id ?? credentials.value?.user?.id ?? 'anonymous'
-	return `${userId}:${serverId ?? 'hosting'}`
-})
-const hostingIntercom = useHostingIntercom({
-	enabled: computed(
-		() => hostingRouteActive.value && !hostingUpdateRequired.value && !!credentials.value?.session,
-	),
-	appId: 'ykeritl9',
-	fetchToken: fetchIntercomToken,
-	identityKey: hostingIntercomIdentityKey,
-	horizontalPadding: computed(() =>
-		sidebarVisible.value
-			? APP_SIDEBAR_WIDTH + INTERCOM_BUBBLE_DEFAULT_PADDING
-			: INTERCOM_BUBBLE_DEFAULT_PADDING,
-	),
-})
 
 const notificationManager = new AppNotificationManager()
 provideNotificationManager(notificationManager)
@@ -336,7 +317,6 @@ providePageContext({
 		left: ref(APP_LEFT_NAV_WIDTH),
 		right: computed(() => (sidebarVisible.value ? `${APP_SIDEBAR_WIDTH}px` : '0px')),
 	},
-	intercomBubble: hostingIntercom.intercomBubble,
 	featureFlags: {
 		serverRamAsBytesAlwaysOn: computed(() =>
 			appSettings.getFeatureFlag('server_ram_as_bytes_always_on'),
@@ -1220,6 +1200,7 @@ watch(
 )
 
 async function validateSession(sessionToken) {
+	if (isSupabaseJwt(sessionToken)) return true
 	try {
 		const response = await tauriFetch(`${config.labrinthBaseUrl}/v2/user`, {
 			method: 'GET',
@@ -1257,9 +1238,15 @@ async function fetchCredentials() {
 			await fetchStoredModrinthAccounts()
 			return
 		}
-		creds.user = await traceStartupStep('Fetch signed-in user', () =>
-			get_user(creds.user_id, 'bypass'),
-		).catch(handleError)
+		if (isSupabaseJwt(creds.session)) {
+			creds.user = await traceStartupStep('Load Kumo profile', () =>
+				hydrateKumoUser(creds),
+			).catch(() => userFromCredentials(creds))
+		} else {
+			creds.user = await traceStartupStep('Fetch signed-in user', () =>
+				get_user(creds.user_id, 'bypass'),
+			).catch(handleError)
+		}
 		if (refreshId !== credentialsRefreshId) return
 	}
 	credentials.value = creds ?? null
@@ -1296,20 +1283,26 @@ async function logOut() {
 
 async function fetchStoredModrinthAccounts() {
 	const all = (await getAllCreds().catch(handleError)) ?? []
-	const ids = all.map((account) => account.user_id)
-	const users = ids.length ? ((await get_user_many(ids).catch(handleError)) ?? []) : []
+	const remoteIds = all
+		.filter((account) => !isSupabaseJwt(account.session))
+		.map((account) => account.user_id)
+	const users = remoteIds.length
+		? ((await get_user_many(remoteIds).catch(handleError)) ?? [])
+		: []
 	const usersById = new Map(users.map((user) => [user.id, user]))
 
 	const accounts = []
 	for (const account of all) {
 		accounts.push({
 			...account,
-			user: usersById.get(account.user_id) ?? {
-				id: account.user_id,
-				username: account.user_id,
-				avatar_url: null,
-				role: 'developer',
-			},
+			user: isSupabaseJwt(account.session)
+				? await hydrateKumoUser(account).catch(() => userFromCredentials(account))
+				: (usersById.get(account.user_id) ?? {
+						id: account.user_id,
+						username: account.user_id,
+						avatar_url: null,
+						role: 'developer',
+					}),
 		})
 	}
 	storedModrinthAccounts.value = accounts
@@ -1463,32 +1456,6 @@ const modrinthAccountMenuOptions = computed(() => [
 		action: () => logOut(),
 	},
 ])
-
-async function fetchIntercomToken() {
-	const creds = await getCreds()
-	if (!creds?.session) {
-		throw new Error('Not authenticated')
-	}
-
-	const params = new URLSearchParams()
-	const rawServerId = route.params.id
-	const serverId = Array.isArray(rawServerId) ? rawServerId[0] : rawServerId
-	if (route.path.startsWith('/hosting/manage/') && typeof serverId === 'string') {
-		params.set('server_id', serverId)
-	}
-	const query = params.size > 0 ? `?${params.toString()}` : ''
-
-	const response = await tauriFetch(`${config.siteUrl}/api/intercom/messenger-jwt${query}`, {
-		method: 'GET',
-		headers: {
-			Authorization: `Bearer ${creds.session}`,
-		},
-	})
-	if (!response.ok) {
-		throw new Error(`Failed to fetch Intercom token: ${response.status}`)
-	}
-	return await response.json()
-}
 
 watch(
 	[stateInitialized, deferredStartupReady, showAd, adConsentAvailable],
@@ -2229,12 +2196,11 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 				:distance="4"
 				class="brightness-100 hover:!brightness-100 focus-visible:!brightness-100"
 			>
-				<Avatar
+				<KumoAvatar
 					:src="credentials?.user?.avatar_url"
 					alt=""
 					size="32px"
 					circle
-					no-shadow
 					class="pointer-events-none !size-8"
 				/>
 				<template
@@ -2242,7 +2208,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 					:key="account.user_id"
 					#[account.optionId]
 				>
-					<Avatar :src="account.user.avatar_url" size="1.25rem" aria-hidden="true" circle />
+					<KumoAvatar :src="account.user.avatar_url" size="1.25rem" aria-hidden="true" circle />
 					{{ account.user.username }}
 					<UserRoleIcon :role="account.user.role" />
 				</template>
@@ -2263,7 +2229,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 					:key="account.user_id"
 					#[account.optionId]
 				>
-					<Avatar :src="account.user.avatar_url" size="1.25rem" aria-hidden="true" circle />
+					<KumoAvatar :src="account.user.avatar_url" size="1.25rem" aria-hidden="true" circle />
 					{{ account.user.username }}
 					<UserRoleIcon :role="account.user.role" />
 				</template>

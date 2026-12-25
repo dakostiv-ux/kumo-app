@@ -734,8 +734,23 @@ const {
 	isLoading: serverLoading,
 } = useQuery({
 	queryKey: serverKeys.detail(props.serverId),
-	queryFn: () => client.archon.servers_v0.get(props.serverId)!,
+	queryFn: () => withHostingTimeout(client.archon.servers_v0.get(props.serverId)!),
+	retry: false,
 })
+
+async function withHostingTimeout<T>(request: Promise<T>): Promise<T> {
+	let timer: ReturnType<typeof setTimeout> | undefined
+	try {
+		return await Promise.race([
+			request,
+			new Promise<never>((_, reject) => {
+				timer = setTimeout(() => reject(new Error('Hosting request timed out')), 8000)
+			}),
+		])
+	} finally {
+		clearTimeout(timer)
+	}
+}
 
 useLoadingBarToken(useReadyState({ isLoading: serverLoading, data: serverData }))
 
@@ -995,7 +1010,7 @@ watch([stats, serverPowerState], () => {
 	hasReceivedWsData.value = true
 })
 
-const canReveal = computed(() => serverData.value && hasReceivedWsData.value)
+const canReveal = computed(() => serverData.value && (hasReceivedWsData.value || !isLoading.value))
 log('canReveal initial', {
 	canReveal: canReveal.value,
 	serverData: !!serverData.value,
@@ -1577,18 +1592,22 @@ function initializeServer() {
 	if (serverError.value) {
 		isLoading.value = false
 	} else {
-		void connectSocket(props.serverId, {
+		void withHostingTimeout(connectSocket(props.serverId, {
 			extraSubscriptions: (targetServerId) => [
 				client.archon.sockets.on(targetServerId, 'backup-progress', handleBackupProgress),
 				client.archon.sockets.on(targetServerId, 'filesystem-ops', handleFilesystemOps),
 			],
-		})
+		}))
 			.then((connected) => {
 				nodeAccessible.value = connected
 				if (connected && cachedWsState?.consoleLines?.length) {
 					modrinthServersConsole.clear()
 					modrinthServersConsole.addLines(cachedWsState.consoleLines)
 				}
+			})
+			.catch((error) => {
+				nodeAccessible.value = false
+				console.error('Failed to connect to hosting server:', error)
 			})
 			.finally(() => {
 				isLoading.value = false
@@ -1628,12 +1647,15 @@ onMounted(() => {
 	if (serverData.value) {
 		initializeServer()
 	} else {
-		const stopWatch = watch(serverData, (data) => {
+		const stopWatch = watch([serverData, serverQueryError], ([data, error]) => {
 			if (data) {
 				stopWatch()
 				initializeServer()
+			} else if (error) {
+				stopWatch()
+				isLoading.value = false
 			}
-		})
+		}, { immediate: false })
 	}
 
 	DOMPurify.addHook(

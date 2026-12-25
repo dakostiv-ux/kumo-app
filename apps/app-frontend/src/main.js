@@ -1,11 +1,11 @@
 import 'overlayscrollbars/overlayscrollbars.css'
+import '@/composables/use-accent-color'
 
 import { installTooltipDirective } from '@modrinth/ui'
 import { focusManager, VueQueryPlugin } from '@tanstack/vue-query'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { createApp } from 'vue'
 
-import '@/composables/use-accent-color'
 import App from '@/App.vue'
 import { scheduleAfterFirstRender } from '@/app/runtime/deferred-startup'
 import { overlayScrollbarsDirective } from '@/directives/overlayScrollbars'

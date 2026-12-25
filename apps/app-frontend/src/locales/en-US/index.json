@@ -671,11 +671,20 @@
   "app.file-download.waiting": {
     "message": "Waiting for the server…"
   },
+  "app.friends-page.accept": {
+    "message": "Accept"
+  },
   "app.friends-page.action-failed": {
     "message": "Something went wrong"
   },
   "app.friends-page.add-friend": {
     "message": "Add friend"
+  },
+  "app.friends-page.already-friends": {
+    "message": "Already friends"
+  },
+  "app.friends-page.cancel-request": {
+    "message": "Cancel"
   },
   "app.friends-page.chat": {
     "message": "Chat & co-op"
@@ -773,6 +782,9 @@
   "app.friends-page.chat.yesterday": {
     "message": "Yesterday"
   },
+  "app.friends-page.decline": {
+    "message": "Decline"
+  },
   "app.friends-page.empty-text": {
     "message": "Add a nickname — the radar scans your builds and popular servers to find your friend instantly."
   },
@@ -800,6 +812,9 @@
   "app.friends-page.heading": {
     "message": "Friends"
   },
+  "app.friends-page.incoming-requests": {
+    "message": "Friend requests"
+  },
   "app.friends-page.java-client": {
     "message": "Java client"
   },
@@ -811,6 +826,9 @@
   },
   "app.friends-page.joining": {
     "message": "Joining…"
+  },
+  "app.friends-page.kumo-unavailable": {
+    "message": "Could not connect to Kumo friends"
   },
   "app.friends-page.messages-empty-text": {
     "message": "Open a friend and write the first message — it is stored on this PC."
@@ -854,8 +872,14 @@
   "app.friends-page.online": {
     "message": "Online"
   },
+  "app.friends-page.outgoing-requests": {
+    "message": "Sent requests"
+  },
   "app.friends-page.pin": {
     "message": "Pin to top"
+  },
+  "app.friends-page.player-not-found": {
+    "message": "Player with this nickname was not found"
   },
   "app.friends-page.playing-via-kumo": {
     "message": "Playing via Kumo app"
@@ -877,6 +901,21 @@
   },
   "app.friends-page.remove": {
     "message": "Remove friend"
+  },
+  "app.friends-page.request-accepted": {
+    "message": "Friend request accepted"
+  },
+  "app.friends-page.request-declined": {
+    "message": "Request removed"
+  },
+  "app.friends-page.request-pending": {
+    "message": "Request pending"
+  },
+  "app.friends-page.request-sent": {
+    "message": "Friend request sent"
+  },
+  "app.friends-page.search-empty": {
+    "message": "No players found"
   },
   "app.friends-page.session-hours": {
     "message": "{hours} h in game"
@@ -2115,10 +2154,7 @@
     "message": "Next image"
   },
   "app.news.title": {
-    "message": "News"
-  },
-  "app.news.view-all": {
-    "message": "View all news"
+    "message": "Kumo app news"
   },
   "app.notification.warning": {
     "message": "Warning"
@@ -3542,116 +3578,53 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.performance.close-after-game-start.description": {
-    "message": "Через 5 секунд після старту Minecraft процес лаунчера повністю вивантажується з пам’яті. Це має пріоритет над фоновим режимом під час гри."
+  "app.settings.optimization.clean-cache.button": {
+    "message": "Очистити кеш і логи"
   },
-  "app.settings.performance.close-after-game-start.title": {
-    "message": "Закривати лаунчер після запуску гри"
+  "app.settings.optimization.clean-cache.description": {
+    "message": "Кнопка Очистити кеш і логи прибирає старі звіти про вильоти, текстові логи та недокачані тимчасові файли, щоб звільнити місце на диску. Усі твої світи, моди, шейдери й налаштування залишаться на місці."
   },
-  "app.settings.performance.eco-mode.description": {
-    "message": "Коли лаунчер згорнуто в трей або запущено гру, анімації інтерфейсу призупиняються, а фонові перевірки оновлень не виконуються, щоб знизити навантаження на процесор."
+  "app.settings.optimization.clean-cache.success": {
+    "message": "Кеш і логи успішно очищено"
   },
-  "app.settings.performance.eco-mode.title": {
-    "message": "Режим низького споживання у фоні (Eco-режим)"
+  "app.settings.optimization.clean-cache.title": {
+    "message": "Очищення старого сміття"
   },
-  "app.settings.performance.gpu-acceleration.description": {
-    "message": "Рендеринг вікна лаунчера через відеокарту. Вимкніть, якщо гра забирає всю відеопам’ять на слабких ПК. Зміна застосується після перезапуску лаунчера."
+  "app.settings.optimization.cpu-priority.description": {
+    "message": "Тут можна вказати, скільки потужності процесора віддавати грі. Став Високий, якщо хочеш менше лагів при генерації нових чанків, або лишай Звичайний, коли паралельно відкритий браузер чи Discord."
   },
-  "app.settings.performance.gpu-acceleration.restart": {
-    "message": "Перезапустити лаунчер"
+  "app.settings.optimization.cpu-priority.title": {
+    "message": "Пріоритет процесора для Minecraft (Бета)"
   },
-  "app.settings.performance.gpu-acceleration.restart-required": {
-    "message": "Потрібен перезапуск лаунчера, щоб застосувати зміну."
+  "app.settings.optimization.eco-mode.description": {
+    "message": "Щойно запускається сам Minecraft, лаунчер ставить на паузу всі свої анімації та фонові перевірки. Він просто чекає, поки ти дограєш, і не краде FPS."
   },
-  "app.settings.performance.gpu-acceleration.title": {
-    "message": "Апаратне прискорення інтерфейсу (GPU)"
+  "app.settings.optimization.eco-mode.title": {
+    "message": "Тихий режим під час гри"
   },
-  "app.settings.performance.keep-in-background.description": {
-    "message": "Хрестик закриття вікна ховає лаунчер у системний трей, а не завершує процес. Повторний запуск ярлика або клік по іконці в треї повертає вікно менш ніж за секунду."
+  "app.settings.optimization.keep-in-background.description": {
+    "message": "Якщо закрити вікно, лаунчер не вимикається повністю, а ховається в трей і скидає зайве з оперативної пам’яті. Коли знову натиснеш на іконку, одразу відкриється Головне меню без довгого завантаження."
   },
-  "app.settings.performance.keep-in-background.title": {
-    "message": "Тримати в фоні (Швидкий запуск за <1 сек)"
+  "app.settings.optimization.keep-in-background.title": {
+    "message": "Миттєвий старт із фону (Бета)"
   },
-  "app.settings.performance.keep-in-background.tray-hint": {
-    "message": "У меню іконки в треї доступні «Відкрити Kumo app» та «Вийти повністю»."
+  "app.settings.optimization.priority.above-normal": {
+    "message": "Вище середнього"
   },
-  "app.settings.performance.ram-cleanup.description": {
-    "message": "Під час запуску Minecraft лаунчер вивільняє невикористаний кеш інтерфейсу та фонових вкладок, щоб віддати максимум ОЗП самій грі."
+  "app.settings.optimization.priority.below-normal": {
+    "message": "Нижче середнього"
   },
-  "app.settings.performance.ram-cleanup.now": {
-    "message": "Очистити пам’ять зараз"
+  "app.settings.optimization.priority.high": {
+    "message": "Високий"
   },
-  "app.settings.performance.ram-cleanup.running": {
-    "message": "Очищення…"
+  "app.settings.optimization.priority.normal": {
+    "message": "Звичайний"
   },
-  "app.settings.performance.ram-cleanup.title": {
-    "message": "Агресивне очищення оперативної пам’яті (RAM)"
+  "app.settings.optimization.smooth-java-memory.description": {
+    "message": "Автоматично додає перевірені налаштування очищення пам’яті, щоб гра не смикалася кожні кілька секунд. Якщо ти вже прописав свої аргументи запуску вручну, лаунчер їх не чіпатиме."
   },
-  "app.settings.plugins.author": {
-    "message": "Author"
-  },
-  "app.settings.plugins.delete": {
-    "message": "Delete"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "Delete plugin '{name}'? This cannot be undone."
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "Delete plugin"
-  },
-  "app.settings.plugins.description": {
-    "message": "Install .plugin packages to extend Kumo app with custom tabs, widgets and buttons."
-  },
-  "app.settings.plugins.disabled": {
-    "message": "Disabled"
-  },
-  "app.settings.plugins.empty": {
-    "message": "No plugins installed yet."
-  },
-  "app.settings.plugins.enabled": {
-    "message": "Enabled"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "Entrypoint"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "Hide info"
-  },
-  "app.settings.plugins.info": {
-    "message": "Info"
-  },
-  "app.settings.plugins.install": {
-    "message": "Install plugin"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "Failed to install plugin: {message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "Plugin '{name}' installed."
-  },
-  "app.settings.plugins.installing": {
-    "message": "Installing…"
-  },
-  "app.settings.plugins.location": {
-    "message": "Location"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "This plugin requests no special permissions."
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "Open plugins page"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "Permissions"
-  },
-  "app.settings.plugins.title": {
-    "message": "Plugins"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "Plugin '{name}' removed."
-  },
-  "app.settings.plugins.version": {
-    "message": "Version"
+  "app.settings.optimization.smooth-java-memory.title": {
+    "message": "Плавна робота пам’яті Java"
   },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Ads make Kumo possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance. You can opt out or manage your preferences below."
@@ -4186,9 +4159,6 @@
   },
   "app.settings.tabs.performance": {
     "message": "Продуктивність"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "Plugins"
   },
   "app.settings.tabs.privacy": {
     "message": "Privacy"
@@ -5198,6 +5168,9 @@
   "instance.settings.tabs.installation.locked": {
     "message": "Installation settings are unavailable while this instance is locked."
   },
+  "instance.settings.tabs.java.direct-server-ip": {
+    "message": "Direct server IP"
+  },
   "instance.settings.tabs.java.enter-environment-variables": {
     "message": "Enter environmental variables..."
   },
@@ -5206,6 +5179,9 @@
   },
   "instance.settings.tabs.java.environment-variables": {
     "message": "Environment variables"
+  },
+  "instance.settings.tabs.java.graphics-api": {
+    "message": "Graphics API"
   },
   "instance.settings.tabs.java.hooks": {
     "message": "Hooks"
@@ -5227,6 +5203,12 @@
   },
   "instance.settings.tabs.java.recommended-java-version": {
     "message": "Java {version} is recommended for the Minecraft version of this instance."
+  },
+  "instance.settings.tabs.java.render-distance": {
+    "message": "Render distance"
+  },
+  "instance.settings.tabs.java.rust-heading": {
+    "message": "Rust client settings"
   },
   "instance.settings.tabs.java.settings-heading": {
     "message": "Java and memory settings"

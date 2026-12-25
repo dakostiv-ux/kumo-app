@@ -1,6 +1,11 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type User } from '@supabase/supabase-js'
 
-import { profileFromUser, useKumoAuthReady, useKumoAuthState } from '~/composables/kumo-auth'
+import {
+	profileFromUser,
+	saveKumoProfile,
+	useKumoAuthReady,
+	useKumoAuthState,
+} from '~/composables/kumo-auth'
 
 export default defineNuxtPlugin(() => {
 	const config = useRuntimeConfig()
@@ -26,18 +31,33 @@ export default defineNuxtPlugin(() => {
 		},
 	})
 
+	let syncVersion = 0
+
+	async function syncSession(session: { user: User } | null) {
+		const version = ++syncVersion
+		const user = session?.user ?? null
+		const base = profileFromUser(user)
+		account.value = base
+		ready.value = true
+		if (!user || !base) return
+
+		const resolved = await saveKumoProfile(supabase, user)
+		if (version !== syncVersion) return
+		account.value = resolved ?? base
+	}
+
 	supabase.auth
 		.getSession()
-		.then(({ data }) => {
-			account.value = profileFromUser(data.session?.user)
-		})
-		.finally(() => {
+		.then(({ data }) => syncSession(data.session))
+		.catch(() => {
+			account.value = null
 			ready.value = true
 		})
 
 	supabase.auth.onAuthStateChange((_event, session) => {
-		account.value = profileFromUser(session?.user)
 		ready.value = true
+		// Supabase recommends deferring other client calls out of this callback.
+		setTimeout(() => void syncSession(session), 0)
 	})
 
 	return { provide: { supabase } }

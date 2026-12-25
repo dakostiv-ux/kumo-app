@@ -1595,9 +1595,6 @@
   "app.news.title": {
     "message": "Haberler"
   },
-  "app.news.view-all": {
-    "message": "Tüm haberleri göster"
-  },
   "app.notification.warning": {
     "message": "Uyarı"
   },
@@ -2864,72 +2861,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.plugins.author": {
-    "message": "Yazar"
-  },
-  "app.settings.plugins.delete": {
-    "message": "Sil"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "'{name}' eklentisi silinsin mi? Bu işlem geri alınamaz."
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "Eklentiyi sil"
-  },
-  "app.settings.plugins.description": {
-    "message": "Kumo app'e özel sekmeler, widget'lar ve düğmeler eklemek için .plugin paketleri yükleyin."
-  },
-  "app.settings.plugins.disabled": {
-    "message": "Devre dışı"
-  },
-  "app.settings.plugins.empty": {
-    "message": "Henüz eklenti yüklenmedi."
-  },
-  "app.settings.plugins.enabled": {
-    "message": "Etkin"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "Giriş noktası"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "Bilgiyi gizle"
-  },
-  "app.settings.plugins.info": {
-    "message": "Bilgi"
-  },
-  "app.settings.plugins.install": {
-    "message": "Eklenti yükle"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "Eklenti yüklenemedi: {message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "'{name}' eklentisi yüklendi."
-  },
-  "app.settings.plugins.installing": {
-    "message": "Yükleniyor…"
-  },
-  "app.settings.plugins.location": {
-    "message": "Konum"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "Bu eklenti özel izin istemiyor."
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "Eklentiler sayfasını aç"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "İzinler"
-  },
-  "app.settings.plugins.title": {
-    "message": "Eklentiler"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "'{name}' eklentisi kaldırıldı."
-  },
-  "app.settings.plugins.version": {
-    "message": "Sürüm"
-  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Reklamlar, Kumo'i mümkün kılıyor ve içerik üreticilerine yapılan ödemeleri finanse ediyor. Partnerlerimiz, reklamları kişiselleştirmek ve performansı ölçmek amacıyla uygulama içinde çerez depolayabilir veya bunlara erişebilir. Aşağıdan tercihinizi yönetebilir veya vazgeçebilirsiniz."
   },
@@ -3067,9 +2998,6 @@
   },
   "app.settings.tabs.language": {
     "message": "Dil"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "Eklentiler"
   },
   "app.settings.tabs.privacy": {
     "message": "Gizlilik"

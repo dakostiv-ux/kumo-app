@@ -213,8 +213,8 @@ import {
 } from '@modrinth/ui'
 import { computed } from 'vue'
 
-import { libraryInstanceMessages } from '@/features/library/messages'
 import { preparingHorizonInstances } from '@/features/instances/horizon-preparation'
+import { libraryInstanceMessages } from '@/features/library/messages'
 import type { GameInstance } from '@/helpers/types'
 
 import InstanceHeaderServerMetadata from './instance-page-header-server-metadata.vue'

@@ -1,6 +1,13 @@
 <template>
 	<div class="w-full p-2">
+		<div v-if="userJwtExpired" class="flex flex-col items-center justify-center py-24 gap-4 text-center">
+			<p class="m-0 text-sm text-secondary">Сесія Kumo закінчилася або refresh_token недійсний.</p>
+			<Button type="colored" color="brand" @click="refreshLogin">
+				Оновити вхід
+			</Button>
+		</div>
 		<UserProfilePageLayout
+			v-else
 			:user-id="userId"
 			:project-type="projectType"
 			variant="app"
@@ -97,6 +104,7 @@ import { onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
 
 import { injectSettingsActions } from '@/features/settings/settings-actions'
 import { get_project, get_version_many } from '@/helpers/cache.js'
+import { login } from '@/helpers/mr_auth'
 import {
 	block_user,
 	change_user_avatar,
@@ -286,9 +294,31 @@ function getCachedUserSummary(id: string) {
 	return queryClient.getQueryData<Labrinth.Users.v3.User>(['users', 'summary', id])
 }
 
+const userJwtExpired = ref(false)
+
+async function refreshLogin() {
+	try {
+		await login('sign-in', true)
+		userJwtExpired.value = false
+		await ensureUserProfileData(userId.value)
+		queryClient.invalidateQueries({ queryKey: ['user', userId.value] })
+	} catch {
+		// user canceled
+	}
+}
+
 const { data: user } = useQuery({
 	queryKey: computed(() => ['user', userId.value]),
-	queryFn: () => userProfile.getUser(userId.value),
+	queryFn: async () => {
+		try {
+			return await userProfile.getUser(userId.value)
+		} catch (err) {
+			if ((err as Error & { isJwtExpired?: boolean })?.isJwtExpired || (err as Error).message.includes('JWT expired')) {
+				userJwtExpired.value = true
+			}
+			throw err
+		}
+	},
 	enabled: false,
 	staleTime: 30_000,
 })
@@ -327,7 +357,16 @@ async function ensureUserProfileData(id: string): Promise<void> {
 	try {
 		await queryClient.ensureQueryData({
 			queryKey: ['user', id],
-			queryFn: () => userProfile.getUser(id),
+			queryFn: async () => {
+				try {
+					return await userProfile.getUser(id)
+				} catch (err) {
+					if ((err as Error & { isJwtExpired?: boolean })?.isJwtExpired || (err as Error).message.includes('JWT expired')) {
+						userJwtExpired.value = true
+					}
+					throw err
+				}
+			},
 			staleTime: 30_000,
 		})
 	} catch {

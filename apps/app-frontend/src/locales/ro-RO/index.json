@@ -845,72 +845,6 @@
   "app.settings.downloading": {
     "message": "Se descarcă v{version}"
   },
-  "app.settings.plugins.author": {
-    "message": "Autor"
-  },
-  "app.settings.plugins.delete": {
-    "message": "Șterge"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "Ștergi pluginul '{name}'? Această acțiune nu poate fi anulată."
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "Șterge pluginul"
-  },
-  "app.settings.plugins.description": {
-    "message": "Instalează pachete .plugin pentru a adăuga în Kumo app file, widget-uri și butoane personalizate."
-  },
-  "app.settings.plugins.disabled": {
-    "message": "Dezactivat"
-  },
-  "app.settings.plugins.empty": {
-    "message": "Niciun plugin instalat încă."
-  },
-  "app.settings.plugins.enabled": {
-    "message": "Activat"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "Punct de intrare"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "Ascunde informațiile"
-  },
-  "app.settings.plugins.info": {
-    "message": "Informații"
-  },
-  "app.settings.plugins.install": {
-    "message": "Instalează plugin"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "Instalarea pluginului a eșuat: {message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "Pluginul '{name}' a fost instalat."
-  },
-  "app.settings.plugins.installing": {
-    "message": "Se instalează…"
-  },
-  "app.settings.plugins.location": {
-    "message": "Locație"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "Acest plugin nu solicită permisiuni speciale."
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "Deschide pagina pluginurilor"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "Permisiuni"
-  },
-  "app.settings.plugins.title": {
-    "message": "Pluginuri"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "Pluginul '{name}' a fost eliminat."
-  },
-  "app.settings.plugins.version": {
-    "message": "Versiune"
-  },
   "app.settings.tabs.appearance": {
     "message": "Aspect"
   },
@@ -919,9 +853,6 @@
   },
   "app.settings.tabs.language": {
     "message": "Limbă"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "Pluginuri"
   },
   "app.settings.tabs.privacy": {
     "message": "Confidențialitate"

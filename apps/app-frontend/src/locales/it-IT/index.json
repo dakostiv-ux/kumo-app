@@ -1604,9 +1604,6 @@
   "app.news.title": {
     "message": "Notizie"
   },
-  "app.news.view-all": {
-    "message": "Leggi altre notizie"
-  },
   "app.notification.warning": {
     "message": "Avviso"
   },
@@ -1618,9 +1615,6 @@
   },
   "app.plugins-page.install-failed": {
     "message": "Installazione del plugin non riuscita: {message}"
-  },
-  "app.plugins-page.installed": {
-    "message": "Plugin «{name}» installato."
   },
   "app.plugins-page.manage": {
     "message": "Gestisci plugin"
@@ -2975,72 +2969,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.plugins.author": {
-    "message": "Autore"
-  },
-  "app.settings.plugins.delete": {
-    "message": "Elimina"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "Eliminare il plugin «{name}»? L'azione non può essere annullata."
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "Elimina plugin"
-  },
-  "app.settings.plugins.description": {
-    "message": "Installa pacchetti .plugin per aggiungere a Kumo app schede, widget e pulsanti personalizzati."
-  },
-  "app.settings.plugins.disabled": {
-    "message": "Disattivato"
-  },
-  "app.settings.plugins.empty": {
-    "message": "Nessun plugin installato."
-  },
-  "app.settings.plugins.enabled": {
-    "message": "Attivato"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "Punto di ingresso"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "Nascondi info"
-  },
-  "app.settings.plugins.info": {
-    "message": "Info"
-  },
-  "app.settings.plugins.install": {
-    "message": "Installa plugin"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "Installazione del plugin non riuscita: {message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "Plugin «{name}» installato."
-  },
-  "app.settings.plugins.installing": {
-    "message": "Installazione…"
-  },
-  "app.settings.plugins.location": {
-    "message": "Posizione"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "Questo plugin non richiede permessi speciali."
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "Apri pagina plugin"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "Permessi"
-  },
-  "app.settings.plugins.title": {
-    "message": "Plugin"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "Plugin «{name}» rimosso."
-  },
-  "app.settings.plugins.version": {
-    "message": "Versione"
-  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Le pubblicità sostengono Kumo e finanziano i creatori. I nostri partner potrebbero memorizzare o accedere ai cookie per personalizzare gli annunci e misurarne le prestazioni. Puoi negare il consenso o gestire le tue preferenze qui sotto."
   },
@@ -3484,9 +3412,6 @@
   },
   "app.settings.tabs.launch-hooks": {
     "message": "Hook di avvio"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "Plugin"
   },
   "app.settings.tabs.privacy": {
     "message": "Privacy"

@@ -22,13 +22,13 @@
 </template>
 
 <script setup lang="ts">
-import { LanguageSettings as SharedLanguageSettings, Toggle, defineMessages, useVIntl } from '@modrinth/ui'
+import { defineMessages, LanguageSettings as SharedLanguageSettings, Toggle, useVIntl } from '@modrinth/ui'
 
-import { get, set } from '@/helpers/settings.ts'
 import {
 	autoTranslateEnabled,
 	setAutoTranslateEnabled,
 } from '@/features/translation/service'
+import { get, set } from '@/helpers/settings.ts'
 
 const { formatMessage } = useVIntl()
 

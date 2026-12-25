@@ -1040,72 +1040,6 @@
   "app.settings.downloading": {
     "message": "Instaliranje v{version}"
   },
-  "app.settings.plugins.author": {
-    "message": "Autor"
-  },
-  "app.settings.plugins.delete": {
-    "message": "Obriši"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "Obrisati plugin '{name}'? Ova radnja se ne može poništiti."
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "Brisanje plugina"
-  },
-  "app.settings.plugins.description": {
-    "message": "Instaliraj .plugin pakete da bi dodao Kumo app-u sopstvene kartice, vidžete i dugmad."
-  },
-  "app.settings.plugins.disabled": {
-    "message": "Onemogućen"
-  },
-  "app.settings.plugins.empty": {
-    "message": "Još nema instaliranih plugin-a."
-  },
-  "app.settings.plugins.enabled": {
-    "message": "Omogućen"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "Ulazna tačka"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "Sakrij info"
-  },
-  "app.settings.plugins.info": {
-    "message": "Info"
-  },
-  "app.settings.plugins.install": {
-    "message": "Instaliraj plugin"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "Instalacija plugina nije uspela: {message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "Plugin '{name}' je instaliran."
-  },
-  "app.settings.plugins.installing": {
-    "message": "Instaliranje…"
-  },
-  "app.settings.plugins.location": {
-    "message": "Lokacija"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "Ovaj plugin ne zahteva posebne dozvole."
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "Otvori stranicu plugin-a"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "Dozvole"
-  },
-  "app.settings.plugins.title": {
-    "message": "Plugin-i"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "Plugin '{name}' je uklonjen."
-  },
-  "app.settings.plugins.version": {
-    "message": "Verzija"
-  },
   "app.settings.tabs.appearance": {
     "message": "Izgled"
   },
@@ -1114,9 +1048,6 @@
   },
   "app.settings.tabs.language": {
     "message": "Jezik"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "Plugin-i"
   },
   "app.settings.tabs.privacy": {
     "message": "Privatnost"

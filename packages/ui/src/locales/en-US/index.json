@@ -1253,6 +1253,12 @@
   "creation-flow.modal.setup-type.option.import-instance.title": {
     "defaultMessage": "Import instance"
   },
+  "creation-flow.modal.setup-type.option.minecraft-rust.description": {
+    "defaultMessage": "Create an optimized Minecraft Rust instance or load a preset/remix."
+  },
+  "creation-flow.modal.setup-type.option.minecraft-rust.title": {
+    "defaultMessage": "Minecraft Rust"
+  },
   "creation-flow.modal.setup-type.option.modpack-base.description": {
     "defaultMessage": "Choose a project and we’ll use its latest version."
   },
@@ -6602,8 +6608,20 @@
   "servers.lock.modal.warning-header": {
     "defaultMessage": "This server will become read-only"
   },
+  "servers.manage.address-copied.text": {
+    "defaultMessage": "Your server's address has been copied to your clipboard."
+  },
+  "servers.manage.address-copied.title": {
+    "defaultMessage": "Server address copied"
+  },
+  "servers.manage.back-to-servers": {
+    "defaultMessage": "Go back to all servers"
+  },
   "servers.manage.checking-for-new-servers": {
     "defaultMessage": "Checking for new servers..."
+  },
+  "servers.manage.configuring": {
+    "defaultMessage": "Configuring server..."
   },
   "servers.manage.confirm-leave.body": {
     "defaultMessage": "A file upload is in progress. Leaving this page will cancel the upload."
@@ -6613,6 +6631,9 @@
   },
   "servers.manage.contact-support-button": {
     "defaultMessage": "Contact Kumo Support"
+  },
+  "servers.manage.copy-address-tooltip": {
+    "defaultMessage": "Copy server address"
   },
   "servers.manage.error.alert-notice": {
     "defaultMessage": "Our systems automatically alert our team when there's an issue. We are already working on getting them back online."
@@ -6635,8 +6656,14 @@
   "servers.manage.error.unknown": {
     "defaultMessage": "Unknown error"
   },
+  "servers.manage.go-to-billing": {
+    "defaultMessage": "Go to billing settings"
+  },
   "servers.manage.handle-error.title": {
     "defaultMessage": "An error occurred"
+  },
+  "servers.manage.linked-to": {
+    "defaultMessage": "Linked to"
   },
   "servers.manage.lock-server": {
     "defaultMessage": "Lock server"
@@ -6653,6 +6680,33 @@
   "servers.manage.locked.header": {
     "defaultMessage": "Server locked by support"
   },
+  "servers.manage.menu.all-servers": {
+    "defaultMessage": "All servers"
+  },
+  "servers.manage.menu.copy-id": {
+    "defaultMessage": "Copy ID"
+  },
+  "servers.manage.more-server-options": {
+    "defaultMessage": "More server options"
+  },
+  "servers.manage.nav.access": {
+    "defaultMessage": "Access"
+  },
+  "servers.manage.nav.backups": {
+    "defaultMessage": "Backups"
+  },
+  "servers.manage.nav.content": {
+    "defaultMessage": "Content"
+  },
+  "servers.manage.nav.files": {
+    "defaultMessage": "Files"
+  },
+  "servers.manage.nav.overview": {
+    "defaultMessage": "Overview"
+  },
+  "servers.manage.nav.play": {
+    "defaultMessage": "Play"
+  },
   "servers.manage.new-server-button": {
     "defaultMessage": "New server"
   },
@@ -6665,11 +6719,47 @@
   "servers.manage.no-shared-servers-found": {
     "defaultMessage": "No shared servers match your search."
   },
+  "servers.manage.node-unavailable.p1": {
+    "defaultMessage": "Your server's node, where your Kumo Server is physically hosted, is not accessible at the moment. We are working to resolve the issue as quickly as possible."
+  },
+  "servers.manage.node-unavailable.p2": {
+    "defaultMessage": "Your data is safe and will not be lost, and your server will be back online as soon as the issue is resolved."
+  },
+  "servers.manage.node-unavailable.p3": {
+    "defaultMessage": "If reloading does not work initially, please contact Kumo Support via the chat bubble in the bottom right corner and we'll be happy to help."
+  },
+  "servers.manage.node-unavailable.title": {
+    "defaultMessage": "Server Node Unavailable"
+  },
+  "servers.manage.notice-dismiss-error.title": {
+    "defaultMessage": "Error dismissing notice"
+  },
+  "servers.manage.overview.connect-error.body": {
+    "defaultMessage": "An error occurred while attempting to connect to your server. Please try refreshing the page. (WebSocket Authentication Failed)"
+  },
+  "servers.manage.overview.connect-error.title": {
+    "defaultMessage": "Could not connect to the server."
+  },
+  "servers.manage.overview.console": {
+    "defaultMessage": "Console"
+  },
+  "servers.manage.overview.download-debug": {
+    "defaultMessage": "Download WS debug JSON"
+  },
+  "servers.manage.preparing.description": {
+    "defaultMessage": "Your server's hardware is being prepared and will be available shortly!"
+  },
+  "servers.manage.preparing.title": {
+    "defaultMessage": "We're getting your server ready"
+  },
   "servers.manage.purchase-unavailable.text": {
     "defaultMessage": "Payment information is still loading. Opening checkout as soon as it is ready."
   },
   "servers.manage.purchase-unavailable.title": {
     "defaultMessage": "Purchase unavailable"
+  },
+  "servers.manage.reload": {
+    "defaultMessage": "Reload"
   },
   "servers.manage.reload-button": {
     "defaultMessage": "Reload"
@@ -6692,8 +6782,20 @@
   "servers.manage.resubscribe-success.title": {
     "defaultMessage": "Success"
   },
+  "servers.manage.retry-install-failed": {
+    "defaultMessage": "Failed to retry installation"
+  },
   "servers.manage.search-placeholder": {
     "defaultMessage": "Search {count} {count, plural, one {server} other {servers}}..."
+  },
+  "servers.manage.server-data": {
+    "defaultMessage": "Server data"
+  },
+  "servers.manage.server-fallback": {
+    "defaultMessage": "Server"
+  },
+  "servers.manage.server-settings": {
+    "defaultMessage": "Server settings"
   },
   "servers.manage.servers-title": {
     "defaultMessage": "Kumo Hosting"
@@ -6701,11 +6803,26 @@
   "servers.manage.shared-servers-title": {
     "defaultMessage": "Shared servers"
   },
+  "servers.manage.suspended.cancelled": {
+    "defaultMessage": "Your subscription has been cancelled.\nContact Kumo Support if you believe this is an error."
+  },
+  "servers.manage.suspended.generic": {
+    "defaultMessage": "Your server has been suspended.\nContact Kumo Support if you believe this is an error."
+  },
   "servers.manage.suspended.go-to-admin-billing": {
     "defaultMessage": "Go to admin billing"
   },
   "servers.manage.suspended.lift-suspension": {
     "defaultMessage": "Lift suspension"
+  },
+  "servers.manage.suspended.reason": {
+    "defaultMessage": "Your server has been suspended: {reason}\nContact Kumo Support if you believe this is an error."
+  },
+  "servers.manage.suspended.title": {
+    "defaultMessage": "Server suspended"
+  },
+  "servers.manage.unknown": {
+    "defaultMessage": "Unknown"
   },
   "servers.manage.unlock-server": {
     "defaultMessage": "Unlock server"
@@ -6721,6 +6838,18 @@
   },
   "servers.manage.unlock.success-title": {
     "defaultMessage": "Server unlocked"
+  },
+  "servers.manage.upgrading.description": {
+    "defaultMessage": "Your server's hardware is currently being upgraded and will be back online shortly!"
+  },
+  "servers.manage.upgrading.title": {
+    "defaultMessage": "Server upgrading"
+  },
+  "servers.manage.ws-error": {
+    "defaultMessage": "Something went wrong..."
+  },
+  "servers.manage.ws-reconnecting": {
+    "defaultMessage": "Hang on, we're reconnecting to your server."
   },
   "servers.manage.your-servers-title": {
     "defaultMessage": "Your servers"
@@ -6784,6 +6913,9 @@
   },
   "servers.notice.level.warn.name": {
     "defaultMessage": "Warning"
+  },
+  "servers.notice.survey-id": {
+    "defaultMessage": "Survey ID:"
   },
   "servers.notice.undismissable": {
     "defaultMessage": "Undismissable"
@@ -6968,17 +7100,53 @@
   "servers.play.unpublished-body": {
     "defaultMessage": "Push an update to share your server’s content changes with players."
   },
+  "servers.power.failed-action-text": {
+    "defaultMessage": "An error occurred while performing this action."
+  },
+  "servers.power.failed-action-title": {
+    "defaultMessage": "Failed to {action} server"
+  },
+  "servers.power.force-stop-options": {
+    "defaultMessage": "Force stop options"
+  },
+  "servers.power.installing-label": {
+    "defaultMessage": "Installing..."
+  },
+  "servers.power.kill-server": {
+    "defaultMessage": "Kill server"
+  },
   "servers.power.push-and-restart": {
     "defaultMessage": "Push update and restart"
   },
   "servers.power.push-and-start": {
     "defaultMessage": "Push update and start"
   },
+  "servers.power.restart": {
+    "defaultMessage": "Restart"
+  },
   "servers.power.share-changes-restart-body": {
     "defaultMessage": "Restarting the server will push these changes to all invited players. They will be asked to update their instance the next time they play."
   },
   "servers.power.share-changes-start-body": {
     "defaultMessage": "Starting the server will push these changes to all invited players. They will be asked to update their instance the next time they play."
+  },
+  "servers.power.start": {
+    "defaultMessage": "Start"
+  },
+  "servers.power.starting": {
+    "defaultMessage": "Starting"
+  },
+  "servers.power.starting-label": {
+    "defaultMessage": "Starting server..."
+  },
+  "servers.power.starting-tooltip": {
+    "defaultMessage": "Your server is starting"
+  },
+  "servers.power.stop": {
+    "defaultMessage": "Stop"
+  },
+  "servers.power.stopping": {
+    "defaultMessage": "Stopping"
   },
   "servers.purchase.notification.success.text": {
     "defaultMessage": "Your Kumo Hosting purchase was completed successfully."
@@ -8315,6 +8483,18 @@
   "time-frame-picker.unit.weeks": {
     "defaultMessage": "weeks"
   },
+  "ui.card.toggle-details": {
+    "defaultMessage": "Toggle details"
+  },
+  "ui.chart.download-csv": {
+    "defaultMessage": "Download data as CSV"
+  },
+  "ui.chart.reset": {
+    "defaultMessage": "Reset chart"
+  },
+  "ui.combobox.toggle-dropdown": {
+    "defaultMessage": "Toggle dropdown"
+  },
   "ui.component.unsaved-changes-popup.body": {
     "defaultMessage": "You have unsaved changes."
   },
@@ -8332,6 +8512,18 @@
   },
   "ui.confirm-leave-modal.title": {
     "defaultMessage": "Leave page?"
+  },
+  "ui.console.search-logs": {
+    "defaultMessage": "Search logs"
+  },
+  "ui.notification.copy-error-details-for-support": {
+    "defaultMessage": "Copy error details for support"
+  },
+  "ui.notification.copy-to-clipboard": {
+    "defaultMessage": "Copy to clipboard"
+  },
+  "ui.notification.dismiss": {
+    "defaultMessage": "Dismiss"
   },
   "ui.pagination.go-to-page": {
     "defaultMessage": "Go to page"
@@ -8713,191 +8905,5 @@
   },
   "version.supplementary-resources.type": {
     "defaultMessage": "Type"
-  },
-  "ui.card.toggle-details": {
-    "defaultMessage": "Toggle details"
-  },
-  "ui.combobox.toggle-dropdown": {
-    "defaultMessage": "Toggle dropdown"
-  },
-  "ui.notification.copy-error-details-for-support": {
-    "defaultMessage": "Copy error details for support"
-  },
-  "ui.notification.copy-to-clipboard": {
-    "defaultMessage": "Copy to clipboard"
-  },
-  "ui.notification.dismiss": {
-    "defaultMessage": "Dismiss"
-  },
-  "ui.chart.download-csv": {
-    "defaultMessage": "Download data as CSV"
-  },
-  "ui.chart.reset": {
-    "defaultMessage": "Reset chart"
-  },
-  "servers.notice.survey-id": {
-    "defaultMessage": "Survey ID:"
-  },
-  "ui.console.search-logs": {
-    "defaultMessage": "Search logs"
-  },
-  "servers.power.start": {
-    "defaultMessage": "Start"
-  },
-  "servers.power.restart": {
-    "defaultMessage": "Restart"
-  },
-  "servers.power.stop": {
-    "defaultMessage": "Stop"
-  },
-  "servers.power.stopping": {
-    "defaultMessage": "Stopping"
-  },
-  "servers.power.starting": {
-    "defaultMessage": "Starting"
-  },
-  "servers.power.starting-tooltip": {
-    "defaultMessage": "Your server is starting"
-  },
-  "servers.power.starting-label": {
-    "defaultMessage": "Starting server..."
-  },
-  "servers.power.installing-label": {
-    "defaultMessage": "Installing..."
-  },
-  "servers.power.force-stop-options": {
-    "defaultMessage": "Force stop options"
-  },
-  "servers.power.kill-server": {
-    "defaultMessage": "Kill server"
-  },
-  "servers.power.failed-action-title": {
-    "defaultMessage": "Failed to {action} server"
-  },
-  "servers.power.failed-action-text": {
-    "defaultMessage": "An error occurred while performing this action."
-  },
-  "servers.manage.preparing.title": {
-    "defaultMessage": "We're getting your server ready"
-  },
-  "servers.manage.preparing.description": {
-    "defaultMessage": "Your server's hardware is being prepared and will be available shortly!"
-  },
-  "servers.manage.upgrading.title": {
-    "defaultMessage": "Server upgrading"
-  },
-  "servers.manage.upgrading.description": {
-    "defaultMessage": "Your server's hardware is currently being upgraded and will be back online shortly!"
-  },
-  "servers.manage.suspended.title": {
-    "defaultMessage": "Server suspended"
-  },
-  "servers.manage.node-unavailable.title": {
-    "defaultMessage": "Server Node Unavailable"
-  },
-  "servers.manage.node-unavailable.p1": {
-    "defaultMessage": "Your server's node, where your Kumo Server is physically hosted, is not accessible at the moment. We are working to resolve the issue as quickly as possible."
-  },
-  "servers.manage.node-unavailable.p2": {
-    "defaultMessage": "Your data is safe and will not be lost, and your server will be back online as soon as the issue is resolved."
-  },
-  "servers.manage.node-unavailable.p3": {
-    "defaultMessage": "If reloading does not work initially, please contact Kumo Support via the chat bubble in the bottom right corner and we'll be happy to help."
-  },
-  "servers.manage.configuring": {
-    "defaultMessage": "Configuring server..."
-  },
-  "servers.manage.copy-address-tooltip": {
-    "defaultMessage": "Copy server address"
-  },
-  "servers.manage.linked-to": {
-    "defaultMessage": "Linked to"
-  },
-  "servers.manage.server-settings": {
-    "defaultMessage": "Server settings"
-  },
-  "servers.manage.more-server-options": {
-    "defaultMessage": "More server options"
-  },
-  "servers.manage.ws-error": {
-    "defaultMessage": "Something went wrong..."
-  },
-  "servers.manage.ws-reconnecting": {
-    "defaultMessage": "Hang on, we're reconnecting to your server."
-  },
-  "servers.manage.server-data": {
-    "defaultMessage": "Server data"
-  },
-  "servers.manage.menu.all-servers": {
-    "defaultMessage": "All servers"
-  },
-  "servers.manage.menu.copy-id": {
-    "defaultMessage": "Copy ID"
-  },
-  "servers.manage.address-copied.title": {
-    "defaultMessage": "Server address copied"
-  },
-  "servers.manage.address-copied.text": {
-    "defaultMessage": "Your server's address has been copied to your clipboard."
-  },
-  "servers.manage.nav.overview": {
-    "defaultMessage": "Overview"
-  },
-  "servers.manage.nav.play": {
-    "defaultMessage": "Play"
-  },
-  "servers.manage.nav.content": {
-    "defaultMessage": "Content"
-  },
-  "servers.manage.nav.files": {
-    "defaultMessage": "Files"
-  },
-  "servers.manage.nav.backups": {
-    "defaultMessage": "Backups"
-  },
-  "servers.manage.nav.access": {
-    "defaultMessage": "Access"
-  },
-  "servers.manage.notice-dismiss-error.title": {
-    "defaultMessage": "Error dismissing notice"
-  },
-  "servers.manage.retry-install-failed": {
-    "defaultMessage": "Failed to retry installation"
-  },
-  "servers.manage.go-to-billing": {
-    "defaultMessage": "Go to billing settings"
-  },
-  "servers.manage.back-to-servers": {
-    "defaultMessage": "Go back to all servers"
-  },
-  "servers.manage.reload": {
-    "defaultMessage": "Reload"
-  },
-  "servers.manage.suspended.cancelled": {
-    "defaultMessage": "Your subscription has been cancelled.\nContact Kumo Support if you believe this is an error."
-  },
-  "servers.manage.suspended.reason": {
-    "defaultMessage": "Your server has been suspended: {reason}\nContact Kumo Support if you believe this is an error."
-  },
-  "servers.manage.suspended.generic": {
-    "defaultMessage": "Your server has been suspended.\nContact Kumo Support if you believe this is an error."
-  },
-  "servers.manage.unknown": {
-    "defaultMessage": "Unknown"
-  },
-  "servers.manage.server-fallback": {
-    "defaultMessage": "Server"
-  },
-  "servers.manage.overview.console": {
-    "defaultMessage": "Console"
-  },
-  "servers.manage.overview.connect-error.title": {
-    "defaultMessage": "Could not connect to the server."
-  },
-  "servers.manage.overview.connect-error.body": {
-    "defaultMessage": "An error occurred while attempting to connect to your server. Please try refreshing the page. (WebSocket Authentication Failed)"
-  },
-  "servers.manage.overview.download-debug": {
-    "defaultMessage": "Download WS debug JSON"
   }
 }

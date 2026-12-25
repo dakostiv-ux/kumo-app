@@ -7,8 +7,12 @@ import { invoke } from '@tauri-apps/api/core'
 
 export type ModrinthCredentials = {
 	session: string
+	refresh_token?: string | null
 	expires: string
 	user_id: string
+	username?: string | null
+	email?: string | null
+	avatar_url?: string | null
 	active: boolean
 }
 

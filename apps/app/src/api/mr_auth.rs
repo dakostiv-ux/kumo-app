@@ -110,12 +110,16 @@ async fn sign_in<R: Runtime>(
             ));
         }
     };
-    let session_token = seal
-        .open(&auth_code)
-        .map_err(|error| (ModrinthSignInFailureReason::InvalidReply, error))?;
+    let refresh_token = auth_code.refresh_token;
+    let session_token = if auth_code.code.starts_with("eyJ") {
+        auth_code.code
+    } else {
+        seal.open(&auth_code.code)
+            .map_err(|error| (ModrinthSignInFailureReason::InvalidReply, error))?
+    };
 
     #[rustfmt::skip] // rustfmt makes this look weird
-    let credentials = mr_auth::authenticate_finish_flow(&session_token)
+    let credentials = mr_auth::authenticate_finish_flow(&session_token, refresh_token.as_deref())
         .await
         .map_err(|error| {
             let reason = match theseus::error_code(&error) {

@@ -1604,9 +1604,6 @@
   "app.news.title": {
     "message": "Neuigkeiten"
   },
-  "app.news.view-all": {
-    "message": "Alle Neuigkeiten anzeigen"
-  },
   "app.notification.warning": {
     "message": "Warnung"
   },
@@ -1618,9 +1615,6 @@
   },
   "app.plugins-page.install-failed": {
     "message": "Plugin konnte nicht installiert werden: {message}"
-  },
-  "app.plugins-page.installed": {
-    "message": "Plugin „{name}“ wurde installiert."
   },
   "app.plugins-page.manage": {
     "message": "Plugins verwalten"
@@ -2975,72 +2969,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.plugins.author": {
-    "message": "Autor"
-  },
-  "app.settings.plugins.delete": {
-    "message": "Löschen"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "Plugin „{name}“ löschen? Dies kann nicht rückgängig gemacht werden."
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "Plugin löschen"
-  },
-  "app.settings.plugins.description": {
-    "message": "Installiere .plugin-Pakete, um Kumo app um eigene Tabs, Widgets und Schaltflächen zu erweitern."
-  },
-  "app.settings.plugins.disabled": {
-    "message": "Deaktiviert"
-  },
-  "app.settings.plugins.empty": {
-    "message": "Noch keine Plugins installiert."
-  },
-  "app.settings.plugins.enabled": {
-    "message": "Aktiviert"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "Einstiegspunkt"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "Info ausblenden"
-  },
-  "app.settings.plugins.info": {
-    "message": "Info"
-  },
-  "app.settings.plugins.install": {
-    "message": "Plugin installieren"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "Plugin konnte nicht installiert werden: {message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "Plugin „{name}“ wurde installiert."
-  },
-  "app.settings.plugins.installing": {
-    "message": "Installation…"
-  },
-  "app.settings.plugins.location": {
-    "message": "Speicherort"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "Dieses Plugin fordert keine besonderen Berechtigungen an."
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "Plugin-Seite öffnen"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "Berechtigungen"
-  },
-  "app.settings.plugins.title": {
-    "message": "Plugins"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "Plugin „{name}“ wurde entfernt."
-  },
-  "app.settings.plugins.version": {
-    "message": "Version"
-  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Werbung ermöglicht Kumo und finanziert die Auszahlungen an die Ersteller. Unsere Partner speichern möglicherweise Cookies in der App oder greifen auf diese zu, um Werbung zu personalisieren und die Leistung zu messen. Du kannst dies unten deaktivieren oder deine Einstellungen verwalten."
   },
@@ -3484,9 +3412,6 @@
   },
   "app.settings.tabs.launch-hooks": {
     "message": "Start-Hooks"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "Plugins"
   },
   "app.settings.tabs.privacy": {
     "message": "Datenschutz"

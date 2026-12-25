@@ -1175,72 +1175,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.plugins.author": {
-    "message": "Autor"
-  },
-  "app.settings.plugins.delete": {
-    "message": "Eliminar"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "Eliminar o plugin '{name}'? Esta ação não pode ser anulada."
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "Eliminar plugin"
-  },
-  "app.settings.plugins.description": {
-    "message": "Instale pacotes .plugin para adicionar separadores, widgets e botões personalizados ao Kumo app."
-  },
-  "app.settings.plugins.disabled": {
-    "message": "Desativado"
-  },
-  "app.settings.plugins.empty": {
-    "message": "Ainda não existem plugins instalados."
-  },
-  "app.settings.plugins.enabled": {
-    "message": "Ativado"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "Ponto de entrada"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "Ocultar informações"
-  },
-  "app.settings.plugins.info": {
-    "message": "Informações"
-  },
-  "app.settings.plugins.install": {
-    "message": "Instalar plugin"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "Falha ao instalar o plugin: {message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "Plugin '{name}' instalado."
-  },
-  "app.settings.plugins.installing": {
-    "message": "A instalar…"
-  },
-  "app.settings.plugins.location": {
-    "message": "Localização"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "Este plugin não solicita permissões especiais."
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "Abrir página de plugins"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "Permissões"
-  },
-  "app.settings.plugins.title": {
-    "message": "Plugins"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "Plugin '{name}' removido."
-  },
-  "app.settings.plugins.version": {
-    "message": "Versão"
-  },
   "app.settings.privacy.ads-consent.intro": {
     "message": "Os anúncios tornam o Kumo possível e financiam os pagamentos aos criadores. Os nossos parceiros podem armazenar ou aceder a cookies na aplicação para personalizar anúncios e medir o desempenho."
   },
@@ -1390,9 +1324,6 @@
   },
   "app.settings.tabs.language": {
     "message": "Linguagem"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "Plugins"
   },
   "app.settings.tabs.privacy": {
     "message": "Privacidade"

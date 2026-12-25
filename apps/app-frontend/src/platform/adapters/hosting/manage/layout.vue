@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Archon, Labrinth } from '@modrinth/api-client'
+import type { Archon } from '@modrinth/api-client'
 import { ServerStackIcon } from '@modrinth/assets'
 import {
 	commonMessages,
@@ -60,7 +60,6 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { config } from '@/config'
-import { get_user } from '@/helpers/cache'
 import { get as getCreds } from '@/helpers/mr_auth'
 import { provideBreadcrumbParent, useBreadcrumb, useRootBreadcrumb } from '@/shared/breadcrumbs'
 import { useCachedServerIcon } from '@/shared/composables/use-cached-server-icon'
@@ -99,7 +98,20 @@ function getCachedServerName(id: string): string | undefined {
 
 const { data: serverData } = useQuery({
 	queryKey: computed(() => ['servers', 'detail', serverId.value]),
-	queryFn: () => client.archon.servers_v0.get(serverId.value),
+	queryFn: async () => {
+		let timer: number | undefined
+		try {
+			return await Promise.race([
+				client.archon.servers_v0.get(serverId.value),
+				new Promise<never>((_, reject) => {
+					timer = window.setTimeout(() => reject(new Error('Hosting request timed out')), 8000)
+				}),
+			])
+		} finally {
+			window.clearTimeout(timer)
+		}
+	},
+	retry: false,
 	enabled: computed(() => Boolean(serverId.value)),
 	placeholderData: () =>
 		queryClient
@@ -180,11 +192,9 @@ async function resolveViewer(): Promise<{ userId: string | null; userRole: strin
 		return { userId: null, userRole: null }
 	}
 
-	const user = await get_user(credentials.user_id, 'bypass').catch(() => null)
-	const typedUser = user as Labrinth.Users.v2.User | null
 	return {
 		userId: credentials.user_id,
-		userRole: typedUser?.role ?? null,
+		userRole: auth.user.value?.id === credentials.user_id ? (auth.user.value.role ?? null) : null,
 	}
 }
 </script>

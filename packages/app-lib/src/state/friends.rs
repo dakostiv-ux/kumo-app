@@ -87,6 +87,10 @@ impl FriendsSocket {
             ModrinthCredentials::get_and_refresh(exec, semaphore).await?;
 
         if let Some(credentials) = credentials {
+            if credentials.is_supabase_jwt() {
+                return Ok(());
+            }
+
             let mut request = format!(
                 "{}_internal/launcher_socket?code={}",
                 env!("MODRINTH_SOCKET_URL"),

@@ -105,8 +105,12 @@ where
         {
             ModrinthCredentials {
                 session: creds.session,
+                refresh_token: None,
                 expires: creds.expires_at,
                 user_id: creds.user.id,
+                username: Some(creds.user.username),
+                email: None,
+                avatar_url: creds.user.avatar_url,
                 active: true,
             }
             .upsert(exec)

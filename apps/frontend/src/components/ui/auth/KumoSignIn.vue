@@ -173,7 +173,7 @@ import {
 	UserIcon,
 } from '@modrinth/assets'
 import { Button, defineMessages, injectNotificationManager, Input, useVIntl } from '@modrinth/ui'
-import { h, ref } from 'vue'
+import { h, onMounted, ref } from 'vue'
 
 import AuthCard from '@/components/ui/auth/AuthCard.vue'
 import KumoHead from '@/components/ui/kumo/KumoHead.vue'
@@ -184,10 +184,17 @@ import {
 	useAuthRoute,
 } from '@/composables/auth-modal.ts'
 import {
+	clearKumoLauncherPort,
+	isKumoLauncherQuery,
 	isValidKumoNickname,
 	kumoAuthConfigured,
 	kumoCallbackUrl,
+	kumoLauncherPortFromQuery,
 	profileFromUser,
+	redirectToKumoLauncher,
+	rememberKumoLauncherPort,
+	saveKumoProfile,
+	storedKumoLauncherPort,
 	useKumoSession,
 } from '@/composables/kumo-auth.ts'
 
@@ -196,6 +203,7 @@ const props = withDefaults(defineProps<{ mode?: 'sign-in' | 'sign-up' }>(), { mo
 const { formatMessage } = useVIntl()
 const { addNotification } = injectNotificationManager()
 const authRoute = useAuthRoute()
+const route = useRoute()
 const { supabase } = useKumoSession()
 
 const configured = kumoAuthConfigured()
@@ -211,6 +219,15 @@ const loading = ref(false)
 const showMore = ref(false)
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+onMounted(() => {
+	if (isKumoLauncherQuery(authRoute.query) || isKumoLauncherQuery(route.query)) {
+		rememberKumoLauncherPort(authRoute.query)
+		rememberKumoLauncherPort(route.query)
+	} else {
+		clearKumoLauncherPort()
+	}
+})
 
 const BitbucketIcon = {
 	render: () => h('svg', { viewBox: '0 0 24 24', class: 'h-5 w-5 fill-current' }, [
@@ -461,6 +478,17 @@ async function forgotPassword() {
 }
 
 async function afterAuth(user: Parameters<typeof profileFromUser>[0]) {
+	await saveKumoProfile(supabase, user)
+
+	const launcherQuery = isKumoLauncherQuery(authRoute.query) || isKumoLauncherQuery(route.query)
+	const port =
+		kumoLauncherPortFromQuery(authRoute.query) ??
+		kumoLauncherPortFromQuery(route.query) ??
+		(launcherQuery ? storedKumoLauncherPort() : null)
+	if (port !== null && (await redirectToKumoLauncher(supabase, port))) {
+		return
+	}
+
 	const name = profileFromUser(user)?.nickname ?? ''
 	const isNewAccount = mode.value === 'sign-up'
 	addNotification({
@@ -606,9 +634,11 @@ async function oauth(providerId: string) {
 		error.value = formatMessage(messages.notConfigured)
 		return
 	}
-	const port = authRoute.query.port || route.query.port
-	if (port) {
-		localStorage.setItem('kumo-launcher-port', String(port))
+	if (isKumoLauncherQuery(authRoute.query) || isKumoLauncherQuery(route.query)) {
+		rememberKumoLauncherPort(authRoute.query)
+		rememberKumoLauncherPort(route.query)
+	} else {
+		clearKumoLauncherPort()
 	}
 	loading.value = true
 	try {

@@ -560,72 +560,6 @@
   "app.settings.downloading": {
     "message": "Mengunduh v{version}"
   },
-  "app.settings.plugins.author": {
-    "message": "Penulis"
-  },
-  "app.settings.plugins.delete": {
-    "message": "Hapus"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "Hapus plugin '{name}'? Tindakan ini tidak dapat dibatalkan."
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "Hapus plugin"
-  },
-  "app.settings.plugins.description": {
-    "message": "Pasang paket .plugin untuk menambahkan tab, widget, dan tombol khusus ke Kumo app."
-  },
-  "app.settings.plugins.disabled": {
-    "message": "Nonaktif"
-  },
-  "app.settings.plugins.empty": {
-    "message": "Belum ada plugin yang terpasang."
-  },
-  "app.settings.plugins.enabled": {
-    "message": "Aktif"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "Titik masuk"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "Sembunyikan info"
-  },
-  "app.settings.plugins.info": {
-    "message": "Info"
-  },
-  "app.settings.plugins.install": {
-    "message": "Pasang plugin"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "Gagal memasang plugin: {message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "Plugin '{name}' terpasang."
-  },
-  "app.settings.plugins.installing": {
-    "message": "Memasang…"
-  },
-  "app.settings.plugins.location": {
-    "message": "Lokasi"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "Plugin ini tidak meminta izin khusus."
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "Buka halaman plugin"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "Izin"
-  },
-  "app.settings.plugins.title": {
-    "message": "Plugin"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "Plugin '{name}' dihapus."
-  },
-  "app.settings.plugins.version": {
-    "message": "Versi"
-  },
   "app.settings.tabs.appearance": {
     "message": "Tampilan"
   },
@@ -634,9 +568,6 @@
   },
   "app.settings.tabs.language": {
     "message": "Bahasa"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "Plugin"
   },
   "app.settings.tabs.privacy": {
     "message": "Privasi"

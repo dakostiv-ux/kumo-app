@@ -177,13 +177,13 @@ provideAppearanceSettings({
 				@click="accent.set(preset.color)"
 			/>
 			<label
+				v-tooltip="formatMessage(messages.accentColorCustom)"
 				class="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-solid border-button-border"
 				:class="
 					accent.presets.some((preset) => preset.color === accent.color)
 						? ''
 						: 'ring-2 ring-brand ring-offset-2 ring-offset-bg'
 				"
-				v-tooltip="formatMessage(messages.accentColorCustom)"
 			>
 				<input
 					type="color"

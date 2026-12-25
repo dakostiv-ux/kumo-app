@@ -22,10 +22,22 @@ import {
 	useVIntl,
 } from '@modrinth/ui'
 import { listen, type UnlistenFn } from '@tauri-apps/api/event'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
+import {
+	acceptKumoFriendship,
+	deleteKumoFriendship,
+	fetchKumoProfile,
+	getKumoCredentials,
+	type KumoFriendEntry,
+	type KumoProfileRow,
+	loadKumoFriendEntries,
+	searchKumoProfiles,
+	sendKumoFriendRequest,
+} from '@/app/runtime/kumo-supabase'
 import FriendChatPanel from '@/components/ui/friends/FriendChatPanel.vue'
 import FriendHead from '@/components/ui/friends/FriendHead.vue'
+import { get_default_user } from '@/helpers/auth'
 import { toError } from '@/helpers/errors'
 import {
 	type CloudConversation,
@@ -42,6 +54,7 @@ import {
 	type RadarFriend,
 	type RadarResult,
 } from '@/helpers/friends-local'
+import { login, type ModrinthCredentials } from '@/helpers/mr_auth'
 import { useRootBreadcrumb } from '@/shared/breadcrumbs'
 
 defineOptions({ name: 'FriendsPage' })
@@ -178,6 +191,43 @@ const messages = defineMessages({
 	groupOnline: { id: 'app.friends-page.group-online', defaultMessage: 'Online' },
 	groupOffline: { id: 'app.friends-page.group-offline', defaultMessage: 'Offline' },
 	yesterday: { id: 'app.friends-page.yesterday', defaultMessage: 'yesterday' },
+	incomingRequests: {
+		id: 'app.friends-page.incoming-requests',
+		defaultMessage: 'Friend requests',
+	},
+	outgoingRequests: {
+		id: 'app.friends-page.outgoing-requests',
+		defaultMessage: 'Sent requests',
+	},
+	accept: { id: 'app.friends-page.accept', defaultMessage: 'Accept' },
+	decline: { id: 'app.friends-page.decline', defaultMessage: 'Decline' },
+	cancelRequest: { id: 'app.friends-page.cancel-request', defaultMessage: 'Cancel' },
+	requestSent: { id: 'app.friends-page.request-sent', defaultMessage: 'Friend request sent' },
+	requestAccepted: {
+		id: 'app.friends-page.request-accepted',
+		defaultMessage: 'Friend request accepted',
+	},
+	requestDeclined: {
+		id: 'app.friends-page.request-declined',
+		defaultMessage: 'Request removed',
+	},
+	searchEmpty: { id: 'app.friends-page.search-empty', defaultMessage: 'No players found' },
+	alreadyFriends: {
+		id: 'app.friends-page.already-friends',
+		defaultMessage: 'Already friends',
+	},
+	requestPending: {
+		id: 'app.friends-page.request-pending',
+		defaultMessage: 'Request pending',
+	},
+	playerNotFound: {
+		id: 'app.friends-page.player-not-found',
+		defaultMessage: 'Player with this nickname was not found',
+	},
+	kumoFriendsUnavailable: {
+		id: 'app.friends-page.kumo-unavailable',
+		defaultMessage: 'Could not connect to Kumo friends',
+	},
 })
 
 const breadcrumb = useRootBreadcrumb({
@@ -209,25 +259,131 @@ const toast = ref<{ title: string; text: string } | null>(null)
 const activeTab = ref<'friends' | 'messages'>('friends')
 const conversations = ref<CloudConversation[]>([])
 const chatFilter = ref('')
+const kumoCredentials = ref<ModrinthCredentials | null>(null)
+const kumoJwtExpired = ref(false)
+const kumoEntries = ref<KumoFriendEntry[]>([])
+const kumoFriendshipsAvailable = ref(true)
+const searchResults = ref<KumoProfileRow[]>([])
+const searchLoading = ref(false)
+const addingProfileId = ref<string | null>(null)
+const requestBusyId = ref<string | null>(null)
 
 let toastTimer: number | undefined
 let scanInterval: number | undefined
 let tickInterval: number | undefined
 let cloudUnlisten: UnlistenFn | undefined
+let searchTimer: number | undefined
+let kumoUnavailableNotified = false
+let profileInterval: number | undefined
+let profileGeneration = 0
+const activeProfile = ref<string | null>(null)
+
+function friendsCacheKey(profile: string): string {
+	return `kumo_friends_${profile}`
+}
+
+function readFriendsCache(profile: string, userId: string): KumoFriendEntry[] {
+	try {
+		const value = JSON.parse(localStorage.getItem(friendsCacheKey(profile)) ?? 'null') as {
+			userId?: string
+			entries?: KumoFriendEntry[]
+		} | null
+		return value?.userId === userId && Array.isArray(value.entries) ? value.entries : []
+	} catch {
+		return []
+	}
+}
+
+async function checkActiveProfile() {
+	try {
+		const profile = (await get_default_user()) ?? 'local'
+		if (profile !== activeProfile.value) activeProfile.value = profile
+	} catch {
+		return
+	}
+}
+
+const kumoActive = computed(() => Boolean(kumoCredentials.value))
+const acceptedEntries = computed(() =>
+	kumoEntries.value.filter((entry) => entry.status === 'accepted'),
+)
+const incomingRequests = computed(() => {
+	const acceptedIds = new Set(acceptedEntries.value.map((entry) => entry.userId))
+	return kumoEntries.value.filter((entry) => entry.incoming && !acceptedIds.has(entry.userId))
+})
+const outgoingRequests = computed(() => {
+	const acceptedIds = new Set(acceptedEntries.value.map((entry) => entry.userId))
+	const incomingIds = new Set(incomingRequests.value.map((entry) => entry.userId))
+	return kumoEntries.value.filter(
+		(entry) => entry.outgoing && !acceptedIds.has(entry.userId) && !incomingIds.has(entry.userId),
+	)
+})
+
+function relationFor(profileId: string): 'friend' | 'pending' | null {
+	const entries = kumoEntries.value.filter((item) => item.userId === profileId)
+	if (entries.length === 0) return null
+	if (entries.some((item) => item.status === 'accepted')) return 'friend'
+	return entries.some((item) => item.status !== 'accepted') ? 'pending' : null
+}
 
 const friends = computed<RadarFriend[]>(() => {
-	const live = new Map<string, RadarFriend>()
-	for (const friend of radar.value?.friends ?? []) live.set(friend.id, friend)
-	return data.value.friends
+	const liveById = new Map<string, RadarFriend>()
+	const liveByName = new Map<string, RadarFriend>()
+	for (const friend of radar.value?.friends ?? []) {
+		liveById.set(friend.id, friend)
+		liveByName.set(friend.name.trim().toLowerCase(), friend)
+	}
+	const localByName = new Map(
+		data.value.friends.map((friend) => [friend.name.trim().toLowerCase(), friend]),
+	)
+
+	let base: Array<{
+		id: string
+		name: string
+		note: string
+		pinned: boolean
+		avatarUrl?: string | null
+	}>
+	if (kumoActive.value && kumoFriendshipsAvailable.value) {
+		base = acceptedEntries.value.map((entry) => {
+			const local = localByName.get(entry.username.trim().toLowerCase())
+			return {
+				id: local?.id ?? entry.userId,
+				name: entry.username,
+				note: local?.note ?? '',
+				pinned: local?.pinned ?? false,
+				avatarUrl: entry.avatarUrl,
+			}
+		})
+	} else {
+		base = data.value.friends.map((friend) => ({
+			id: friend.id,
+			name: friend.name,
+			note: friend.note,
+			pinned: friend.pinned,
+		}))
+	}
+
+	return base
 		.map<RadarFriend>((friend) => {
-			const online = live.get(friend.id)
+			const key = friend.name.trim().toLowerCase()
+			const online = liveByName.get(key) ?? liveById.get(friend.id)
+			const avatarUrl = friend.avatarUrl ?? online?.avatarUrl ?? null
 			return online
-				? { ...online, name: friend.name, note: friend.note, pinned: friend.pinned }
+				? {
+						...online,
+						id: friend.id,
+						name: friend.name,
+						note: friend.note,
+						pinned: friend.pinned,
+						avatarUrl,
+					}
 				: {
 						id: friend.id,
 						name: friend.name,
 						note: friend.note,
 						pinned: friend.pinned,
+						avatarUrl,
 						online: false,
 						client: 'unknown',
 						kumoInstance: null,
@@ -338,6 +494,9 @@ async function loadConversations() {
 
 function openConversation(conversation: CloudConversation) {
 	const friend = friendsByKey.value.get(conversation.key)
+	const entry = acceptedEntries.value.find(
+		(item) => item.username.trim().toLowerCase() === conversation.key,
+	)
 	chatFriend.value = friend ?? {
 		id: `cloud-${conversation.key}`,
 		name: conversation.friend,
@@ -348,6 +507,7 @@ function openConversation(conversation: CloudConversation) {
 		kumoInstance: null,
 		sessionSeconds: null,
 		servers: [],
+		avatarUrl: entry?.avatarUrl ?? null,
 	}
 }
 const nicknameInvalid = computed(
@@ -428,14 +588,95 @@ function applyRadar(result: RadarResult) {
 }
 
 async function load() {
+	const generation = profileGeneration
 	try {
-		data.value = await local_friends_list()
+		const file = await local_friends_list()
+		if (generation !== profileGeneration) return
+		data.value = file
 		notificationsEnabled.value = data.value.settings.notifications
 	} catch (error) {
 		notifyError(formatMessage(messages.actionFailed), error)
 	} finally {
 		loading.value = false
 	}
+}
+
+async function syncAcceptedFriendsToLocal(entries: KumoFriendEntry[]) {
+	const known = new Set(data.value.friends.map((friend) => friend.name.trim().toLowerCase()))
+	for (const entry of entries) {
+		if (entry.status !== 'accepted') continue
+		const key = entry.username.trim().toLowerCase()
+		if (known.has(key)) continue
+		try {
+			data.value = await local_friend_add(entry.username)
+			known.add(key)
+		} catch {
+			// Local friend cache is optional; keep showing the Supabase friend.
+		}
+	}
+}
+
+async function loadKumoFriends() {
+	const credentials = kumoCredentials.value
+	const generation = profileGeneration
+	const profile = activeProfile.value
+	if (!credentials) {
+		kumoEntries.value = []
+		return
+	}
+	try {
+		const result = await loadKumoFriendEntries(credentials)
+		if (generation !== profileGeneration || credentials.user_id !== kumoCredentials.value?.user_id) return
+		kumoFriendshipsAvailable.value = result.available
+		if (result.available) {
+			kumoEntries.value = result.entries
+			if (profile) {
+				try {
+					localStorage.setItem(friendsCacheKey(profile), JSON.stringify({ userId: credentials.user_id, entries: result.entries }))
+				} catch {}
+			}
+			await syncAcceptedFriendsToLocal(result.entries)
+		} else if (!kumoUnavailableNotified) {
+			kumoUnavailableNotified = true
+			addNotification({
+				type: 'error',
+				title: formatMessage(messages.kumoFriendsUnavailable),
+				text: 'Supabase table public.friendships is missing.',
+			})
+		}
+	} catch (error) {
+		if (generation !== profileGeneration) return
+		if ((error as Error & { isJwtExpired?: boolean })?.isJwtExpired || toError(error).message.includes('JWT expired')) {
+			kumoJwtExpired.value = true
+			return
+		}
+		return
+	}
+}
+
+async function refreshLogin() {
+	try {
+		await login('sign-in', true)
+		kumoJwtExpired.value = false
+		await initFriendsPage()
+	} catch {
+		// user canceled
+	}
+}
+
+async function initFriendsPage() {
+	const generation = profileGeneration
+	const profile = activeProfile.value
+	const credentials = await getKumoCredentials()
+	if (generation !== profileGeneration) return
+	kumoCredentials.value = credentials
+	if (profile && credentials) kumoEntries.value = readFriendsCache(profile, credentials.user_id)
+	await load()
+	if (generation !== profileGeneration) return
+	if (kumoCredentials.value) {
+		await loadKumoFriends()
+	}
+	void scan()
 }
 
 async function scan() {
@@ -450,6 +691,21 @@ async function scan() {
 	}
 }
 
+async function runSearch(query: string) {
+	const credentials = kumoCredentials.value
+	if (!credentials) return
+	searchLoading.value = true
+	try {
+		const results = await searchKumoProfiles(query, credentials.session, 6)
+		if (friendName.value.trim() !== query) return
+		searchResults.value = results.filter((profile) => profile.id !== credentials.user_id)
+	} catch {
+		if (friendName.value.trim() === query) searchResults.value = []
+	} finally {
+		if (friendName.value.trim() === query) searchLoading.value = false
+	}
+}
+
 async function addFriend() {
 	const nickname = friendName.value.trim()
 	if (addingFriend.value) return
@@ -460,10 +716,24 @@ async function addFriend() {
 	nicknameError.value = false
 	addingFriend.value = true
 	try {
-		data.value = await local_friend_add(nickname)
-		friendName.value = ''
-		showBlueToast(formatMessage(messages.friendAdded), nickname)
-		void scan()
+		const credentials = kumoCredentials.value
+		if (credentials) {
+			const target = await fetchKumoProfile(nickname, credentials.session)
+			if (!target) {
+				searchResults.value = []
+				return
+			}
+			await sendKumoFriendRequest(credentials, target.id)
+			friendName.value = ''
+			searchResults.value = []
+			showBlueToast(formatMessage(messages.requestSent), target.username)
+			await loadKumoFriends()
+		} else {
+			data.value = await local_friend_add(nickname)
+			friendName.value = ''
+			showBlueToast(formatMessage(messages.friendAdded), nickname)
+			void scan()
+		}
 	} catch (error) {
 		notifyError(formatMessage(messages.actionFailed), error)
 	} finally {
@@ -471,13 +741,92 @@ async function addFriend() {
 	}
 }
 
+async function addFriendProfile(profile: KumoProfileRow) {
+	const credentials = kumoCredentials.value
+	if (!credentials || addingProfileId.value) return
+	addingProfileId.value = profile.id
+	try {
+		await sendKumoFriendRequest(credentials, profile.id)
+		friendName.value = ''
+		searchResults.value = []
+		showBlueToast(formatMessage(messages.requestSent), profile.username)
+		await loadKumoFriends()
+	} catch (error) {
+		notifyError(formatMessage(messages.actionFailed), error)
+	} finally {
+		addingProfileId.value = null
+	}
+}
+
+async function acceptRequest(entry: KumoFriendEntry) {
+	const credentials = kumoCredentials.value
+	if (!credentials || requestBusyId.value) return
+	requestBusyId.value = entry.friendshipId
+	try {
+		await acceptKumoFriendship(credentials, entry.friendshipId)
+		await loadKumoFriends()
+		showBlueToast(formatMessage(messages.requestAccepted), entry.username)
+		void scan()
+	} catch (error) {
+		notifyError(formatMessage(messages.actionFailed), error)
+	} finally {
+		requestBusyId.value = null
+	}
+}
+
+async function removeRequest(entry: KumoFriendEntry, message: string) {
+	const credentials = kumoCredentials.value
+	if (!credentials || requestBusyId.value) return
+	requestBusyId.value = entry.friendshipId
+	try {
+		await deleteKumoFriendship(credentials, entry.friendshipId)
+		await loadKumoFriends()
+		showBlueToast(message, entry.username)
+	} catch (error) {
+		notifyError(formatMessage(messages.actionFailed), error)
+	} finally {
+		requestBusyId.value = null
+	}
+}
+
+function declineRequest(entry: KumoFriendEntry) {
+	void removeRequest(entry, formatMessage(messages.requestDeclined))
+}
+
+function cancelOutgoingRequest(entry: KumoFriendEntry) {
+	void removeRequest(entry, formatMessage(messages.requestDeclined))
+}
+
 async function removeFriend(friend: RadarFriend) {
 	try {
-		data.value = await local_friend_remove(friend.id)
+		const credentials = kumoCredentials.value
+		if (credentials && kumoFriendshipsAvailable.value) {
+			const entry = acceptedEntries.value.find(
+				(item) =>
+					item.userId === friend.id ||
+					item.username.trim().toLowerCase() === friend.name.trim().toLowerCase(),
+			)
+			if (entry) await deleteKumoFriendship(credentials, entry.friendshipId)
+		}
+		const local = data.value.friends.find(
+			(item) =>
+				item.id === friend.id ||
+				item.name.trim().toLowerCase() === friend.name.trim().toLowerCase(),
+		)
+		if (local) {
+			data.value = await local_friend_remove(local.id)
+		}
+		if (credentials) {
+			await loadKumoFriends()
+		}
 		if (radar.value) {
 			radar.value = {
 				...radar.value,
-				friends: radar.value.friends.filter((item) => item.id !== friend.id),
+				friends: radar.value.friends.filter(
+					(item) =>
+						item.id !== friend.id &&
+						item.name.trim().toLowerCase() !== friend.name.trim().toLowerCase(),
+				),
 			}
 		}
 		if (chatFriend.value?.id === friend.id) chatFriend.value = null
@@ -562,12 +911,38 @@ function handleCloudEvent(event: { payload: CloudEvent }) {
 	addNotification({ type: 'info', title: friend.name, text: payload.message.text })
 }
 
+watch(friendName, (value) => {
+	nicknameError.value = false
+	window.clearTimeout(searchTimer)
+	const query = value.trim()
+	if (!kumoActive.value || query.length < 3) {
+		searchResults.value = []
+		searchLoading.value = false
+		return
+	}
+	searchLoading.value = true
+	searchTimer = window.setTimeout(() => void runSearch(query), 250)
+})
+
+watch(activeProfile, () => {
+	profileGeneration += 1
+	kumoEntries.value = []
+	kumoCredentials.value = null
+	kumoFriendshipsAvailable.value = true
+	kumoJwtExpired.value = false
+	data.value = { friends: [], servers: [], settings: { notifications: false, notificationsDecided: false } }
+	radar.value = null
+	chatFriend.value = null
+	searchResults.value = []
+	void initFriendsPage()
+})
+
 onMounted(async () => {
 	breadcrumb.reset()
 	cloudUnlisten = await listen<CloudEvent>('friends://cloud-event', handleCloudEvent)
-	void load()
 	void loadConversations()
-	void scan()
+	void checkActiveProfile()
+	profileInterval = window.setInterval(() => void checkActiveProfile(), 1500)
 	scanInterval = window.setInterval(() => void scan(), 30_000)
 	tickInterval = window.setInterval(() => {
 		now.value = Date.now()
@@ -578,9 +953,12 @@ onUnmounted(() => {
 	cloudUnlisten?.()
 	window.clearInterval(scanInterval)
 	window.clearInterval(tickInterval)
+	window.clearInterval(profileInterval)
 	window.clearTimeout(toastTimer)
+	window.clearTimeout(searchTimer)
 	scanInterval = undefined
 	tickInterval = undefined
+	searchTimer = undefined
 })
 </script>
 
@@ -659,7 +1037,14 @@ onUnmounted(() => {
 				</button>
 			</div>
 
-			<template v-if="activeTab === 'friends'">
+			<div v-if="kumoJwtExpired" class="flex flex-col items-center justify-center py-20 gap-4 text-center">
+				<p class="m-0 text-sm text-secondary">Сесія Kumo закінчилася або refresh_token недійсний.</p>
+				<Button type="colored" color="brand" @click="refreshLogin">
+					Оновити вхід
+				</Button>
+			</div>
+			<template v-else>
+				<template v-if="activeTab === 'friends'">
 				<div
 					v-if="showPrompt"
 					class="flex flex-wrap items-center gap-4 rounded-2xl border border-solid border-brand/30 bg-brand-highlight px-4 py-3"
@@ -715,6 +1100,166 @@ onUnmounted(() => {
 				<p v-if="nicknameInvalid" class="m-0 -mt-3 pl-4 text-xs font-medium text-red">
 					{{ formatMessage(messages.nicknameInvalid) }}
 				</p>
+
+				<div
+					v-if="kumoActive && friendName.trim().length >= 3"
+					class="overflow-hidden rounded-2xl border border-solid border-surface-4 bg-surface-2"
+				>
+					<div
+						v-if="searchLoading"
+						class="flex items-center gap-2 px-4 py-3 text-sm text-secondary"
+					>
+						<SpinnerIcon class="size-4 animate-spin" />
+					</div>
+					<div v-else-if="searchResults.length === 0" class="px-4 py-3 text-sm text-secondary">
+						{{ formatMessage(messages.searchEmpty) }}
+					</div>
+					<div v-else class="flex flex-col">
+						<div
+							v-for="profile in searchResults"
+							:key="profile.id"
+							class="flex items-center gap-3 border-0 border-b border-solid border-surface-4/70 px-4 py-2.5 last:border-b-0"
+						>
+							<FriendHead
+								:name="profile.username"
+								:avatar-url="profile.avatar_url"
+								size="sm"
+							/>
+							<div class="min-w-0 flex-1">
+								<div class="truncate text-sm font-semibold text-contrast">
+									{{ profile.username }}
+								</div>
+								<div
+									v-if="
+										profile.minecraft_username &&
+										profile.minecraft_username !== profile.username
+									"
+									class="truncate text-xs text-secondary"
+								>
+									{{ profile.minecraft_username }}
+								</div>
+							</div>
+							<span
+								v-if="relationFor(profile.id) === 'friend'"
+								class="shrink-0 text-xs font-medium text-secondary"
+							>
+								{{ formatMessage(messages.alreadyFriends) }}
+							</span>
+							<span
+								v-else-if="relationFor(profile.id) === 'pending'"
+								class="shrink-0 text-xs font-medium text-secondary"
+							>
+								{{ formatMessage(messages.requestPending) }}
+							</span>
+							<Button
+								v-else
+								type="colored"
+								color="brand"
+								size="sm"
+								:disabled="addingProfileId === profile.id"
+								@click="addFriendProfile(profile)"
+							>
+								<SpinnerIcon
+									v-if="addingProfileId === profile.id"
+									class="size-4 animate-spin"
+								/>
+								<PlusIcon v-else class="size-4" />
+								{{ formatMessage(messages.addFriend) }}
+							</Button>
+						</div>
+					</div>
+				</div>
+
+				<div
+					v-if="kumoActive && (incomingRequests.length > 0 || outgoingRequests.length > 0)"
+					class="flex flex-col gap-4"
+				>
+					<section v-if="incomingRequests.length > 0" class="flex flex-col gap-3">
+						<div class="flex items-center gap-2">
+							<h2 class="m-0 text-xs font-bold uppercase tracking-wide text-secondary">
+								{{ formatMessage(messages.incomingRequests) }}
+							</h2>
+							<span
+								class="rounded-full bg-surface-4 px-2 py-0.5 text-[11px] font-semibold text-secondary"
+							>
+								{{ incomingRequests.length }}
+							</span>
+						</div>
+						<div class="grid gap-3 md:grid-cols-2">
+							<article
+								v-for="entry in incomingRequests"
+								:key="entry.friendshipId"
+								class="flex items-center gap-3 rounded-2xl border border-solid border-surface-4 bg-surface-2 p-3"
+							>
+								<FriendHead
+									:name="entry.username"
+									:avatar-url="entry.avatarUrl"
+									size="sm"
+								/>
+								<div class="min-w-0 flex-1 truncate text-sm font-semibold text-contrast">
+									{{ entry.username }}
+								</div>
+								<Button
+									type="colored"
+									color="brand"
+									size="sm"
+									:disabled="requestBusyId === entry.friendshipId"
+									@click="acceptRequest(entry)"
+								>
+									<SpinnerIcon
+										v-if="requestBusyId === entry.friendshipId"
+										class="size-4 animate-spin"
+									/>
+									{{ formatMessage(messages.accept) }}
+								</Button>
+								<Button
+									type="quiet"
+									size="sm"
+									:disabled="requestBusyId === entry.friendshipId"
+									@click="declineRequest(entry)"
+								>
+									{{ formatMessage(messages.decline) }}
+								</Button>
+							</article>
+						</div>
+					</section>
+					<section v-if="outgoingRequests.length > 0" class="flex flex-col gap-3">
+						<div class="flex items-center gap-2">
+							<h2 class="m-0 text-xs font-bold uppercase tracking-wide text-secondary">
+								{{ formatMessage(messages.outgoingRequests) }}
+							</h2>
+							<span
+								class="rounded-full bg-surface-4 px-2 py-0.5 text-[11px] font-semibold text-secondary"
+							>
+								{{ outgoingRequests.length }}
+							</span>
+						</div>
+						<div class="grid gap-3 md:grid-cols-2">
+							<article
+								v-for="entry in outgoingRequests"
+								:key="entry.friendshipId"
+								class="flex items-center gap-3 rounded-2xl border border-solid border-surface-4 bg-surface-2 p-3"
+							>
+								<FriendHead
+									:name="entry.username"
+									:avatar-url="entry.avatarUrl"
+									size="sm"
+								/>
+								<div class="min-w-0 flex-1 truncate text-sm font-semibold text-contrast">
+									{{ entry.username }}
+								</div>
+								<Button
+									type="quiet"
+									size="sm"
+									:disabled="requestBusyId === entry.friendshipId"
+									@click="cancelOutgoingRequest(entry)"
+								>
+									{{ formatMessage(messages.cancelRequest) }}
+								</Button>
+							</article>
+						</div>
+					</section>
+				</div>
 
 				<div class="flex flex-wrap items-center gap-2 text-xs text-secondary">
 					<span class="relative flex size-2">
@@ -789,6 +1334,7 @@ onUnmounted(() => {
 								<div class="relative flex items-start gap-4">
 									<FriendHead
 										:name="friend.name"
+										:avatar-url="friend.avatarUrl"
 										class="cursor-pointer transition hover:brightness-110"
 										:title="formatMessage(messages.chat)"
 										@click="openChat(friend)"
@@ -978,7 +1524,11 @@ onUnmounted(() => {
 							@click="openConversation(conversation)"
 						>
 							<div class="relative shrink-0">
-								<FriendHead :name="conversation.friend" size="sm" />
+								<FriendHead
+									:name="conversation.friend"
+									:avatar-url="friendsByKey.get(conversation.key)?.avatarUrl"
+									size="sm"
+								/>
 								<span
 									v-if="friendsByKey.get(conversation.key)?.online"
 									class="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-solid border-surface-2 bg-green"
@@ -1012,6 +1562,7 @@ onUnmounted(() => {
 					</div>
 				</div>
 			</template>
+		</template>
 		</div>
 
 		<Transition

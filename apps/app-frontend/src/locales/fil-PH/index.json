@@ -410,72 +410,6 @@
   "app.settings.downloading": {
     "message": "Dina-download ang v{version}"
   },
-  "app.settings.plugins.author": {
-    "message": "May-akda"
-  },
-  "app.settings.plugins.delete": {
-    "message": "Tanggalin"
-  },
-  "app.settings.plugins.delete-confirm": {
-    "message": "Tanggalin ang plugin na '{name}'? Hindi na ito mababawi."
-  },
-  "app.settings.plugins.delete-confirm-title": {
-    "message": "Tanggalin ang plugin"
-  },
-  "app.settings.plugins.description": {
-    "message": "Mag-install ng mga .plugin package para magdagdag ng custom na tab, widget, at button sa Kumo app."
-  },
-  "app.settings.plugins.disabled": {
-    "message": "Naka-disable"
-  },
-  "app.settings.plugins.empty": {
-    "message": "Wala pang naka-install na plugin."
-  },
-  "app.settings.plugins.enabled": {
-    "message": "Naka-enable"
-  },
-  "app.settings.plugins.entrypoint": {
-    "message": "Entry point"
-  },
-  "app.settings.plugins.hide-info": {
-    "message": "Itago ang impormasyon"
-  },
-  "app.settings.plugins.info": {
-    "message": "Impormasyon"
-  },
-  "app.settings.plugins.install": {
-    "message": "I-install ang plugin"
-  },
-  "app.settings.plugins.install-failed": {
-    "message": "Hindi na-install ang plugin: {message}"
-  },
-  "app.settings.plugins.installed": {
-    "message": "Na-install ang plugin na '{name}'."
-  },
-  "app.settings.plugins.installing": {
-    "message": "Ina-install…"
-  },
-  "app.settings.plugins.location": {
-    "message": "Lokasyon"
-  },
-  "app.settings.plugins.no-permissions": {
-    "message": "Hindi humihingi ng espesyal na pahintulot ang plugin na ito."
-  },
-  "app.settings.plugins.open-dashboard": {
-    "message": "Buksan ang pahina ng mga plugin"
-  },
-  "app.settings.plugins.permissions": {
-    "message": "Mga pahintulot"
-  },
-  "app.settings.plugins.title": {
-    "message": "Mga plugin"
-  },
-  "app.settings.plugins.uninstalled": {
-    "message": "Naalis ang plugin na '{name}'."
-  },
-  "app.settings.plugins.version": {
-    "message": "Bersyon"
-  },
   "app.settings.tabs.appearance": {
     "message": "Itsura"
   },
@@ -484,9 +418,6 @@
   },
   "app.settings.tabs.language": {
     "message": "Wika"
-  },
-  "app.settings.tabs.plugins": {
-    "message": "Mga plugin"
   },
   "app.settings.tabs.privacy": {
     "message": "Pribasiya"

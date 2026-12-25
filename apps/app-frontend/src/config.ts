@@ -10,6 +10,11 @@ const archonBaseUrl = trimTrailingSlash(
 const sharedInstancesBaseUrl = trimTrailingSlash(
 	import.meta.env.SHARED_INSTANCES_API_BASE_URL || 'https://shared-instances.modrinth.com',
 )
+const supabaseUrl = trimTrailingSlash(
+	import.meta.env.VITE_SUPABASE_URL || 'https://jyurfdadcuwbotpudsni.supabase.co',
+)
+const supabaseAnonKey =
+	import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_Umry2FI3ZaB4ks6-tXRY9A_xeW4FoD8'
 
 export const config = {
 	siteUrl,
@@ -19,4 +24,6 @@ export const config = {
 	labrinthBaseUrl,
 	archonBaseUrl,
 	sharedInstancesBaseUrl,
+	supabaseUrl,
+	supabaseAnonKey,
 }

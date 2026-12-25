@@ -168,7 +168,12 @@ import type { LocationQuery } from 'vue-router'
 
 import AuthCard from '@/components/ui/auth/AuthCard.vue'
 import OpeningAuthProvider from '@/components/ui/auth/OpeningAuthProvider.vue'
-import { useKumoSession } from '@/composables/kumo-auth.ts'
+import {
+	clearKumoLauncherPort,
+	isKumoLauncherQuery,
+	rememberKumoLauncherPort,
+	useKumoSession,
+} from '@/composables/kumo-auth.ts'
 import { getAuthUrl } from '@/composables/auth.ts'
 import { isAuthEmbedded, useAuthNavigation } from '@/composables/auth-modal.ts'
 import { useProviderOpening } from '@/composables/external-auth.ts'
@@ -199,6 +204,7 @@ const requestsAppSession = computed(() => isLauncherProtocolV2({ query: routeQue
 const { openingProviderName, beginProviderHandoff, cancelProviderOpening } = useProviderOpening()
 const { go } = useAuthNavigation()
 const embedded = isAuthEmbedded()
+const route = useRoute()
 
 function openSignIn() {
 	void go({
@@ -221,9 +227,11 @@ const onOAuthProviderClick = async (provider: OAuthProviderId, event: MouseEvent
 	event.preventDefault()
 	const { supabase } = useKumoSession()
 	if (!supabase) return
-	const port = routeQuery.port || route.query.port
-	if (port) {
-		localStorage.setItem('kumo-launcher-port', String(port))
+	if (isKumoLauncherQuery(routeQuery) || isKumoLauncherQuery(route.query)) {
+		rememberKumoLauncherPort(routeQuery)
+		rememberKumoLauncherPort(route.query)
+	} else {
+		clearKumoLauncherPort()
 	}
 	const { error: oauthError } = await supabase.auth.signInWithOAuth({
 		provider: provider as any,

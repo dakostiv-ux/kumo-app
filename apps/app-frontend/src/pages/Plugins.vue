@@ -12,8 +12,8 @@ import {
 	refreshPluginRuntimeState,
 } from '@/features/plugins/runtime'
 import { pluginKeys } from '@/features/plugins/service'
-import { injectSettingsActions } from '@/features/settings/settings-actions'
 import type { KumoPluginInfo } from '@/features/plugins/types'
+import { injectSettingsActions } from '@/features/settings/settings-actions'
 import { useRootBreadcrumb } from '@/shared/breadcrumbs'
 
 defineOptions({ name: 'PluginsPage' })

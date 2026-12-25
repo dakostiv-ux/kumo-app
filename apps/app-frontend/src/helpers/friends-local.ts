@@ -52,6 +52,7 @@ export type RadarFriend = {
 	kumoInstance: string | null
 	sessionSeconds: number | null
 	servers: RadarMatch[]
+	avatarUrl?: string | null
 }
 
 export type RadarResult = {

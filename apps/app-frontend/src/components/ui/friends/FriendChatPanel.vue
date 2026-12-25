@@ -47,8 +47,8 @@ import {
 	friends_cloud_status,
 	friends_cloud_sync_build,
 	friends_cloud_sync_servers,
-	friends_open_world_to_lan,
 	friends_cloud_typing,
+	friends_open_world_to_lan,
 	type RadarFriend,
 	type ServerSyncEntry,
 } from '@/helpers/friends-local'
@@ -524,6 +524,7 @@ onUnmounted(() => {
 				>
 					<FriendHead
 						:name="friend.name"
+						:avatar-url="friend.avatarUrl"
 						size="md"
 						class="cursor-pointer"
 						@click="showProfile = true"

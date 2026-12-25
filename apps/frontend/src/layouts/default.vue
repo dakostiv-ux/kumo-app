@@ -571,9 +571,14 @@
 					class="btn-dropdown-animation !gap-2 !rounded-xl !px-2 !pr-1"
 					:options="kumoMenuOptions"
 				>
-					<KumoHead :name="kumoAccount.name" size="1.75rem" :alt="kumoAccount.name" />
+					<KumoHead
+						:name="kumoAccount.nickname"
+						:src="kumoAccount.avatarUrl"
+						size="1.75rem"
+						:alt="kumoAccount.nickname"
+					/>
 					<span class="max-w-[10rem] truncate text-sm font-semibold text-contrast">
-						{{ kumoAccount.name }}
+						{{ kumoAccount.nickname }}
 					</span>
 					<DropdownIcon class="h-5 w-5 text-secondary" />
 				</TeleportOverflowMenu>
@@ -658,13 +663,14 @@
 					</ButtonLink>
 					<div v-else-if="kumoAccount" class="account-button !h-auto !whitespace-normal">
 						<KumoHead
-							:name="kumoAccount.name"
+							:name="kumoAccount.nickname"
+							:src="kumoAccount.avatarUrl"
 							size="2.5rem"
 							class="user-icon"
-							:alt="kumoAccount.name"
+							:alt="kumoAccount.nickname"
 						/>
 						<div class="account-text">
-							<div>@{{ kumoAccount.name }}</div>
+							<div>@{{ kumoAccount.nickname }}</div>
 							<div>{{ formatMessage(messages.kumoIdLabel) }}</div>
 						</div>
 					</div>

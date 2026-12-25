@@ -21,10 +21,23 @@ use tokio::task::JoinHandle;
 use url::Url;
 
 const MAX_AUTH_PARAM_LEN: usize = 4096;
+const SUPABASE_JWT_PREFIX: &str = "eyJ";
+
+#[derive(Clone, Debug)]
+pub struct AuthReply {
+    pub code: String,
+    pub refresh_token: Option<String>,
+}
+
+struct ParsedCallback {
+    code: String,
+    nonce: Option<String>,
+    refresh_token: Option<String>,
+}
 
 struct PendingAuth {
     nonce: String,
-    deeplink_tx: Option<oneshot::Sender<String>>,
+    deeplink_tx: Option<oneshot::Sender<AuthReply>>,
     cancel_tx: Option<oneshot::Sender<()>>,
 }
 
@@ -33,8 +46,8 @@ static PENDING_AUTH: Mutex<Option<PendingAuth>> = Mutex::new(None);
 pub struct AuthReplySession {
     nonce: String,
     socket_rx: Option<oneshot::Receiver<Result<SocketAddr, theseus::Error>>>,
-    listener: JoinHandle<Result<Option<String>, theseus::Error>>,
-    deeplink_rx: oneshot::Receiver<String>,
+    listener: JoinHandle<Result<Option<AuthReply>, theseus::Error>>,
+    deeplink_rx: oneshot::Receiver<AuthReply>,
 }
 
 impl AuthReplySession {
@@ -75,7 +88,7 @@ impl AuthReplySession {
         }
     }
 
-    pub async fn wait(&mut self) -> Result<Option<String>, theseus::Error> {
+    pub async fn wait(&mut self) -> Result<Option<AuthReply>, theseus::Error> {
         let result = tokio::select! {
             localhost_result = &mut self.listener => {
                 localhost_result.context("auth code listener stopped")?
@@ -128,7 +141,13 @@ pub fn submit_deeplink(code: String, nonce: &str) -> bool {
             .and_then(|pending| pending.deeplink_tx.take())
     };
 
-    deeplink_tx.is_some_and(|tx| tx.send(code).is_ok())
+    deeplink_tx.is_some_and(|tx| {
+        tx.send(AuthReply {
+            code,
+            refresh_token: None,
+        })
+        .is_ok()
+    })
 }
 
 pub fn parse_auth_deeplink(command: &str) -> Option<(String, String)> {
@@ -137,12 +156,16 @@ pub fn parse_auth_deeplink(command: &str) -> Option<(String, String)> {
         return None;
     }
 
-    parse_callback_query(url.query().unwrap_or(""))
+    let callback = parse_callback_query(url.query().unwrap_or(""))?;
+    let nonce = callback.nonce.filter(|nonce| !nonce.is_empty())?;
+    Some((callback.code, nonce))
 }
 
-fn parse_callback_query(query: &str) -> Option<(String, String)> {
+fn parse_callback_query(query: &str) -> Option<ParsedCallback> {
     let mut code = None;
+    let mut access_token = None;
     let mut nonce = None;
+    let mut refresh_token = None;
     for (key, value) in url::form_urlencoded::parse(query.as_bytes()) {
         if value.len() > MAX_AUTH_PARAM_LEN {
             return None;
@@ -150,14 +173,27 @@ fn parse_callback_query(query: &str) -> Option<(String, String)> {
 
         match key.as_ref() {
             "code" => code = Some(value.into_owned()),
+            "access_token" => access_token = Some(value.into_owned()),
             "nonce" => nonce = Some(value.into_owned()),
+            "refresh_token" => refresh_token = Some(value.into_owned()),
             _ => {}
         }
     }
 
-    let code = code.filter(|code| !code.is_empty())?;
-    let nonce = nonce.filter(|nonce| !nonce.is_empty())?;
-    Some((code, nonce))
+    let code = code
+        .filter(|code| !code.is_empty())
+        .or_else(|| access_token.filter(|token| !token.is_empty()))?;
+    let nonce = nonce.filter(|nonce| !nonce.is_empty());
+    let refresh_token = refresh_token.filter(|token| !token.is_empty());
+    Some(ParsedCallback {
+        code,
+        nonce,
+        refresh_token,
+    })
+}
+
+fn is_supabase_jwt(code: &str) -> bool {
+    code.starts_with(SUPABASE_JWT_PREFIX)
 }
 
 fn clear_pending_auth(nonce: &str) {
@@ -200,7 +236,7 @@ async fn listen(
     listen_socket_tx: oneshot::Sender<Result<SocketAddr, theseus::Error>>,
     expected_nonce: String,
     mut cancel_rx: oneshot::Receiver<()>,
-) -> Result<Option<String>, theseus::Error> {
+) -> Result<Option<AuthReply>, theseus::Error> {
     let listener = match tcp_listen_any_loopback().await {
         Ok(listener) => {
             listen_socket_tx
@@ -225,7 +261,7 @@ async fn listen(
         }
     };
 
-    let mut auth_code = Mutex::new(None);
+    let mut auth_code: Mutex<Option<AuthReply>> = Mutex::new(None);
 
     while auth_code.get_mut().unwrap().is_none() {
         let client_socket = tokio::select! {
@@ -266,7 +302,7 @@ async fn listen(
 
 async fn handle_reply(
     req: hyper::Request<Incoming>,
-    auth_code_out: &Mutex<Option<String>>,
+    auth_code_out: &Mutex<Option<AuthReply>>,
     expected_nonce: &str,
 ) -> Result<hyper::Response<String>, hyper::http::Error> {
     if req.method() != hyper::Method::GET {
@@ -279,21 +315,31 @@ async fn handle_reply(
     // The authorization code is guaranteed to be sent as a "code" query parameter
     // in the request URI query string as per RFC 6749 § 4.1.2
     // Protocol 2 also sends the sign-in nonce so a stale callback cannot finish a later attempt.
-    let callback = parse_callback_query(req.uri().query().unwrap_or(""));
+    let callback = parse_callback_query(req.uri().query().unwrap_or(""))
+        .filter(|callback| callback.nonce.as_deref() == Some(expected_nonce));
 
-    let response = if let Some((auth_code, _)) =
-        callback.filter(|(_, nonce)| nonce == expected_nonce)
-    {
-        *auth_code_out.lock().unwrap() = Some(auth_code);
+    let response = if let Some(callback) = callback {
+        let is_jwt = is_supabase_jwt(&callback.code);
+        *auth_code_out.lock().unwrap() = Some(AuthReply {
+            code: callback.code,
+            refresh_token: callback.refresh_token,
+        });
+
+        let body = if is_jwt {
+            include_str!("auth_code_reply/page.html")
+                .replace("Modrinth", "Kumo app")
+                .replace("{{title}}", "Success")
+                .replace("{{message}}", "You have successfully signed in! You can close this page now.")
+        } else {
+            include_str!("auth_code_reply/page.html")
+                .replace("{{title}}", "Success")
+                .replace("{{message}}", "You have successfully signed in! You can close this page now.")
+        };
 
         hyper::Response::builder()
             .status(hyper::StatusCode::OK)
             .header("Content-Type", "text/html;charset=utf-8")
-            .body(
-                include_str!("auth_code_reply/page.html")
-                    .replace("{{title}}", "Success")
-                    .replace("{{message}}", "You have successfully signed in! You can close this page now."),
-            )
+            .body(body)
     } else {
         hyper::Response::builder()
             .status(hyper::StatusCode::BAD_REQUEST)
