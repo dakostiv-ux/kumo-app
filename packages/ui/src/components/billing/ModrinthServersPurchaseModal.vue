@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Archon, Labrinth } from '@modrinth/api-client'
+import { type Archon, type Labrinth, ModrinthApiError } from '@modrinth/api-client'
 import {
 	CheckCircleIcon,
 	ChevronRightIcon,
@@ -9,449 +9,206 @@ import {
 	XIcon,
 } from '@modrinth/assets'
 import { useQueryClient } from '@tanstack/vue-query'
-import type Stripe from 'stripe'
-import {
-	computed,
-	nextTick,
-	onBeforeUnmount,
-	onMounted,
-	ref,
-	toRef,
-	useTemplateRef,
-	watch,
-} from 'vue'
+import { computed, onBeforeUnmount, ref, useTemplateRef } from 'vue'
 
 import { Button } from '#ui/components/base/buttons'
+import { injectModrinthClient } from '#ui/providers/api-client'
 import { injectNotificationManager } from '#ui/providers/web-notifications.ts'
 
-import { useDebugLogger } from '../../composables/debug-logger'
-import { defineMessage, type MessageDescriptor, useVIntl } from '../../composables/i18n'
+import { useVIntl } from '../../composables/i18n'
 import { useRegionPings } from '../../composables/region-pings'
-import { useStripe } from '../../composables/stripe'
 import { commonMessages } from '../../utils'
-import ModalLoadingIndicator from '../modal/ModalLoadingIndicator.vue'
 import NewModal from '../modal/NewModal.vue'
 import PlanSelector from './ServersPurchase0Plan.vue'
 import RegionSelector from './ServersPurchase1Region.vue'
-import PaymentMethodSelector from './ServersPurchase2PaymentMethod.vue'
 import ConfirmPurchase from './ServersPurchase3Review.vue'
 
-const { formatMessage } = useVIntl()
-const { addNotification } = injectNotificationManager()
-const queryClient = useQueryClient()
-const debug = useDebugLogger('ModrinthServersPurchaseModal')
-
-// Type alias for billing interval that matches both the local and api-client types
 export type ServerBillingInterval = 'monthly' | 'quarterly' | 'yearly'
+type Step = 'plan' | 'region' | 'review'
 
 const props = defineProps<{
-	publishableKey: string
-	returnUrl?: string
-	paymentMethods: Stripe.PaymentMethod[]
-	customer: Stripe.Customer
-	currency: string
 	regions: Archon.Servers.v1.Region[]
 	availableProducts: Labrinth.Billing.Internal.Product[]
 	planStage?: boolean
 	existingPlan?: Labrinth.Billing.Internal.Product
-	existingSubscription?: Labrinth.Billing.Internal.UserSubscription
-	refreshPaymentMethods: () => Promise<void>
+	serverId?: string
 	fetchStock: (memoryMb: number[]) => Promise<Archon.Servers.v1.StockResponse>
-	initiatePayment: (
-		body: Labrinth.Billing.Internal.InitiatePaymentRequest,
-	) => Promise<
-		| Labrinth.Billing.Internal.InitiatePaymentResponse
-		| Labrinth.Billing.Internal.EditSubscriptionResponse
-		| null
-	>
 	onError: (err: Error) => void
-	onFinalizeNoPaymentChange?: () => Promise<void>
 }>()
 
+const emit = defineEmits<{
+	(e: 'hide'): void
+	(e: 'purchase-success'): void
+}>()
+
+const { formatMessage } = useVIntl()
+const { labrinth } = injectModrinthClient()
+const { addNotification } = injectNotificationManager()
+const queryClient = useQueryClient()
 const modal = useTemplateRef<InstanceType<typeof NewModal>>('modal')
 const selectedPlan = ref<Labrinth.Billing.Internal.Product>()
 const selectedInterval = ref<ServerBillingInterval>('quarterly')
-const loading = ref(false)
 const selectedRegion = ref<string>()
 const projectId = ref<string>()
-
-const {
-	initializeStripe,
-	selectPaymentMethod,
-	primaryPaymentMethodId,
-	loadStripeElements,
-	selectedPaymentMethod,
-	inputtedPaymentMethod,
-	createNewPaymentMethod,
-	loadingElements,
-	loadingElementsFailed,
-	tax,
-	total,
-	paymentMethodLoading,
-	reloadPaymentIntent,
-	hasPaymentMethod,
-	submitPayment,
-	completingPurchase,
-	noPaymentRequired,
-} = useStripe(
-	props.publishableKey,
-	toRef(props, 'customer'),
-	toRef(props, 'paymentMethods'),
-	props.currency,
-	selectedPlan,
-	selectedInterval,
-	selectedRegion,
-	projectId,
-	props.initiatePayment,
-	props.onError,
-)
-
-const customServer = ref<boolean>(false)
-const acceptedEula = ref<boolean>(false)
-const skipPaymentMethods = ref<boolean>(true)
-
-type Step = 'plan' | 'region' | 'payment' | 'review'
-
-const steps: Step[] = props.planStage
-	? (['plan', 'region', 'payment', 'review'] as Step[])
-	: (['region', 'payment', 'review'] as Step[])
-
-const isUpgrade = computed(() => !!props.existingSubscription)
-const existingSubscriptionRegion = computed(() =>
-	props.existingSubscription?.metadata?.type === 'pyro'
-		? props.existingSubscription.metadata.region
-		: undefined,
-)
-const hideRegionSelection = computed(() => isUpgrade.value && !!existingSubscriptionRegion.value)
-const skipRegionStep = computed(() => !customServer.value && hideRegionSelection.value)
-const visibleSteps = computed(() => steps.filter((s) => !(s === 'region' && skipRegionStep.value)))
-
-const titles: Record<Step, MessageDescriptor> = {
-	plan: defineMessage({ id: 'servers.purchase.step.plan.title', defaultMessage: 'Plan' }),
-	region: defineMessage({ id: 'servers.purchase.step.region.title', defaultMessage: 'Region' }),
-	payment: defineMessage({
-		id: 'servers.purchase.step.payment.title',
-		defaultMessage: 'Payment method',
-	}),
-	review: defineMessage({ id: 'servers.purchase.step.review.title', defaultMessage: 'Review' }),
-}
-
-const purchaseSuccessTitle = defineMessage({
-	id: 'servers.purchase.notification.success.title',
-	defaultMessage: 'Purchase success',
-})
-
-const purchaseSuccessText = defineMessage({
-	id: 'servers.purchase.notification.success.text',
-	defaultMessage: 'Your Kumo Hosting purchase was completed successfully.',
-})
-
-const currentRegion = computed(() => {
-	return props.regions.find((region) => region.shortcode === selectedRegion.value)
-})
-
-const { regionPings, startRegionPings, startPingRefresh } = useRegionPings()
-let stopPingRefresh: (() => void) | null = null
-
-const currentPing = computed(() =>
-	currentRegion.value ? regionPings.value[currentRegion.value.shortcode] : undefined,
-)
-
-const currentStep = ref<Step>()
-
+const currentStep = ref<Step>('plan')
+const customServer = ref(false)
+const acceptedEula = ref(false)
+const submitting = ref(false)
 const stock = ref<Archon.Servers.v1.StockResponse>()
-
+const { regionPings, startRegionPings, startPingRefresh } = useRegionPings()
+let stopPingRefresh: (() => void) | undefined
 let stockRequestId = 0
 
-const stockMemorySizes = computed(() => [
-	...new Set(
-		props.availableProducts.flatMap((product) =>
-			product.metadata.type === 'pyro' || product.metadata.type === 'medal'
-				? [product.metadata.ram]
-				: [],
-		),
-	),
-])
+const steps = computed<Step[]>(() =>
+	props.planStage ? ['plan', 'region', 'review'] : ['region', 'review'],
+)
+const titles: Record<Step, string> = { plan: 'Plan', region: 'Region', review: 'Review' }
+const currentIndex = computed(() => steps.value.indexOf(currentStep.value))
+const currentRegion = computed(() =>
+	props.regions.find((region) => region.shortcode === selectedRegion.value),
+)
+const canProceed = computed(() => {
+	if (submitting.value) return false
+	if (currentStep.value === 'region') return !!currentRegion.value && !!selectedPlan.value
+	if (currentStep.value === 'review')
+		return !!currentRegion.value && !!selectedPlan.value && acceptedEula.value
+	return !!selectedPlan.value || customServer.value
+})
 
 async function loadStock() {
-	const requestId = ++stockRequestId
+	const request = ++stockRequestId
 	stock.value = undefined
-
-	let result: Archon.Servers.v1.StockResponse
+	const memory = [
+		...new Set(
+			props.availableProducts.flatMap((product) =>
+				product.metadata.type === 'pyro' || product.metadata.type === 'medal'
+					? [product.metadata.ram]
+					: [],
+			),
+		),
+	]
 	try {
-		result = await props.fetchStock(stockMemorySizes.value)
-	} catch (err) {
-		debug('Failed to fetch stock:', err)
-		props.onError(err as Error)
-		result = { regions: [], total: {} }
-	}
-
-	if (requestId !== stockRequestId) return
-	stock.value = result
-	startRegionPings(result.regions)
-}
-
-onMounted(async () => {
-	try {
-		const result = await props.fetchStock(stockMemorySizes.value)
+		const result = await props.fetchStock(memory)
+		if (request !== stockRequestId) return
+		stock.value = result
 		startRegionPings(result.regions)
-	} catch (err) {
-		debug('Failed to fetch ping URLs:', err)
-	}
-})
-
-const currentStepIndex = computed(() =>
-	currentStep.value ? visibleSteps.value.indexOf(currentStep.value) : -1,
-)
-const previousStep = computed(() => {
-	if (!currentStep.value) return undefined
-	const idx = visibleSteps.value.indexOf(currentStep.value)
-	let step = idx > 0 ? visibleSteps.value[idx - 1] : undefined
-	if (step === 'payment' && skipPaymentMethods.value && primaryPaymentMethodId.value) {
-		const paymentIdx = visibleSteps.value.indexOf('payment')
-		step = paymentIdx > 0 ? visibleSteps.value[paymentIdx - 1] : undefined
-	}
-	return step
-})
-const nextStep = computed(() => {
-	if (!currentStep.value) return undefined
-	const idx = visibleSteps.value.indexOf(currentStep.value)
-	return idx >= 0 ? visibleSteps.value[idx + 1] : undefined
-})
-
-const canProceed = computed(() => {
-	switch (currentStep.value) {
-		case 'plan':
-			debug('Plan step:', {
-				customServer: customServer.value,
-				selectedPlan: selectedPlan.value,
-				existingPlan: props.existingPlan,
-			})
-			return (
-				customServer.value ||
-				(!!selectedPlan.value &&
-					(!props.existingPlan || selectedPlan.value.id !== props.existingPlan.id))
-			)
-		case 'region':
-			return selectedRegion.value && selectedPlan.value && selectedInterval.value
-		case 'payment':
-			return selectedPaymentMethod.value || !loadingElements.value
-		case 'review':
-			return (
-				(noPaymentRequired.value || (acceptedEula.value && hasPaymentMethod.value)) &&
-				!completingPurchase.value
-			)
-		default:
-			return false
-	}
-})
-
-async function beforeProceed(step: string) {
-	switch (step) {
-		case 'plan':
-			return true
-		case 'region':
-			return true
-		case 'payment':
-			await initializeStripe()
-
-			if (primaryPaymentMethodId.value && skipPaymentMethods.value) {
-				const paymentMethod = props.paymentMethods.find(
-					(x) => x.id === primaryPaymentMethodId.value,
-				)
-				if (paymentMethod) {
-					await selectPaymentMethod(paymentMethod)
-					await setStep('review', true)
-					return false
-				}
-			}
-			return true
-		case 'review':
-			if (noPaymentRequired.value) {
-				return true
-			}
-			if (selectedPaymentMethod.value) {
-				return true
-			} else {
-				const token = await createNewPaymentMethod()
-				return !!token
-			}
+	} catch (error) {
+		if (request !== stockRequestId) return
+		stock.value = { regions: [], total: {} }
+		props.onError(error as Error)
 	}
 }
 
-async function afterProceed(step: string) {
-	switch (step) {
-		case 'region':
-			break
-		case 'payment':
-			await loadStripeElements()
-			break
-		case 'review':
-			break
-	}
-}
-
-async function setStep(step: Step | undefined, skipValidation = false) {
-	if (!step) {
-		const success = await submitPayment(props.returnUrl)
-
-		if (success) {
-			modal.value?.hide()
-			addNotification({
-				title: formatMessage(purchaseSuccessTitle),
-				text: formatMessage(purchaseSuccessText),
-				type: 'success',
-			})
-			await Promise.all([
-				queryClient.invalidateQueries({ queryKey: ['servers'] }),
-				queryClient.invalidateQueries({ queryKey: ['servers', 'v1'] }),
-			])
-			emit('purchase-success')
-		}
-
-		return
-	}
-
-	if (!skipValidation && !canProceed.value) {
-		return
-	}
-
-	if (await beforeProceed(step)) {
-		currentStep.value = step
-		await nextTick()
-
-		await afterProceed(step)
-	}
-}
-
-watch(
-	selectedPlan,
-	() => {
-		if (currentStep.value === 'plan') {
-			customServer.value = !selectedPlan.value
-		}
-	},
-	{ flush: 'sync' },
-)
-
-watch(
-	existingSubscriptionRegion,
-	(region) => {
-		if (region) {
-			selectedRegion.value = region
-		}
-	},
-	{ immediate: true },
-)
-
-const defaultPlan = computed<Labrinth.Billing.Internal.Product | undefined>(() => {
-	return (
-		props.availableProducts.find((p) => p?.metadata?.type === 'pyro' && p.metadata.ram === 6144) ??
-		props.availableProducts.find((p) => p?.metadata?.type === 'pyro') ??
-		props.availableProducts[0]
-	)
-})
-
-function begin(
+function show(
 	interval: ServerBillingInterval,
 	plan?: Labrinth.Billing.Internal.Product | null,
 	project?: string,
 ) {
-	loading.value = false
-
-	if (plan === null) {
-		// Explicitly open in custom mode
-		selectedPlan.value = undefined
-		customServer.value = true
-	} else {
-		selectedPlan.value = plan ?? defaultPlan.value
-		customServer.value = !selectedPlan.value
-	}
-
-	selectedInterval.value = interval
+	selectedPlan.value =
+		plan === null
+			? undefined
+			: (plan ??
+				props.availableProducts.find(
+					(product) => product.metadata.type === 'pyro' && product.metadata.ram === 6144,
+				) ??
+				props.availableProducts[0])
 	customServer.value = !selectedPlan.value
-	selectedPaymentMethod.value = undefined
-	const skipPlanStep = props.planStage && plan !== undefined
-	currentStep.value = skipPlanStep
-		? (visibleSteps.value[1] ?? visibleSteps.value[0])
-		: visibleSteps.value[0]
+	selectedInterval.value = interval
+	selectedRegion.value = undefined
+	acceptedEula.value = false
+	projectId.value = project
+	currentStep.value = props.planStage && plan === undefined ? 'plan' : 'region'
 	void loadStock()
 	stopPingRefresh?.()
 	stopPingRefresh = startPingRefresh()
-	skipPaymentMethods.value = true
-	projectId.value = project
 	modal.value?.show()
 }
 
-defineExpose({
-	show: begin,
-})
-
-const emit = defineEmits<{
-	(e: 'hide' | 'purchase-success'): void
-}>()
-
-function stopStockAndPingRefresh() {
-	stockRequestId++
-	stopPingRefresh?.()
-	stopPingRefresh = null
-}
-
-function handleHide() {
-	stopStockAndPingRefresh()
-	emit('hide')
-}
-
-onBeforeUnmount(stopStockAndPingRefresh)
-
-function handleChooseCustom() {
+function chooseCustom() {
 	customServer.value = true
 	selectedPlan.value = undefined
 }
 
-function handleProceed() {
-	setStep(nextStep.value)
+function proceed() {
+	if (!canProceed.value) return
+	if (currentStep.value === 'plan') currentStep.value = 'region'
+	else if (currentStep.value === 'region') currentStep.value = 'review'
+	else void submit()
 }
 
-// When the user explicitly wants to change or add a payment method from Review
-// we must disable the auto-skip behavior, clear any selected method, and
-// navigate to the Payment step so Stripe Elements can mount.
-async function changePaymentMethod() {
-	skipPaymentMethods.value = false
-	selectedPaymentMethod.value = undefined
-	await setStep('payment', true)
-}
-
-function goToBreadcrumbStep(id: string) {
-	if (id === 'payment') {
-		return changePaymentMethod()
+async function submit() {
+	if (!selectedPlan.value || !selectedRegion.value || submitting.value) return
+	submitting.value = true
+	try {
+		await labrinth.billing_internal.configureHostingServer({
+			product_id: selectedPlan.value.id,
+			region: selectedRegion.value,
+			server_id: props.serverId,
+			project_id: projectId.value,
+		})
+		modal.value?.hide()
+		addNotification({
+			title: props.serverId ? 'Plan updated' : 'Server created',
+			text: 'Kumo Hosting is free. No payment method is required.',
+			type: 'success',
+		})
+		await queryClient.invalidateQueries({ queryKey: ['servers'] })
+		emit('purchase-success')
+	} catch (error) {
+		if (error instanceof ModrinthApiError && error.statusCode === 404) {
+			let endpoint = '/_internal/billing/hosting/server'
+			if (error.url) {
+				try {
+					const url = new URL(error.url)
+					endpoint = url.origin + url.pathname
+				} catch {
+					// Keep the route path when the URL is relative.
+				}
+			}
+			console.error('[Kumo Hosting] Route unavailable', { endpoint, status: 404 })
+			props.onError(
+				new Error('Hosting API is unavailable. Check the configured backend URL and deployment.'),
+			)
+		} else {
+			props.onError(error as Error)
+		}
+	} finally {
+		submitting.value = false
 	}
-
-	return setStep(id as Step, true)
 }
+
+function cleanup() {
+	stockRequestId++
+	stopPingRefresh?.()
+	stopPingRefresh = undefined
+}
+
+function handleHide() {
+	cleanup()
+	emit('hide')
+}
+
+onBeforeUnmount(cleanup)
+defineExpose({ show })
 </script>
+
 <template>
 	<NewModal ref="modal" @hide="handleHide">
 		<template #title>
 			<div class="flex items-center gap-1 font-bold text-secondary">
-				<template v-for="(step, index) in visibleSteps" :key="step">
+				<template v-for="(step, index) in steps" :key="step">
 					<button
-						v-if="index < currentStepIndex"
-						class="bg-transparent active:scale-95 font-bold text-secondary p-0"
-						@click="goToBreadcrumbStep(step)"
+						v-if="index < currentIndex"
+						class="bg-transparent p-0 font-bold text-secondary"
+						@click="currentStep = step"
 					>
-						{{ formatMessage(titles[step]) }}
+						{{ titles[step] }}
 					</button>
-					<span
-						v-else
-						:class="{
-							'text-contrast': index === currentStepIndex,
-						}"
-					>
-						{{ formatMessage(titles[step]) }}
-					</span>
+					<span v-else :class="{ 'text-contrast': index === currentIndex }">{{
+						titles[step]
+					}}</span>
 					<ChevronRightIcon
-						v-if="index < visibleSteps.length - 1"
+						v-if="index < steps.length - 1"
 						class="h-5 w-5 text-secondary"
 						stroke-width="3"
 					/>
@@ -465,9 +222,9 @@ function goToBreadcrumbStep(id: string) {
 				v-model:interval="selectedInterval"
 				:existing-plan="existingPlan"
 				:available-products="availableProducts"
-				:currency="currency"
-				@choose-custom="handleChooseCustom"
-				@proceed="handleProceed"
+				:currency="'USD'"
+				@choose-custom="chooseCustom"
+				@proceed="proceed"
 			/>
 			<RegionSelector
 				v-else-if="currentStep === 'region'"
@@ -476,110 +233,43 @@ function goToBreadcrumbStep(id: string) {
 				:regions="regions"
 				:stock="stock"
 				:custom="customServer"
-				:hide-region-selection="hideRegionSelection"
 				:available-products="availableProducts"
-				:currency="currency"
+				currency="USD"
 				:interval="selectedInterval"
 			/>
-			<PaymentMethodSelector
-				v-else-if="currentStep === 'payment' && selectedPlan && selectedInterval"
-				:payment-methods="paymentMethods"
-				:selected="selectedPaymentMethod"
-				:loading-elements="loadingElements"
-				:loading-elements-failed="loadingElementsFailed"
-				@select="selectPaymentMethod"
-			/>
 			<ConfirmPurchase
-				v-else-if="
-					currentStep === 'review' &&
-					(hasPaymentMethod || noPaymentRequired) &&
-					currentRegion &&
-					selectedInterval &&
-					selectedPlan
-				"
-				v-model:interval="selectedInterval"
+				v-else-if="currentRegion && selectedPlan"
 				v-model:accepted-eula="acceptedEula"
-				:currency="currency"
 				:plan="selectedPlan"
 				:region="currentRegion"
-				:ping="currentPing"
-				:loading="paymentMethodLoading"
-				:selected-payment-method="selectedPaymentMethod || inputtedPaymentMethod"
-				:has-payment-method="!!hasPaymentMethod"
-				:tax="tax"
-				:total="total"
-				:no-payment-required="noPaymentRequired"
-				:existing-plan="existingPlan"
-				:existing-subscription="existingSubscription"
-				@change-payment-method="changePaymentMethod"
-				@reload-payment-intent="reloadPaymentIntent"
+				:ping="regionPings[currentRegion.shortcode]"
 			/>
-			<div v-else>Something went wrong</div>
-			<div
-				v-show="
-					selectedPaymentMethod === undefined &&
-					currentStep === 'payment' &&
-					selectedPlan &&
-					selectedInterval
-				"
-				class="min-h-[16rem] flex flex-col gap-2 mt-2 p-4 bg-table-alternateRow rounded-xl justify-center items-center"
-			>
-				<div v-show="loadingElements">
-					<ModalLoadingIndicator :error="loadingElementsFailed">
-						Loading...
-						<template #error> Error loading Stripe payment UI. </template>
-					</ModalLoadingIndicator>
-				</div>
-				<div class="w-full">
-					<div id="address-element"></div>
-					<div id="payment-element" class="mt-4"></div>
-				</div>
-			</div>
 		</div>
-		<div class="flex gap-2 justify-between mt-4">
-			<Button v-if="previousStep" @click="previousStep && setStep(previousStep, true)">
+		<div class="mt-4 flex justify-between gap-2">
+			<Button
+				v-if="currentIndex > 0"
+				:disabled="submitting"
+				@click="currentStep = steps[currentIndex - 1]"
+			>
 				<LeftArrowIcon /> {{ formatMessage(commonMessages.backButton) }}
 			</Button>
 			<Button v-else-if="currentStep !== 'plan'" @click="modal?.hide()">
-				<XIcon />
-				{{ formatMessage(commonMessages.cancelButton) }}
+				<XIcon /> {{ formatMessage(commonMessages.cancelButton) }}
 			</Button>
 			<Button
 				v-if="currentStep !== 'plan'"
-				v-tooltip="
-					currentStep === 'review' && !acceptedEula && !noPaymentRequired
-						? 'You must accept the Minecraft EULA to proceed.'
-						: undefined
-				"
 				type="colored"
 				color="brand"
 				:disabled="!canProceed"
-				@click="
-					noPaymentRequired && currentStep === 'review'
-						? (async () => {
-								if (props.onFinalizeNoPaymentChange) {
-									try {
-										await props.onFinalizeNoPaymentChange()
-									} catch (e) {
-										return
-									}
-								}
-								modal?.hide()
-							})()
-						: setStep(nextStep)
-				"
+				@click="proceed"
 			>
 				<template v-if="currentStep === 'review'">
-					<template v-if="noPaymentRequired"><CheckCircleIcon /> Confirm Change</template>
-					<template v-else>
-						<SpinnerIcon v-if="completingPurchase" class="animate-spin" />
-						<CheckCircleIcon v-else />
-						Subscribe
-					</template>
+					<SpinnerIcon v-if="submitting" class="animate-spin" /><CheckCircleIcon v-else />
+					{{ serverId ? 'Confirm free plan change' : 'Create server — Free' }}
 				</template>
-				<template v-else>
-					{{ formatMessage(commonMessages.nextButton) }} <RightArrowIcon />
-				</template>
+				<template v-else
+					>{{ formatMessage(commonMessages.nextButton) }} <RightArrowIcon
+				/></template>
 			</Button>
 		</div>
 	</NewModal>

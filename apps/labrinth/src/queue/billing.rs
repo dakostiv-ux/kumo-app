@@ -527,7 +527,7 @@ pub async fn try_process_user_redeemal(
                 swap_mb: swap,
                 storage_mb: storage,
             },
-            source: crate::util::archon::Empty::default(),
+            source: crate::util::archon::ServerSource::default(),
             region,
             tags: vec!["medal".to_owned()],
         })
@@ -652,6 +652,13 @@ pub async fn process_chargeable_charges(
     .await
     .internal_context("fetching product prices from database")?;
 
+    let products = product_item::DBProduct::get_many(
+        &prices.iter().map(|price| price.product_id).collect::<Vec<_>>(),
+        pool,
+    )
+    .await
+    .internal_context("fetching renewal products")?;
+
     let users = crate::database::models::DBUser::get_many_ids(
         &charges_to_do
             .iter()
@@ -671,6 +678,13 @@ pub async fn process_chargeable_charges(
         else {
             continue;
         };
+
+        if products.iter().any(|product| {
+            product.id == product_price.product_id
+                && (product.metadata.is_pyro() || product.metadata.is_medal())
+        }) {
+            continue;
+        }
 
         let Some(user) = users.iter().find(|x| x.id == charge.user_id) else {
             continue;
@@ -858,6 +872,10 @@ async fn unprovision_subscriptions(
         else {
             continue;
         };
+
+        if product.metadata.is_pyro() || product.metadata.is_medal() {
+            continue;
+        }
 
         let Some(user) = users.iter().find(|x| x.id == subscription.user_id)
         else {

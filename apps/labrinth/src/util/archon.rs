@@ -8,7 +8,10 @@ use crate::routes::ApiError;
 const X_MASTER_KEY: HeaderName = HeaderName::from_static("x-master-key");
 
 #[derive(Debug, Default, Serialize, Deserialize)]
-pub struct Empty {}
+pub struct ServerSource {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub project_id: Option<String>,
+}
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Specs {
@@ -25,7 +28,7 @@ pub struct CreateServerRequest {
     pub specs: Specs,
     // Must be included because archon doesn't accept null values, only
     // an empty struct, as a source.
-    pub source: Empty,
+    pub source: ServerSource,
     pub region: String,
     pub tags: Vec<String>,
 }

@@ -253,6 +253,24 @@ pub async fn create_or_update_payment_intent(
         attach_payment_metadata,
     }: PaymentBootstrapOptions<'_>,
 ) -> Result<PaymentBootstrapResults, ApiError> {
+    let hosting_product = match &attached_charge {
+        AttachedCharge::UseExisting { charge } => {
+            product_item::DBProduct::get_price(charge.price_id, pg)
+                .await
+                .internal_context("fetching charge product")?
+        }
+        AttachedCharge::BaseUpon { product_id, .. }
+        | AttachedCharge::Promotion { product_id, .. }
+        | AttachedCharge::Proration { next_product_id: product_id, .. } => {
+            product_item::DBProduct::get((*product_id).into(), pg)
+                .await
+                .internal_context("fetching payment product")?
+        }
+    };
+    if hosting_product.is_some_and(|p| p.metadata.is_pyro() || p.metadata.is_medal()) {
+        return Err(ApiError::Request(anyhow!("hosting is free and does not accept payments")));
+    }
+
     let customer_id = get_or_create_customer(
         user.id,
         user.stripe_customer_id.as_deref(),

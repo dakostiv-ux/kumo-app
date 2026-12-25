@@ -12,34 +12,24 @@
 			@continue="handleGuestPlanContinue"
 		/>
 		<ModrinthServersPurchaseModal
-			v-if="customer && paymentMethods && regions"
+			v-if="regions"
 			ref="purchaseModal"
-			:publishable-key="props.stripePublishableKey"
-			:initiate-payment="
-				async (body) => await client.labrinth.billing_internal.initiatePayment(body)
-			"
 			:available-products="pyroProducts"
 			:on-error="handleError"
-			:customer="customer"
-			:payment-methods="paymentMethods"
-			:currency="selectedCurrency"
 			:regions="regions"
-			:refresh-payment-methods="fetchPaymentData"
 			:fetch-stock="fetchStock"
 			plan-stage
 			@purchase-success="handlePurchaseSuccess"
 			@hide="clearPurchaseIntent"
 		/>
 		<ServersUpgradeModalWrapper
-			v-if="loggedIn"
+			v-if="loggedIn && regions"
 			ref="medalUpgradeModal"
-			:stripe-publishable-key="props.stripePublishableKey"
-			:site-url="props.siteUrl"
 			:products="props.products"
+			:regions="regions"
 		/>
 		<ResubscribeModal
 			ref="resubscribeModal"
-			:payment-methods="paymentMethods"
 			:regions="regions"
 			@resubscribe="handleResubscribeConfirm"
 		/>
@@ -257,7 +247,6 @@ import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { useIntervalFn } from '@vueuse/core'
 import dayjs from 'dayjs'
 import Fuse from 'fuse.js'
-import type Stripe from 'stripe'
 import { type ComponentPublicInstance, computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -430,36 +419,11 @@ const pyroProducts = computed(() => {
 		})
 })
 
-const {
-	data: customer,
-	refetch: refetchCustomer,
-	isLoading: customerLoading,
-} = useQuery({
-	queryKey: ['billing', 'customer'],
-	queryFn: () => client.labrinth.billing_internal.getCustomer() as Promise<Stripe.Customer>,
-	enabled: loggedIn,
-})
-
-const {
-	data: paymentMethods,
-	refetch: refetchPaymentMethods,
-	isLoading: paymentMethodsLoading,
-} = useQuery({
-	queryKey: ['billing', 'payment-methods'],
-	queryFn: () =>
-		client.labrinth.billing_internal.getPaymentMethods() as Promise<Stripe.PaymentMethod[]>,
-	enabled: loggedIn,
-})
-
 const { data: regions, isLoading: regionsLoading } = useQuery({
 	queryKey: ['servers', 'regions'],
 	queryFn: () => client.archon.servers_v1.getRegions(),
 	enabled: loggedIn,
 })
-
-async function fetchPaymentData() {
-	await Promise.all([refetchCustomer(), refetchPaymentMethods()])
-}
 
 function fetchStock(memoryMb: number[]): Promise<Archon.Servers.v1.StockResponse> {
 	return client.archon.servers_v1.getStock(memoryMb)
@@ -650,17 +614,7 @@ watch(
 	},
 )
 
-const canOpenPurchaseModal = computed(() => {
-	return (
-		Boolean(props.stripePublishableKey) &&
-		Boolean(customer.value) &&
-		paymentMethods.value !== undefined &&
-		Boolean(regions.value) &&
-		!customerLoading.value &&
-		!paymentMethodsLoading.value &&
-		!regionsLoading.value
-	)
-})
+const canOpenPurchaseModal = computed(() => Boolean(regions.value) && !regionsLoading.value)
 
 function handleError(err: unknown) {
 	addNotification({

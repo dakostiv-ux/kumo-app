@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Labrinth } from '@modrinth/api-client'
-import { ChevronRightIcon, ExternalIcon, XIcon } from '@modrinth/assets'
+import { ExternalIcon, XIcon } from '@modrinth/assets'
 import { computed, ref, useTemplateRef } from 'vue'
 
 import { Button, IconButton } from '#ui/components/base/buttons'
@@ -96,12 +96,6 @@ defineExpose({
 		<template #title>
 			<div class="flex items-center gap-1 font-bold text-secondary">
 				<span class="text-contrast">Plan</span>
-				<ChevronRightIcon class="h-5 w-5 text-secondary" stroke-width="3" />
-				<span class=""> Region </span>
-				<ChevronRightIcon class="h-5 w-5 text-secondary" stroke-width="3" />
-				<span class=""> Payment method </span>
-				<ChevronRightIcon class="h-5 w-5 text-secondary" stroke-width="3" />
-				<span class=""> Review </span>
 			</div>
 		</template>
 		<div class="relative w-[56rem] max-w-full">

@@ -158,6 +158,21 @@ export class LabrinthBillingInternalModule extends AbstractModule {
 		})
 	}
 
+	/** Create or resize a free hosting server. */
+	public async configureHostingServer(request: {
+		product_id: string
+		region: string
+		server_id?: string
+		project_id?: string
+	}): Promise<{ server_id: string }> {
+		return this.client.request('/billing/hosting/server', {
+			api: 'labrinth',
+			version: 'internal',
+			method: 'POST',
+			body: request,
+		})
+	}
+
 	/**
 	 * Initiate a payment
 	 * POST /_internal/billing/payment

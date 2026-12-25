@@ -3,10 +3,8 @@ import type { Archon, Labrinth } from '@modrinth/api-client'
 import { InfoIcon, XIcon } from '@modrinth/assets'
 import { computed, onMounted, ref, watch } from 'vue'
 
-import { useFormatPrice } from '../../composables'
 import { defineMessages, useVIntl } from '../../composables/i18n'
 import { useRegionPings } from '../../composables/region-pings'
-import { getPriceForInterval, monthsInInterval } from '../../utils/product-utils.ts'
 import { regionOverrides } from '../../utils/regions.ts'
 import IntlFormatted from '../base/IntlFormatted.vue'
 import Slider from '../base/Slider.vue'
@@ -16,7 +14,6 @@ import ServersRegionButton from './ServersRegionButton.vue'
 import ServersSpecs from './ServersSpecs.vue'
 
 const { formatMessage } = useVIntl()
-const formatPrice = useFormatPrice()
 
 const props = defineProps<{
 	regions: Archon.Servers.v1.Region[]
@@ -35,12 +32,6 @@ const { regionPings, waitForRegionPings } = useRegionPings()
 const loading = ref(true)
 const selectedPlan = defineModel<Labrinth.Billing.Internal.Product>('plan')
 const selectedRegion = defineModel<string>('region')
-
-const selectedPrice = computed(() => {
-	if (!selectedPlan.value) return undefined
-	const amount = getPriceForInterval(selectedPlan.value, props.currency, props.interval)
-	return amount ? amount / monthsInInterval[props.interval] : undefined
-})
 
 const regionOrder = ref<string[]>(Object.keys(regionOverrides))
 
@@ -272,12 +263,8 @@ onMounted(async () => {
 			</h2>
 			<div>
 				<Slider v-model="selectedRam" :min="minRam" :max="maxRam" :step="2" unit="GB" />
-				<p v-if="selectedPrice" class="mt-2 mb-0">
-					<span class="text-contrast text-lg font-bold"
-						>{{ formatPrice(selectedPrice, currency, true) }} / month</span
-					><span v-if="interval !== 'monthly'"
-						>, {{ formatMessage(messages.billedInterval, { interval }) }}</span
-					>
+				<p v-if="selectedPlan" class="mt-2 mb-0 text-lg font-bold text-contrast">
+					Безкоштовно · 0 грн
 				</p>
 				<div class="bg-bg rounded-xl p-4 mt-2 text-secondary h-14">
 					<div v-if="selectedPlanSpecs">

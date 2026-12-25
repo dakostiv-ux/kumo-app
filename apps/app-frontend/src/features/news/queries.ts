@@ -19,6 +19,14 @@ const futureUpdatesBanner = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns
 
 const articles: NewsArticle[] = [
 	{
+		path: '/hosting/manage',
+		thumbnail: releaseUpdate,
+		title: 'Kumo Hosting: усі сервери безкоштовні',
+		summary:
+			'Створюйте сервери на будь-якому тарифі Kumo Hosting без картки, оплати та підписки. Оберіть план і регіон, а потім підтвердьте створення.',
+		date: '2026-12-25',
+	},
+	{
 		path: '/friends',
 		thumbnail: releaseUpdate,
 		title: 'Оновлення Kumo app: живий авторадар і пошук друзів',

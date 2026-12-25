@@ -5,15 +5,11 @@ import { computed } from 'vue'
 
 import { Button } from '#ui/components/base/buttons'
 
-import { useFormatPrice } from '../../composables'
 import { defineMessages, useVIntl } from '../../composables/i18n'
-import { getPriceForInterval, monthsInInterval } from '../../utils/product-utils'
-import OptionGroup from '../base/OptionGroup.vue'
 import type { ServerBillingInterval } from './ModrinthServersPurchaseModal.vue'
 import ServersSpecs from './ServersSpecs.vue'
 
 const { formatMessage } = useVIntl()
-const formatPrice = useFormatPrice()
 
 const props = defineProps<{
 	availableProducts: Labrinth.Billing.Internal.Product[]
@@ -21,10 +17,8 @@ const props = defineProps<{
 	existingPlan?: Labrinth.Billing.Internal.Product
 }>()
 
-const availableBillingIntervals = ['monthly', 'quarterly']
-
 const selectedPlan = defineModel<Labrinth.Billing.Internal.Product>('plan')
-const selectedInterval = defineModel<ServerBillingInterval>('interval')
+defineModel<ServerBillingInterval>('interval')
 const emit = defineEmits<{
 	(e: 'choose-custom' | 'proceed'): void
 }>()
@@ -123,25 +117,10 @@ function planSpecs(plan: Labrinth.Billing.Internal.Product) {
 	return null
 }
 
-function pricePerMonth(plan?: Labrinth.Billing.Internal.Product) {
-	if (!plan || !selectedInterval.value) return undefined
-	const total = getPriceForInterval(plan, props.currency, selectedInterval.value)
-	if (!total) return undefined
-	return total / monthsInInterval[selectedInterval.value]
-}
-
-const customStartingPrice = computed(() => {
-	let min: number | undefined
-	for (const p of props.availableProducts) {
-		const perMonth = pricePerMonth(p)
-		if (perMonth && (min === undefined || perMonth < min)) min = perMonth
-	}
-	return min
-})
-
-const smallPrice = computed(() => pricePerMonth(plansByRam.value.small))
-const mediumPrice = computed(() => pricePerMonth(plansByRam.value.medium))
-const largePrice = computed(() => pricePerMonth(plansByRam.value.large))
+const smallPrice = computed(() => (plansByRam.value.small ? 0 : undefined))
+const mediumPrice = computed(() => (plansByRam.value.medium ? 0 : undefined))
+const largePrice = computed(() => (plansByRam.value.large ? 0 : undefined))
+const customStartingPrice = computed(() => (props.availableProducts.length ? 0 : undefined))
 
 const smallSpecs = computed(() =>
 	plansByRam.value.small ? planSpecs(plansByRam.value.small) : null,
@@ -166,17 +145,6 @@ function selectCustom() {
 
 <template>
 	<div class="flex flex-col items-center gap-2 mb-5 pb-1.5 !mt-0">
-		<OptionGroup
-			v-slot="{ option }"
-			v-model="selectedInterval"
-			class="!bg-button-bg !shadow-none"
-			:options="availableBillingIntervals"
-		>
-			<template v-if="option === 'monthly'">Monthly</template>
-			<span v-else-if="option === 'quarterly'">
-				Quarterly <span class="text-brand">(Save 16%)</span>
-			</span>
-		</OptionGroup>
 		<div class="text-sm text-secondary text-center">
 			{{ formatMessage(messages.hardwareSubtitle) }}
 		</div>
@@ -196,7 +164,7 @@ function selectCustom() {
 	<div class="grid grid-cols-3 gap-4 items-start">
 		<!-- Small -->
 		<div
-			v-if="plansByRam.small && smallPrice"
+			v-if="plansByRam.small && smallPrice != null"
 			class="flex flex-col gap-4 rounded-2xl bg-surface-2 border-2 border-solid border-transparent p-5 h-full"
 		>
 			<div>
@@ -204,15 +172,7 @@ function selectCustom() {
 					{{ formatMessage(messages.smallTitle) }}
 				</div>
 				<div class="mt-1">
-					<span class="text-2xl font-bold text-contrast">
-						{{ formatPrice(smallPrice, currency, true) }}
-					</span>
-					<span class="text-sm">
-						/ month<template v-if="selectedInterval !== 'monthly'"
-							>,
-							{{ formatMessage(messages.billedInterval, { interval: selectedInterval }) }}</template
-						>
-					</span>
+					<span class="text-2xl font-bold text-contrast"> Безкоштовно · 0 грн </span>
 				</div>
 				<div class="mt-2 text-sm text-primary">
 					{{ formatMessage(messages.smallDesc) }}
@@ -242,7 +202,10 @@ function selectCustom() {
 		</div>
 
 		<!-- Medium (Most Popular) -->
-		<div v-if="plansByRam.medium && mediumPrice" class="flex flex-col items-center relative h-full">
+		<div
+			v-if="plansByRam.medium && mediumPrice != null"
+			class="flex flex-col items-center relative h-full"
+		>
 			<div
 				class="z-10 -mb-3.5 rounded-full text-sm font-medium text-brand whitespace-nowrap absolute -top-3 right-4 bg-surface-3"
 			>
@@ -252,30 +215,20 @@ function selectCustom() {
 			</div>
 
 			<div
-				class="w-full flex flex-col gap-4 rounded-2xl bg-brand-inverted border-brand-highlight border border-solid p-5 h-full"
+				class="w-full flex flex-col gap-4 rounded-2xl bg-[#102e26] text-white border-brand-highlight border border-solid p-5 h-full"
 				:style="{
 					backgroundImage:
 						'radial-gradient(86.12% 101.64% at 95.97% 94.07%, rgba(27, 217, 106, 0.23) 0%, rgba(14, 115, 56, 0.2) 100%)',
 				}"
 			>
 				<div>
-					<div class="text-3xl font-semibold text-contrast leading-none">
+					<div class="text-3xl font-semibold text-white leading-none">
 						{{ formatMessage(messages.mediumTitle) }}
 					</div>
 					<div class="mt-1">
-						<span class="text-2xl font-bold text-contrast">
-							{{ formatPrice(mediumPrice, currency, true) }}
-						</span>
-						<span class="text-sm">
-							/ month<template v-if="selectedInterval !== 'monthly'"
-								>,
-								{{
-									formatMessage(messages.billedInterval, { interval: selectedInterval })
-								}}</template
-							>
-						</span>
+						<span class="text-2xl font-bold text-white"> Безкоштовно · 0 грн </span>
 					</div>
-					<div class="mt-2 text-sm text-primary">
+					<div class="mt-2 text-sm text-slate-100">
 						{{ formatMessage(messages.mediumDesc) }}
 					</div>
 				</div>
@@ -296,6 +249,7 @@ function selectCustom() {
 				</div>
 				<ServersSpecs
 					v-if="mediumSpecs"
+					class="!text-slate-200"
 					:ram="mediumSpecs.ram"
 					:storage="mediumSpecs.storage"
 					:cpus="mediumSpecs.cpus"
@@ -305,7 +259,7 @@ function selectCustom() {
 
 		<!-- Large -->
 		<div
-			v-if="plansByRam.large && largePrice"
+			v-if="plansByRam.large && largePrice != null"
 			class="flex flex-col gap-4 rounded-2xl bg-surface-2 border-2 border-solid border-transparent p-5 h-full"
 		>
 			<div>
@@ -313,15 +267,7 @@ function selectCustom() {
 					{{ formatMessage(messages.largeTitle) }}
 				</div>
 				<div class="mt-1">
-					<span class="text-2xl font-bold text-contrast">
-						{{ formatPrice(largePrice, currency, true) }}
-					</span>
-					<span class="text-sm">
-						/ month<template v-if="selectedInterval !== 'monthly'"
-							>,
-							{{ formatMessage(messages.billedInterval, { interval: selectedInterval }) }}</template
-						>
-					</span>
+					<span class="text-2xl font-bold text-contrast"> Безкоштовно · 0 грн </span>
 				</div>
 				<div class="mt-2 text-sm text-primary">
 					{{ formatMessage(messages.largeDesc) }}
@@ -353,7 +299,7 @@ function selectCustom() {
 
 	<!-- Custom plan banner -->
 	<div
-		v-if="customStartingPrice"
+		v-if="customStartingPrice != null"
 		class="mt-4 flex items-center justify-between gap-4 rounded-2xl bg-surface-2 border-2 border-solid border-transparent p-5"
 	>
 		<div class="flex flex-col gap-1">
@@ -368,9 +314,7 @@ function selectCustom() {
 			<Button class="flex items-center gap-2" @click="selectCustom">
 				{{ formatMessage(messages.getStarted) }} <RightArrowIcon class="h-4 w-4" />
 			</Button>
-			<div class="text-sm text-secondary whitespace-nowrap">
-				Starting at {{ formatPrice(customStartingPrice, currency, true) }}/mo
-			</div>
+			<div class="text-sm text-secondary whitespace-nowrap">Безкоштовно · 0 грн</div>
 		</div>
 	</div>
 </template>

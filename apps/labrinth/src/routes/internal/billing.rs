@@ -66,6 +66,7 @@ pub fn config(cfg: &mut actix_web::web::ServiceConfig) {
             .service(active_servers)
             .service(update_many)
             .service(initiate_payment)
+            .service(hosting_server)
             .service(stripe_webhook)
             .service(refund_charge)
             .service(reprocess_charge_tax),
@@ -91,20 +92,32 @@ pub async fn products(
 
     let products = products
         .into_iter()
-        .map(|x| Product {
+        .map(|x| {
+            let hosting = x.metadata.is_pyro() || x.metadata.is_medal();
+            Product {
             id: x.id.into(),
             metadata: x.metadata,
             prices: x
                 .prices
                 .into_iter()
-                .map(|x| ProductPrice {
-                    id: x.id.into(),
-                    product_id: x.product_id.into(),
-                    currency_code: x.currency_code,
-                    prices: x.prices,
+                .map(|x| {
+                    let mut prices = x.prices;
+                    if hosting {
+                        match &mut prices {
+                            Price::OneTime { price } => *price = 0,
+                            Price::Recurring { intervals } => intervals.values_mut().for_each(|price| *price = 0),
+                        }
+                    }
+                    ProductPrice {
+                        id: x.id.into(),
+                        product_id: x.product_id.into(),
+                        currency_code: x.currency_code,
+                        prices,
+                    }
                 })
                 .collect(),
             unitary: x.unitary,
+        }
         })
         .collect::<Vec<_>>();
 
@@ -1739,6 +1752,101 @@ pub struct PaymentRequest {
     pub charge: ChargeRequestType,
     pub existing_payment_intent: Option<String>,
     pub metadata: Option<PaymentRequestMetadata>,
+}
+
+#[derive(Deserialize, utoipa::ToSchema)]
+pub struct HostingServerRequest {
+    pub product_id: crate::models::ids::ProductId,
+    pub region: String,
+    pub server_id: Option<uuid::Uuid>,
+    pub project_id: Option<String>,
+}
+
+#[derive(Serialize, utoipa::ToSchema)]
+pub struct HostingServerResponse {
+    pub server_id: String,
+}
+
+#[post("/hosting/server")]
+pub async fn hosting_server(
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    redis: web::Data<RedisPool>,
+    session_queue: web::Data<AuthQueue>,
+    body: web::Json<HostingServerRequest>,
+) -> Result<web::Json<HostingServerResponse>, ApiError> {
+    let UserWithScopes { user, .. } = get_user_from_headers(
+        &req,
+        &**pool,
+        &redis,
+        &session_queue,
+        Scopes::SESSION_ACCESS,
+    )
+    .await
+    .auth_context("authenticating hosting request")?;
+
+    let product = product_item::DBProduct::get(body.product_id.into(), &**pool)
+        .await
+        .internal_context("fetching hosting product")?
+        .ok_or_else(|| ApiError::Request(anyhow!("unknown hosting product")))?;
+    let (ram, cpu, swap, storage) = match product.metadata {
+        ProductMetadata::Pyro { ram, cpu, swap, storage }
+        | ProductMetadata::Medal { ram, cpu, swap, storage, .. } => (ram, cpu, swap, storage),
+        _ => return Err(ApiError::Request(anyhow!("invalid hosting product"))),
+    };
+    let prices = product_item::DBProductPrice::get_all_public_product_prices(product.id, &**pool)
+        .await
+        .internal_context("fetching public hosting products")?;
+    if prices.is_empty() {
+        return Err(ApiError::Request(anyhow!("hosting product is unavailable")));
+    }
+    if body.region.is_empty() || body.region.len() > 64 ||
+        !body.region.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-' || c == b'_') {
+        return Err(ApiError::Request(anyhow!("invalid hosting region")));
+    }
+
+    let user_id = to_base62(user.id.0 as u64);
+    let client = reqwest::Client::new();
+    if let Some(server_id) = body.server_id {
+        let authorization = req.headers().get("Authorization")
+            .ok_or_else(|| ApiError::Auth(anyhow!("missing authorization")))?;
+        let server: serde_json::Value = client
+            .get(format!("{}/modrinth/v0/servers/{}", ENV.ARCHON_URL.trim_end_matches('/'), server_id))
+            .header("Authorization", authorization.to_str().map_err(|_| ApiError::Auth(anyhow!("invalid authorization")))?)
+            .send().await.internal_context("fetching hosting server")?
+            .error_for_status().internal_context("fetching hosting server")?
+            .json().await.internal_context("decoding hosting server")?;
+        if server.get("owner_id").and_then(|id| id.as_str()) != Some(user_id.as_str()) {
+            return Err(ApiError::Auth(anyhow!("only the server owner can change its plan")));
+        }
+        let move_region = server.get("is_medal").and_then(|v| v.as_bool()).unwrap_or(false);
+        client
+            .post(format!("{}/modrinth/v0/servers/{}/reallocate", ENV.ARCHON_URL.trim_end_matches('/'), server_id))
+            .header("X-Master-Key", &ENV.PYRO_API_KEY)
+            .json(&serde_json::json!({
+                "memory_mb": ram, "cpu": cpu, "swap_mb": swap, "storage_mb": storage,
+                "region": if move_region { Some(body.region.as_str()) } else { None },
+                "force_move": if move_region { Some(true) } else { None },
+            }))
+            .send().await.internal_context("changing hosting plan")?
+            .error_for_status().internal_context("changing hosting plan")?;
+        return Ok(web::Json(HostingServerResponse { server_id: server_id.to_string() }));
+    }
+
+    let server_id = crate::util::archon::ArchonClient::from_env()?
+        .create_server(&crate::util::archon::CreateServerRequest {
+            user_id,
+            name: format!("{}'s server", user.username),
+            specs: crate::util::archon::Specs {
+                memory_mb: ram, cpu, swap_mb: swap, storage_mb: storage,
+            },
+            source: crate::util::archon::ServerSource { project_id: body.project_id.clone() },
+            region: body.region.clone(),
+            tags: vec![],
+        })
+        .await
+        .internal_context("creating hosting server")?;
+    Ok(web::Json(HostingServerResponse { server_id: server_id.to_string() }))
 }
 
 /// Initiate a payment.
