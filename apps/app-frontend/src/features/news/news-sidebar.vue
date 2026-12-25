@@ -15,7 +15,6 @@ const messages = defineMessages({
 
 const { data: news, error } = useQuery({
 	...newsArticlesQueryOptions(),
-	select: (articles) => articles.slice(0, 4),
 })
 
 watch(error, (error) => {
@@ -29,7 +28,7 @@ watch(error, (error) => {
 			{{ formatMessage(messages.news) }}
 		</h3>
 		<div class="space-y-4 flex flex-col items-center w-full">
-			<NewsArticleCard v-for="item in news" :key="item.path" :article="item" />
+			<NewsArticleCard v-for="item in news" :key="item.title" :article="item" />
 		</div>
 	</div>
 </template>

@@ -19,6 +19,14 @@ const futureUpdatesBanner = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns
 
 const articles: NewsArticle[] = [
 	{
+		path: '/friends',
+		thumbnail: releaseUpdate,
+		title: 'Оновлення Kumo app: друзі та вхід',
+		summary:
+			'У вкладці «Друзі» відображаються аватари з облікових записів Kumo. Список друзів прив’язано до ігрового профілю, а вхід став стабільнішим.',
+		date: '2026-12-25',
+	},
+	{
 		path: '/',
 		thumbnail: news01,
 		title: 'Оновлення Kumo app: усі версії Horizon',

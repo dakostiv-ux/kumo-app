@@ -288,7 +288,9 @@ function readFriendsCache(profile: string, userId: string): KumoFriendEntry[] {
 			userId?: string
 			entries?: KumoFriendEntry[]
 		} | null
-		return value?.userId === userId && Array.isArray(value.entries) ? value.entries : []
+		return value?.userId === userId && Array.isArray(value.entries)
+			? value.entries.map((entry) => ({ ...entry, avatarUrl: entry.profile?.avatar_url?.trim() || '' }))
+			: []
 	} catch {
 		return []
 	}
@@ -943,7 +945,10 @@ onMounted(async () => {
 	void loadConversations()
 	void checkActiveProfile()
 	profileInterval = window.setInterval(() => void checkActiveProfile(), 1500)
-	scanInterval = window.setInterval(() => void scan(), 30_000)
+	scanInterval = window.setInterval(() => {
+		void scan()
+		void loadKumoFriends()
+	}, 30_000)
 	tickInterval = window.setInterval(() => {
 		now.value = Date.now()
 	}, 1000)

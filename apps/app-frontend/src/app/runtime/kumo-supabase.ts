@@ -195,25 +195,18 @@ export async function fetchKumoProfilesByIds(
 ): Promise<KumoProfileRow[]> {
 	const unique = [...new Set(ids.filter((id) => UUID_PATTERN.test(id)))]
 	if (unique.length === 0) return []
-	try {
-		const supabase = await ensureSupabaseSession(token)
-		const { data, error } = await supabase
-			.from('profiles')
-			.select(PROFILE_COLUMNS)
-			.in('id', unique)
-		if (error) {
-			if (error.message?.includes('JWT expired')) {
-				throw makeJwtExpiredError()
-			}
-			return []
+	const supabase = await ensureSupabaseSession(token)
+	const { data, error } = await supabase
+		.from('profiles')
+		.select(PROFILE_COLUMNS)
+		.in('id', unique)
+	if (error) {
+		if (error.message?.includes('JWT expired') || error.code === 'PGRST301') {
+			throw makeJwtExpiredError()
 		}
-		return (data as KumoProfileRow[]) ?? []
-	} catch (error) {
-		if ((error as JwtExpiredError)?.isJwtExpired || (error as Error).message.includes('JWT expired')) {
-			throw error
-		}
-		return []
+		throw new Error(error.message)
 	}
+	return (data as KumoProfileRow[]) ?? []
 }
 
 export async function searchKumoProfiles(
