@@ -9,15 +9,15 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
 
-import type {
+import {
 	cleanCacheAndLogs,
-	CpuPriority,
 	DEFAULT_PERFORMANCE_SETTINGS,
 	getPerformanceSettings,
-	type PerformanceSettings,
 	performanceSettingsKeys,
 	performanceSettingsQueryOptions,
-	setPerformanceSettings} from '@/helpers/performance.ts';
+	setPerformanceSettings,
+} from '@/helpers/performance'
+import type { CpuPriority, PerformanceSettings } from '@/helpers/performance'
 
 const { formatMessage } = useVIntl()
 const { handleError, addNotification } = injectNotificationManager()
