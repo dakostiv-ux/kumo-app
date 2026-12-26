@@ -51,10 +51,6 @@
 					<LogInIcon aria-hidden="true" />
 					{{ formatMessage(commonMessages.signUpButton) }}
 				</ButtonLink>
-				<ButtonLink v-else type="outlined" size="xl" to="/dashboard/projects">
-					<DashboardIcon aria-hidden="true" />
-					{{ formatMessage(messages.goToDashboard) }}
-				</ButtonLink>
 			</div>
 		</div>
 		<div class="users-section-outer">
@@ -1315,9 +1311,15 @@ const creatorFeatureMessages = defineMessages({
 	color: var(--landing-color-heading);
 	font-size: 2.25rem;
 	font-weight: 600;
-	line-height: 100%;
-	margin: 0 0 0.25rem;
+	line-height: 1.4;
+	margin: 0 0 0.5rem;
 	width: 100%;
+
+	@media screen and (max-width: 480px) {
+		font-size: 1.75rem;
+		line-height: 1.5;
+		padding: 0 0.5rem;
+	}
 }
 
 .main-header-strong {
@@ -1333,12 +1335,13 @@ const creatorFeatureMessages = defineMessages({
 }
 
 .animate-strong {
-	height: 1.2em;
-	line-height: 120%;
+	height: 1.4em;
+	line-height: 1.4;
 	position: relative;
 	overflow: hidden;
 	display: flex;
 	justify-content: center;
+	margin: 0.25rem 0;
 
 	> span {
 		position: absolute;
