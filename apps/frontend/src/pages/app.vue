@@ -653,9 +653,10 @@ useSeoMeta({
 					type="outlined"
 					color="brand"
 					size="xl"
-					href="/KumoApp-Beta-Setup.exe"
+					:href="os === 'Android' ? '/Kumo-Mobile.apk' : '/KumoApp-Beta-Setup.exe'"
 					target="_blank"
 					rel="noopener noreferrer"
+					:disabled="false"
 				>
 					<DownloadIcon class="mr-2" />
 					{{ formatMessage(messages.downloadTheBeta) }}
@@ -669,24 +670,11 @@ useSeoMeta({
 				<DownloadIcon class="size-4" aria-hidden="true" />
 				<span>{{ formatMessage(messages.betaWarning) }}</span>
 			</div>
-			<div class="mac-window">
-				<div class="mac-window__titlebar">
-					<div class="mac-window__lights" aria-hidden="true">
-						<span class="mac-window__light mac-window__light--red" />
-						<span class="mac-window__light mac-window__light--yellow" />
-						<span class="mac-window__light mac-window__light--green" />
-					</div>
-					<div class="mac-window__title">
-						<img src="~/assets/images/kumo-icon-dark.png" alt="" aria-hidden="true" />
-						<span>Kumo app</span>
-					</div>
-				</div>
-				<img
-					class="mac-window__screen"
-					src="~/assets/images/kumo-app-preview.png"
-					:alt="formatMessage(messages.appScreenshotAlt)"
-				/>
-			</div>
+			<img
+				class="mx-auto mt-10 w-full max-w-[65rem] rounded-xl shadow-2xl border border-white/10"
+				src="~/assets/images/kumo-app-preview.png"
+				:alt="formatMessage(messages.appScreenshotAlt)"
+			/>
 			<div class="bottom-transition" />
 		</div>
 		<div class="features">
@@ -2695,80 +2683,5 @@ useSeoMeta({
 	}
 }
 
-.mac-window {
-	position: relative;
-	z-index: 1;
-	width: 100%;
-	max-width: 65rem;
-	margin-top: 2.5rem;
-	border-radius: 14px;
-	overflow: hidden;
-	background: #141824;
-	border: 1px solid rgba(255, 255, 255, 0.09);
-	box-shadow:
-		0 40px 90px rgba(5, 10, 25, 0.55),
-		0 12px 30px rgba(5, 10, 25, 0.35);
-}
 
-.mac-window__titlebar {
-	position: relative;
-	display: flex;
-	align-items: center;
-	height: 2.75rem;
-	padding: 0 1rem;
-	background: linear-gradient(180deg, #212736 0%, #1a1f2c 100%);
-	border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.mac-window__lights {
-	display: flex;
-	gap: 0.5rem;
-}
-
-.mac-window__light {
-	width: 0.75rem;
-	height: 0.75rem;
-	border-radius: 50%;
-	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
-}
-
-.mac-window__light--red {
-	background: #ff5f57;
-}
-
-.mac-window__light--yellow {
-	background: #febc2e;
-}
-
-.mac-window__light--green {
-	background: #28c840;
-}
-
-.mac-window__title {
-	position: absolute;
-	left: 50%;
-	transform: translateX(-50%);
-	display: inline-flex;
-	align-items: center;
-	gap: 0.45rem;
-	font-size: 0.8rem;
-	font-weight: 600;
-	letter-spacing: -0.01em;
-	color: #cbd5e1;
-	pointer-events: none;
-
-	img {
-		width: 1.15rem;
-		height: 1.15rem;
-		max-width: none;
-		border-radius: 22%;
-		object-fit: contain;
-	}
-}
-
-.mac-window__screen {
-	display: block;
-	width: 100%;
-	height: auto;
-}
 </style>
