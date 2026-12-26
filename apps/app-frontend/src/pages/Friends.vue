@@ -24,6 +24,8 @@ import {
 import { listen, type UnlistenFn } from '@tauri-apps/api/event'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
+import { sidebarModules } from '@/app/runtime/sidebar-modules'
+
 import {
 	acceptKumoFriendship,
 	deleteKumoFriendship,
@@ -286,6 +288,12 @@ let searchTimer: number | undefined
 let kumoUnavailableNotified = false
 let profileInterval: number | undefined
 let profileGeneration = 0
+let disposed = false
+const moduleRequests = new AbortController()
+
+watch(() => sidebarModules.value.friends, (enabled) => {
+	if (!enabled) moduleRequests.abort()
+}, { flush: 'sync' })
 const activeProfile = ref<string | null>(null)
 
 function friendsCacheKey(profile: string): string {
@@ -309,6 +317,7 @@ function readFriendsCache(profile: string, userId: string): KumoFriendEntry[] {
 async function checkActiveProfile() {
 	try {
 		const profile = (await get_default_user()) ?? 'local'
+		if (disposed || !sidebarModules.value.friends) return
 		if (profile !== activeProfile.value) activeProfile.value = profile
 	} catch {
 		return
@@ -506,7 +515,8 @@ function chatWhen(ts: number): string {
 
 async function loadConversations() {
 	try {
-		conversations.value = await friends_cloud_conversations()
+		const result = await friends_cloud_conversations()
+		if (!disposed && sidebarModules.value.friends) conversations.value = result
 	} catch {
 		// chats folder may not exist yet
 	}
@@ -646,7 +656,7 @@ async function loadKumoFriends() {
 		return
 	}
 	try {
-		const result = await loadKumoFriendEntries(credentials)
+		const result = await loadKumoFriendEntries(credentials, moduleRequests.signal)
 		if (generation !== profileGeneration || credentials.user_id !== kumoCredentials.value?.user_id) return
 		kumoFriendshipsAvailable.value = result.available
 		if (result.available) {
@@ -701,10 +711,11 @@ async function initFriendsPage() {
 }
 
 async function scan() {
-	if (scanning.value) return
+	if (scanning.value || disposed || !sidebarModules.value.friends) return
 	scanning.value = true
 	try {
-		applyRadar(await friends_radar_scan())
+		const result = await friends_radar_scan()
+		if (!disposed && sidebarModules.value.friends) applyRadar(result)
 	} catch {
 		// radar is best-effort; the next tick retries
 	} finally {
@@ -713,7 +724,8 @@ async function scan() {
 }
 
 async function resolvePlayer(nickname: string): Promise<PlayerSearchResult | null> {
-	const profile = await findKumoProfileByExactUsername(nickname, kumoCredentials.value?.session)
+	const profile = await findKumoProfileByExactUsername(nickname, kumoCredentials.value?.session, moduleRequests.signal)
+	if (disposed || !sidebarModules.value.friends) return null
 	if (profile) {
 		return {
 			id: profile.id, username: profile.username, avatarUrl: profile.avatar_url || null,
@@ -987,7 +999,12 @@ watch(activeProfile, () => {
 
 onMounted(async () => {
 	breadcrumb.reset()
-	cloudUnlisten = await listen<CloudEvent>('friends://cloud-event', handleCloudEvent)
+	const unlisten = await listen<CloudEvent>('friends://cloud-event', handleCloudEvent)
+	if (disposed || !sidebarModules.value.friends) {
+		unlisten()
+		return
+	}
+	cloudUnlisten = unlisten
 	void loadConversations()
 	void checkActiveProfile()
 	profileInterval = window.setInterval(() => void checkActiveProfile(), 1500)
@@ -1001,6 +1018,9 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+	disposed = true
+	profileGeneration += 1
+	moduleRequests.abort()
 	cloudUnlisten?.()
 	window.clearInterval(scanInterval)
 	window.clearInterval(tickInterval)

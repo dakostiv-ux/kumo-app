@@ -6,7 +6,6 @@ import {
 	ExternalIcon,
 	GlobeIcon,
 	PlusIcon,
-	ServerStackIcon,
 	SpinnerIcon,
 } from '@modrinth/assets'
 import type {
@@ -69,7 +68,6 @@ import {
 import { injectContentInstall } from '@/providers/content-install'
 import { injectServerInstall } from '@/providers/server-install'
 import { type BreadcrumbDefinition, injectBreadcrumbManager } from '@/shared/breadcrumbs'
-import { useCachedServerIcon } from '@/shared/composables/use-cached-server-icon'
 
 import { provideServerInstallContent, useServerInstallContent } from './server-install-content'
 import { useAppServerBrowse } from './use-app-server-browse'
@@ -147,8 +145,6 @@ const {
 	flushQueuedServerInstalls,
 	discardQueuedServerInstallsAndBack,
 	installQueuedServerInstallsAndBack,
-	initServerContext,
-	watchServerContextChanges,
 	getServerProjectVersions,
 	getServerUpdateChannel,
 	enforceServerSetupRoute,
@@ -207,31 +203,6 @@ const instanceBreadcrumbDefinition = {
 			: instancePath
 	},
 } satisfies BreadcrumbDefinition
-const serversBreadcrumbDefinition = {
-	slot: 'root',
-	id: 'servers',
-	label: 'Hosting',
-	to: '/hosting/manage/',
-	visual: { type: 'icon', component: ServerStackIcon },
-} satisfies BreadcrumbDefinition
-const serverBreadcrumbTo = ref(serverBackUrl.value)
-watch(serverBackUrl, (value) => {
-	if (route.path.startsWith('/browse/')) {
-		serverBreadcrumbTo.value = value
-	}
-})
-const serverIcon = useCachedServerIcon(() => String(displayedBrowseRoute.value.query.sid ?? ''))
-const serverBreadcrumbDefinition = {
-	slot: 'server',
-	id: () => `server:${String(displayedBrowseRoute.value.query.sid ?? '')}`,
-	label: () => serverContextServerData.value?.name ?? formatMessage(commonMessages.loadingLabel),
-	visual: () => ({
-		type: 'image' as const,
-		src: serverIcon.value,
-		alt: serverContextServerData.value?.name,
-	}),
-	to: serverBreadcrumbTo,
-} satisfies BreadcrumbDefinition
 const breadcrumbDefinition = {
 	slot: 'browse',
 	id: () =>
@@ -249,15 +220,6 @@ function syncBreadcrumbs() {
 	if (displayedBrowseRoute.value.query.i) {
 		const instanceBreadcrumb = breadcrumbManager.reset(instanceBreadcrumbDefinition)
 		breadcrumbManager.push(breadcrumbDefinition, { parent: instanceBreadcrumb })
-		return
-	}
-
-	if (displayedBrowseRoute.value.query.sid) {
-		const serversBreadcrumb = breadcrumbManager.reset(serversBreadcrumbDefinition)
-		const serverBreadcrumb = breadcrumbManager.push(serverBreadcrumbDefinition, {
-			parent: serversBreadcrumb,
-		})
-		breadcrumbManager.push(breadcrumbDefinition, { parent: serverBreadcrumb })
 		return
 	}
 
@@ -321,7 +283,6 @@ watch(
 	{ immediate: true },
 )
 
-watchServerContextChanges()
 
 await initInstanceContext()
 
@@ -389,7 +350,6 @@ async function initInstanceContext() {
 		queryFrom: route.query.from,
 	})
 	await Promise.all([
-		initServerContext(),
 		refreshInstalledProjectIds(),
 		route.query.i ? instanceQuery.suspense().catch(handleError) : Promise.resolve(),
 	])
@@ -768,7 +728,6 @@ const selectableProjectTypes = computed(() => {
 	if (route.query.i) params.i = route.query.i
 	if (route.query.ai) params.ai = route.query.ai
 	if (route.query.from) params.from = route.query.from
-	if (route.query.sid) params.sid = route.query.sid
 	if (effectiveServerWorldId.value) params.wid = effectiveServerWorldId.value
 	if (showServerEnvironment.value && serverEnvironment.value) params.env = serverEnvironment.value
 
@@ -1288,10 +1247,8 @@ const searchState = useBrowseSearch({
 	providedFilters: combinedProvidedFilters,
 	environmentOverride: serverEnvironmentOverride,
 	search,
-	persistentQueryParams: ['i', 'ai', 'shi', 'env', 'sid', 'wid', 'from'],
+	persistentQueryParams: ['i', 'ai', 'shi', 'env', 'from'],
 	getExtraQueryParams: () => ({
-		sid: serverIdQuery.value || undefined,
-		wid: effectiveServerWorldId.value || undefined,
 		ai: instanceHideInstalled.value ? 'true' : undefined,
 		shi: serverHideInstalled.value ? 'true' : undefined,
 		env: (showServerEnvironment.value && serverEnvironment.value) || undefined,

@@ -308,9 +308,9 @@ const serversToPing = computed(() => {
 })
 const serverQueries = useQueries({
 	queries: computed(() =>
-		serversToPing.value.map(({ address, protocol, managed }) => ({
+		serversToPing.value.map(({ address, protocol }) => ({
 			...serverStatusQueryOptions(address, protocol),
-			refetchInterval: managed ? 30_000 : false,
+			refetchInterval: false,
 			select: (status: ServerStatus) => ({
 				address,
 				status,

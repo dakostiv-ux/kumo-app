@@ -3,7 +3,7 @@ import { ChevronLeftIcon, ChevronRightIcon, RightArrowIcon } from '@modrinth/ass
 import { defineMessages, IconButton, useVIntl } from '@modrinth/ui'
 import { useRouter } from 'vue-router'
 
-import kumoLogo from '@/assets/kumo-logo.png'
+import kumoIcon from '@/assets/kumo-titlebar-icon.png'
 
 import AppActionBar from './action-bar.vue'
 import Breadcrumbs from './breadcrumbs.vue'
@@ -36,7 +36,7 @@ const messages = defineMessages({
 	>
 		<div data-tauri-drag-region class="flex min-w-0 flex-1 items-center overflow-hidden p-2">
 			<img
-				:src="kumoLogo"
+				:src="kumoIcon"
 				alt=""
 				class="mr-2 size-7 shrink-0 select-none object-contain pointer-events-none"
 				draggable="false"

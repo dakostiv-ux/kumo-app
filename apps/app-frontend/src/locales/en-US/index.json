@@ -2123,9 +2123,6 @@
   "app.nav.modrinth-account": {
     "message": "Kumo account"
   },
-  "app.nav.modrinth-hosting": {
-    "message": "Kumo Hosting"
-  },
   "app.nav.remove-account": {
     "message": "Remove account"
   },
@@ -3917,6 +3914,21 @@
   "app.settings.sandbox.unavailable": {
     "message": "Sandboxing is unavailable on this system, so instances that need the sandbox will not launch: {reason}"
   },
+  "app.settings.sidebar-modules.description": {
+    "message": "Disabled modules stop their background activity and cannot be opened."
+  },
+  "app.settings.sidebar-modules.friends": {
+    "message": "Friends and auto radar"
+  },
+  "app.settings.sidebar-modules.screenshots": {
+    "message": "Gallery / Screenshots"
+  },
+  "app.settings.sidebar-modules.skins": {
+    "message": "Skins (Wardrobe)"
+  },
+  "app.settings.sidebar-modules.title": {
+    "message": "Sidebar modules and buttons"
+  },
   "app.settings.sidebar.label.instance-defaults": {
     "message": "Instance defaults"
   },
@@ -4228,9 +4240,6 @@
   },
   "app.sidebar.playing-as": {
     "message": "Playing as"
-  },
-  "app.sidebar.promotion-alt": {
-    "message": "Get your next server on Kumo."
   },
   "app.skins.add-button": {
     "message": "Add skin"

@@ -2,7 +2,6 @@
 
 use std::collections::{HashMap, HashSet};
 use std::process::Stdio;
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -192,7 +191,7 @@ static LAST_ONLINE: OnceLock<Mutex<Vec<String>>> = OnceLock::new();
 static SKIN_CACHE: OnceLock<
     Mutex<HashMap<String, (Instant, Option<SkinData>)>>,
 > = OnceLock::new();
-static MONITOR_RUNNING: AtomicBool = AtomicBool::new(false);
+static NOTIFICATIONS_CHANGED: tokio::sync::Notify = tokio::sync::Notify::const_new();
 
 fn fail<T>(message: impl Into<String>) -> Result<T> {
     Err(anyhow!(message.into()).into())
@@ -548,83 +547,66 @@ fn send_notification<R: tauri::Runtime>(
     let _ = app.notification().builder().title(title).body(body).show();
 }
 
-fn start_monitor<R: tauri::Runtime>(app: AppHandle<R>) {
-    if MONITOR_RUNNING.swap(true, Ordering::SeqCst) {
-        return;
-    }
-
-    tauri::async_runtime::spawn(async move {
-        let mut primed = false;
-        loop {
-            let enabled = load_file()
-                .await
-                .map(|file| file.settings.notifications)
-                .unwrap_or(false);
-            if !enabled {
-                MONITOR_RUNNING.store(false, Ordering::SeqCst);
-                break;
-            }
-
-            let result = radar_scan().await;
-            let online_now: Vec<String> = result
-                .friends
-                .iter()
-                .filter(|friend| friend.online)
-                .map(|friend| friend.name.to_lowercase())
-                .collect();
-
-            {
-                let mut previous = last_online().lock().unwrap();
-                if !primed {
-                    *previous = online_now;
-                    primed = true;
-                } else {
-                    for friend in &result.friends {
-                        if !friend.online
-                            || previous.iter().any(|name| {
-                                name.eq_ignore_ascii_case(&friend.name)
-                            })
-                        {
-                            continue;
-                        }
-                        let where_playing = friend
-                            .servers
-                            .first()
-                            .map(|server| {
-                                format!("{} на {}", friend.name, server.name)
-                            })
-                            .unwrap_or_else(|| {
-                                format!("{} зараз у грі", friend.name)
-                            });
-                        send_notification(
-                            &app,
-                            "Друг у грі",
-                            &format!(
-                                "{where_playing} — приєднуйтесь з Kumo app!"
-                            ),
-                        );
-                    }
-                    *previous = online_now;
-                }
-            }
-
-            sleep(NOTIFY_INTERVAL).await;
-        }
-    });
-}
-
-pub(crate) async fn start_monitor_if_enabled<R: tauri::Runtime>(
-    app: AppHandle<R>,
-) {
-    for _ in 0..15 {
-        sleep(Duration::from_secs(2)).await;
-        let Ok(file) = load_file().await else {
+pub(super) async fn run_monitor<R: tauri::Runtime>(app: AppHandle<R>) {
+    let mut primed = false;
+    loop {
+        let enabled = load_file()
+            .await
+            .map(|file| file.settings.notifications)
+            .unwrap_or(false);
+        if !enabled {
+            primed = false;
+            NOTIFICATIONS_CHANGED.notified().await;
             continue;
-        };
-        if file.settings.notifications {
-            start_monitor(app);
         }
-        return;
+
+        let result = radar_scan().await;
+        let online_now: Vec<String> = result
+            .friends
+            .iter()
+            .filter(|friend| friend.online)
+            .map(|friend| friend.name.to_lowercase())
+            .collect();
+
+        {
+            let mut previous = last_online().lock().unwrap();
+            if !primed {
+                *previous = online_now;
+                primed = true;
+            } else {
+                for friend in &result.friends {
+                    if !friend.online
+                        || previous.iter().any(|name| {
+                            name.eq_ignore_ascii_case(&friend.name)
+                        })
+                    {
+                        continue;
+                    }
+                    let where_playing = friend
+                        .servers
+                        .first()
+                        .map(|server| {
+                            format!("{} на {}", friend.name, server.name)
+                        })
+                        .unwrap_or_else(|| {
+                            format!("{} зараз у грі", friend.name)
+                        });
+                    send_notification(
+                        &app,
+                        "Друг у грі",
+                        &format!(
+                            "{where_playing} — приєднуйтесь з Kumo app!"
+                        ),
+                    );
+                }
+                *previous = online_now;
+            }
+        }
+
+        tokio::select! {
+            _ = sleep(NOTIFY_INTERVAL) => {}
+            _ = NOTIFICATIONS_CHANGED.notified() => {}
+        }
     }
 }
 
@@ -1032,7 +1014,14 @@ pub async fn local_server_remove(server_id: String) -> Result<FriendsFile> {
 
 #[tauri::command]
 pub async fn friends_radar_scan() -> Result<RadarResult> {
-    Ok(radar_scan().await)
+    let mut enabled = super::friends::module_subscribe();
+    if !*enabled.borrow_and_update() {
+        return Err(anyhow!("Friends module is disabled").into());
+    }
+    tokio::select! {
+        result = radar_scan() => Ok(result),
+        _ = enabled.changed() => Err(anyhow!("Friends module was disabled").into()),
+    }
 }
 
 #[tauri::command]
@@ -1075,18 +1064,13 @@ pub async fn friends_join(
 }
 
 #[tauri::command]
-pub async fn friends_notifications_set<R: tauri::Runtime>(
-    app: AppHandle<R>,
-    enabled: bool,
-) -> Result<FriendsFile> {
+pub async fn friends_notifications_set(enabled: bool) -> Result<FriendsFile> {
     let mut file = load_file().await?;
     file.settings.notifications = enabled;
     file.settings.notifications_decided = true;
     save_file(&file).await?;
     last_online().lock().unwrap().clear();
-    if enabled {
-        start_monitor(app);
-    }
+    NOTIFICATIONS_CHANGED.notify_one();
     Ok(file)
 }
 
@@ -1303,6 +1287,9 @@ pub async fn friends_open_world_to_lan<R: tauri::Runtime>(
     _app: AppHandle<R>,
     instance_id: String,
 ) -> Result<JoinResult> {
+    if !*super::friends::module_subscribe().borrow() {
+        return Err(anyhow::anyhow!("Friends module is disabled").into());
+    }
     // Resolve the instance name for the invitation message
     let metadata = theseus::instance::get(&instance_id)
         .await?
@@ -1370,7 +1357,14 @@ async fn start_bore_tunnel(instance_id: String) -> Result<String> {
         let _ = child.wait().await;
     });
 
-    active_tunnels().lock().unwrap().insert(instance_id, handle);
+    {
+        let mut tunnels = active_tunnels().lock().unwrap();
+        if !*super::friends::module_subscribe().borrow() {
+            handle.abort();
+            return Err(anyhow::anyhow!("Friends module is disabled").into());
+        }
+        tunnels.insert(instance_id, handle);
+    }
 
     let fallback = format!("localhost:{BORE_LOCAL_PORT}");
     Ok(

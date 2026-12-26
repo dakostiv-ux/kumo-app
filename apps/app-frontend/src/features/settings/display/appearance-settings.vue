@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {
 	AppearanceSettingsLayout,
-	Button,
 	defineMessages,
 	injectAuth,
 	injectNotificationManager,
@@ -11,6 +10,8 @@ import {
 } from '@modrinth/ui'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { computed } from 'vue'
+
+import SidebarModulesSettings from './sidebar-modules-settings.vue'
 
 import { useAccentColor } from '@/composables/use-accent-color.ts'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
@@ -24,7 +25,7 @@ import { type AppSettings, appSettingsKeys, get, set } from '@/helpers/settings.
 
 const theme = useTheme()
 const appSettings = useAppSettings()
-const accent = useAccentColor()
+const { color: accentColor, presets: accentPresets, set: setAccentColor } = useAccentColor()
 const { formatMessage } = useVIntl()
 const auth = injectAuth()
 const { handleError } = injectNotificationManager()
@@ -162,40 +163,42 @@ provideAppearanceSettings({
 			</p>
 		</div>
 		<div class="mt-4 flex items-center gap-3">
-			<Button
-				v-for="preset in accent.presets"
+			<button
+				v-for="preset in accentPresets"
 				:key="preset.id"
-				type="quiet"
-				class="!h-9 !w-9 !min-w-9 !rounded-full !p-0"
+				type="button"
+				:aria-label="preset.id"
+				:aria-pressed="accentColor === preset.color"
+				class="h-9 w-9 shrink-0 cursor-pointer rounded-full border border-solid border-button-border p-0"
 				:class="
-					accent.color === preset.color
+					accentColor === preset.color
 						? 'ring-2 ring-brand ring-offset-2 ring-offset-bg'
 						: 'hover:brightness-110'
 				"
 				:style="{ backgroundColor: preset.color }"
-				:native-type="'button'"
-				@click="accent.set(preset.color)"
+				@click="setAccentColor(preset.color)"
 			/>
 			<label
 				v-tooltip="formatMessage(messages.accentColorCustom)"
 				class="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-solid border-button-border"
 				:class="
-					accent.presets.some((preset) => preset.color === accent.color)
+					accentPresets.some((preset) => preset.color === accentColor)
 						? ''
 						: 'ring-2 ring-brand ring-offset-2 ring-offset-bg'
 				"
 			>
 				<input
 					type="color"
-					:value="accent.color"
+					:value="accentColor"
 					class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-					@input="accent.set(($event.target as HTMLInputElement).value)"
+					@input="setAccentColor(($event.target as HTMLInputElement).value)"
 				/>
 				<span
 					class="pointer-events-none h-5 w-5 rounded-full border border-solid border-button-border"
-					:style="{ backgroundColor: accent.color }"
+					:style="{ backgroundColor: accentColor }"
 				/>
 			</label>
 		</div>
 	</section>
+	<SidebarModulesSettings />
 </template>

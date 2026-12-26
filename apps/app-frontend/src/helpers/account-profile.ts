@@ -1,7 +1,12 @@
 import { invoke } from '@tauri-apps/api/core'
 import { watch } from 'vue'
 
-import { setAccentColor, useAccentColor } from '@/composables/use-accent-color.ts'
+import {
+	clearPendingAccentColor,
+	getPendingAccentColor,
+	setAccentColor,
+	useAccentColor,
+} from '@/composables/use-accent-color.ts'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import {
 	type ColorTheme,
@@ -384,7 +389,7 @@ export async function applyAccountProfile(
 		theme.advancedRendering = appearance.advanced_rendering
 	}
 	if (typeof appearance.accent_color === 'string') {
-		setAccentColor(appearance.accent_color)
+		setAccentColor(appearance.accent_color, true)
 	}
 
 	if (identity.offline && isRecord(snapshot.skin)) {
@@ -417,6 +422,7 @@ export async function saveAccountProfileNow(): Promise<void> {
 	const serialized = JSON.stringify(content)
 
 	if (serialized === lastSavedContent) {
+		clearPendingAccentColor(snapshot.appearance.accent_color)
 		return
 	}
 
@@ -425,6 +431,7 @@ export async function saveAccountProfileNow(): Promise<void> {
 		profile: snapshot,
 	})
 	lastSavedContent = serialized
+	clearPendingAccentColor(snapshot.appearance.accent_color)
 }
 
 export function startAccountProfileSync(): void {
@@ -444,6 +451,7 @@ export function startAccountProfileSync(): void {
 }
 
 export async function restoreAccountProfileOnStartup(): Promise<void> {
+	const pendingAccent = getPendingAccentColor()
 	try {
 		const identity = await currentAccountIdentity()
 		const snapshot = await invoke<AccountProfileSnapshot | null>(
@@ -453,6 +461,7 @@ export async function restoreAccountProfileOnStartup(): Promise<void> {
 		if (snapshot) {
 			await applyAccountProfile(snapshot, { identity, seasonalWins: true })
 		}
+		if (pendingAccent) setAccentColor(pendingAccent)
 		await saveAccountProfileNow()
 	} catch (error) {
 		console.warn('Failed to restore account settings', error)

@@ -182,7 +182,6 @@ const serverInstallContent = useServerInstallContent({
 	serverSetupModalRef: ref(null),
 	inheritBreadcrumbServer: true,
 })
-serverInstallContent.watchServerContextChanges()
 
 /** Install context for the server panel this page was reached from, if any. */
 const serverContext = computed(() => {
@@ -398,5 +397,5 @@ onBeforeRouteUpdate(async (to) => {
 	await ensureUserProfileData(id)
 })
 
-await Promise.all([ensureUserProfileData(userId.value), serverInstallContent.initServerContext()])
+await ensureUserProfileData(userId.value)
 </script>

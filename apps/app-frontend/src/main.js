@@ -8,6 +8,7 @@ import { createApp } from 'vue'
 
 import App from '@/App.vue'
 import { scheduleAfterFirstRender } from '@/app/runtime/deferred-startup'
+import { installSidebarModules } from '@/app/runtime/sidebar-modules'
 import { overlayScrollbarsDirective } from '@/directives/overlayScrollbars'
 import { debugStartup, traceStartupStep } from '@/helpers/startup-debug'
 import i18nPlugin from '@/plugins/i18n'
@@ -18,6 +19,7 @@ debugStartup('Frontend entry module evaluated')
 const app = createApp(App)
 
 app.use(VueQueryPlugin)
+installSidebarModules(router)
 app.use(router)
 if (import.meta.env.DEV) {
 	void traceStartupStep('Initial router readiness', () => router.isReady()).catch(() => {})

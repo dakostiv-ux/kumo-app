@@ -162,16 +162,16 @@ export async function getKumoCredentials(): Promise<ModrinthCredentials | null> 
 export async function findKumoProfileByExactUsername(
 	username: string,
 	token?: string | null,
+	signal?: AbortSignal,
 ): Promise<KumoProfileRow | null> {
 	const value = username.trim()
 	if (!value) return null
 	const supabase = await ensureSupabaseSession(token)
 	const pattern = value.replace(/[\\%_]/g, '\\$&')
-	const { data, error } = await supabase
-		.from('profiles')
-		.select(PROFILE_COLUMNS)
-		.ilike('username', pattern)
-		.limit(20)
+	signal?.throwIfAborted()
+	let query = supabase.from('profiles').select(PROFILE_COLUMNS).ilike('username', pattern).limit(20)
+	if (signal) query = query.abortSignal(signal)
+	const { data, error } = await query
 	if (error) throw new Error(error.message)
 	return ((data as KumoProfileRow[] | null) ?? []).find(
 		(profile) => profile.username.toLowerCase() === value.toLowerCase(),
@@ -211,14 +211,15 @@ export async function fetchKumoProfile(
 export async function fetchKumoProfilesByIds(
 	ids: string[],
 	token?: string | null,
+	signal?: AbortSignal,
 ): Promise<KumoProfileRow[]> {
 	const unique = [...new Set(ids.filter((id) => UUID_PATTERN.test(id)))]
 	if (unique.length === 0) return []
 	const supabase = await ensureSupabaseSession(token)
-	const { data, error } = await supabase
-		.from('profiles')
-		.select(PROFILE_COLUMNS)
-		.in('id', unique)
+	signal?.throwIfAborted()
+	let query = supabase.from('profiles').select(PROFILE_COLUMNS).in('id', unique)
+	if (signal) query = query.abortSignal(signal)
+	const { data, error } = await query
 	if (error) {
 		if (error.message?.includes('JWT expired') || error.code === 'PGRST301') {
 			throw makeJwtExpiredError()
@@ -358,13 +359,17 @@ export type KumoFriendshipsResult = {
 
 export async function loadKumoFriendEntries(
 	credentials: ModrinthCredentials,
+	signal?: AbortSignal,
 ): Promise<KumoFriendshipsResult> {
 	const supabase = await ensureSessionWithCredentials(credentials)
-	const { data, error } = await supabase
+	signal?.throwIfAborted()
+	let query = supabase
 		.from('friendships')
 		.select(FRIENDSHIP_COLUMNS)
 		.or(`user_id.eq.${credentials.user_id},friend_id.eq.${credentials.user_id}`)
 		.order('created_at', { ascending: false })
+	if (signal) query = query.abortSignal(signal)
+	const { data, error } = await query
 
 	if (error) {
 		if (error.message?.includes('JWT expired') || error.code === 'PGRST301') {
@@ -382,7 +387,7 @@ export async function loadKumoFriendEntries(
 	const otherIds = rows.map((row) =>
 		row.user_id === credentials.user_id ? row.friend_id : row.user_id,
 	)
-	const profiles = await fetchKumoProfilesByIds(otherIds, credentials.session)
+	const profiles = await fetchKumoProfilesByIds(otherIds, credentials.session, signal)
 	const profilesById = new Map(profiles.map((profile) => [profile.id, profile]))
 
 	return {

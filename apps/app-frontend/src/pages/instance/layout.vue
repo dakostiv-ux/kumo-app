@@ -143,6 +143,7 @@ import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { handleSevereError } from '@/composables/use-error.js'
 import { useInstanceConsole } from '@/composables/useInstanceConsole'
 import { injectInstanceLaunchState } from '@/features/instances/launch-state'
+import { sidebarModules } from '@/app/runtime/sidebar-modules'
 import { useLinkedServer } from '@/features/instances/linked-server/use-linked-server'
 import { linkedModpackContentCountsQueryOptions } from '@/features/instances/queries'
 import InstanceSettingsModal from '@/features/instances/settings-modal/index.vue'
@@ -476,7 +477,7 @@ const serverAddress = computed(() =>
 const serverStatusQuery = useQuery(
 	computed(() => ({
 		...serverStatusQueryOptions(serverAddress.value ?? ''),
-		enabled: isServerInstance.value && !!serverAddress.value && !offline.value,
+		enabled: isServerInstance.value && !hosting.isHostingInstance.value && !!serverAddress.value && !offline.value,
 		refetchInterval: 30_000,
 	})),
 )
@@ -494,7 +495,7 @@ const serverStatusLoading = computed(
 		serverStatusQuery.isPending.value,
 )
 async function refreshServerStatus() {
-	if (!serverAddress.value || offline.value) return
+	if (hosting.isHostingInstance.value || !serverAddress.value || offline.value) return
 	await serverStatusQuery.refetch({ throwOnError: false })
 }
 watch(hosting.onlineStatus, (status, previous) => {
@@ -585,7 +586,7 @@ const tabs = computed(() => {
 		})
 	}
 
-	if (appSettings.showScreenshotsTabInInstances) {
+	if (sidebarModules.value.screenshots && appSettings.showScreenshotsTabInInstances) {
 		instanceTabs.push({
 			label: formatMessage(messages.screenshotsTab),
 			href: `${basePath.value}/screenshots`,

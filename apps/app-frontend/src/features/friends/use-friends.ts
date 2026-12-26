@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, type MaybeRefOrGetter, toValue } from 'vue'
 
+import { sidebarModules } from '@/app/runtime/sidebar-modules'
 import { useAppEvent } from '@/composables/use-app-event'
 import { toError } from '@/helpers/errors'
 import {
@@ -48,7 +49,7 @@ export function useFriends(options: {
 	const query = useQuery({
 		queryKey,
 		queryFn: async () => getFriendsWithUserData(await options.getCredentials()),
-		enabled: () => !!toValue(options.currentUserId) && toValue(options.enabled ?? true),
+		enabled: () => sidebarModules.value.friends && !!toValue(options.currentUserId) && toValue(options.enabled ?? true),
 		staleTime: 30_000,
 	})
 	const friends = computed(() => query.data.value ?? [])
@@ -130,6 +131,7 @@ export function useFriends(options: {
 	}
 
 	useAppEvent('friend', async (event) => {
+		if (!sidebarModules.value.friends || !toValue(options.enabled ?? true)) return
 		if (event.event === 'friend_request') {
 			void queryClient.invalidateQueries({ queryKey: queryKey.value })
 			return

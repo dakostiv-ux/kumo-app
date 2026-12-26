@@ -31,7 +31,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 use tokio::net::tcp::OwnedReadHalf;
-use tokio::sync::{Mutex, RwLock};
+use tokio::sync::{Mutex, Notify, RwLock, watch};
 use uuid::Uuid;
 
 pub(super) type WriteSocket =
@@ -44,6 +44,8 @@ pub struct FriendsSocket {
     connection_generation: Arc<AtomicU64>,
     user_statuses: Arc<DashMap<UserId, UserStatus>>,
     tunnel_sockets: TunnelSockets,
+    module_enabled: watch::Sender<bool>,
+    auth_changed: Notify,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -68,7 +70,23 @@ impl FriendsSocket {
             connection_generation: Arc::new(AtomicU64::new(0)),
             user_statuses: Arc::new(DashMap::new()),
             tunnel_sockets: Arc::new(DashMap::new()),
+            module_enabled: watch::channel(false).0,
+            auth_changed: Notify::new(),
         }
+    }
+
+    pub fn set_module_enabled(&self, enabled: bool) {
+        self.module_enabled.send_if_modified(|current| {
+            if *current == enabled {
+                return false;
+            }
+            *current = enabled;
+            true
+        });
+    }
+
+    pub fn notify_auth_changed(&self) {
+        self.auth_changed.notify_one();
     }
 
     #[tracing::instrument(skip_all)]
@@ -79,12 +97,15 @@ impl FriendsSocket {
         process_manager: &ProcessManager,
     ) -> crate::Result<()> {
         let _connection_guard = self.connection_lock.lock().await;
-        if self.is_connected().await {
+        if !*self.module_enabled.borrow() || self.is_connected().await {
             return Ok(());
         }
 
         let credentials =
             ModrinthCredentials::get_and_refresh(exec, semaphore).await?;
+        if !*self.module_enabled.borrow() {
+            return Ok(());
+        }
 
         if let Some(credentials) = credentials {
             if credentials.is_supabase_jwt() {
@@ -297,20 +318,20 @@ impl FriendsSocket {
     #[tracing::instrument(skip_all)]
     pub async fn socket_loop(state: Arc<crate::State>) -> crate::Result<()> {
         tokio::task::spawn(async move {
-            let mut last_connection = Utc::now();
-            let mut last_ping = Utc::now();
+            let mut module_enabled =
+                state.presence.friends_socket.module_enabled.subscribe();
+            let mut can_connect = true;
 
             loop {
-                let connected =
-                    state.presence.friends_socket.is_connected().await;
-
-                if !connected
-                    && Utc::now().signed_duration_since(last_connection)
-                        > chrono::Duration::seconds(30)
-                {
-                    last_connection = Utc::now();
-                    last_ping = Utc::now();
-                    let _ = state
+                let enabled = *module_enabled.borrow_and_update();
+                if !enabled {
+                    if state.presence.friends_socket.is_connected().await {
+                        let _ = state.presence.friends_socket.disconnect().await;
+                    }
+                    can_connect = true;
+                } else if can_connect {
+                    can_connect = false;
+                    if let Err(error) = state
                         .presence
                         .friends_socket
                         .connect(
@@ -318,20 +339,76 @@ impl FriendsSocket {
                             &state.api_semaphore,
                             &state.process_manager,
                         )
-                        .await;
-                } else if connected
-                    && Utc::now().signed_duration_since(last_ping)
-                        > chrono::Duration::seconds(10)
-                {
-                    last_ping = Utc::now();
-                    let mut write =
-                        state.presence.friends_socket.write.write().await;
-                    if let Some(write) = write.as_mut() {
-                        let _ = write.send(Message::Ping(Bytes::new())).await;
+                        .await
+                    {
+                        tracing::warn!(
+                            "Failed to connect friends socket: {error}"
+                        );
                     }
                 }
 
-                tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+                if enabled
+                    && !can_connect
+                    && state.presence.friends_socket.is_connected().await
+                {
+                    let mut ping_interval = tokio::time::interval(
+                        std::time::Duration::from_secs(10),
+                    );
+                    ping_interval.set_missed_tick_behavior(
+                        tokio::time::MissedTickBehavior::Delay,
+                    );
+                    ping_interval.tick().await;
+
+                    loop {
+                        tokio::select! {
+                            biased;
+                            changed = module_enabled.changed() => {
+                                if changed.is_err() {
+                                    return;
+                                }
+                                can_connect = true;
+                                break;
+                            }
+                            _ = state.presence.friends_socket.auth_changed.notified() => {
+                                if let Err(error) = state.presence.friends_socket.disconnect().await {
+                                    tracing::warn!("Failed to disconnect friends socket: {error}");
+                                }
+                                can_connect = true;
+                                break;
+                            }
+                            _ = ping_interval.tick() => {
+                                let send_failed = {
+                                    let mut write_lock = state.presence.friends_socket.write.write().await;
+                                    match write_lock.as_mut() {
+                                        Some(write_half) => write_half
+                                            .send(Message::Ping(Bytes::new()))
+                                            .await
+                                            .is_err(),
+                                        None => break,
+                                    }
+                                };
+                                if send_failed {
+                                    let _ = state.presence.friends_socket.disconnect().await;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    continue;
+                }
+
+                tokio::select! {
+                    biased;
+                    changed = module_enabled.changed() => {
+                        if changed.is_err() {
+                            break;
+                        }
+                        can_connect = true;
+                    }
+                    _ = state.presence.friends_socket.auth_changed.notified() => {
+                        can_connect = true;
+                    }
+                }
             }
         });
 

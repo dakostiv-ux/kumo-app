@@ -775,8 +775,7 @@ async fn run_session<R: tauri::Runtime>(
     Ok(())
 }
 
-pub fn start<R: tauri::Runtime>(app: AppHandle<R>) {
-    tauri::async_runtime::spawn(async move {
+pub(super) async fn run<R: tauri::Runtime>(app: AppHandle<R>) {
         loop {
             let Some(nickname) = current_nickname().await else {
                 tokio::time::sleep(Duration::from_secs(10)).await;
@@ -804,7 +803,18 @@ pub fn start<R: tauri::Runtime>(app: AppHandle<R>) {
             );
             tokio::time::sleep(Duration::from_secs(4)).await;
         }
-    });
+}
+
+pub(super) fn reset<R: tauri::Runtime>(app: &AppHandle<R>) {
+    let nickname = {
+        let mut state = cloud().lock().unwrap();
+        state.connected = false;
+        state.outbound = None;
+        state.active = None;
+        state.presence.clear();
+        state.nickname.take()
+    };
+    emit(app, json!({ "kind": "status", "connected": false, "nickname": nickname }));
 }
 
 // --- Tauri commands ------------------------------------------------------

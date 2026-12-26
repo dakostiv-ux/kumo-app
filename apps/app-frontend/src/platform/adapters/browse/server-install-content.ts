@@ -10,23 +10,16 @@ import {
 	getTargetInstallPreferences,
 	injectModrinthClient,
 	injectNotificationManager,
-	injectServerOnboardingFlow,
-	readStoredServerInstallQueue,
 	resolveServerAddonInstallPlans,
 	resolveServerPlatform,
 	type ServerPlatform,
 	type UpdateChannelPolicy,
-	useServerContextRuntime,
-	useServerPanelSync,
-	waitForServerContextRuntimeReady,
 	writeStoredServerInstallQueue,
 } from '@modrinth/ui'
 import { useQueryClient } from '@tanstack/vue-query'
-import { computed, type ComputedRef, nextTick, type Ref, ref, watch } from 'vue'
+import { computed, type ComputedRef, nextTick, type Ref, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { config as appConfig } from '@/config'
-import { useBreadcrumbServerId } from '@/shared/breadcrumbs'
 
 type ServerFlowFrom = 'onboarding' | 'reset-server'
 
@@ -75,8 +68,6 @@ export interface ServerInstallContentContext {
 	flushQueuedServerInstalls: () => Promise<boolean>
 	discardQueuedServerInstallsAndBack: () => Promise<void>
 	installQueuedServerInstallsAndBack: () => Promise<boolean>
-	initServerContext: () => Promise<void>
-	watchServerContextChanges: () => void
 	getServerProjectVersions: (projectId: string) => Promise<{ id: string }[]>
 	getServerUpdateChannel: () => Promise<UpdateChannelPolicy | undefined>
 	enforceServerSetupRoute: (currentProjectType: string | undefined) => void
@@ -112,18 +103,14 @@ export function useServerInstallContent(opts: {
 	inheritBreadcrumbServer?: boolean
 }) {
 	const { serverSetupModalRef } = opts
-	const breadcrumbServerId = opts.inheritBreadcrumbServer ? useBreadcrumbServerId() : null
 	const route = useRoute()
 	const router = useRouter()
 	const client = injectModrinthClient()
-	const onboardingFlow = injectServerOnboardingFlow()
 	const { handleError } = injectNotificationManager()
 	const queryClient = useQueryClient()
 
-	const serverIdQuery = computed(
-		() => readQueryString(route.query.sid) ?? breadcrumbServerId?.value ?? null,
-	)
-	const worldIdQuery = computed(() => readQueryString(route.query.wid))
+	const serverIdQuery = computed<string | null>(() => null)
+	const worldIdQuery = computed<string | null>(() => null)
 	const browseFrom = computed(() => readQueryString(route.query.from))
 	const serverFlowFrom = computed<ServerFlowFrom | null>(() =>
 		browseFrom.value === 'onboarding' || browseFrom.value === 'reset-server'
@@ -134,32 +121,8 @@ export function useServerInstallContent(opts: {
 	const isFromWorlds = computed(() => browseFrom.value === 'worlds')
 	const isServerContext = computed(() => !!serverIdQuery.value)
 	const isSetupServerContext = computed(() => !!serverIdQuery.value && !!serverFlowFrom.value)
-	useServerContextRuntime(serverIdQuery)
 
-	const serverContextWorldId = ref<string | null>(worldIdQuery.value)
-
-	function getCachedServer(serverId: string): Archon.Servers.v0.Server | null {
-		return (
-			queryClient.getQueryData<Archon.Servers.v0.Server>(['servers', 'detail', serverId]) ??
-			queryClient
-				.getQueryData<Archon.Servers.v0.ServerGetResponse>(['servers'])
-				?.servers.find((server) => server.server_id === serverId) ??
-			null
-		)
-	}
-
-	async function ensureServer(serverId: string): Promise<Archon.Servers.v0.Server> {
-		return queryClient.ensureQueryData({
-			queryKey: ['servers', 'detail', serverId],
-			queryFn: () => client.archon.servers_v0.get(serverId),
-			staleTime: 30_000,
-		})
-	}
-
-	const initialServerId = serverIdQuery.value
-	const serverContextServerData = ref<Archon.Servers.v0.Server | null>(
-		initialServerId ? getCachedServer(initialServerId) : null,
-	)
+	const serverContextServerData = ref<Archon.Servers.v0.Server | null>(null)
 	const serverContextContent = ref<Archon.Content.v1.Addons | null>(null)
 	const serverContextPlatform = computed(() =>
 		resolveServerPlatform(serverContextServerData.value, serverContextContent.value),
@@ -185,22 +148,8 @@ export function useServerInstallContent(opts: {
 	const isInstallingQueuedServerInstalls = ref(false)
 	const activeServerModpackInstallProjectId = ref<string | null>(null)
 	const queuedInstallProgress = ref({ completed: 0, total: 0 })
-	const effectiveServerWorldId = computed(() => worldIdQuery.value ?? serverContextWorldId.value)
-	useServerPanelSync({
-		serverId: serverIdQuery,
-		worldId: effectiveServerWorldId,
-	})
-	const serverBackUrl = computed(() => {
-		const sid = serverIdQuery.value
-		if (!sid) return '/hosting/manage'
-		if (serverFlowFrom.value === 'onboarding') {
-			return `/hosting/manage/${sid}?resumeModal=setup-type`
-		}
-		if (serverFlowFrom.value === 'reset-server') {
-			return `/hosting/manage/${sid}?openSettings=installation`
-		}
-		return `/hosting/manage/${sid}/content`
-	})
+	const effectiveServerWorldId = worldIdQuery
+	const serverBackUrl = computed(() => '/')
 	const serverBackLabel = computed(() => {
 		if (serverFlowFrom.value === 'onboarding') return 'Back to setup'
 		if (serverFlowFrom.value === 'reset-server') return 'Cancel reset'
@@ -218,101 +167,6 @@ export function useServerInstallContent(opts: {
 			queryKey: ['servers', 'v1', 'detail', serverId],
 			queryFn: () => client.archon.servers_v1.get(serverId),
 			staleTime: 30_000,
-		})
-	}
-
-	async function resolveServerContextWorldId(serverId: string) {
-		try {
-			const server = await ensureServerFull(serverId)
-			const activeWorld = server.worlds.find((world) => world.is_active)
-			return activeWorld?.id ?? server.worlds[0]?.id ?? null
-		} catch (err) {
-			handleError(err as Error)
-			return null
-		}
-	}
-
-	async function refreshServerInstalledContent(serverId: string, worldId: string) {
-		try {
-			const content = await client.archon.content_v1.getAddons(serverId, worldId)
-			if (serverIdQuery.value !== serverId || effectiveServerWorldId.value !== worldId) {
-				return
-			}
-			serverContextContent.value = content
-			const ids = new Set(
-				(content.addons ?? [])
-					.map((addon) => addon.project_id)
-					.filter((projectId): projectId is string => !!projectId),
-			)
-			serverContentProjectIds.value = ids
-		} catch (err) {
-			handleError(err as Error)
-		}
-	}
-
-	async function initServerContext() {
-		const sid = serverIdQuery.value
-		if (!sid) return
-
-		try {
-			const server = await ensureServer(sid)
-			if (serverIdQuery.value === sid) {
-				serverContextServerData.value = server
-			}
-		} catch (err) {
-			handleError(err as Error)
-		}
-
-		if (serverIdQuery.value !== sid) return
-
-		let resolvedWorldId = effectiveServerWorldId.value
-		if (!resolvedWorldId) {
-			resolvedWorldId = await resolveServerContextWorldId(sid)
-			if (serverIdQuery.value !== sid) return
-			if (resolvedWorldId) {
-				serverContextWorldId.value = resolvedWorldId
-			}
-		}
-
-		if (resolvedWorldId) {
-			queuedServerInstalls.value = readStoredServerInstallQueue(sid, resolvedWorldId)
-			await refreshServerInstalledContent(sid, resolvedWorldId)
-		}
-	}
-
-	function watchServerContextChanges() {
-		watch([serverIdQuery, effectiveServerWorldId], async ([sid, wid], [prevSid, prevWid]) => {
-			if (!sid) {
-				serverContextWorldId.value = null
-				serverContextServerData.value = null
-				serverContextContent.value = null
-				serverContentProjectIds.value = new Set()
-				setQueuedServerInstallPlans(new Map())
-				return
-			}
-
-			if (sid !== prevSid) {
-				serverContextContent.value = null
-				serverContentProjectIds.value = new Set()
-				queuedServerInstalls.value = readStoredServerInstallQueue(sid, wid)
-				serverContextServerData.value = getCachedServer(sid)
-				try {
-					const server = await ensureServer(sid)
-					if (serverIdQuery.value === sid) {
-						serverContextServerData.value = server
-					}
-				} catch (err) {
-					handleError(err as Error)
-				}
-			}
-
-			if (wid !== prevWid) {
-				queuedServerInstalls.value = readStoredServerInstallQueue(sid, wid)
-			}
-
-			if (wid && (sid !== prevSid || wid !== prevWid)) {
-				await refreshServerInstalledContent(sid, wid)
-			}
 		})
 	}
 
@@ -357,18 +211,6 @@ export function useServerInstallContent(opts: {
 
 		activeServerModpackInstallProjectId.value = request.projectId
 		try {
-			if (serverFlowFrom.value === 'onboarding') {
-				await onboardingFlow.open({
-					serverId: serverIdQuery.value,
-					worldId: effectiveServerWorldId.value,
-					siteUrl: appConfig.siteUrl,
-					project: request,
-					backToBrowse: true,
-					onHide: onServerFlowHide,
-				})
-				return
-			}
-
 			const modalInstance = serverSetupModalRef.value
 			if (!modalInstance) throw new Error('Server setup modal is unavailable')
 
@@ -490,13 +332,6 @@ export function useServerInstallContent(opts: {
 		const queuedPlans = getStoredServerAddonInstallQueue<InstallableSearchResult>(serverId, worldId)
 		if (queuedPlans.size === 0) return true
 
-		try {
-			await waitForServerContextRuntimeReady(client, serverId)
-		} catch (error) {
-			handleError(error as Error)
-			return false
-		}
-
 		isInstallingQueuedServerInstalls.value = true
 		queuedInstallProgress.value = {
 			completed: 0,
@@ -601,7 +436,7 @@ export function useServerInstallContent(opts: {
 			}
 
 			serverSetupModalRef.value?.hide()
-			await router.push(`/hosting/manage/${sid}?openSettings=installation`)
+			await router.push('/')
 		} catch (err) {
 			handleError(err as Error)
 			config.loading.value = false
@@ -638,8 +473,6 @@ export function useServerInstallContent(opts: {
 		flushQueuedServerInstalls,
 		discardQueuedServerInstallsAndBack,
 		installQueuedServerInstallsAndBack,
-		initServerContext,
-		watchServerContextChanges,
 		getServerProjectVersions,
 		getServerUpdateChannel,
 		enforceServerSetupRoute,

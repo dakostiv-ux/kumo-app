@@ -60,9 +60,7 @@ pub async fn authenticate_finish_flow(
         );
     }
 
-    if !creds.is_supabase_jwt() {
-        reconnect_friends(&state).await?;
-    }
+    reconnect_friends(&state).await;
 
     Ok(creds)
 }
@@ -84,7 +82,7 @@ pub async fn logout() -> crate::Result<()> {
         );
     }
 
-    state.presence.friends_socket.disconnect().await?;
+    reconnect_friends(&state).await;
 
     Ok(())
 }
@@ -107,9 +105,7 @@ pub async fn set_active(user_id: &str) -> crate::Result<()> {
 
     creds.active = true;
     creds.upsert(&state.pool).await?;
-    if !creds.is_supabase_jwt() {
-        reconnect_friends(&state).await?;
-    }
+    reconnect_friends(&state).await;
 
     Ok(())
 }
@@ -135,26 +131,17 @@ pub async fn remove_user(
                 is_refresh_failed: initial_session_validation_failed,
             },
         );
-        state.presence.friends_socket.disconnect().await?;
+        reconnect_friends(&state).await;
     }
 
     Ok(())
 }
 
-async fn reconnect_friends(state: &crate::State) -> crate::Result<()> {
+async fn reconnect_friends(state: &crate::State) {
     if let Err(error) = state.presence.friends_socket.disconnect().await {
         tracing::warn!("Failed to disconnect friends socket: {error}");
     }
-    if let Err(error) = state
-        .presence
-        .friends_socket
-        .connect(&state.pool, &state.api_semaphore, &state.process_manager)
-        .await
-    {
-        tracing::warn!("Failed to reconnect friends socket: {error}");
-    }
-
-    Ok(())
+    state.presence.friends_socket.notify_auth_changed();
 }
 
 #[tracing::instrument]
@@ -164,7 +151,7 @@ pub async fn get_credentials() -> crate::Result<Option<ModrinthCredentials>> {
         ModrinthCredentials::get_and_refresh(&state.pool, &state.api_semaphore)
             .await?;
     if current.is_none() {
-        state.presence.friends_socket.disconnect().await?;
+        reconnect_friends(&state).await;
     }
 
     Ok(current)

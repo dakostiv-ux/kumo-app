@@ -462,8 +462,6 @@ const serverInstallContent = useServerInstallContent({
 	inheritBreadcrumbServer: true,
 })
 
-serverInstallContent.watchServerContextChanges()
-await serverInstallContent.initServerContext()
 
 const instanceFilters = computed(() => {
 	if (!instance.value) {

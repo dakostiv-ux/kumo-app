@@ -10,7 +10,6 @@ import {
 	PlayIcon,
 	PlusIcon,
 	RefreshCwIcon,
-	ServerStackIcon,
 	SettingsIcon,
 	ShirtIcon,
 	SpinnerIcon,
@@ -24,8 +23,6 @@ import {
 	Admonition,
 	commonMessages,
 	commonSettingsMessages,
-	createServerInviteHandoff,
-	createServerOnboardingFlow,
 	defineMessages,
 	I18nDebugPanel,
 	IconButton,
@@ -40,9 +37,6 @@ import {
 	provideNotificationManager,
 	providePageContext,
 	providePopupNotificationManager,
-	provideServerInviteHandoff,
-	provideServerOnboardingFlow,
-	provideServerPlay,
 	TeleportOverflowMenu,
 	TooltipDirective,
 	useDebugLogger,
@@ -72,6 +66,7 @@ import {
 import { RouterView, useRoute, useRouter } from 'vue-router'
 
 import { scheduleAfterFirstRender } from '@/app/runtime/deferred-startup'
+import { sidebarModules } from '@/app/runtime/sidebar-modules'
 import { isSupabaseJwt, userFromCredentials } from '@/app/runtime/kumo-credentials'
 import { hydrateKumoUser } from '@/app/runtime/kumo-supabase'
 import { useRouteLoading } from '@/app/runtime/use-route-loading'
@@ -95,8 +90,6 @@ import { useQuickInstanceLimit } from '@/composables/use-quick-instance-limit.ts
 import { isDarkTheme, useTheme } from '@/composables/use-theme.ts'
 import { useUpdateCheck } from '@/composables/use-update-check'
 import { config } from '@/config'
-import ServerPlayHandler from '@/features/hosting/play-handler.vue'
-import { prefetchHostingData } from '@/features/hosting/prefetch'
 import {
 	createInstanceLaunchState,
 	provideInstanceLaunchState,
@@ -104,7 +97,6 @@ import {
 import { maxMemoryQueryOptions } from '@/features/java/queries'
 import { provideMinecraftAccounts } from '@/features/minecraft-accounts/context'
 import { provideSettingsActions } from '@/features/settings/settings-actions'
-import NewUpdateModal from '@/features/updates/new-update-modal/index.vue'
 import { getAccountAppearance, rememberAccountAppearance } from '@/helpers/account-appearance.ts'
 import {
 	restoreAccountProfileOnStartup,
@@ -248,14 +240,6 @@ const forceSidebar = computed(
 		route.path.startsWith('/user'),
 )
 const sidebarVisible = computed(() => sidebarToggled.value || forceSidebar.value)
-const hostingRouteActive = computed(() => route.path.startsWith('/hosting'))
-const hostingUpdateRequired = computed(
-	() =>
-		hostingRouteActive.value &&
-		!!appUpdateState.availableUpdate.value &&
-		appUpdateState.updatesEnabled.value,
-)
-
 const notificationManager = new AppNotificationManager()
 provideNotificationManager(notificationManager)
 const { handleError, addNotification } = notificationManager
@@ -280,20 +264,10 @@ useAppEvent('ads_consent_required', handleAdsConsentRequired, appEvents)
 
 const tauriApiClient = createAppClient()
 provideModrinthClient(tauriApiClient)
-provideServerOnboardingFlow(createServerOnboardingFlow())
-provideServerInviteHandoff(createServerInviteHandoff())
 provideFileDownload(createFileDownload(tauriApiClient, trackExternalFileDownload))
 const iconCache = createIconCache()
 provideIconCache(iconCache)
 provideInstanceLaunchState(createInstanceLaunchState())
-const serverPlayHandler = ref()
-const serverPlay = {
-	async play(target) {
-		if (!serverPlayHandler.value) throw new Error('Server play handler is not ready.')
-		await serverPlayHandler.value.play(target)
-	},
-}
-provideServerPlay(serverPlay)
 useQuery({
 	queryKey: computed(() => instanceKeys.sharedEligibility(credentials.value?.user?.id)),
 	queryFn: can_current_user_use_shared_instances,
@@ -393,9 +367,6 @@ function onCreationIconSaved(iconPath, config) {
 	context.instanceIconPath.value = iconPath
 }
 
-const displayedServerInviteNotifications = new Set()
-const serverInvitePopupNotificationIds = new Set()
-let liveNotificationGeneration = 0
 let liveNotificationsEnabled = true
 
 const offline = ref(!navigator.onLine)
@@ -411,10 +382,6 @@ const isDevEnvironment = ref(false)
 
 const stateInitialized = ref(false)
 const deferredStartupReady = ref(false)
-const globalSyncedOptionsQuery = useQuery({
-	...globalSyncedOptionsQueryOptions(),
-	enabled: computed(() => stateInitialized.value),
-})
 useQueries({
 	queries: computed(() =>
 		[
@@ -564,10 +531,6 @@ const messages = defineMessages({
 		id: 'app.nav.home',
 		defaultMessage: 'Home',
 	},
-	modrinthHosting: {
-		id: 'app.nav.modrinth-hosting',
-		defaultMessage: 'Kumo Hosting',
-	},
 	screenshots: {
 		id: 'app.nav.screenshots',
 		defaultMessage: 'Screenshots',
@@ -699,9 +662,6 @@ const ModrinthAccountRequiredModal = defineAsyncComponent(
 const UpdateAvailableDialog = defineAsyncComponent(
 	() => import('@/components/ui/UpdateAvailableDialog.vue'),
 )
-const HostingUpdateRequired = defineAsyncComponent(
-	() => import('@/components/ui/HostingUpdateRequired.vue'),
-)
 const QuickInstanceSwitcher = defineAsyncComponent(
 	() => import('@/components/ui/QuickInstanceSwitcher.vue'),
 )
@@ -720,9 +680,6 @@ const ContentUpdaterModal = defineAsyncComponent(
 )
 const CreationFlowModal = defineAsyncComponent(
 	() => import('@modrinth/ui/src/components/flows/creation-flow-modal/index.vue'),
-)
-const ServerOnboardingModal = defineAsyncComponent(
-	() => import('@modrinth/ui/src/components/servers/onboarding/index.vue'),
 )
 const AddServerToInstanceModal = defineAsyncComponent(
 	() => import('@/components/ui/install_flow/AddServerToInstanceModal.vue'),
@@ -783,7 +740,6 @@ async function setupApp() {
 		friends_pending_collapsed,
 		developer_mode,
 		feature_flags,
-		pending_update_toast_for_version,
 	} = await settingsPromise
 
 	// Initialize locale from saved settings
@@ -792,7 +748,7 @@ async function setupApp() {
 	}
 
 	Object.assign(appSettings.featureFlags, feature_flags)
-	const [maximized, fullscreen, osName, dev, version, osType] = await windowStatePromise
+	const [maximized, fullscreen, osName, dev, , osType] = await windowStatePromise
 	isMaximized.value = maximized
 	isFullscreen.value = fullscreen
 	os.value = osName
@@ -831,7 +787,6 @@ async function setupApp() {
 	stateInitialized.value = true
 	debugStartup('App state initialized')
 	await traceStartupStep('Render initialized app', nextTick)
-	await newUpdateModal.value?.notifyForVersion(version, pending_update_toast_for_version)
 
 	await traceStartupStep('Register window resize listener', () =>
 		getCurrentWindow().onResized(async () => {
@@ -849,14 +804,7 @@ async function setupApp() {
 	traceStartupStep('Read opening command', get_opening_command).then(handleCommand)
 	traceStartupStep('Refresh startup credentials', fetchCredentials)
 
-	if (pending_update_toast_for_version !== null) {
-		const settings = await traceStartupStep(
-			'Read settings to clear update notification',
-			getSettings,
-		)
-		settings.pending_update_toast_for_version = null
-		await traceStartupStep('Clear update notification', () => setSettings(settings))
-	}
+
 }
 
 const stateFailed = ref(false)
@@ -864,7 +812,6 @@ const {
 	loading,
 	canNavigateBack,
 	canNavigateForward,
-	onboardingPageReady,
 	onSuspensePending,
 	onSuspenseResolve,
 } = useRouteLoading({ stateInitialized, stateFailed })
@@ -897,23 +844,6 @@ queryClient.getQueryCache().subscribe((event) => {
 		scheduleAccountProfileSave()
 	}
 })
-
-watch(
-	() =>
-		stateInitialized.value && deferredStartupReady.value
-			? credentials.value?.session
-			: undefined,
-	(session) => {
-		if (!session) return
-
-		void prefetchHostingData(
-			queryClient,
-			tauriApiClient,
-			iconCache,
-			() => credentials.value?.session === session,
-		)
-	},
-)
 
 const error = useError()
 const errorModal = ref()
@@ -1009,7 +939,6 @@ const updateToPlayModal = ref()
 
 const modrinthLoginModal = ref()
 const appSettingsModal = ref()
-const newUpdateModal = ref()
 const updateDialog = ref()
 
 const {
@@ -1176,8 +1105,7 @@ watch(
 					const showAllScreenshots = behavior.show_all_screenshots
 					if (typeof showAllScreenshots === 'boolean') {
 						const globalSyncedOptions =
-							globalSyncedOptionsQuery.data.value ??
-							(await queryClient.fetchQuery(globalSyncedOptionsQueryOptions()))
+							await queryClient.fetchQuery(globalSyncedOptionsQueryOptions())
 						if (globalSyncedOptions.screenshots !== showAllScreenshots) {
 							const updatedGlobalSyncedOptions = await set_global_synced_option(
 								'screenshots',
@@ -1429,6 +1357,7 @@ const modrinthAccountMenuOptions = computed(() => [
 		id: 'add-friend',
 		label: formatMessage(messages.addFriend),
 		icon: UserPlusIcon,
+		shown: sidebarModules.value.friends,
 		action: () => router.push('/friends'),
 	},
 	{
@@ -1489,99 +1418,15 @@ provideMinecraftAccounts(computed(() => sidebar.value?.minecraftAccounts ?? null
 useAppEvent('command', handleCommand, appEvents)
 useAppEvent('notification', handleLiveNotification, appEvents)
 
-async function markLiveNotificationRead(notification) {
-	try {
-		await tauriApiClient.labrinth.notifications_v2.markAsRead(notification.id)
-	} catch (error) {
-		if (error instanceof ModrinthApiError && error.statusCode === 404) {
-			console.warn(`notification ${notification.id} could not be marked as read`, error)
-			return
-		}
-		throw error
-	}
-}
-
-async function respondToServerInvite(notification, action) {
-	const serverId = notification.body?.server_id
-	if (typeof serverId !== 'string') {
-		throw new Error('Missing server ID for invite notification.')
-	}
-
-	await tauriApiClient.request(`/servers/${serverId}/invites/${action}`, {
-		api: 'archon',
-		version: 1,
-		method: 'POST',
-	})
-	await markLiveNotificationRead(notification)
-
-	return serverId
-}
-
-async function acceptServerInviteNotification(notification) {
-	try {
-		const serverId = await respondToServerInvite(notification, 'accept')
-		await router.push(`/hosting/manage/${encodeURIComponent(serverId)}`)
-		queryClient.invalidateQueries({ queryKey: ['servers'] })
-	} catch (error) {
-		handleError(error)
-	}
-}
-
-async function declineServerInviteNotification(notification) {
-	try {
-		await respondToServerInvite(notification, 'decline')
-	} catch (error) {
-		handleError(error)
-	}
-}
-
-function openServerInviteInviterProfile(inviterName) {
-	if (!inviterName) return
-	void router.push(`/user/${encodeURIComponent(inviterName)}`)
-}
-
 async function handleLiveNotification(notification) {
 	if (!liveNotificationsEnabled || !notification?.body || notification.read) return
 	if (await sharedInstanceInviteHandler.value?.handleNotification(notification)) return
 	if (await sharedInstanceLockNotice.value?.handleNotification(notification)) return
 
-	if (notification.body.type === 'server_invite') {
-		if (displayedServerInviteNotifications.has(notification.id)) return
-
-		const generation = liveNotificationGeneration
-		displayedServerInviteNotifications.add(notification.id)
-
-		const serverName =
-			typeof notification.body.server_name === 'string' ? notification.body.server_name : 'a server'
-		const inviterId = notification.body.invited_by
-		const invitedBy =
-			typeof inviterId === 'string' ? await get_user(inviterId, 'bypass').catch(() => null) : null
-		if (generation !== liveNotificationGeneration) return
-
-		const popupNotification = addPopupNotification({
-			contentType: 'toast',
-			title: serverName,
-			type: 'server-invite',
-			actorName: invitedBy?.username ?? null,
-			actorAvatarUrl: invitedBy?.avatar_url ?? null,
-			entityName: serverName,
-			autoCloseMs: null,
-			onAccept: () => acceptServerInviteNotification(notification),
-			onDecline: () => declineServerInviteNotification(notification),
-			onOpenActor: () => openServerInviteInviterProfile(invitedBy?.username ?? null),
-		})
-		serverInvitePopupNotificationIds.add(popupNotification.id)
-	}
 }
 
 function clearLiveNotifications() {
-	liveNotificationGeneration++
 	liveNotificationsEnabled = false
-	for (const id of serverInvitePopupNotificationIds) {
-		popupNotificationManager.removeNotification(id)
-	}
-	displayedServerInviteNotifications.clear()
-	serverInvitePopupNotificationIds.clear()
 	sharedInstanceInviteHandler.value?.clearNotifications()
 	sharedInstanceLockNotice.value?.clearNotifications()
 }
@@ -1617,8 +1462,6 @@ async function handleCommand(e) {
 		} else {
 			await run(e.id).catch(handleError)
 		}
-	} else if (e.event === 'PlayHostingServer') {
-		await serverPlay.play({ serverId: e.server_id, worldId: e.world_id }).catch(handleError)
 	} else if (e.event === 'InstallSharedInstanceInvite') {
 		await sharedInstanceInviteHandler.value?.installFromInviteId(e.invite_id)
 	} else if (e.event === 'InstallServer') {
@@ -2067,7 +1910,6 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 			</div>
 		</Transition>
 		<AppSettingsModal ref="appSettingsModal" />
-		<NewUpdateModal ref="newUpdateModal" />
 		<Suspense>
 			<ModrinthAccountRequiredModal ref="modrinthLoginModal" :request-auth="requestModrinthAuth" />
 		</Suspense>
@@ -2085,12 +1927,6 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 			:customize-instance-icon="customizeCreationIcon"
 			@create="handleCreate"
 			@browse-modpacks="handleBrowseModpacks"
-		/>
-		<ServerOnboardingModal
-			browse-path="/browse/modpack"
-			:get-loader-manifest="getLoaderManifest"
-			:navigate="(to) => router.push(to)"
-			:page-ready="onboardingPageReady"
 		/>
 		<IconEditorModal
 			ref="creationIconEditorModal"
@@ -2125,37 +1961,26 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 				<CompassIcon />
 			</NavButton>
 			<NavButton
-				v-if="appSettings.showSkinSelectorInSidebar"
+				v-if="sidebarModules.skins"
 				v-tooltip.right="formatMessage(appMessages.skinSelectorLabel)"
 				to="/skins"
 			>
 				<ShirtIcon />
 			</NavButton>
 			<NavButton
-				v-if="globalSyncedOptionsQuery.data.value?.screenshots"
+				v-if="sidebarModules.screenshots"
 				v-tooltip.right="formatMessage(messages.screenshots)"
 				to="/screenshots"
 			>
 				<ImageIcon />
 			</NavButton>
 			<NavButton
+				v-if="sidebarModules.friends"
 				v-tooltip.right="formatMessage(messages.friendsNav)"
 				to="/friends"
 				:is-primary="(r) => r.path === '/friends'"
 			>
 				<UserPlusIcon />
-			</NavButton>
-			<NavButton
-				v-tooltip.right="formatMessage(messages.modrinthHosting)"
-				to="/hosting/manage"
-				:is-primary="(r) => r.path === '/hosting/manage' || r.path === '/hosting/manage/'"
-				:is-subpage="
-					(r) =>
-						(r.path.startsWith('/hosting/manage/') && r.path !== '/hosting/manage/') ||
-						((r.path.startsWith('/browse') || r.path.startsWith('/project')) && r.query.sid)
-				"
-			>
-				<ServerStackIcon />
 			</NavButton>
 			<suspense>
 				<QuickInstanceSwitcher>
@@ -2298,8 +2123,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 			>
 				{{ formatMessage(messages.authUnreachableBody) }}
 			</Admonition>
-			<HostingUpdateRequired v-if="hostingUpdateRequired" />
-			<RouterView v-else v-slot="{ Component }">
+			<RouterView v-slot="{ Component }">
 				<template v-if="Component">
 					<Suspense @pending="onSuspensePending" @resolve="onSuspenseResolve">
 						<component :is="Component"></component>
@@ -2384,7 +2208,6 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 		@create-anyway="handleContentInstallModpackDuplicateCreateAnyway"
 		@go-to-instance="handleContentInstallModpackDuplicateGoToInstance"
 	/>
-	<ServerPlayHandler ref="serverPlayHandler" />
 	<SharedInstanceInviteHandler ref="sharedInstanceInviteHandler" />
 	<SharedInstanceLockNotice ref="sharedInstanceLockNotice" />
 	<InstallToPlayModal ref="installToPlayModal" :show-external-warnings="false" />

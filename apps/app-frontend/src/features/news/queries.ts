@@ -2,7 +2,6 @@ import type { NewsArticle } from '@modrinth/ui'
 import { queryOptions } from '@tanstack/vue-query'
 
 import news01 from '../../assets/news/news-01.png'
-import news02 from '../../assets/news/news-02.png'
 import news03 from '../../assets/news/news-03.png'
 import news04 from '../../assets/news/news-04.png'
 import releaseUpdate from '../../assets/news/release-update.png'
@@ -19,11 +18,11 @@ const futureUpdatesBanner = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns
 
 const articles: NewsArticle[] = [
 	{
-		path: '/hosting/manage',
+		path: '/',
 		thumbnail: releaseUpdate,
-		title: 'Kumo Hosting: усі сервери безкоштовні',
+		title: 'Kumo app: легший і швидший лаунчер',
 		summary:
-			'Створюйте сервери на будь-якому тарифі Kumo Hosting без картки, оплати та підписки. Оберіть план і регіон, а потім підтвердьте створення.',
+			'Прибрано модуль хостингу та його фонові запити для швидшої роботи. Покращено вкладку «Друзі» й живий радар локальних серверів.',
 		date: '2026-12-25',
 	},
 	{
@@ -48,14 +47,6 @@ const articles: NewsArticle[] = [
 		title: 'Оновлення Kumo app: усі версії Horizon',
 		summary:
 			'Завантажуйте та перемикайте підтримувані версії Minecraft Rust (Horizon), зокрема 26.3, 26.2, 26.1.2, 26.1.1, 26.1 та інші доступні релізи.',
-		date: '2026-12-18',
-	},
-	{
-		path: '/',
-		thumbnail: news02,
-		title: 'Оновлення Kumo app: інсталяція Minecraft Rust',
-		summary:
-			'Платформу Rust заблоковано в налаштуваннях інсталяції. Оновлено вибір підтримуваних версій Horizon.',
 		date: '2026-12-18',
 	},
 	{

@@ -1,11 +1,39 @@
+use std::sync::OnceLock;
+
 use tauri::plugin::TauriPlugin;
 use theseus::prelude::{UserFriend, UserStatus};
+use tokio::sync::watch;
 
 use super::{friends_cloud, friends_local};
+
+static MODULE_ENABLED: OnceLock<watch::Sender<bool>> = OnceLock::new();
+
+fn module_state() -> &'static watch::Sender<bool> {
+    MODULE_ENABLED.get_or_init(|| watch::channel(false).0)
+}
+
+pub(super) fn module_subscribe() -> watch::Receiver<bool> {
+    module_state().subscribe()
+}
+
+#[tauri::command]
+async fn friends_module_set_enabled(enabled: bool) {
+    module_state().send_if_modified(|current| {
+        if *current == enabled {
+            return false;
+        }
+        *current = enabled;
+        true
+    });
+    if let Ok(state) = theseus::State::get().await {
+        state.presence.friends_socket.set_module_enabled(enabled);
+    }
+}
 
 pub fn init<R: tauri::Runtime>() -> TauriPlugin<R> {
     tauri::plugin::Builder::new("friends")
         .invoke_handler(tauri::generate_handler![
+            friends_module_set_enabled,
             friends,
             friend_statuses,
             add_friend,
@@ -37,15 +65,26 @@ pub fn init<R: tauri::Runtime>() -> TauriPlugin<R> {
             friends_cloud::friends_cloud_sync_servers
         ])
         .setup(|app, _| {
-            let monitor_app = app.clone();
+            let app = app.clone();
             tauri::async_runtime::spawn(async move {
                 crate::wait_for_deferred_startup().await;
-                friends_local::start_monitor_if_enabled(monitor_app).await;
-            });
-            let cloud_app = app.clone();
-            tauri::async_runtime::spawn(async move {
-                crate::wait_for_deferred_startup().await;
-                friends_cloud::start(cloud_app);
+                let mut enabled = module_subscribe();
+                loop {
+                    let active = *enabled.borrow_and_update();
+                    if !active {
+                        if enabled.changed().await.is_err() {
+                            break;
+                        }
+                        continue;
+                    }
+                    tokio::select! {
+                        _ = enabled.changed() => {}
+                        _ = friends_cloud::run(app.clone()) => {}
+                        _ = friends_local::run_monitor(app.clone()) => {}
+                    }
+                    friends_local::stop_all_tunnels();
+                    friends_cloud::reset(&app);
+                }
             });
             Ok(())
         })

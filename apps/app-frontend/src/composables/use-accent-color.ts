@@ -3,8 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { isDarkTheme, isSeasonalTheme, useTheme } from './use-theme.ts'
 
 export const ACCENT_COLOR_STORAGE_KEY = 'kumo-accent-color'
-const ACCENT_COLOR_VERSION_KEY = 'kumo-accent-color-version'
-const ACCENT_COLOR_VERSION = '2'
+const PENDING_ACCENT_KEY = 'kumo-accent-color-pending'
 export const DEFAULT_ACCENT_COLOR = '#2563eb'
 
 export const ACCENT_COLOR_PRESETS = [
@@ -17,24 +16,18 @@ export const ACCENT_COLOR_PRESETS = [
 
 const HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
 
-function loadAccentColor(): string {
-	try {
-		const version = window.localStorage.getItem(ACCENT_COLOR_VERSION_KEY)
-		if (version !== ACCENT_COLOR_VERSION) {
-			// Migrate existing installs to the blue accent once.
-			window.localStorage.setItem(ACCENT_COLOR_VERSION_KEY, ACCENT_COLOR_VERSION)
-			window.localStorage.removeItem(ACCENT_COLOR_STORAGE_KEY)
-			return DEFAULT_ACCENT_COLOR
-		}
+function normalizeHexColor(color: string): string {
+	const hex = color.toLowerCase()
+	return hex.length === 4 ? `#${[...hex.slice(1)].map((digit) => digit + digit).join('')}` : hex
+}
 
+function loadAccentColor(): string | null {
+	try {
 		const stored = window.localStorage.getItem(ACCENT_COLOR_STORAGE_KEY)
-		if (stored && HEX_COLOR_PATTERN.test(stored)) {
-			return stored.toLowerCase()
-		}
+		return stored && HEX_COLOR_PATTERN.test(stored) ? normalizeHexColor(stored) : null
 	} catch {
-		// storage blocked or full
+		return null
 	}
-	return DEFAULT_ACCENT_COLOR
 }
 
 function hexToRgb(hex: string): { r: number; g: number; b: number } {
@@ -75,6 +68,13 @@ function applyAccentColor(color: string, dark: boolean) {
 	const root = document.documentElement.style
 	const light = mix(color, WHITE, 0.4)
 
+	const { r, g, b } = hexToRgb(color)
+	const linear = (channel: number) => {
+		const value = channel / 255
+		return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+	}
+	const luminance = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+	root.setProperty('--color-accent-contrast', luminance > 0.179 ? '#000000' : '#ffffff')
 	root.setProperty('--color-brand', color)
 	root.setProperty('--color-brand-highlight', cssRgb(hexToRgb(color), 0.25))
 	root.setProperty('--color-brand-shadow', cssRgb(hexToRgb(color), 0.7))
@@ -115,6 +115,7 @@ function applyAccentColor(color: string, dark: boolean) {
 }
 
 const ACCENT_STYLE_PROPERTIES = [
+	'--color-accent-contrast',
 	'--color-brand',
 	'--color-brand-highlight',
 	'--color-brand-shadow',
@@ -133,32 +134,51 @@ function clearAccentOverrides() {
 	}
 }
 
-const accentColor = ref(loadAccentColor())
+const storedAccent = loadAccentColor()
+const accentColor = ref(storedAccent ?? DEFAULT_ACCENT_COLOR)
+const hasCustomAccent = ref(storedAccent !== null)
 const theme = useTheme()
 
 watch(
-	[accentColor, () => theme.active],
-	([color, activeTheme]) => {
-		if (isSeasonalTheme(activeTheme)) {
+	[accentColor, hasCustomAccent, () => theme.active],
+	([color, custom, activeTheme]) => {
+		if (isSeasonalTheme(activeTheme) && !custom) {
 			clearAccentOverrides()
 			return
 		}
 		applyAccentColor(color, isDarkTheme(activeTheme))
 	},
-	{ immediate: true },
+	{ immediate: true, flush: 'sync' },
 )
 
-watch(accentColor, (color) => {
+export function getPendingAccentColor(): string | null {
 	try {
-		window.localStorage.setItem(ACCENT_COLOR_STORAGE_KEY, color)
+		const color = window.localStorage.getItem(PENDING_ACCENT_KEY)
+		return color && HEX_COLOR_PATTERN.test(color) ? normalizeHexColor(color) : null
+	} catch {
+		return null
+	}
+}
+
+export function clearPendingAccentColor(savedColor: string | undefined): void {
+	if (!savedColor || getPendingAccentColor() !== normalizeHexColor(savedColor)) return
+	try {
+		window.localStorage.removeItem(PENDING_ACCENT_KEY)
 	} catch {
 		// storage blocked or full
 	}
-})
+}
 
-export function setAccentColor(color: string): void {
-	if (HEX_COLOR_PATTERN.test(color)) {
-		accentColor.value = color.toLowerCase()
+export function setAccentColor(color: string, fromProfile = false): void {
+	if (!HEX_COLOR_PATTERN.test(color)) return
+	const normalized = normalizeHexColor(color)
+	accentColor.value = normalized
+	hasCustomAccent.value = true
+	try {
+		window.localStorage.setItem(ACCENT_COLOR_STORAGE_KEY, normalized)
+		if (!fromProfile) window.localStorage.setItem(PENDING_ACCENT_KEY, normalized)
+	} catch {
+		// storage blocked or full
 	}
 }
 

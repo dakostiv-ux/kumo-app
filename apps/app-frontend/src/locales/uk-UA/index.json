@@ -3770,6 +3770,21 @@
   "app.settings.sandbox.unavailable": {
     "message": "Пісочниця недоступна в цій системі, тому примірники, яким вона потрібна, не запускатимуться: {reason}"
   },
+  "app.settings.sidebar-modules.description": {
+    "message": "Вимкнені модулі зупиняють фонову роботу й не відкриваються."
+  },
+  "app.settings.sidebar-modules.friends": {
+    "message": "Друзі та авторадар"
+  },
+  "app.settings.sidebar-modules.screenshots": {
+    "message": "Галерея / Скріншоти"
+  },
+  "app.settings.sidebar-modules.skins": {
+    "message": "Скіни (Гардероб)"
+  },
+  "app.settings.sidebar-modules.title": {
+    "message": "Модулі та кнопки бічної панелі"
+  },
   "app.settings.sidebar.label.instance-defaults": {
     "message": "Налаштування інстансу за замовчуванням"
   },

@@ -232,9 +232,6 @@ function updateSetting<K extends FeatureSettingKey>(key: K, value: AppSettings[K
 	settingsMutation.mutate({ settings: { [key]: value } as Pick<AppSettings, K> })
 }
 
-function updateShowAllScreenshots(enabled: boolean): void {
-	settingsMutation.mutate({ showAllScreenshots: enabled })
-}
 
 function flushQuickInstanceCount(): void {
 	const count = pendingQuickInstanceCount.value
@@ -335,38 +332,6 @@ onBeforeUnmount(flushQuickInstanceCount)
 			{{ formatMessage(messages.sidebarTitle) }}
 		</h2>
 		<div class="mt-4 flex flex-col gap-6">
-			<div class="flex items-center justify-between gap-4">
-				<div>
-					<h3 class="m-0 text-lg font-semibold text-contrast">
-						{{ formatMessage(messages.showAllScreenshotsTitle) }}
-					</h3>
-					<p class="m-0 mt-1">
-						{{ formatMessage(messages.showAllScreenshotsDescription) }}
-					</p>
-				</div>
-				<Toggle
-					id="show-all-screenshots"
-					:model-value="showAllScreenshots"
-					:aria-label="formatMessage(messages.showAllScreenshotsTitle)"
-					@update:model-value="updateShowAllScreenshots"
-				/>
-			</div>
-
-			<div class="flex items-center justify-between gap-4">
-				<div>
-					<h3 class="m-0 text-lg font-semibold text-contrast">
-						{{ formatMessage(messages.showSkinSelectorTitle) }}
-					</h3>
-					<p class="m-0 mt-1">{{ formatMessage(messages.showSkinSelectorDescription) }}</p>
-				</div>
-				<Toggle
-					id="show-skin-selector-in-sidebar"
-					:model-value="settings.show_skin_selector_in_sidebar"
-					:aria-label="formatMessage(messages.showSkinSelectorTitle)"
-					@update:model-value="updateSetting('show_skin_selector_in_sidebar', $event)"
-				/>
-			</div>
-
 			<div class="flex flex-col gap-2.5">
 				<h3 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.quickInstancesTitle) }}
