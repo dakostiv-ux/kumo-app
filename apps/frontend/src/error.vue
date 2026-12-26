@@ -1,7 +1,7 @@
 <template>
 	<NuxtLayout>
 		<ClientOnly>
-			<LoadingBar />
+			<LoadingBar :offset-top="'env(safe-area-inset-top)'" />
 		</ClientOnly>
 		<NotificationPanel />
 		<AccountSwitchOverlay :show="isSwitchingAccount" />

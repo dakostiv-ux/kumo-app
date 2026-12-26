@@ -2,7 +2,7 @@
 	<NuxtLayout>
 		<NuxtRouteAnnouncer />
 		<ClientOnly>
-			<LoadingBar />
+			<LoadingBar :offset-top="'env(safe-area-inset-top)'" />
 		</ClientOnly>
 		<NotificationPanel
 			:exit-animation="route.name === 'moderation-project-review' ? 'fade' : 'slide'"
