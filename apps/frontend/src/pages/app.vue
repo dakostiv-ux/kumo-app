@@ -33,6 +33,7 @@ import PrismIcon from '~/assets/images/external/prism.svg?component'
 import LogoAnimated from '~/components/brand/LogoAnimated.vue'
 import LatestNewsRow from '~/components/ui/news/LatestNewsRow.vue'
 import { homePageProjects } from '~/generated/state.json'
+import releasesData from '~/public/releases.json'
 
 interface LauncherPlatform {
 	install_urls: string[]
@@ -48,13 +49,15 @@ interface LauncherUpdates {
 	}
 }
 
-type OSType = 'Mac' | 'Windows' | 'Linux' | null
+type OSType = 'Mac' | 'Windows' | 'Linux' | 'Android' | null
 
 const downloadWindows = ref<HTMLAnchorElement | null>(null)
 const downloadMac = ref<HTMLAnchorElement | null>(null)
+const downloadAndroid = ref<HTMLAnchorElement | null>(null)
 const downloadSection = ref<HTMLElement | null>(null)
 const windowsLink = ref<string | null>('/KumoApp-Setup.exe')
 const windowsArm64Link = ref<string | null>(null)
+const androidLink = ref<string | null>('/Kumo-Mobile.apk')
 
 const linuxLinks = reactive({
 	appImage: null as string | null,
@@ -119,7 +122,9 @@ const platform = computed<string>(() => {
 	}
 })
 const os = computed<OSType>(() => {
-	if (platform.value.includes('Mac')) {
+	if (platform.value.includes('Android') || platform.value.includes('Mobile') || platform.value.includes('iPhone') || platform.value.includes('iPad')) {
+		return 'Android'
+	} else if (platform.value.includes('Mac')) {
 		return 'Mac'
 	} else if (platform.value.includes('Win')) {
 		return 'Windows'
@@ -138,6 +143,8 @@ const osName = computed(() => {
 			return formatMessage(messages.windows)
 		case 'Linux':
 			return formatMessage(messages.linux)
+		case 'Android':
+			return formatMessage(messages.android)
 	}
 	return 'unknown'
 })
@@ -209,6 +216,10 @@ const downloadLauncher = computed(() => {
 	} else if (os.value === 'Mac') {
 		return () => {
 			downloadMac.value?.click()
+		}
+	} else if (os.value === 'Android') {
+		return () => {
+			downloadAndroid.value?.click()
 		}
 	} else {
 		return () => {
@@ -455,6 +466,18 @@ const messages = defineMessages({
 		id: 'app-marketing.download.linux',
 		defaultMessage: 'Linux',
 	},
+	android: {
+		id: 'app-marketing.download.android',
+		defaultMessage: 'Android',
+	},
+	olderVersions: {
+		id: 'app-marketing.download.older-versions',
+		defaultMessage: 'Previous (older) versions',
+	},
+	olderVersionsDescription: {
+		id: 'app-marketing.download.older-versions-description',
+		defaultMessage: 'All previous installer versions are permanently preserved and available for download.',
+	},
 	downloadTheBeta: {
 		id: 'app-marketing.download.download-beta',
 		defaultMessage: 'Download the beta',
@@ -623,6 +646,7 @@ useSeoMeta({
 					<LinuxIcon v-if="os === 'Linux'" />
 					<WindowsIcon v-else-if="os === 'Windows'" />
 					<AppleIcon v-else-if="os === 'Mac'" />
+					<DownloadIcon v-else-if="os === 'Android'" />
 					{{ formatMessage(messages.downloadModrinthAppButton) }}
 				</Button>
 				<Button
@@ -1265,6 +1289,45 @@ useSeoMeta({
 								<span>{{ formatMessage(messages.downloadTheRPMArm64) }}</span>
 							</a>
 						</Accordion>
+					</div>
+				</div>
+				<div class="divider" />
+				<div class="download-card">
+					<div class="title">
+						<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+							<path d="M17.523 15.3414c-.551 0-.997-.446-.997-.997s.446-.997.997-.997.997.446.997.997-.446.997-.997.997zm-11.046 0c-.551 0-.997-.446-.997-.997s.446-.997.997-.997.997.446.997.997-.446.997-.997.997zM12 2c-3.866 0-7 3.134-7 7v1h14V9c0-3.866-3.134-7-7-7zm7.5 8h-15C3.673 10 3 10.673 3 11.5v7C3 19.327 3.673 20 4.5 20h15c.827 0 1.5-.673 1.5-1.5v-7c0-.827-.673-1.5-1.5-1.5zm-11.5 8H6v-5h2v5zm4 0h-2v-5h2v5zm4 0h-2v-5h2v5z"/>
+						</svg>
+						{{ formatMessage(messages.android) }}
+					</div>
+					<div class="description apple">
+						<a ref="downloadAndroid" :href="androidLink || undefined" download="">
+							<DownloadIcon />
+							<span>{{ formatMessage(messages.downloadTheBeta) }}</span>
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="download-card w-full mt-6 p-6 rounded-xl border border-brand/20 bg-brand/5 max-w-[65rem] mx-auto">
+				<div class="title text-lg font-bold mb-1">
+					{{ formatMessage(messages.olderVersions) }}
+				</div>
+				<div class="description text-secondary text-sm mb-4">
+					{{ formatMessage(messages.olderVersionsDescription) }}
+				</div>
+				<div class="flex flex-col gap-2">
+					<div v-for="release in releasesData.releases" :key="release.version" class="flex flex-wrap items-center justify-between p-3 rounded-lg border border-brand/10 bg-surface">
+						<div>
+							<span class="font-semibold text-primary">Kumo App v{{ release.version }}</span>
+							<span class="text-xs text-secondary ml-2">({{ release.channel }}, {{ release.date }})</span>
+						</div>
+						<div class="flex gap-3">
+							<a v-if="release.files.windows" :href="release.files.windows" download="" class="flex items-center gap-1 text-sm text-brand hover:underline font-medium">
+								<DownloadIcon class="size-4" /> Windows (.exe)
+							</a>
+							<a v-if="release.files.android" :href="release.files.android" download="" class="flex items-center gap-1 text-sm text-brand hover:underline font-medium">
+								<DownloadIcon class="size-4" /> Android (.apk)
+							</a>
+						</div>
 					</div>
 				</div>
 			</div>

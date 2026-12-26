@@ -1,0 +1,24 @@
+{
+  "releases": [
+    {
+      "version": "1.0.0",
+      "channel": "stable",
+      "date": "2026-12-26",
+      "files": {
+        "windows": "/KumoApp-v1.0.0-Setup.exe",
+        "windows_latest": "/KumoApp-Setup.exe",
+        "android": "/Kumo-Mobile-v1.0.0.apk",
+        "android_latest": "/Kumo-Mobile.apk"
+      }
+    },
+    {
+      "version": "1.0.0-beta",
+      "channel": "beta",
+      "date": "2026-12-26",
+      "files": {
+        "windows": "/KumoApp-v1.0.0-Beta-Setup.exe",
+        "windows_latest": "/KumoApp-Beta-Setup.exe"
+      }
+    }
+  ]
+}
